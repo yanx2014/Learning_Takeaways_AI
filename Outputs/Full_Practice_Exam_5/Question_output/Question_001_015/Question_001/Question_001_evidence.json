@@ -1,0 +1,342 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 1,
+  "takeaway": {
+    "situation": "An address-update tool returns a success-shaped string when a locked customer record or validation failure prevents saving, causing Claude to falsely confirm the update.",
+    "solution": "Return a tool_result with is_error set to true and a message naming the failure category, so Claude can retry, ask for a fix, or explain it.",
+    "cs_concepts": [
+      "validation"
+    ],
+    "agentic_engineering_concepts": [
+      "tool_result",
+      "is_error"
+    ],
+    "recommendations": [
+      "When a tool fails, its result should say so.",
+      "Return a tool_result with is_error set to true and a message naming the failure category."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Handle tool calls – Handling errors with is_error",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Build a tool-using agent – Ring 4: Error handling",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Writing effective tools for AI agents—using AI agents",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q1_situation_failure",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An address-update tool returns a success-shaped string when a locked customer record or validation failure prevents saving",
+      "quotation": "An address-update tool can fail because a customer record is locked or because the new address fails validation. The executor currently returns a success-shaped string even when nothing was saved",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes both failure categories and the success-shaped result when nothing was saved.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_confirmation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing Claude to falsely confirm the update",
+      "quotation": "Claude then tells customers their address has been updated",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that Claude tells customers their address was updated even though nothing was saved.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_result",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Return a tool_result with is_error set to true and a message naming the failure category",
+      "quotation": "Return a tool_result with is_error set to true and a message naming the failure category",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for an error-marked tool result identifying the failure category.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_recovery",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so Claude can retry, ask for a fix, or explain it",
+      "quotation": "so Claude can retry, ask for a fix, or explain it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies retrying, requesting an address correction, or explaining the limitation as possible next steps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_validation",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "validation",
+      "quotation": "validation failure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Validation is directly relevant because an invalid address is one of the specified failure categories the tool should report.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_tool_result",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result",
+      "quotation": "tool_result",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tool_result as the format for returning the failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_is_error",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "is_error",
+      "quotation": "is_error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to set is_error to true to indicate that the operation failed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_failure",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "When a tool fails, its result should say so.",
+      "quotation": "When a tool fails, its result should say so.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends that a failed tool's result indicate the failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_result",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return a tool_result with is_error set to true and a message naming the failure category.",
+      "quotation": "Return a tool_result with is_error set to true and a message naming the failure category",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends returning a tool_result with is_error set to true and a message identifying the failure category.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_handling",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies documentation on reporting tool errors with is_error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_agent",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies the agent-building section on error handling.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_engineering",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies guidance on designing effective tools for agents.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits error handling, including explicit failure signaling and reporting the failure category.",
+        "issues": [
+          "The field omits error handling, including explicit failure signaling and reporting the failure category."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits informative failure categories and recovery actions, which are central to the explanation.",
+        "issues": [
+          "The field omits informative failure categories and recovery actions, which are central to the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 1,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 13,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'Error handling' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

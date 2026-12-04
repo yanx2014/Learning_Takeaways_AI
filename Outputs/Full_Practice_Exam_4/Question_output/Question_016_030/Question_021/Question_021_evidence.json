@@ -1,0 +1,358 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 21,
+  "takeaway": {
+    "situation": "A warehouse application’s downstream parser requires one raw JSON object per shipment with fixed fields and compatible value types.",
+    "solution": "Without structured outputs, specify required fields and value types in an explicit JSON schema and require Claude to return only an object matching it.",
+    "cs_concepts": [
+      "JSON",
+      "JSON schema",
+      "value types"
+    ],
+    "agentic_engineering_concepts": [
+      "structured outputs",
+      "output contract"
+    ],
+    "recommendations": [
+      "Specify the required fields and value types in an explicit JSON schema and require only an object matching it.",
+      "Be specific about format and constraints, and say what to do rather than what not to do.",
+      "Validate each response before use."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Control the format of responses",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Be clear and direct",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q21_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A warehouse application’s downstream parser requires one raw JSON object per shipment with fixed fields and compatible value types.",
+      "quotation": "A Claude warehouse application must return one raw JSON object with fixed fields for each shipment. Its downstream parser rejects missing fields, surrounding prose, Markdown code fences, and incompatible value types.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires one raw JSON object per shipment with fixed fields and rejects incompatible value types.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Without structured outputs, specify required fields and value types in an explicit JSON schema and require Claude to return only an object matching it.",
+      "quotation": "State the required fields and value types in an explicit JSON schema and require Claude to return only an object matching it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the correct answer and the question’s condition that structured outputs are unavailable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON",
+      "quotation": "one raw JSON object",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a raw JSON object as the application's output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON schema",
+      "quotation": "an explicit JSON schema",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a JSON schema defining the output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "value types",
+      "quotation": "required fields and value types",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires specifying the value types of the fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "structured outputs are unavailable on its platform",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs are explicitly unavailable in the question and contrasted with instruction-defined formatting in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "output contract",
+      "quotation": "the instructions are the main way to define the output contract",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies instructions as the main way to define the output contract when structured outputs are unavailable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Specify the required fields and value types in an explicit JSON schema and require only an object matching it.",
+      "quotation": "State the required fields and value types in an explicit JSON schema and require Claude to return only an object matching it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an explicit JSON schema specifying required fields and types, with only a matching object returned.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Be specific about format and constraints, and say what to do rather than what not to do.",
+      "quotation": "Anthropic advises being specific about format and constraints, and saying what to do rather than what not to do",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this advice on specificity and positive instructions to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate each response before use.",
+      "quotation": "The application should still validate each response before use.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the application should validate each response before use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses",
+      "quotation": "Claude Platform documentation: Prompting best practices – Control the format of responses",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced section on controlling response format directly relates to requiring a raw JSON object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+      "quotation": "Claude Platform documentation: Prompting best practices – Be clear and direct",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced section on clear, direct instructions supports specifying required fields, types, and output constraints.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+      "quotation": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 70/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 70,
+        "relevance_explanation": "The structured outputs reference provides relevant context about schema enforcement, although the question says that capability is unavailable.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits that structured outputs are unavailable on the platform.",
+        "issues": [
+          "The situation omits that structured outputs are unavailable on the platform."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits response validation before use, a material safeguard stated in the explanation.",
+        "issues": [
+          "The field omits response validation before use, a material safeguard stated in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 70,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

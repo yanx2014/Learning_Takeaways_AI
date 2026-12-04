@@ -1,0 +1,406 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 31,
+    "question_start": 61074,
+    "question_end": 62986,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#semantic-versioning",
+        "start": 62437,
+        "end": 62606,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#determining-the-installed-version",
+        "start": 62606,
+        "end": 62803,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#semantic-versioning",
+        "start": 62803,
+        "end": 62980,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 31,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "SemVer",
+      "backward-incompatible changes",
+      "static types",
+      "runtime behavior",
+      "lockfile",
+      "reproducible",
+      "type checks",
+      "tests"
+    ],
+    "situation": "Automatic minor SDK upgrades caused the type checker to fail in CI despite unchanged runtime behavior.",
+    "solution": "Pin an exact SDK version in the lockfile and upgrade on a regular schedule through a pull request that runs type checks and tests, as minor releases can change types.",
+    "recommendations": [
+      "Pin an exact SDK version in the lockfile.",
+      "Upgrade on a regular schedule through a pull request that runs type checks and tests."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Python SDK – Semantic versioning",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#semantic-versioning",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Determining the installed version",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#determining-the-installed-version",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Semantic versioning",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#semantic-versioning",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q31_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "SemVer",
+      "quotation": "The Python SDK generally follows SemVer",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "SemVer is the versioning policy governing the SDK releases discussed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backward-incompatible changes",
+      "quotation": "some backward-incompatible changes may ship as minor versions",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Backward-incompatible changes explain why minor SDK releases can affect the team.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "static types",
+      "quotation": "changes that only affect static types without breaking runtime behavior",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Static types can change in minor releases and cause the reported type-checking failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "runtime behavior",
+      "quotation": "changes that only affect static types without breaking runtime behavior",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Runtime behavior is unchanged despite the static type change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "lockfile",
+      "quotation": "An exact pin in the lockfile makes builds reproducible",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The lockfile stores the exact SDK version used for reproducible builds.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "reproducible",
+      "quotation": "An exact pin in the lockfile makes builds reproducible",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Reproducible describes the build property supported by an exact lockfile pin.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "type checks",
+      "quotation": "a pull request that runs type checks and tests",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Type checks detect type-level changes when the SDK is upgraded.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_8",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tests",
+      "quotation": "a pull request that runs type checks and tests",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Tests run during the upgrade pull request to help catch problems.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Automatic minor SDK upgrades caused the type checker to fail in CI despite unchanged runtime behavior",
+      "quotation": "A Python team pins anthropic with a caret-style range so that minor releases install automatically during builds. After a minor release, the type checker fails in CI, although runtime behavior is unchanged.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that automatic minor SDK releases preceded a CI type-check failure while runtime behavior remained unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pin an exact SDK version in the lockfile",
+      "quotation": "Pin an exact SDK version in the lockfile",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends pinning an exact SDK version in the lockfile.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "upgrade on a regular schedule through a pull request that runs type checks and tests",
+      "quotation": "upgrade on a regular schedule through a pull request that runs type checks and tests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends scheduled upgrades through a pull request that runs type checks and tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "minor releases can change types",
+      "quotation": "minor releases can change types",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation state that minor releases can include changes affecting static types.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pin an exact SDK version in the lockfile.",
+      "quotation": "Pin an exact SDK version in the lockfile and upgrade on a regular schedule through a pull request that runs type checks and tests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends pinning an exact SDK version in the lockfile.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Upgrade on a regular schedule through a pull request that runs type checks and tests.",
+      "quotation": "upgrade on a regular schedule through a pull request that runs type checks and tests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends scheduled upgrades through a pull request that runs type checks and tests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "8 claim(s) assessed; material field issue(s): The source concept “caret-style range” is omitted. The source concept “exact pin” is omitted.",
+        "issues": [
+          "The source concept “caret-style range” is omitted.",
+          "The source concept “exact pin” is omitted."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The explanation also recommends checking anthropic.__version__ at runtime to confirm the installed version; this practical guidance is omitted.",
+        "issues": [
+          "The explanation also recommends checking anthropic.__version__ at runtime to confirm the installed version; this practical guidance is omitted."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

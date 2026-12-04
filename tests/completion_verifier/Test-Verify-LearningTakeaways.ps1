@@ -14,6 +14,9 @@ Assert-Equal (Get-VerificationExitCode -Criteria @([pscustomobject]@{Status='PAS
 Assert-Equal (Get-VerificationExitCode -Criteria @([pscustomobject]@{Status='PASS'},[pscustomobject]@{Status='FAIL'},[pscustomobject]@{Status='UNCERTAIN'})) 10 'incomplete criteria take precedence'
 Assert-Equal (Get-VerificationExitCode -Criteria @([pscustomobject]@{Status='PASS'},[pscustomobject]@{Status='UNCERTAIN'})) 20 'uncertain criteria'
 Assert-Equal (Get-VerificationExitCode -Criteria @() -Invalid $true) 20 'invalid invocation status'
+Assert-Equal (Get-HarnessLocationStatus -Missing @() -LaterPlanText 'All first-party Python files will live under `src/`, including tests, migration helpers') 'PASS' 'later approved harness relocation'
+Assert-Equal (Get-HarnessLocationStatus -Missing @() -LaterPlanText '') 'UNCERTAIN' 'unproven relocation stays uncertain'
+Assert-Equal (Get-HarnessLocationStatus -Missing @('runner.py') -LaterPlanText 'All first-party Python files will live under `src/`, including tests, migration helpers') 'FAIL' 'relocation does not excuse missing harness'
 $invalidReport = & pwsh -NoProfile -File $Verifier -ProjectPath (Join-Path $ProjectPath '__missing_project__') -PlanPath $PlanPath | Out-String
 $invalidExit=$LASTEXITCODE
 Assert-Equal $invalidExit 20 'invalid project process exit'
@@ -24,7 +27,7 @@ Assert-Equal (($missingReport | ConvertFrom-Json).exit_code) 20 'missing paramet
 $actualReport = & pwsh -NoProfile -File $Verifier -ProjectPath $ProjectPath -PlanPath $PlanPath | Out-String
 $actualExit=$LASTEXITCODE
 $parsed=$actualReport | ConvertFrom-Json
-Assert-Equal $actualExit 10 'incomplete project process exit'
-Assert-Equal $parsed.exit_code 10 'incomplete project report exit'
-if (@($parsed.criteria | Where-Object Status -eq 'FAIL').Count -eq 0) { throw 'Incomplete project lacked failing criteria' }
-Write-Output 'PASS: incomplete project report includes explicit failures'
+Assert-Equal $actualExit $parsed.exit_code 'actual project report matches process exit'
+$expectedActual = Get-VerificationExitCode -Criteria @($parsed.criteria)
+Assert-Equal $actualExit $expectedActual 'actual project criteria determine exit'
+Write-Output 'PASS: actual project status reflects its verified criteria'

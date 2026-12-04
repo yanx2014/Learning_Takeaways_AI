@@ -1,0 +1,383 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 19,
+    "question_start": 35260,
+    "question_end": 37339,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+        "start": 36750,
+        "end": 36935,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-automatic-caching-works-in-multi-turn-conversations",
+        "start": 36935,
+        "end": 37182,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing",
+        "start": 37182,
+        "end": 37333,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 19,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt caching",
+      "conversation history",
+      "multi-turn conversations"
+    ],
+    "cs_concepts": [
+      "Cache hits",
+      "cache writes",
+      "cache lifetime"
+    ],
+    "situation": "A Claude tutoring application repeatedly resends shared instructions and growing conversation history, increasing input costs while requiring detailed content and real-time responses.",
+    "solution": "Apply prompt caching to the unchanged conversation prefix and instruction content so eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request.",
+    "recommendations": [
+      "Apply prompt caching to the unchanged conversation prefix and instruction content so eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request.",
+      "Track cache read and write tokens in usage to confirm the savings."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – How prompt caching works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – How automatic caching works in multi-turn conversations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-automatic-caching-works-in-multi-turn-conversations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Pricing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pricing",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q19_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "Prompt caching reuses processing for an unchanged prompt prefix across requests.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Prompt caching is the proposed method for reducing repeated-input costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "conversation history",
+      "quotation": "A Claude tutoring application resends the full conversation history on each turn, after a long instruction block shared by all lessons.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The application resends conversation history on each turn, making retained context central to the cost problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-turn conversations",
+      "quotation": "Long multi-turn conversations are one of the cases Anthropic lists, and with automatic caching the cache point moves forward as the conversation grows, so earlier turns are read from cache.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Multi-turn conversations provide the interaction context in which earlier turns can be read from cache.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Cache hits",
+      "quotation": "Cache hits are billed at a small fraction of the base input price",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Cache hits are directly discussed as the mechanism that reduces the cost of repeated input.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache writes",
+      "quotation": "cache writes cost somewhat more than base input",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Cache writes are directly discussed as a caching operation with a distinct input cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache lifetime",
+      "quotation": "The default cache lifetime is five minutes and is refreshed each time the content is used",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Cache lifetime determines how long cached content remains available and is explicitly described in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude tutoring application repeatedly resends shared instructions and growing conversation history",
+      "quotation": "A Claude tutoring application resends the full conversation history on each turn, after a long instruction block shared by all lessons.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the application resends full conversation history each turn after a long instruction block shared by all lessons.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "increasing input costs",
+      "quotation": "Input costs rise steadily as sessions grow, and most tokens in each request repeat the previous request.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says input costs rise steadily as sessions grow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "requiring detailed content and real-time responses",
+      "quotation": "The team must keep detailed conversation content and real-time responses.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires retaining detailed conversation content and real-time responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Apply prompt caching to the unchanged conversation prefix and instruction content",
+      "quotation": "Apply prompt caching to the unchanged conversation prefix and instruction content",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends prompt caching for the unchanged conversation prefix and instruction content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request",
+      "quotation": "eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly describes reusing cached processing for eligible repeated inputs to reduce ordinary input-token charges.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Apply prompt caching to the unchanged conversation prefix and instruction content so eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request.",
+      "quotation": "Apply prompt caching to the unchanged conversation prefix and instruction content so eligible repeated inputs reuse cached processing instead of incurring the ordinary input-token price on each new interactive tutoring request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends prompt caching for the unchanged conversation prefix and instruction content to reduce repeated-input costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Track cache read and write tokens in usage to confirm the savings.",
+      "quotation": "The team should track cache read and write tokens in usage to confirm the savings.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends tracking cache read and write tokens in usage to confirm savings.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits “automatic caching,” which describes how the cache point moves as the conversation grows.",
+        "issues": [
+          "The field omits “automatic caching,” which describes how the cache point moves as the conversation grows."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

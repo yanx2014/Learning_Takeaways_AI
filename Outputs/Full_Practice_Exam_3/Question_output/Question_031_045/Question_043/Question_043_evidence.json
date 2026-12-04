@@ -1,0 +1,432 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 43,
+  "takeaway": {
+    "situation": "A market-research agent runs across container replacements, while analysts need to continue investigations and base recommendations only on verified findings with sources.",
+    "solution": "Configure a SessionStore adapter to mirror transcripts to durable storage and resume each investigation by its session ID after a deploy, while storing verified findings and their source metadata in an external database and loading only the records needed for a recommendation.",
+    "cs_concepts": [
+      "durable storage",
+      "external database",
+      "session ID"
+    ],
+    "agentic_engineering_concepts": [
+      "SessionStore adapter",
+      "session transcripts",
+      "verified findings",
+      "source metadata"
+    ],
+    "recommendations": [
+      "Configure a SessionStore adapter that mirrors transcripts to durable storage, and resume each investigation by its session ID after a deploy has replaced the container.",
+      "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Persist sessions to external storage – The SessionStore interface",
+        "url": "https://code.claude.com/docs/en/agent-sdk/session-storage#the-sessionstore-interface",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Persist sessions to external storage – Resume from the store",
+        "url": "https://code.claude.com/docs/en/agent-sdk/session-storage#resume-from-the-store",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hosting the Agent SDK – Session and state persistence",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#session-and-state-persistence",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q43_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A market-research agent runs across container replacements",
+      "quotation": "It runs in containers that are replaced during routine deploys",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the market-research agent runs in containers replaced during routine deployments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "analysts need to continue investigations",
+      "quotation": "analysts expect to continue an investigation where it stopped",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says analysts expect to continue an investigation where it stopped.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "base recommendations only on verified findings with sources",
+      "quotation": "Only verified findings, with their sources, should feed final recommendations.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires final recommendations to use only verified findings with their sources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Configure a SessionStore adapter to mirror transcripts to durable storage and resume each investigation by its session ID after a deploy",
+      "quotation": "Configure a SessionStore adapter that mirrors transcripts to durable storage, and resume each investigation by its session ID after a deploy has replaced the container",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the specified durable transcript storage and session ID resumption design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "storing verified findings and their source metadata in an external database and loading only the records needed for a recommendation",
+      "quotation": "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the specified storage of verified findings and sources and selective loading for recommendations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "durable storage",
+      "quotation": "A SessionStore adapter mirrors transcripts to durable storage.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Durable storage preserves session transcripts when containers are replaced.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "external database",
+      "quotation": "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "An external database stores verified findings and their source metadata for recommendations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "session ID",
+      "quotation": "When the next run passes resume with the session ID, the SDK loads the transcript from the store before it starts, so analysts continue where they stopped.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The session ID identifies the investigation transcript to load when resuming.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "SessionStore adapter",
+      "quotation": "A SessionStore adapter mirrors transcripts to durable storage.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a SessionStore adapter that mirrors transcripts to durable storage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "session transcripts",
+      "quotation": "The SDK keeps session transcripts on local disk by default, which is lost when a container is replaced.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses session transcripts and their default local-disk storage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "verified findings",
+      "quotation": "Verified findings are the durable output of the research and should outlive any single session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies verified findings as durable research output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "source metadata",
+      "quotation": "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for storing source metadata with verified findings in an external database.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Configure a SessionStore adapter that mirrors transcripts to durable storage, and resume each investigation by its session ID after a deploy has replaced the container.",
+      "quotation": "Configure a SessionStore adapter that mirrors transcripts to durable storage, and resume each investigation by its session ID after a deploy has replaced the container",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends durable transcript storage through a SessionStore adapter and resuming by session ID after container replacement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced.",
+      "quotation": "Store verified findings and their source metadata in an external database, and load only the records needed when a recommendation is produced",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends storing verified findings with source metadata externally and loading only records needed for a recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Persist sessions to external storage – The SessionStore interface: https://code.claude.com/docs/en/agent-sdk/session-storage#the-sessionstore-interface",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/session-storage#the-sessionstore-interface",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the SessionStore interface link in the question extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Persist sessions to external storage – Resume from the store: https://code.claude.com/docs/en/agent-sdk/session-storage#resume-from-the-store",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/session-storage#resume-from-the-store",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the resume-from-store link in the question extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Hosting the Agent SDK – Session and state persistence: https://code.claude.com/docs/en/agent-sdk/hosting#session-and-state-persistence",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/hosting#session-and-state-persistence",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the session and state persistence link in the question extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits resuming investigations by session ID after container replacement and selectively loading verified records for recommendations.",
+        "issues": [
+          "The field omits resuming investigations by session ID after container replacement and selectively loading verified records for recommendations."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

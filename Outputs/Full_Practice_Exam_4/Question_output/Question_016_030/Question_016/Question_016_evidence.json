@@ -1,0 +1,392 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 16,
+  "takeaway": {
+    "situation": "A Claude route-planning service pages at the same severity for successfully retried API errors and outages that stop dispatchers working.",
+    "solution": "Classify failures by operational impact and recoverability, route urgent incidents to on-call paging, and retain lower-severity events in diagnostic logs for later investigation and trend review.",
+    "cs_concepts": [
+      "API error",
+      "429",
+      "529",
+      "rate limit",
+      "backoff",
+      "400 invalid request"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Combine error type with retry outcome and dispatcher impact to determine each event's response.",
+      "Review escalation rules as the service changes."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Errors – SDK error types",
+        "url": "https://platform.claude.com/docs/en/api/errors#sdk-error-types",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Retries",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q16_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude route-planning service pages at the same severity for successfully retried API errors and outages that stop dispatchers working.",
+      "quotation": "A Claude route-planning service logs and pages on each API error at the same severity. Engineers cannot tell 429 and 529 errors the SDK already retried successfully from outages that stop dispatchers working.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that successfully retried errors and dispatcher-disrupting outages trigger pages at the same severity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Classify failures by operational impact and recoverability",
+      "quotation": "Classify failures by operational impact and recoverability, route urgent incidents to on-call paging, and retain lower-severity events in diagnostic logs for later investigation and trend review",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends classifying failures by operational impact and recoverability.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "route urgent incidents to on-call paging",
+      "quotation": "Classify failures by operational impact and recoverability, route urgent incidents to on-call paging, and retain lower-severity events in diagnostic logs for later investigation and trend review",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends routing urgent incidents to on-call paging.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "retain lower-severity events in diagnostic logs for later investigation and trend review",
+      "quotation": "Classify failures by operational impact and recoverability, route urgent incidents to on-call paging, and retain lower-severity events in diagnostic logs for later investigation and trend review",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends retaining lower-severity events in diagnostic logs for later investigation and trend review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API error",
+      "quotation": "A Claude route-planning service logs and pages on each API error at the same severity.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes API errors as the events requiring classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "429",
+      "quotation": "The API's error types help: 429 signals a rate limit and 529 an overloaded service, both transient, and the SDK retries them automatically with backoff.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies 429 as a rate limit error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "529",
+      "quotation": "The API's error types help: 429 signals a rate limit and 529 an overloaded service, both transient, and the SDK retries them automatically with backoff.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies 529 as an overloaded service error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate limit",
+      "quotation": "The API's error types help: 429 signals a rate limit and 529 an overloaded service, both transient, and the SDK retries them automatically with backoff.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly associates rate limits with 429 errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backoff",
+      "quotation": "The API's error types help: 429 signals a rate limit and 529 an overloaded service, both transient, and the SDK retries them automatically with backoff.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the SDK retries transient errors with backoff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "400 invalid request",
+      "quotation": "A 400 invalid request, by contrast, will not succeed on retry.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies 400 as an invalid request that will not succeed on retry.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Combine error type with retry outcome and dispatcher impact to determine each event's response.",
+      "quotation": "Combining error type with retry outcome and dispatcher impact gives each event the right response.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends combining error type, retry outcome, and dispatcher impact to determine the appropriate response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review escalation rules as the service changes.",
+      "quotation": "The team should review its escalation rules as the service changes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends reviewing escalation rules as the service changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – HTTP errors — https://platform.claude.com/docs/en/api/errors#http-errors",
+      "quotation": "Claude Platform documentation: Errors – HTTP errors",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The HTTP errors reference is directly relevant to distinguishing rate limits, overloads, and invalid requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – SDK error types — https://platform.claude.com/docs/en/api/errors#sdk-error-types",
+      "quotation": "Claude Platform documentation: Errors – SDK error types",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The SDK error types reference is relevant to classifying failures in application error handling.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Retries — https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+      "quotation": "Claude Platform documentation: Python SDK – Retries",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The Python SDK retries reference is directly relevant to distinguishing automatically recovered errors from persistent failures.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits service overload, automatic retries, recoverability, operational impact, incident escalation, and diagnostic logging, all central to the explanation.",
+        "issues": [
+          "The field omits service overload, automatic retries, recoverability, operational impact, incident escalation, and diagnostic logging, all central to the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

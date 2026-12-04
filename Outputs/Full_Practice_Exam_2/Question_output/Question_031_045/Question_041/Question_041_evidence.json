@@ -1,0 +1,390 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 41,
+    "question_start": 79633,
+    "question_end": 81703,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#declare-a-dependency-with-a-version-constraint",
+        "start": 81097,
+        "end": 81323,
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#how-a-constraint-resolves-against-tags",
+        "start": 81323,
+        "end": 81520,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#confirm-the-resolved-version",
+        "start": 81520,
+        "end": 81697,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 41,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "plugin dependencies",
+      "semver range",
+      "version constraint",
+      "tagged release",
+      "reproducible installs"
+    ],
+    "situation": "A major dependency update renamed an MCP tool and broke a shared Claude Code plugin across every repository, exposing a need for reproducible installs and deliberate upgrades.",
+    "solution": "Declare each dependency in plugin.json with a semver range such as ~2.1.0, tag releases so the range resolves to tested versions, and widen the range only after testing the new major version.",
+    "recommendations": [
+      "Declare each dependency in plugin.json with a semver range such as ~2.1.0.",
+      "Tag releases so the range resolves to tested versions.",
+      "Widen the range only after testing the new major version."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Plugin dependencies – Declare a dependency with a version constraint",
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#declare-a-dependency-with-a-version-constraint",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Plugin dependencies – How a constraint resolves against tags",
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#how-a-constraint-resolves-against-tags",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Plugin dependencies – Confirm the resolved version",
+        "url": "https://code.claude.com/docs/en/plugin-dependencies#confirm-the-resolved-version",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q41_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "plugin dependencies",
+      "quotation": "Claude Code documentation: Plugin dependencies – Declare a dependency with a version constraint",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question concerns a plugin that depends on two other plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "semver range",
+      "quotation": "Declare each dependency in plugin.json with a semver range such as ~2.1.0",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommended practice declares each dependency with a semver range.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "version constraint",
+      "quotation": "Declaring a version constraint in plugin.json, such as ~2.1.0, holds each dependency at the highest tagged release in a tested range.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a version constraint as the mechanism for limiting dependency versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tagged release",
+      "quotation": "Declaring a version constraint in plugin.json, such as ~2.1.0, holds each dependency at the highest tagged release in a tested range.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation says the constraint resolves to the highest tagged release in the tested range.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "reproducible installs",
+      "quotation": "The team needs reproducible installs and deliberate upgrades.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Reproducible installs are an explicit requirement in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A major dependency update renamed an MCP tool and broke a shared Claude Code plugin across every repository",
+      "quotation": "Last week a dependency shipped a major version that renamed an MCP tool, and the plugin broke in every repository at once.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that a major dependency release renamed an MCP tool and broke the shared plugin in every repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "exposing a need for reproducible installs and deliberate upgrades",
+      "quotation": "The team needs reproducible installs and deliberate upgrades.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies reproducible installs and deliberate upgrades as the team's needs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Declare each dependency in plugin.json with a semver range such as ~2.1.0",
+      "quotation": "Declare each dependency in plugin.json with a semver range such as ~2.1.0",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends declaring each dependency in plugin.json with a semver range such as ~2.1.0.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "tag releases so the range resolves to tested versions",
+      "quotation": "tag releases so the range resolves to tested versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends tagging releases so the range resolves to tested versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "widen the range only after testing the new major version",
+      "quotation": "widen the range only after testing the new major version",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends widening the range only after testing the new major version.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Declare each dependency in plugin.json with a semver range such as ~2.1.0.",
+      "quotation": "Declare each dependency in plugin.json with a semver range such as ~2.1.0",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends declaring each dependency in plugin.json with a semver range such as ~2.1.0.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Tag releases so the range resolves to tested versions.",
+      "quotation": "tag releases so the range resolves to tested versions",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends tagging releases so the range resolves to tested versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Widen the range only after testing the new major version.",
+      "quotation": "widen the range only after testing the new major version",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends widening the range only after testing the new major version.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The source also identifies testing the new major version as a relevant general software testing practice. A semver range resolving to the highest available tagged release can change as new releases appear, so the source's claim that it guarantees reproducible installs is overstated.",
+        "issues": [
+          "The source also identifies testing the new major version as a relevant general software testing practice.",
+          "A semver range resolving to the highest available tagged release can change as new releases appear, so the source's claim that it guarantees reproducible installs is overstated."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): A semver range can resolve to a newer tagged release over time, so it alone does not guarantee reproducible installs; a lockfile or equivalent fixed resolution is needed.",
+        "issues": [
+          "A semver range can resolve to a newer tagged release over time, so it alone does not guarantee reproducible installs; a lockfile or equivalent fixed resolution is needed."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): A semver range can resolve to different tagged releases over time, so these recommendations alone do not ensure reproducible installs; a fixed resolution is needed.",
+        "issues": [
+          "A semver range can resolve to different tagged releases over time, so these recommendations alone do not ensure reproducible installs; a fixed resolution is needed."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

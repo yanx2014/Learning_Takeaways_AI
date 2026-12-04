@@ -1,0 +1,459 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 52,
+  "takeaway": {
+    "situation": "A coding service uses one capable model for frequent, simple lint explanations and rare, complex repository-wide debugging, creating routine cost and latency concerns.",
+    "solution": "Use low effort for lint explanations and higher effort for debugging on the current model, then compare quality, latency, and cost for each workload before adding a second model.",
+    "cs_concepts": [
+      "latency",
+      "cache hits"
+    ],
+    "agentic_engineering_concepts": [
+      "effort parameter",
+      "tool calls",
+      "thinking",
+      "per-message effort changes"
+    ],
+    "recommendations": [
+      "Use low effort for simple, speed-sensitive tasks and higher effort for complex reasoning, adjusted by task complexity.",
+      "Evaluate each workload at its effort level for savings and unacceptable quality loss.",
+      "Keep effort constant within a conversation that relies on cache hits.",
+      "Consider tuning effort before switching models."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Effort – How effort works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#best-practices",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Establish key criteria",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q52_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A coding service uses one capable model for frequent, simple lint explanations and rare, complex repository-wide debugging",
+      "quotation": "A coding service runs all requests on one capable model: short explanations of lint warnings, which are simple and frequent, and repository-wide debugging sessions, which are complex and rare.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes one capable model handling frequent simple lint explanations and rare complex repository-wide debugging.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "creating routine cost and latency concerns",
+      "quotation": "The team wants to reduce routine cost and latency without adding a second model unless evaluations show it is necessary.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly states that the team wants to reduce routine cost and latency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use low effort for lint explanations and higher effort for debugging on the current model",
+      "quotation": "Use low effort for lint explanations and keep a higher effort for debugging, then compare quality, latency, and cost for each workload on the current model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends low effort for lint explanations and higher effort for debugging on the current model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then compare quality, latency, and cost for each workload",
+      "quotation": "Use low effort for lint explanations and keep a higher effort for debugging, then compare quality, latency, and cost for each workload on the current model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for comparing quality, latency, and cost for each workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "before adding a second model",
+      "quotation": "without adding a second model unless evaluations show it is necessary",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question states that a second model should be added only if evaluations show it is necessary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency",
+      "quotation": "quality, latency, and cost",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Latency is an explicit evaluation criterion and a central concern in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache hits",
+      "quotation": "Effort should stay constant within a conversation that relies on cache hits.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Cache hits are explicitly discussed as a consideration when changing effort within a conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "effort parameter",
+      "quotation": "The effort parameter trades capability for speed and cost within a single model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the effort parameter as the central control for trading capability against speed and cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool calls",
+      "quotation": "It affects all output tokens, including text, tool calls, and thinking",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly includes tool calls among the outputs affected by effort.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thinking",
+      "quotation": "It affects all output tokens, including text, tool calls, and thinking",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly includes thinking among the outputs affected by effort.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_concept_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "per-message effort changes",
+      "quotation": "Per-message effort changes are available on some models for mixed conversations.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that some models support per-message effort changes for mixed conversations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use low effort for simple, speed-sensitive tasks and higher effort for complex reasoning, adjusted by task complexity.",
+      "quotation": "Anthropic recommends low effort for simple, speed-sensitive tasks and higher effort for complex reasoning, adjusted by task complexity.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends low effort for simple, speed-sensitive tasks and higher effort for complex reasoning, adjusted to task complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Evaluate each workload at its effort level for savings and unacceptable quality loss.",
+      "quotation": "Evaluating each workload at its effort level shows whether the savings come without unacceptable quality loss.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The explanation recommends evaluating each workload to determine whether savings come without unacceptable quality loss.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep effort constant within a conversation that relies on cache hits.",
+      "quotation": "Effort should stay constant within a conversation that relies on cache hits.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to keep effort constant within a conversation that relies on cache hits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Consider tuning effort before switching models.",
+      "quotation": "Anthropic notes that tuning effort is often a better lever than switching models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "Exact quotation match; semantic relevance 94/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 94,
+        "relevance_explanation": "The explanation attributes to Anthropic the view that tuning effort is often a better lever than switching models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Effort – How effort works: https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference URL directly matches the effort documentation link and is relevant to the question's effort tradeoffs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Effort – Best practices: https://platform.claude.com/docs/en/build-with-claude/effort#best-practices",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/effort#best-practices",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference URL directly matches the effort best practices link and is relevant to choosing effort by task complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Choosing the right model – Establish key criteria: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The supplied reference URL directly matches the model selection criteria link and relates to evaluating quality, latency, and cost.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's preference to avoid adding a second model unless evaluations show it is necessary.",
+        "issues": [
+          "The situation omits the team's preference to avoid adding a second model unless evaluations show it is necessary."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1/2 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the recommendation to keep effort constant within conversations that rely on cache hits.",
+        "issues": [
+          "The field omits the recommendation to keep effort constant within conversations that rely on cache hits."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The recommendations omit the explicit comparison of latency and cost for each workload on the current model. The first and fourth recommendations omit the explanation’s attribution to Anthropic.",
+        "issues": [
+          "The recommendations omit the explicit comparison of latency and cost for each workload on the current model.",
+          "The first and fourth recommendations omit the explanation’s attribution to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 1 supported, 5 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

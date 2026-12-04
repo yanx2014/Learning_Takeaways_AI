@@ -1,0 +1,333 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 41,
+  "takeaway": {
+    "situation": "After an upgrade, a support assistant's requests using an \"Answer:\" prefill fail with a 400 error, preventing its direct, preamble-free replies.",
+    "solution": "Drop the prefill and, in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance.",
+    "cs_concepts": [
+      "400 error"
+    ],
+    "agentic_engineering_concepts": [
+      "prefilled assistant responses",
+      "system prompt"
+    ],
+    "recommendations": [
+      "Drop the prefill.",
+      "In the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Migrating away from prefilled responses",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude API errors – Prefill not supported",
+        "url": "https://platform.claude.com/docs/en/api/errors#prefill-not-supported",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Communication style and verbosity",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q41_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After an upgrade, a support assistant's requests using an \"Answer:\" prefill fail with a 400 error",
+      "quotation": "A support assistant on a current Claude model used to prefill each reply with \"Answer:\" to stop it from opening with pleasantries. After an upgrade, those requests fail with a 400 error",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that requests using the prefill fail with a 400 error after an upgrade.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "preventing its direct, preamble-free replies",
+      "quotation": "After an upgrade, those requests fail with a 400 error, and the team wants direct, preamble-free answers again.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The failed requests prevent replies through the previous method, and the team wants direct, preamble-free answers again.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Drop the prefill",
+      "quotation": "Drop the prefill and, in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the team to drop the prefill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance",
+      "quotation": "Drop the prefill and, in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a system prompt requesting direct answers without preambles or pleasantries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "400 error",
+      "quotation": "Starting with Claude 4.6 models, prefilled assistant responses on the last turn are no longer supported, and such requests return a 400 error.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly identifies a 400 error as the response to unsupported last-turn assistant prefills.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prefilled assistant responses",
+      "quotation": "Starting with Claude 4.6 models, prefilled assistant responses on the last turn are no longer supported, and such requests return a 400 error.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Prefilled assistant responses are central to the failure and must be removed to resolve the 400 error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "Anthropic's migration guidance is that most prefill uses no longer need it: for preambles, ask in the system prompt for a direct answer.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The system prompt is where the proposed direct-answer instruction should be placed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Drop the prefill.",
+      "quotation": "Drop the prefill and, in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends dropping the prefill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "In the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance.",
+      "quotation": "Drop the prefill and, in the system prompt, ask Claude to answer directly without any preamble or pleasantries, starting with the substance",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this system prompt instruction to restore direct, preamble-free answers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Migrating away from prefilled responses: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced migration guidance directly relates to replacing prefills with instructions for a direct response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Claude API errors – Prefill not supported: https://platform.claude.com/docs/en/api/errors#prefill-not-supported",
+      "quotation": "https://platform.claude.com/docs/en/api/errors#prefill-not-supported",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced prefill error documentation directly relates to the 400 error described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Communication style and verbosity: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced communication-style guidance is relevant to instructing Claude to answer without preambles or pleasantries.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the unsupported assistant-response prefill and the system prompt instruction that replaces it; “400 error” alone does not capture the central concepts.",
+        "issues": [
+          "The field omits the unsupported assistant-response prefill and the system prompt instruction that replaces it; “400 error” alone does not capture the central concepts."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

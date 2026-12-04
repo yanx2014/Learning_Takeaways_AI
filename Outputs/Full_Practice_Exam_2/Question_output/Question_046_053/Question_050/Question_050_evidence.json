@@ -1,0 +1,323 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 50,
+    "question_start": 97423,
+    "question_end": 99759,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "start": 99112,
+        "end": 99335,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "start": 99335,
+        "end": 99548,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "start": 99548,
+        "end": 99753,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 50,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "functional specification",
+      "service-level objective",
+      "scenario tests",
+      "system of record"
+    ],
+    "situation": "A booking assistant has a broad brief to reserve appointments correctly and work reliably, while the team is splitting requirements between a functional specification and a service-level objective.",
+    "solution": "The functional specification must require each successful booking to return the provider, time, and a confirmation ID matching the record created in the scheduling system, and require the assistant to offer up to three of the nearest free slots for the same provider when a requested slot is taken rather than booking a different provider.",
+    "recommendations": [
+      "Write booking scenario tests for the assistant’s behavior when a requested slot is taken.",
+      "Verify successful bookings by comparing the response with the created record."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Common success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reducing latency – How to measure latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q50_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "functional specification",
+      "quotation": "The team is splitting requirements into a functional specification, which the prompt and tool developers own, and a service-level objective, which the platform team owns.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the functional specification as the destination for behavior requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "service-level objective",
+      "quotation": "The team is splitting requirements into a functional specification, which the prompt and tool developers own, and a service-level objective, which the platform team owns.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly distinguishes the platform team's service-level objective from the functional specification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "scenario tests",
+      "quotation": "It also tells the developers exactly which scenario tests to write.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies scenario tests as a way to verify the specified booking behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system of record",
+      "quotation": "This defines the required output of a successful booking and how it must match the system of record.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires the booking output to match the system of record.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A booking assistant has a broad brief to reserve appointments correctly and work reliably",
+      "quotation": "A booking assistant's brief says it must \"reserve appointments correctly and work reliably.\"",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the booking assistant must reserve appointments correctly and work reliably.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team is splitting requirements between a functional specification and a service-level objective",
+      "quotation": "The team is splitting requirements into a functional specification, which the prompt and tool developers own, and a service-level objective, which the platform team owns.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the team is dividing requirements between a functional specification and a service-level objective.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "The functional specification must require each successful booking to return the provider, time, and a confirmation ID matching the record created in the scheduling system",
+      "quotation": "Each successful booking must return the provider, time, and a confirmation ID that matches the record created in the scheduling system",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires these booking details and the matching confirmation ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "require the assistant to offer up to three of the nearest free slots for the same provider when a requested slot is taken rather than booking a different provider",
+      "quotation": "When a requested slot is taken, the assistant must offer up to three of the nearest free slots for the same provider rather than booking a different provider",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires up to three nearby alternatives with the same provider when the requested slot is taken.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Write booking scenario tests for the assistant’s behavior when a requested slot is taken.",
+      "quotation": "It also tells the developers exactly which scenario tests to write.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the taken-slot behavior as testable with booking scenarios and says it guides developers' scenario tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Verify successful bookings by comparing the response with the created record.",
+      "quotation": "It can be verified directly in tests by comparing the response with the created record.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says successful booking responses can be verified in tests by comparison with the created record.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits the assistant’s specified interaction behavior: “offer up to three of the nearest free slots for the same provider rather than booking a different provider.”"
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

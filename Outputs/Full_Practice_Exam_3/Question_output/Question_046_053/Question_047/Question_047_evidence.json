@@ -1,0 +1,270 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 47,
+  "takeaway": {
+    "situation": "After starting Claude Code at the monorepo root, a developer sees only the root CLAUDE.md under /context Memory files and concludes the packages/billing CLAUDE.md is broken.",
+    "solution": "Ask Claude to read a file in packages/billing and look for the Loaded line with its path, because subdirectory CLAUDE.md files load on demand rather than at launch.",
+    "cs_concepts": [],
+    "agentic_engineering_concepts": [
+      "CLAUDE.md",
+      "Memory files",
+      "/context"
+    ],
+    "recommendations": [
+      "Create the CLAUDE.md file from the shell, then ask Claude to read a file in that subdirectory and look for the Loaded line."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Troubleshoot memory issues",
+        "url": "https://code.claude.com/docs/en/memory#troubleshoot-memory-issues",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – How CLAUDE.md files load",
+        "url": "https://code.claude.com/docs/en/memory#how-claude-md-files-load",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q47_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After starting Claude Code at the monorepo root, a developer sees only the root CLAUDE.md under /context Memory files and concludes the packages/billing CLAUDE.md is broken.",
+      "quotation": "After starting Claude Code at the repository root, they run /context, see only the root CLAUDE.md under Memory files, and conclude the new file is broken.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes the root launch, /context listing, and conclusion that the billing package’s new CLAUDE.md is broken.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Ask Claude to read a file in packages/billing and look for the Loaded line with its path",
+      "quotation": "When Claude reads a file in that subdirectory, the CLAUDE.md loads and a Loaded line with its path appears in the terminal.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports reading a file in the subdirectory and checking the terminal for a Loaded line with its path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "subdirectory CLAUDE.md files load on demand rather than at launch",
+      "quotation": "A CLAUDE.md in a subdirectory of the working directory does not appear there, because it loads on demand rather than at launch.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a CLAUDE.md in a subdirectory of the working directory loads on demand rather than at launch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "A developer adds a CLAUDE.md in a monorepo's packages/billing folder with rules for that package.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "CLAUDE.md is the package-specific instruction file whose loading behavior the question tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Memory files",
+      "quotation": "The /context command lists, under Memory files, the CLAUDE.md files that load at launch.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Memory files is the /context section listing CLAUDE.md files loaded at launch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "/context",
+      "quotation": "The /context command lists, under Memory files, the CLAUDE.md files that load at launch.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "/context is the command whose launch-time listing prompts the developer’s mistaken conclusion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Create the CLAUDE.md file from the shell, then ask Claude to read a file in that subdirectory and look for the Loaded line.",
+      "quotation": "The troubleshooting guidance suggests testing exactly that way: create the file from the shell, then ask Claude to read a file in that subdirectory.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends creating the file from the shell, reading a file in the subdirectory, and checking for its Loaded line.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: How Claude remembers your project – Troubleshoot memory issues: https://code.claude.com/docs/en/memory#troubleshoot-memory-issues",
+      "quotation": "https://code.claude.com/docs/en/memory#troubleshoot-memory-issues",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the troubleshooting link and directly relates to checking why a subdirectory memory file is absent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: How Claude remembers your project – How CLAUDE.md files load: https://code.claude.com/docs/en/memory#how-claude-md-files-load",
+      "quotation": "https://code.claude.com/docs/en/memory#how-claude-md-files-load",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the loading link and directly relates to when subdirectory CLAUDE.md files load.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The field omits the on-demand loading concept: subdirectory CLAUDE.md files load when Claude reads files in that directory, not at launch."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits on-demand loading of subdirectory CLAUDE.md files and the terminal’s Loaded line, which are central to the troubleshooting procedure.",
+        "issues": [
+          "The field omits on-demand loading of subdirectory CLAUDE.md files and the terminal’s Loaded line, which are central to the troubleshooting procedure."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The question extraction includes a third reference, “Choose where to put CLAUDE.md files,” which is omitted from the field.",
+        "issues": [
+          "The question extraction includes a third reference, “Choose where to put CLAUDE.md files,” which is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

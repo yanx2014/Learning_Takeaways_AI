@@ -1,0 +1,461 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 39,
+  "takeaway": {
+    "situation": "A multi-tenant agent uses a shared long-lived service token with access to all accounts and forwards it to the downstream ledger API.",
+    "solution": "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience, stop passing client tokens through, and obtain server credentials for the ledger API.",
+    "cs_concepts": [
+      "OAuth",
+      "least privilege",
+      "audience claim",
+      "confused deputy problem"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP authorization",
+      "Token passthrough"
+    ],
+    "recommendations": [
+      "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience, and stop passing tokens through.",
+      "Request scopes with least privilege.",
+      "Verify that tokens were issued for the server using the audience claim.",
+      "Obtain server credentials for the ledger API."
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Authorization – Access Token Privilege Restriction",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#access-token-privilege-restriction",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Authorization – Token Theft",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#token-theft",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Authorization – Scope Selection Strategy",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#scope-selection-strategy",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q39_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A multi-tenant agent uses a shared long-lived service token with access to all accounts",
+      "quotation": "the server accepts one long-lived service token shared by every agent session, with access to all accounts",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The shared, long-lived token and account-wide access are supported, but the server accepts the token; the quotation does not attribute its use to the agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "forwards it to the downstream ledger API",
+      "quotation": "forwards that same token to the downstream ledger API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The quotation directly supports forwarding the same token to the ledger API, although the question attributes that action to the server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience",
+      "quotation": "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the credential design in the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "stop passing client tokens through",
+      "quotation": "must not pass client tokens through to downstream services",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly prohibits passing client tokens to downstream services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "obtain server credentials for the ledger API",
+      "quotation": "The server should obtain its own credentials for the ledger API instead.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends that the server obtain its own ledger API credentials.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "OAuth",
+      "quotation": "Use OAuth to issue each employee short-lived tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends OAuth for issuing employee tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "least privilege",
+      "quotation": "least privilege in the scopes clients request",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends least privilege in requested scopes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "audience claim",
+      "quotation": "using the audience claim",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the audience claim as the means to verify the intended token recipient.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "confused deputy problem",
+      "quotation": "Token passthrough creates a confused deputy problem.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies token passthrough as creating a confused deputy problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP authorization",
+      "quotation": "The MCP authorization specification recommends short-lived access tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses the MCP authorization specification and its recommendations for access tokens and scopes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_concept_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Token passthrough",
+      "quotation": "Token passthrough creates a confused deputy problem.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies token passthrough as a confused deputy problem and advises against it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience, and stop passing tokens through.",
+      "quotation": "Use OAuth to issue each employee short-lived tokens scoped to needed finance actions and bound to the MCP server as audience, and stop passing tokens through",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation repeats the complete recommendation verbatim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Request scopes with least privilege.",
+      "quotation": "The MCP authorization specification recommends short-lived access tokens to reduce the impact of leaks, and least privilege in the scopes clients request.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends least privilege in the scopes clients request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Verify that tokens were issued for the server using the audience claim.",
+      "quotation": "The server must verify that tokens were issued for it, using the audience claim",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires the server to verify token audience.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Obtain server credentials for the ledger API.",
+      "quotation": "The server should obtain its own credentials for the ledger API instead.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says the server should obtain its own credentials for the ledger API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#access-token-privilege-restriction",
+      "quotation": "Model Context Protocol: Authorization – Access Token Privilege Restriction",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Access token privilege restriction directly relates to limiting token permissions and audience for the finance server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#token-theft",
+      "quotation": "Model Context Protocol: Authorization – Token Theft",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Token theft guidance is relevant to reducing the impact of leaked credentials, including through short token lifetimes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#scope-selection-strategy",
+      "quotation": "Model Context Protocol: Authorization – Scope Selection Strategy",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Scope selection directly supports requesting only the finance permissions needed for each employee's actions.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field attributes token use and forwarding to the agent, but the question states that the MCP server accepts and forwards the token. The field omits that the agent acts on behalf of signed-in employees and that a security review flagged both practices.",
+        "issues": [
+          "The field attributes token use and forwarding to the agent, but the question states that the MCP server accepts and forwards the token.",
+          "The field omits that the agent acts on behalf of signed-in employees and that a security review flagged both practices."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The first recommendation overlaps with the separate least-privilege recommendation, though the latter adds explicit scope-selection guidance. The server must not pass client tokens to downstream services; the first recommendation's phrase 'stop passing tokens through' is less explicit about that requirement. Recommendation 3 is classified as practical guidance, but the explanation states audience verification is mandatory.",
+        "issues": [
+          "The first recommendation overlaps with the separate least-privilege recommendation, though the latter adds explicit scope-selection guidance.",
+          "The server must not pass client tokens to downstream services; the first recommendation's phrase 'stop passing tokens through' is less explicit about that requirement.",
+          "Recommendation 3 is classified as practical guidance, but the explanation states audience verification is mandatory."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The references omit a direct link to guidance on token passthrough, a central issue in the question.",
+        "issues": [
+          "The references omit a direct link to guidance on token passthrough, a central issue in the question."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

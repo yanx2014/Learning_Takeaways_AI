@@ -1,0 +1,444 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 8,
+    "question_start": 13155,
+    "question_end": 14973,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#capabilities",
+        "start": 14512,
+        "end": 14655,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#changelog",
+        "start": 14655,
+        "end": 14792,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions#automatic-session-management",
+        "start": 14792,
+        "end": 14967,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 8,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "conversation history",
+      "sessions",
+      "hooks",
+      "permissions"
+    ],
+    "cs_concepts": [
+      "retries",
+      "error handling"
+    ],
+    "situation": "A marine-survey team faces a maintenance decision about Claude Agent SDK overrides added as requirements changed, each of which previously fixed a real problem.",
+    "solution": "For each override, recover its original requirement and protected behavior, compare them with the Agent SDK's current capabilities, and test the effect of removing it before deciding whether to retain it.",
+    "recommendations": [
+      "Recover each override's original rationale and compare it with the SDK's current capabilities before deciding whether to retain it.",
+      "Identify the behavior each override protects, check whether a supported feature now covers it, and test the effect of removing it.",
+      "Keep overrides that still matter and drop those that duplicate supported behavior."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Agent SDK overview – Capabilities",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#capabilities",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Agent SDK overview – Changelog",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#changelog",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Work with sessions – Automatic session management",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions#automatic-session-management",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q8_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "conversation history",
+      "quotation": "A marine-survey team's Claude agent overrides Agent SDK defaults for conversation history, retries, and error handling",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies conversation history as an agent SDK override, making it relevant to retained context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "sessions",
+      "quotation": "sessions that maintain context across exchanges",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies sessions as an SDK capability that maintains context across exchanges.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hooks",
+      "quotation": "sessions that maintain context across exchanges, hooks, permissions, and other capabilities",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation lists hooks as an Agent SDK capability relevant to assessing existing overrides.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permissions",
+      "quotation": "sessions that maintain context across exchanges, hooks, permissions, and other capabilities",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation lists permissions as an Agent SDK capability, relevant to controlling agent actions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retries",
+      "quotation": "conversation history, retries, and error handling",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly identifies retries as an overridden SDK default, making it a relevant general computing technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "error handling",
+      "quotation": "conversation history, retries, and error handling",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly identifies error handling as an overridden SDK default, making it a relevant general computing concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A marine-survey team faces a maintenance decision about Claude Agent SDK overrides added as requirements changed",
+      "quotation": "A marine-survey team's Claude agent overrides Agent SDK defaults for conversation history, retries, and error handling, added over eighteen months as survey requirements changed. A new developer wants to remove each override to simplify maintenance",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes the team’s overrides, their evolution with survey requirements, and a proposal to remove them for easier maintenance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "each of which previously fixed a real problem",
+      "quotation": "the original author says each one fixed a real problem",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question attributes the claim that each override fixed a real problem to the original author.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "For each override, recover its original requirement and protected behavior",
+      "quotation": "The team should recover that rationale",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation calls for recovering each override's rationale, and the correct answer specifies its original requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "protected behavior",
+      "quotation": "For each override, the engineers identify the behavior it protects",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to identify the behavior each override protects.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compare them with the Agent SDK's current capabilities",
+      "quotation": "Review each override's original requirement against the SDK's current capabilities",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The correct answer calls for comparing each override's original requirement with the SDK's current capabilities.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "test the effect of removing it",
+      "quotation": "test the effect of removing it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for testing the effect of removing each override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "before deciding whether to retain it",
+      "quotation": "before deciding whether to retain it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer places the review before deciding whether to retain each override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Recover each override's original rationale and compare it with the SDK's current capabilities before deciding whether to retain it.",
+      "quotation": "The team should recover that rationale and compare it with what the SDK provides today, rather than assume all customizations remain necessary or that all defaults are sufficient.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends recovering each override's rationale and comparing it with current SDK capabilities before deciding whether it remains necessary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Identify the behavior each override protects, check whether a supported feature now covers it, and test the effect of removing it.",
+      "quotation": "For each override, the engineers identify the behavior it protects, check whether a supported feature now covers it, and test the effect of removing it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends identifying protected behavior, checking supported features, and testing removal for each override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep overrides that still matter and drop those that duplicate supported behavior.",
+      "quotation": "This keeps the overrides that still matter and drops the ones that duplicate supported behavior.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports retaining overrides that still matter and removing those that duplicate supported behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3/4 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits testing, expressed in the source as \"test the effect of removing it\".",
+        "issues": [
+          "The field omits testing, expressed in the source as \"test the effect of removing it\"."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The statement that each override fixed a real problem is attributed to the original author in the source, rather than established as fact.",
+        "issues": [
+          "The statement that each override fixed a real problem is attributed to the original author in the source, rather than established as fact."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

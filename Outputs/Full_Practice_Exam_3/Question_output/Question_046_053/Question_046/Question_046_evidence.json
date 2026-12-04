@@ -1,0 +1,372 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 46,
+  "takeaway": {
+    "situation": "A long Claude Code session refactoring a payments module is near its context limit, while the team needs to retain the current objective, accepted design decisions, and one unresolved test failure.",
+    "solution": "Run /compact with focus instructions naming the current objective, accepted design decisions, and the one failing test, and record the accepted design decisions in the project CLAUDE.md or a committed notes file.",
+    "cs_concepts": [
+      "context",
+      "summary"
+    ],
+    "agentic_engineering_concepts": [
+      "/compact",
+      "CLAUDE.md"
+    ],
+    "recommendations": [
+      "Run /compact with focus instructions that name the current objective, the accepted design decisions, and the one failing test the summary must keep.",
+      "Record the accepted design decisions in the project CLAUDE.md or a committed notes file."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Manage sessions – Manage context within a session",
+        "url": "https://code.claude.com/docs/en/sessions#manage-context-within-a-session",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Instructions seem lost after /compact",
+        "url": "https://code.claude.com/docs/en/memory#instructions-seem-lost-after-/compact",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices – Manage context aggressively",
+        "url": "https://code.claude.com/docs/en/best-practices#manage-context-aggressively",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q46_01",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A long Claude Code session refactoring a payments module is near its context limit",
+      "quotation": "A long Claude Code session refactoring a payments module is near its context limit after many file reads and commands.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a long payments-module refactoring session nearing its context limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_02",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team needs to retain the current objective, accepted design decisions, and one unresolved test failure",
+      "quotation": "The team must keep the current objective, the design decisions it accepted earlier in the session, and one unresolved test failure, but old command output can go.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the current objective, previously accepted design decisions, and one unresolved test failure as information to retain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_03",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run /compact with focus instructions naming the current objective, accepted design decisions, and the one failing test",
+      "quotation": "Run /compact with focus instructions that name the current objective, the accepted design decisions, and the one failing test the summary must keep",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the correct action and specifies all three items the compaction summary should retain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_04",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "record the accepted design decisions in the project CLAUDE.md or a committed notes file",
+      "quotation": "Record the accepted design decisions in the project CLAUDE.md or a committed notes file, as instructions given only in conversation may not survive compaction",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the correct action to preserve accepted design decisions in CLAUDE.md or a committed notes file.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_05",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "This frees context for the rest of the refactor without restarting the work.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies context as the resource freed for continued work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_06",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "summary",
+      "quotation": "/compact replaces history with a summary, and it accepts instructions that focus the summary on what matters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes the summary produced by compaction and how instructions can focus it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_07",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "/compact",
+      "quotation": "/compact replaces history with a summary, and it accepts instructions that focus the summary on what matters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly identifies /compact as the command for summarizing session history with focus instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_08",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "Project-root CLAUDE.md survives compaction because Claude Code re-reads it from disk afterward.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly identifies project-root CLAUDE.md as a durable location for instructions that are re-read after compaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_09",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run /compact with focus instructions that name the current objective, the accepted design decisions, and the one failing test the summary must keep.",
+      "quotation": "Run /compact with focus instructions that name the current objective, the accepted design decisions, and the one failing test the summary must keep",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends focused compaction preserving the objective, accepted decisions, and unresolved test failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_10",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record the accepted design decisions in the project CLAUDE.md or a committed notes file.",
+      "quotation": "Record the accepted design decisions in the project CLAUDE.md or a committed notes file, as instructions given only in conversation may not survive compaction",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends recording accepted design decisions in CLAUDE.md or a committed notes file.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_11",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/sessions#manage-context-within-a-session",
+      "quotation": "https://code.claude.com/docs/en/sessions#manage-context-within-a-session",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies the session context management documentation relevant to compaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_12",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/memory#instructions-seem-lost-after-/compact",
+      "quotation": "https://code.claude.com/docs/en/memory#instructions-seem-lost-after-/compact",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies guidance about instructions being lost after compaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_13",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/best-practices#manage-context-aggressively",
+      "quotation": "https://code.claude.com/docs/en/best-practices#manage-context-aggressively",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and identifies context management best practices relevant to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that old command output can be discarded, which is relevant to the context-management decision.",
+        "issues": [
+          "The situation omits that old command output can be discarded, which is relevant to the context-management decision."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 46,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 17,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 16,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 1\n  },\n  \"structural_coverage_errors\": [],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 46,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 13,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 1\n  },\n  \"structural_coverage_errors\": [],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 46,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 12,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 1\n  },\n  \"structural_coverage_errors\": [],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

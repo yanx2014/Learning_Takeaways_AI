@@ -1,0 +1,329 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 3,
+  "takeaway": {
+    "situation": "A research assistant using the Claude API must keep working during an outage by failing over to Claude in Amazon Bedrock.",
+    "solution": "Inventory each feature, check Bedrock support, design fallbacks using inline documents, its own search, and real-time requests, then test failover before relying on it.",
+    "cs_concepts": [
+      "Files API",
+      "server-side web search",
+      "Message Batches API",
+      "real-time requests"
+    ],
+    "agentic_engineering_concepts": [
+      "failover"
+    ],
+    "recommendations": [
+      "Inventory each feature and check it against Bedrock's support.",
+      "Design fallback paths using inline documents, its own search, and real-time requests.",
+      "Test failover before relying on it.",
+      "Document which capabilities degrade during failover to set expectations for users and support teams."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Claude on Amazon Bedrock – Features not supported",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock#features-not-supported",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q3_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research assistant using the Claude API must keep working during an outage by failing over to Claude in Amazon Bedrock.",
+      "quotation": "A new availability requirement says the assistant must keep working during a Claude API outage by failing over to Claude in Amazon Bedrock.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the Claude API research assistant to continue working during an outage by failing over to Claude in Amazon Bedrock.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Inventory each feature, check Bedrock support, design fallbacks using inline documents, its own search, and real-time requests, then test failover before relying on it.",
+      "quotation": "The team should inventory its features, check each against Bedrock's support, and design a fallback path, for example sending documents inline, running its own search, and using real-time requests, then test failover before relying on it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim faithfully restates the explanation’s feature inventory, compatibility checks, fallback examples, and failover testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "the Files API for uploaded reports",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Files API as the mechanism for uploaded reports.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side web search",
+      "quotation": "server-side web search",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies server-side web search as a feature the assistant uses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message Batches API",
+      "quotation": "the Message Batches API for nightly jobs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Message Batches API as the mechanism for nightly jobs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "real-time requests",
+      "quotation": "using real-time requests",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly proposes real-time requests as a fallback during failover.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "failover",
+      "quotation": "then test failover before relying on it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing failover before relying on it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Inventory each feature and check it against Bedrock's support.",
+      "quotation": "The team should inventory its features, check each against Bedrock's support",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends inventorying features and checking each against Bedrock support.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Design fallback paths using inline documents, its own search, and real-time requests.",
+      "quotation": "design a fallback path, for example sending documents inline, running its own search, and using real-time requests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 92,
+        "explanation": "Exact quotation match; semantic relevance 92/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 92,
+        "relevance_explanation": "The explanation gives these three methods as examples of a fallback path, rather than requiring all of them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test failover before relying on it.",
+      "quotation": "then test failover before relying on it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing failover before relying on it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Document which capabilities degrade during failover to set expectations for users and support teams.",
+      "quotation": "Documenting which capabilities degrade during failover also sets clear expectations for users and support teams.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends documenting degraded capabilities to set expectations for users and support teams.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock#features-not-supported",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock#features-not-supported",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced features-not-supported section directly relates to checking Bedrock compatibility for the assistant’s existing Claude API features.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits that the assistant uses the Files API, server-side web search, and the Message Batches API, which are central to the failover problem.",
+        "issues": [
+          "The situation omits that the assistant uses the Files API, server-side web search, and the Message Batches API, which are central to the failover problem."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits failover, feature compatibility, inline documents, and self-managed search, which are central concepts in the supplied answer.",
+        "issues": [
+          "The field omits failover, feature compatibility, inline documents, and self-managed search, which are central concepts in the supplied answer."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): Recommendation 2 presents the example fallback methods as prescribed choices and omits that fallbacks are needed for unsupported features.",
+        "issues": [
+          "Recommendation 2 presents the example fallback methods as prescribed choices and omits that fallbacks are needed for unsupported features."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

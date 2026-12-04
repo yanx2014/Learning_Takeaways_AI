@@ -1,0 +1,273 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 16,
+  "takeaway": {
+    "situation": "A PostToolUse hook formats files only some of the time, and debug mode shows nothing extra in the terminal.",
+    "solution": "Before rewriting the hook, read the debug log under ~/.claude/debug and check its Hooks lines for each run's matched tool, status, and duration.",
+    "cs_concepts": [
+      "matcher",
+      "timed out"
+    ],
+    "agentic_engineering_concepts": [
+      "PostToolUse hook",
+      "debug log"
+    ],
+    "recommendations": [
+      "Before rewriting the hook, read the debug log under ~/.claude/debug and check its Hooks lines for each run's matched tool, status, and duration."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Debug hooks",
+        "url": "https://code.claude.com/docs/en/hooks#debug-hooks",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q16_situation_hook",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A PostToolUse hook formats files only some of the time",
+      "quotation": "A team added a PostToolUse hook in project settings that formats files after Claude Code writes them, but formatting seems to happen only some of the time.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the PostToolUse hook formats files only some of the time.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_debug",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "debug mode shows nothing extra in the terminal",
+      "quotation": "Starting Claude Code in debug mode shows nothing extra in the terminal",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says starting Claude Code in debug mode shows nothing extra in the terminal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Before rewriting the hook, read the debug log under ~/.claude/debug and check its Hooks lines for each run's matched tool, status, and duration.",
+      "quotation": "Read the debug log file that debug mode writes under ~/.claude/debug, and check its Hooks lines for each run's matched tool, status, and duration",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the stated correct answer and the explanation that log evidence should be reviewed before rewriting the hook.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_matcher",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "matcher",
+      "quotation": "its matcher covers Write but not Edit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies the matcher as a possible reason the hook covers Write but not Edit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_timed_out",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "timed out",
+      "quotation": "failed, or timed out",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 70/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 70,
+        "relevance_explanation": "The explanation names a timeout as a possible hook execution outcome visible in debug evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_hook",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PostToolUse hook",
+      "quotation": "A team added a PostToolUse hook in project settings",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies a PostToolUse hook as the mechanism being investigated.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_debug_log",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "debug log",
+      "quotation": "Claude Code writes hook execution details to a debug log file.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the debug log as the source of hook execution details needed to diagnose the issue.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Before rewriting the hook, read the debug log under ~/.claude/debug and check its Hooks lines for each run's matched tool, status, and duration.",
+      "quotation": "Read the debug log file that debug mode writes under ~/.claude/debug, and check its Hooks lines for each run's matched tool, status, and duration",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends inspecting Hooks lines in the debug log for matched tools, status, and duration before rewriting the hook.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Hooks reference – Debug hooks: https://code.claude.com/docs/en/hooks#debug-hooks",
+      "quotation": "https://code.claude.com/docs/en/hooks#debug-hooks",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced debug hooks documentation directly relates to inspecting hook execution logs before rewriting the hook.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that a developer plans to rewrite the hook, which motivates the question about what to do first.",
+        "issues": [
+          "The situation omits that a developer plans to rewrite the hook, which motivates the question about what to do first."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits relevant concepts including event-driven hooks, tool-event matching, debug logging, execution status, and duration.",
+          "“Timed out” describes a possible execution outcome rather than a computer science concept."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the Hook events and Configuration links listed in the question extraction.",
+        "issues": [
+          "The field omits the Hook events and Configuration links listed in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 16,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 9,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 9,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'timeout' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 70,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

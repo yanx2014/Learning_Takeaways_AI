@@ -109,3 +109,38 @@ def test_failed_response_persistence_does_not_repeat_call(engine, monkeypatch):
     with pytest.raises(stages.StageUncertainDelivery):
         reloaded.run(generate, lambda *_: None, {})
     assert calls == [1]
+
+
+def test_owned_checkpoint_resume_and_unowned_rejection(tmp_path):
+    from learning_takeaways.hooks.artifact_registry import ArtifactRegistry
+    from learning_takeaways.hooks.cleanup import CleanupError
+    source = {'question_number': 1, 'question': 'q', 'correct_answers': ['a'], 'explanation': 'e'}
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    path = tmp_path / 'stage.json'
+    first = stages.StageExecution(path, source, {'runtime': 'test'}, artifact_registry=registry)
+    first.state['status'] = 'BLOCKED'
+    first.save()
+    resumed = stages.StageExecution(path, source, {'runtime': 'test'}, artifact_registry=registry)
+    assert resumed.state['status'] == 'BLOCKED'
+    path.write_text('{}', encoding='utf-8')
+    with pytest.raises(CleanupError, match='hash changed'):
+        stages.StageExecution(path, source, {'runtime': 'test'}, artifact_registry=registry)
+    unknown = tmp_path / 'unknown.json'
+    unknown.write_text('{}', encoding='utf-8')
+    with pytest.raises(CleanupError, match='not confirmed'):
+        stages.StageExecution(unknown, source, {'runtime': 'test'}, artifact_registry=registry)
+
+
+def test_owned_checkpoint_rejects_stale_writer(tmp_path):
+    from learning_takeaways.hooks.artifact_registry import ArtifactRegistry
+    from learning_takeaways.hooks.cleanup import CleanupError
+    source = {'question_number': 1, 'question': 'q', 'correct_answers': ['a'], 'explanation': 'e'}
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    path = tmp_path / 'stage.json'
+    first = stages.StageExecution(path, source, {'runtime': 'test'}, artifact_registry=registry)
+    second = stages.StageExecution(path, source, {'runtime': 'test'}, artifact_registry=registry)
+    first.state['status'] = 'BLOCKED'
+    first.save()
+    with pytest.raises(CleanupError, match='version changed'):
+        second.save()
+    assert json.loads(path.read_text(encoding='utf-8'))['status'] == 'BLOCKED'

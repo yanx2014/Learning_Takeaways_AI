@@ -1,0 +1,496 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 35,
+    "question_start": 68905,
+    "question_end": 71587,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+        "start": 71108,
+        "end": 71259,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#file-expiration",
+        "start": 71259,
+        "end": 71412,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 71412,
+        "end": 71581,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 35,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "Files API",
+      "expires_in_seconds",
+      "DELETE /v1/files/{file_id}",
+      "expires_at",
+      "metadata",
+      "storage quota",
+      "API keys"
+    ],
+    "situation": "A company is retiring a Claude-based document assistant whose customer files have mixed expiration settings, while compliance requires deliberate shutdown of customer content and access.",
+    "solution": "List the workspace's files and delete each one through DELETE /v1/files/{file_id}, including expired files still listed, and revoke the assistant's workspace API keys to end API access and access to its files.",
+    "recommendations": [
+      "List the workspace's files and delete each one, including expired files still listed.",
+      "Confirm that nothing needs retaining before deleting the files.",
+      "Revoke the API keys belonging to the assistant's workspace.",
+      "Move any job that still needs the API to a separate, approved workspace first."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Files API – File lifecycle",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – File expiration",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#file-expiration",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q35_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "The assistant uploaded customer files through the Files API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Files API is the interface used to upload, list, and delete files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "expires_in_seconds",
+      "quotation": "some with expires_in_seconds and some without",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "expires_in_seconds specifies file expiration for some uploads.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "DELETE /v1/files/{file_id}",
+      "quotation": "Files persist until they are deleted with the DELETE /v1/files/{file_id} endpoint or reach their expires_at time.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The endpoint is the stated mechanism for deleting stored files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "expires_at",
+      "quotation": "Files persist until they are deleted with the DELETE /v1/files/{file_id} endpoint or reach their expires_at time.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "expires_at identifies the time at which a file expires.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "metadata",
+      "quotation": "Expired files keep their metadata for up to 30 days and still appear in list responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "File metadata persists temporarily after expiration and can be removed by deletion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "storage quota",
+      "quotation": "The deletion also releases the storage quota the files used.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "File deletion releases the storage quota used by the files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API keys",
+      "quotation": "Revoke the API keys that belong to the assistant's workspace",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "API keys are credentials whose revocation ends access to the workspace API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A company is retiring a Claude-based document assistant",
+      "quotation": "A company is retiring a Claude-based document assistant that ran in its own Console workspace for two years.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a company is retiring a Claude-based document assistant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "whose customer files have mixed expiration settings",
+      "quotation": "The assistant uploaded customer files through the Files API, some with expires_in_seconds and some without.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says some uploaded customer files have expires_in_seconds and others do not.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "compliance requires deliberate shutdown of customer content and access",
+      "quotation": "Compliance requires that customer content and access be shut down deliberately.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says compliance requires deliberate shutdown of customer content and access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "List the workspace's files and delete each one through DELETE /v1/files/{file_id}, including expired files still listed",
+      "quotation": "List the workspace's files and call the Files API deletion endpoint for each one, including expired files still listed",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for listing workspace files and deleting each, including expired files still listed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "DELETE /v1/files/{file_id}",
+      "quotation": "Files persist until they are deleted with the DELETE /v1/files/{file_id} endpoint or reach their expires_at time.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies DELETE /v1/files/{file_id} as the file deletion endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "revoke the assistant's workspace API keys to end API access and access to its files",
+      "quotation": "Revoke the API keys that belong to the assistant's workspace, so that no remaining service or script can call the API or read the workspace's files",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer calls for revoking the workspace's API keys to prevent services and scripts from accessing the API and files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "List the workspace's files and delete each one, including expired files still listed.",
+      "quotation": "List the workspace's files and call the Files API deletion endpoint for each one, including expired files still listed",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends listing workspace files and deleting each, including expired files still listed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Confirm that nothing needs retaining before deleting the files.",
+      "quotation": "deleted files cannot be recovered, so the plan should confirm nothing needs retaining first",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends confirming that nothing needs retaining before irreversible deletion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Revoke the API keys belonging to the assistant's workspace.",
+      "quotation": "Revoke the API keys that belong to the assistant's workspace",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends revoking the assistant workspace's API keys.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move any job that still needs the API to a separate, approved workspace first.",
+      "quotation": "Any job that still needs the API should move to a separate, approved workspace first.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends moving any job that still needs the API to a separate, approved workspace first.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "Omitted workspace-scoped file access and revoking the assistant's workspace API keys, which concern permissions and access for an AI application."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "7 claim(s) assessed; material field issue(s): Workspace-scoped file access is a relevant general access-control concept omitted from the CS field; its overlap with the prior agentic review needs resolution. API keys are classified here as general authentication credentials.",
+        "issues": [
+          "Workspace-scoped file access is a relevant general access-control concept omitted from the CS field; its overlap with the prior agentic review needs resolution. API keys are classified here as general authentication credentials."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-64d2-7743-9d60-6a112ff57e11 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-6da9-7632-89f3-a7340b41e8a0 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-788e-7912-aac8-11c3254891e6 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-8440-76d0-a219-864f18a928df ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

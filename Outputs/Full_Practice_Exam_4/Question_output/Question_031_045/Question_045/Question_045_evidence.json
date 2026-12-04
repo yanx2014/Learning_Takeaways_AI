@@ -1,0 +1,289 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 45,
+  "takeaway": {
+    "situation": "Cache reads on the conversation history are much lower than expected when tool_choice changes during a long conversation despite stable tool definitions and system prompt.",
+    "solution": "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages, as changing tool_choice invalidates cached message blocks.",
+    "cs_concepts": [
+      "cache",
+      "cache hits"
+    ],
+    "agentic_engineering_concepts": [
+      "tool_choice",
+      "tool definitions",
+      "system prompt",
+      "prompt guidance"
+    ],
+    "recommendations": [
+      "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – What invalidates the cache",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q45_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Cache reads on the conversation history are much lower than expected when tool_choice changes during a long conversation despite stable tool definitions and system prompt.",
+      "quotation": "A service caches its stable tool definitions and system prompt, then changes tool_choice at different stages of one long conversation to steer which tool Claude uses. Cache reads on the conversation history are much lower than expected, although the tools and system prompt never change.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes low conversation-history cache reads while tool_choice changes and the tool definitions and system prompt remain stable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages, as changing tool_choice invalidates cached message blocks.",
+      "quotation": "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages, as changing tool_choice invalidates cached message blocks",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and addresses the question’s cache invalidation scenario.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_cache",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache",
+      "quotation": "The cache follows the hierarchy tools, then system, then messages",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the cache and its hierarchy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_hits",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache hits",
+      "quotation": "Which change best preserves cache hits?",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly asks how to preserve cache hits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_tool_choice",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_choice",
+      "quotation": "then changes tool_choice at different stages of one long conversation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies changes to tool_choice as central to the cache-hit problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_tools",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "A service caches its stable tool definitions and system prompt",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies stable tool definitions as part of the cached prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_system",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "A service caches its stable tool definitions and system prompt",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the system prompt as part of the stable cached prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_guidance",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt guidance",
+      "quotation": "steer tool use through prompt guidance in the messages",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer recommends prompt guidance in messages to steer tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_recommendation",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages.",
+      "quotation": "Keep tool_choice constant across the conversation and steer tool use through prompt guidance in the messages, as changing tool_choice invalidates cached message blocks",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends keeping tool_choice constant and using message guidance to preserve cached conversation history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_link_invalidation",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – What invalidates the cache: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced cache invalidation documentation directly addresses the tool_choice change and its effect on cached message blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the referenced documentation links on structuring prompts and tracking cache performance.",
+        "issues": [
+          "The field omits the referenced documentation links on structuring prompts and tracking cache performance."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 45,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 11,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 11,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'cache invalidation' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

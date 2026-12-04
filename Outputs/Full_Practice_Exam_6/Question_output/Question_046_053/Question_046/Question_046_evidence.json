@@ -1,0 +1,403 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 46,
+    "question_start": 90326,
+    "question_end": 92484,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "start": 91860,
+        "end": 92058,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "start": 92058,
+        "end": 92260,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns",
+        "start": 92260,
+        "end": 92478,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 46,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "workflows",
+      "autonomous agents",
+      "interrupts for underwriter approval",
+      "Claude called only within the stages that need it",
+      "prompts and responses"
+    ],
+    "cs_concepts": [],
+    "situation": "An eleven-stage loan-processing workflow has explicit transition rules, two mandatory underwriter approval points, and runs that can pause for days, while operators need to inspect each case's branches and resume interrupted runs from the last completed step.",
+    "solution": "Model the workflow as a state graph in a framework such as LangGraph, with explicit transitions, durable checkpoints, interrupts for underwriter approval, and Claude called only within the stages that need it.",
+    "recommendations": [
+      "Use workflows over autonomous agents when the process has fixed transitions and approval points.",
+      "Keep Claude's calls inside a few well-defined nodes to keep the model's role visible and limited."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When and how to use frameworks",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – Combining and customizing these patterns",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q46_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "workflows",
+      "quotation": "Anthropic recommends workflows over autonomous agents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies workflows as the recommended approach for this fixed process.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "autonomous agents",
+      "quotation": "Anthropic recommends workflows over autonomous agents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation contrasts autonomous agents with the recommended workflow approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "interrupts for underwriter approval",
+      "quotation": "durable checkpoints, interrupts for underwriter approval, and Claude called only within the stages that need it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies interrupts for required human underwriter approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude called only within the stages that need it",
+      "quotation": "Claude called only within the stages that need it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer limits Claude calls to stages that need them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompts and responses",
+      "quotation": "Anthropic notes that frameworks can obscure prompts and responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation discusses visibility of prompts and responses when using frameworks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An eleven-stage loan-processing workflow has explicit transition rules, two mandatory underwriter approval points, and runs that can pause for days",
+      "quotation": "A loan-processing workflow has eleven stages with explicit transition rules, two points where a human underwriter must approve before work continues, and runs that can pause for days.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes eleven stages, transition rules, two mandatory human underwriter approvals, and runs that can pause for days.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "operators need to inspect each case's branches and resume interrupted runs from the last completed step",
+      "quotation": "Operators need to inspect each branch a case took and resume interrupted runs from the last completed step.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires operators to inspect each case's branch history and resume interrupted runs from the last completed step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Model the workflow as a state graph in a framework such as LangGraph",
+      "quotation": "Model the workflow as a state graph in a framework such as LangGraph",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends modeling the workflow as a state graph using a framework such as LangGraph.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "explicit transitions",
+      "quotation": "explicit transitions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies explicit transitions, matching the workflow's defined transition rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "durable checkpoints",
+      "quotation": "durable checkpoints",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies durable checkpoints, which the explanation connects to pausing and resuming runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "interrupts for underwriter approval",
+      "quotation": "interrupts for underwriter approval",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies interrupts for underwriter approval at the required human decision points.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude called only within the stages that need it",
+      "quotation": "Claude called only within the stages that need it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer limits Claude calls to stages that need them, keeping the model's role visible and bounded.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use workflows over autonomous agents when the process has fixed transitions and approval points.",
+      "quotation": "The workflow is defined in advance, with fixed transitions and approval points, which is where Anthropic recommends workflows over autonomous agents.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this workflow choice to Anthropic for fixed transitions and approval points.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep Claude's calls inside a few well-defined nodes to keep the model's role visible and limited.",
+      "quotation": "Keeping Claude's calls inside a few well-defined nodes keeps the model's role visible and limited.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends well-defined Claude nodes to keep the model's role visible and limited.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the agent workflow's durable checkpoints for pausing and resuming runs and the graph's record of branches for operator inspection. The field omits the state graph and explicit transitions used to orchestrate the workflow.",
+        "issues": [
+          "The field omits the agent workflow's durable checkpoints for pausing and resuming runs and the graph's record of branches for operator inspection.",
+          "The field omits the state graph and explicit transitions used to orchestrate the workflow."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The solution omits that the graph records each case's branch history for operator inspection.",
+        "issues": [
+          "The solution omits that the graph records each case's branch history for operator inspection."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

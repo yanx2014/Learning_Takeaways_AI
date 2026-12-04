@@ -1,0 +1,384 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 9,
+    "question_start": 16609,
+    "question_end": 19217,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#retrieving-batch-results",
+        "start": 18608,
+        "end": 18797,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#best-practices-for-effective-batching",
+        "start": 18797,
+        "end": 19012,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#prepare-and-create-your-batch",
+        "start": 19012,
+        "end": 19211,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 9,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "Message Batches",
+      "custom_id",
+      "result types",
+      "server errors",
+      "join results",
+      "retry"
+    ],
+    "situation": "A nightly Message Batches job has errored and expired document-analysis requests, creating a need to match results to source documents and avoid reprocessing successful work.",
+    "solution": "Give each request a unique custom_id, store its link to the source document before submitting, and join results on that ID; check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors.",
+    "recommendations": [
+      "Check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors.",
+      "Correct invalid requests before resubmitting them.",
+      "Give each request a unique, meaningful custom_id, store its link to the source document before submission, and join results on that ID."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Batch processing – Retrieving batch results",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#retrieving-batch-results",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Best practices for effective batching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#best-practices-for-effective-batching",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Prepare and create your batch",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#prepare-and-create-your-batch",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q9_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message Batches",
+      "quotation": "A nightly Message Batches job submits thousands of document-analysis requests.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Message Batches is the batch-processing mechanism used to submit the document-analysis requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom_id",
+      "quotation": "Give each request a unique custom_id and store its link to the source document before submitting, then join results on that ID",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A unique custom_id links each request and result to its source document.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "result types",
+      "quotation": "Once a batch ends, each request has one of four result types: succeeded, errored, canceled, or expired.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Result types distinguish succeeded, errored, canceled, and expired requests for subsequent processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server errors",
+      "quotation": "Errored requests can come from invalid requests or internal server errors, and expired requests hit the 24-hour limit before processing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Server errors identify a class of errored requests eligible for resubmission.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "join results",
+      "quotation": "Give each request a unique custom_id and store its link to the source document before submitting, then join results on that ID",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Joining results on the stored ID associates each result with its source document.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retry",
+      "quotation": "Recording each custom_id with its source document before submission lets the pipeline join every result, whatever its type, to the right document, and it identifies precisely which documents need a retry.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Retry describes resubmitting eligible failed or expired work without repeating successful requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A nightly Message Batches job has errored and expired document-analysis requests",
+      "quotation": "A nightly Message Batches job submits thousands of document-analysis requests. Most succeed, but some come back errored and a few expire.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a nightly Message Batches job with errored and expired document-analysis requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "creating a need to match results to source documents and avoid reprocessing successful work",
+      "quotation": "The pipeline must attach each result to its source document and resubmit only work that can succeed on a second attempt, without reprocessing documents that already succeeded.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question requires matching each result to its source document and avoiding reprocessing documents that already succeeded.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Give each request a unique custom_id, store its link to the source document before submitting, and join results on that ID",
+      "quotation": "Give each request a unique custom_id and store its link to the source document before submitting, then join results on that ID",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the source practice for associating batch results with their source documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors",
+      "quotation": "Check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the source practice for preserving successes and selectively retrying expired and server-error requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors.",
+      "quotation": "Check each result's type, store succeeded outputs, and build a new batch only from expired requests and errored ones caused by server errors",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends storing successful outputs and retrying expired requests and server-side errors in a new batch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Correct invalid requests before resubmitting them.",
+      "quotation": "Invalid requests need correction first, because resending them unchanged would fail again.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says invalid requests require correction before resubmission because unchanged requests would fail again.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give each request a unique, meaningful custom_id, store its link to the source document before submission, and join results on that ID.",
+      "quotation": "Give each request a unique custom_id and store its link to the source document before submitting, then join results on that ID\n\nAnthropic recommends meaningful custom_id values for matching results with requests, because result order is not guaranteed.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends unique, meaningful custom_id values, preserving their document mappings before submission, and joining results by ID.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the requirement to resubmit only requests that can succeed on a second attempt.",
+        "issues": [
+          "The situation omits the requirement to resubmit only requests that can succeed on a second attempt."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

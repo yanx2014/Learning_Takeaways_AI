@@ -1,0 +1,560 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 28,
+  "takeaway": {
+    "situation": "A Claude travel assistant requires several partner booking API keys and its own Anthropic API key at runtime, its repository is shared with contractors, and an audit found an old key in its history.",
+    "solution": "Keep partner keys in a secrets manager or uncommitted environment-specific configuration outside source control and load the required credentials at runtime.",
+    "cs_concepts": [
+      "API key",
+      "secrets manager",
+      "environment variables",
+      "source control",
+      "key management system",
+      "scan repositories for secrets",
+      "versioned code"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude travel assistant",
+      "partner booking APIs",
+      "Anthropic API key"
+    ],
+    "recommendations": [
+      "Load keys from environment variables or a secrets manager.",
+      "Use a key management system where possible.",
+      "Never share keys or commit them.",
+      "Scan repositories for secrets.",
+      "Revoke and replace the key found in history.",
+      "Limit access to the workloads that need each key."
+    ],
+    "links": [
+      {
+        "title": "Claude Help Center: API Key Best Practices – Securely Handling API Keys with environment Variables and Secrets",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_83ebfce234",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Help Center: API Key Best Practices – Scan Repositories for Secrets",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_144cbc482a",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Help Center: API Key Best Practices – Use a Secure Key Management System (KMS)",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_cb258390eb",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q28_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude travel assistant requires several partner booking API keys and its own Anthropic API key at runtime",
+      "quotation": "A Claude travel assistant calls several partner booking APIs that each require an API key, alongside its own Anthropic API key.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately restates that the assistant needs several partner booking API keys plus its Anthropic API key at runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its repository is shared with contractors",
+      "quotation": "The repository is shared with contractors, and an audit found an old key in its history.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly preserves the stated fact that contractors share access to the repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "an audit found an old key in its history",
+      "quotation": "The repository is shared with contractors, and an audit found an old key in its history.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly reflects the audit finding that an old key remains in the repository history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Keep partner keys in a secrets manager or uncommitted environment-specific configuration outside source control and load the required credentials at runtime.",
+      "quotation": "Keep partner keys in a secrets manager or uncommitted environment-specific configuration outside source control and load the required credentials at runtime",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer and directly addresses secure runtime credential storage outside source control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "API key",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that every booking API and Anthropic require an API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "secrets manager",
+      "quotation": "secrets manager",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly recommend storing partner keys in a secrets manager.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "environment variables",
+      "quotation": "environment variables",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies environment variables as a recommended mechanism for loading keys.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "source control",
+      "quotation": "source control",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires keeping credential configuration outside source control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "key management system",
+      "quotation": "key management system",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using a key management system where possible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "scan repositories for secrets",
+      "quotation": "scan repositories for secrets",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly directs teams to scan repositories for secrets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concept_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "versioned code",
+      "quotation": "versioned code",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly contrasts secure credential delivery with versioned code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude travel assistant",
+      "quotation": "Claude travel assistant",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the application as a Claude travel assistant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "partner booking APIs",
+      "quotation": "partner booking APIs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the assistant calls several partner booking APIs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Anthropic API key",
+      "quotation": "Anthropic API key",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly distinguishes the assistant’s Anthropic API key from partner credentials.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Load keys from environment variables or a secrets manager.",
+      "quotation": "Anthropic's key guidance is to load keys from environment variables or a secrets manager",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes loading keys from environment variables or a secrets manager to Anthropic’s guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a key management system where possible.",
+      "quotation": "use a key management system where possible",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s Anthropic-attributed guidance to use a key management system where possible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Never share keys or commit them.",
+      "quotation": "never share keys or commit them",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s Anthropic-attributed prohibition against sharing or committing keys.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Scan repositories for secrets.",
+      "quotation": "scan repositories for secrets",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s Anthropic-attributed instruction to scan repositories for secrets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_5",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Revoke and replace the key found in history.",
+      "quotation": "The key found in history should be revoked and replaced",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends revoking and replacing the historical key, fully supporting this practical guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_6",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Limit access to the workloads that need each key.",
+      "quotation": "Access should be limited to the workloads that need each key.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that access should be limited to workloads needing each key, fully supporting this practical guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Help Center: API Key Best Practices – Securely Handling API Keys with environment Variables and Secrets — https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_83ebfce234",
+      "quotation": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_83ebfce234",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Claude Help Center URL and its environment-variables-and-secrets section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Help Center: API Key Best Practices – Scan Repositories for Secrets — https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_144cbc482a",
+      "quotation": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_144cbc482a",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Claude Help Center URL and its repository-secret-scanning section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Help Center: API Key Best Practices – Use a Secure Key Management System (KMS) — https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_cb258390eb",
+      "quotation": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_cb258390eb",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Claude Help Center URL and its secure key-management-system section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): Material concepts omitted from the field include runtime credential loading, credential revocation and replacement, and least-privilege access control.",
+        "issues": [
+          "Material concepts omitted from the field include runtime credential loading, credential revocation and replacement, and least-privilege access control."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field lists scenario components rather than the central engineering concepts: runtime secret injection, secrets management, credential rotation, and least-privilege access. It omits revoking and replacing the exposed historical key and keeping credentials outside source control.",
+        "issues": [
+          "The field lists scenario components rather than the central engineering concepts: runtime secret injection, secrets management, credential rotation, and least-privilege access.",
+          "It omits revoking and replacing the exposed historical key and keeping credentials outside source control."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

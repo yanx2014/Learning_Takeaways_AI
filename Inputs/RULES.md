@@ -4,7 +4,7 @@ Precedence: platform/safety → latest explicit user instruction → earlier use
 
 | Rule ID | Version | Source | Status | Replacement | Justification |
 |---|---:|---|---|---|---|
-| USR-101 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-124 | Codex-only execution is superseded by portable skills with capability-checked runtimes. |
+| USR-101 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-129 | Codex-only execution is superseded by portable skills with capability-checked runtimes. |
 | USR-102 | 2.0.0 | latest user instruction | ACTIVE | — | Use `gpt-6.1-terra`, standard mode, low effort and stop on incompatibility. |
 | USR-103 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-128 | The later instruction specifies compaction at 45% of the current context window. |
 | USR-104 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-110 | The completed five-range pilot remains valid, but dynamic production sizing was replaced by fixed 15-question batches partitioned into five asynchronous jobs. |
@@ -14,13 +14,13 @@ Precedence: platform/safety → latest explicit user instruction → earlier use
 | USR-108 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Persist atomic state, telemetry, hashes, compaction evidence, and resumable summaries. |
 | USR-109 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Aggregate with bundled scripts and assemble full linked takeaway files deterministically. |
 | USR-110 | 1.0.0 | latest user refinement | ACTIVE | — | Execute each 15-question batch as five asynchronous jobs of up to three consecutive questions; each job owns one range-oriented prompt and processes its questions sequentially. |
-| USR-111 | 1.0.0 | latest user refinement | SUPERSEDED | USR-125 | Legacy matrix reporting is replaced after the validated field-evidence migration. |
+| USR-111 | 1.0.0 | latest user refinement | SUPERSEDED | USR-130 | Legacy matrix reporting is replaced after the validated field-evidence migration. |
 | USR-112 | 1.0.0 | latest user refinement | ACTIVE | — | Implement every mechanical operation in deterministic code and reserve the configured model for semantic judgment only. |
-| USR-113 | 1.0.0 | latest user refinement | SUPERSEDED | USR-125 | Existing matrices are retained until their field-evidence replacements pass validation. |
+| USR-113 | 1.0.0 | latest user refinement | SUPERSEDED | USR-130 | Existing matrices are retained until their field-evidence replacements pass validation. |
 | USR-114 | 1.0.0 | latest user cleanup approval | SUPERSEDED | USR-126 | Automatic cleanup must be limited to registered run-owned artifacts. |
 | USR-115 | 1.0.0 | latest user cleanup approval | SUPERSEDED | USR-127 | Native subagents replace persistent worker conversations; legacy chat deletion is narrowly scoped. |
-| USR-124 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Support Codex, Claude Code and ChatGPT only where runtime capabilities are verified; report unsupported capabilities. |
-| USR-125 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Replace validated exam matrices with claim-level `takeaway_field_evidence.csv` and preserve historical score provenance. |
+| USR-129 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Support Codex, Claude Code and ChatGPT only where runtime capabilities are verified; report unsupported capabilities. |
+| USR-130 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Replace validated exam matrices with claim-level `takeaway_field_evidence.csv` and preserve historical score provenance. |
 | USR-126 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Remove only registered run-owned temporary artifacts after validation; preserve unknown files. |
 | USR-127 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Use native subagents; delete only verified inactive legacy project chats matching `Asynchronous job `, with the main chat excluded. |
 | USR-128 | 1.0.0 | latest user instruction | APPROVED_NOT_IMPLEMENTED | — | Preserve the approved plan and project context, monitor the current conversation and compact at 45% where the active runtime exposes reliable measurement and compaction controls. Report unavailable controls. |

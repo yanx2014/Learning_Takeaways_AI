@@ -1,0 +1,345 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 14,
+    "question_start": 26903,
+    "question_end": 28889,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "start": 28218,
+        "end": 28419,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+        "start": 28419,
+        "end": 28650,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#collect-tasks-for-the-initial-eval-dataset",
+        "start": 28650,
+        "end": 28883,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 14,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "engineering prompts"
+    ],
+    "cs_concepts": [
+      "test cases",
+      "evaluation set",
+      "regressions"
+    ],
+    "situation": "A claims-triage prompt succeeds on ten development examples but fails on real claims with multiple dates and conflicting adjuster notes, and the team cannot show which proposed wording fix helps.",
+    "solution": "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set, including the ten original examples, to identify improvements and regressions.",
+    "recommendations": [
+      "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set.",
+      "Define success criteria and test against them before engineering prompts.",
+      "Choose the winning wording based on evidence."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Collect tasks for the initial eval dataset",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#collect-tasks-for-the-initial-eval-dataset",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q14_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "engineering prompts",
+      "quotation": "Anthropic's guidance is to define success criteria and test against them before engineering prompts.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies engineering prompts as the activity to follow defining success criteria and testing against them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test cases",
+      "quotation": "Collecting real failing claims and recording the correct decision for each turns the failure pattern into test cases.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies recorded failing claims and correct decisions as test cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation set",
+      "quotation": "Adding them to the evaluation set lets every proposed wording be measured on the same inputs, including the ten original examples, so the team sees improvements and regressions together.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly uses an evaluation set to compare proposed wording against the same inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "regressions",
+      "quotation": "The winning wording is then chosen on evidence, and the new cases protect against future regressions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the new cases as protection against future regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims-triage prompt succeeds on ten development examples but fails on real claims with multiple dates and conflicting adjuster notes",
+      "quotation": "A claims-triage prompt works well on the ten examples used during development but fails on real claims that contain several dates and conflicting adjuster notes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the prompt works on ten development examples but fails on real claims with several dates and conflicting adjuster notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team cannot show which proposed wording fix helps",
+      "quotation": "Different team members have proposed different wording fixes, and nobody can show which one helps.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that team members proposed different wording fixes and nobody can show which one helps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set",
+      "quotation": "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly states the correct approach given in the source.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "including the ten original examples, to identify improvements and regressions",
+      "quotation": "Adding them to the evaluation set lets every proposed wording be measured on the same inputs, including the ten original examples, so the team sees improvements and regressions together.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly includes the ten original examples and measuring improvements and regressions together.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set.",
+      "quotation": "Collect representative failing claims, record the correct decision for each, add them to the evaluation set, and compare each proposed wording against that set",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends collecting representative failures, recording correct decisions, adding them to the evaluation set, and comparing proposed wording.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define success criteria and test against them before engineering prompts.",
+      "quotation": "Anthropic's guidance is to define success criteria and test against them before engineering prompts.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes defining success criteria and testing against them before engineering prompts to Anthropic's guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Choose the winning wording based on evidence.",
+      "quotation": "The winning wording is then chosen on evidence, and the new cases protect against future regressions.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to choose the winning wording based on evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the model evaluation loop: defining success criteria, building an evaluation set from representative failures, and comparing proposed prompt wording for improvements and regressions.",
+        "issues": [
+          "The field omits the model evaluation loop: defining success criteria, building an evaluation set from representative failures, and comparing proposed prompt wording for improvements and regressions."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

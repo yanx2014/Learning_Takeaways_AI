@@ -1,0 +1,333 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 42,
+    "question_start": 81703,
+    "question_end": 83528,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#task-budgets-are-advisory-not-enforced",
+        "start": 82964,
+        "end": 83174,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#choosing-a-budget",
+        "start": 83174,
+        "end": 83341,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#when-to-use-task-budgets",
+        "start": 83341,
+        "end": 83522,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 42,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Task budgets",
+      "agentic loop"
+    ],
+    "cs_concepts": [],
+    "situation": "A code-modernization agent often declines migrations or stops early with a partial plan after a 20,000-token task budget was added, although max_tokens per request remains unchanged.",
+    "solution": "Raise the task budget to fit the measured length of these tasks, and keep max_tokens as the hard per-request ceiling on output tokens.",
+    "recommendations": [
+      "Raise the task budget before debugging other parameters.",
+      "Size budgets from measured per-task token spend rather than a fixed default.",
+      "Keep max_tokens as the hard per-request ceiling on output tokens."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Task budgets – Task budgets are advisory, not enforced",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#task-budgets-are-advisory-not-enforced",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Task budgets – Choosing a budget",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#choosing-a-budget",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Task budgets – When to use task budgets",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets#when-to-use-task-budgets",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q42_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Task budgets",
+      "quotation": "Task budgets give Claude a token target for a whole agentic loop",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies task budgets as advisory token targets governing a whole agentic loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agentic loop",
+      "quotation": "Task budgets give Claude a token target for a whole agentic loop",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the agentic loop as the scope of a task budget.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A code-modernization agent often declines migrations or stops early with a partial plan after a 20,000-token task budget was added",
+      "quotation": "the team added a task budget of 20,000 tokens. Since then, Claude often declines the migration or stops early with a partial plan",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that these behaviors began after the team added a 20,000-token task budget.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "max_tokens per request remains unchanged",
+      "quotation": "although max_tokens per request is unchanged",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says max_tokens per request is unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Raise the task budget to fit the measured length of these tasks",
+      "quotation": "Raise the task budget to fit the measured length of these tasks",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends raising the task budget to fit the measured length of these tasks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep max_tokens as the hard per-request ceiling on output tokens",
+      "quotation": "keep max_tokens as the hard per-request ceiling on output tokens",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends keeping max_tokens as the hard per-request ceiling on output tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Raise the task budget before debugging other parameters.",
+      "quotation": "The documentation says to raise the budget before debugging other parameters",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this debugging priority to the documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Size budgets from measured per-task token spend rather than a fixed default.",
+      "quotation": "and to size budgets from the measured per-task token spend rather than a fixed default.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends sizing budgets from measured per-task token spend rather than a fixed default.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep max_tokens as the hard per-request ceiling on output tokens.",
+      "quotation": "keep max_tokens as the hard per-request ceiling on output tokens",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends keeping max_tokens as the hard per-request ceiling on output tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-c15d-7901-aa44-83ec8f3e4a7c ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-cada-7020-aeaf-3ed1683ae14c ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-d915-7cf2-82aa-7c570dc6e46b ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-e32f-7ee2-b5a3-c8c5ab8a1a37 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

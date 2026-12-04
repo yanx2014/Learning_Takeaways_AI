@@ -1,0 +1,540 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 13,
+  "takeaway": {
+    "situation": "Compliance report generation takes five to twelve minutes, causing HTTP client timeouts while the proxy drops idle connections after five minutes.",
+    "solution": "Return 202 Accepted with a job ID, generate the report in a background worker using streaming, and let clients poll a status endpoint for the result.",
+    "cs_concepts": [
+      "HTTP request",
+      "202 Accepted",
+      "job ID",
+      "background worker",
+      "status endpoint",
+      "streaming",
+      "timeout"
+    ],
+    "agentic_engineering_concepts": [
+      "streaming Messages API",
+      "Message Batches API"
+    ],
+    "recommendations": [
+      "Work that runs for minutes should not hold an HTTP request open.",
+      "Return 202 Accepted with a job ID, run generation in a background worker, and expose a status endpoint so clients can disconnect and retrieve the result.",
+      "Use the streaming Messages API or the Message Batches API for long requests, especially those over ten minutes.",
+      "The worker should stream even though no user sees the stream."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Errors – Long requests",
+        "url": "https://platform.claude.com/docs/en/api/errors#long-requests",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Long requests",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#long-requests",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "MDN Web Docs: 202 Accepted",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q13_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Compliance report generation takes five to twelve minutes",
+      "quotation": "Generation takes five to twelve minutes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that report generation takes five to twelve minutes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing HTTP client timeouts",
+      "quotation": "clients time out waiting for the HTTP response",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that clients time out while waiting for the HTTP response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the proxy drops idle connections after five minutes",
+      "quotation": "the company's proxy drops idle connections after five minutes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the company's proxy drops idle connections after five minutes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Return 202 Accepted with a job ID",
+      "quotation": "Return 202 Accepted with a job ID",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies returning 202 Accepted with a job ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "generate the report in a background worker using streaming",
+      "quotation": "generate the report in a background worker using streaming",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies generating the report in a background worker using streaming.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "let clients poll a status endpoint for the result",
+      "quotation": "let clients poll a status endpoint for the result",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies that clients poll a status endpoint for the result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTP request",
+      "quotation": "Work that runs for minutes should not hold an HTTP request open.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses avoiding an open HTTP request during long-running work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "202 Accepted",
+      "quotation": "Returning 202 Accepted with a job ID",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends returning 202 Accepted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "job ID",
+      "quotation": "Returning 202 Accepted with a job ID",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends returning a job ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "background worker",
+      "quotation": "running the generation in a background worker",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places report generation in a background worker.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "status endpoint",
+      "quotation": "exposing a status endpoint",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends exposing a status endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "streaming",
+      "quotation": "generate the report in a background worker using streaming",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for streaming in the background worker.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "timeout",
+      "quotation": "a ten-minute timeout",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses a ten-minute timeout for non-streaming requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "streaming Messages API",
+      "quotation": "using the streaming Messages API",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the streaming Messages API for long requests, and streaming is part of the correct redesign.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message Batches API",
+      "quotation": "or the Message Batches API",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation explicitly identifies the Message Batches API as an alternative for long requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Work that runs for minutes should not hold an HTTP request open.",
+      "quotation": "Work that runs for minutes should not hold an HTTP request open.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states this guidance verbatim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return 202 Accepted with a job ID, run generation in a background worker, and expose a status endpoint so clients can disconnect and retrieve the result.",
+      "quotation": "Returning 202 Accepted with a job ID, running the generation in a background worker, and exposing a status endpoint lets clients disconnect and come back for the result.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these steps and says clients can disconnect and return for the result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the streaming Messages API or the Message Batches API for long requests, especially those over ten minutes.",
+      "quotation": "Anthropic also advises using the streaming Messages API, or the Message Batches API, for long requests, especially those over ten minutes, because networks can drop idle connections.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this long-request guidance to Anthropic and specifies the same APIs and timing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "The worker should stream even though no user sees the stream.",
+      "quotation": "so the worker should stream even though no user sees the stream.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends streaming in the worker even when users do not see the stream.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – Long requests: https://platform.claude.com/docs/en/api/errors#long-requests",
+      "quotation": "https://platform.claude.com/docs/en/api/errors#long-requests",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced long-request error guidance is directly relevant to avoiding dropped connections during lengthy report generation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Long requests: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#long-requests",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#long-requests",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The Python SDK long-request reference is directly relevant to streaming the Messages API call in the background worker.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "MDN Web Docs: 202 Accepted: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202",
+      "quotation": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The 202 Accepted reference directly relates to acknowledging an asynchronous report job before processing completes.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that users need reports reliably without keeping a browser request open.",
+        "issues": [
+          "The situation omits that users need reports reliably without keeping a browser request open."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits client polling, a central part of retrieving the job result.",
+        "issues": [
+          "The field omits client polling, a central part of retrieving the job result."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the central asynchronous job pattern: a background worker, 202 response with a job ID, and client polling.",
+        "issues": [
+          "The field omits the central asynchronous job pattern: a background worker, 202 response with a job ID, and client polling."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The third recommendation omits attribution to Anthropic. The recommendations omit the explicit instruction for clients to poll the status endpoint for the result.",
+        "issues": [
+          "The third recommendation omits attribution to Anthropic.",
+          "The recommendations omit the explicit instruction for clients to poll the status endpoint for the result."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

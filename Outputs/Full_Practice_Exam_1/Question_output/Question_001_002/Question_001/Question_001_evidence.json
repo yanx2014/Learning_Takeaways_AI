@@ -1,0 +1,552 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 1,
+  "takeaway": {
+    "situation": "After roughly 28 calls, a Claude engineering agent’s responses lose focus and overlook repair constraints set early in the task as raw search and test output piles up.",
+    "solution": "Apply tool-output pruning or compaction that preserves the current objective, repair constraints, and unresolved findings, including their supporting evidence, while reducing older material that no longer supports the investigation.",
+    "cs_concepts": [
+      "tool-output pruning",
+      "compaction",
+      "context windows",
+      "tool result clearing"
+    ],
+    "agentic_engineering_concepts": [
+      "current objective",
+      "repair constraints",
+      "unresolved findings",
+      "structured note-taking",
+      "subagents"
+    ],
+    "recommendations": [
+      "Apply tool-output pruning or compaction while preserving the current objective, repair constraints, unresolved findings, and their supporting evidence, and reduce older material that no longer supports the investigation.",
+      "Use compaction, structured note-taking, and subagents.",
+      "Ensure the summary explicitly keeps the repair constraints.",
+      "Test the policy on traces where an early constraint matters late."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Compaction – Choose how to compact",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context editing – Combining strategies",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#combining-strategies",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q1_situation_focus",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After roughly 28 calls, a Claude engineering agent’s responses lose focus",
+      "quotation": "After roughly 28 calls, its responses lose focus",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field closely reproduces the question’s statement that responses lose focus after roughly 28 calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_constraints",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "overlook repair constraints set early in the task",
+      "quotation": "overlook repair constraints set early in the task",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly states that the agent overlooks repair constraints established early in the task.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_output",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "as raw search and test output piles up.",
+      "quotation": "as raw search and test output piles up.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly attributes the degradation to accumulating raw search and test output, matching the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_method",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Apply tool-output pruning or compaction",
+      "quotation": "Apply tool-output pruning or compaction",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports the recommended method of applying tool-output pruning or compaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_preservation",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "preserves the current objective, repair constraints, and unresolved findings",
+      "quotation": "preserves the current objective, repair constraints, and unresolved findings",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports preserving the current objective, repair constraints, and unresolved findings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_evidence",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "including their supporting evidence",
+      "quotation": "including their supporting evidence",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports retaining supporting evidence for unresolved findings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_reduction",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "while reducing older material that no longer supports the investigation",
+      "quotation": "while reducing older material that no longer supports the investigation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports reducing older material that no longer contributes to the investigation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_cs_tool_output_pruning",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool-output pruning",
+      "quotation": "tool-output pruning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends tool-output pruning as a solution for reducing distracting history while preserving essential investigation context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_cs_compaction",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "compaction",
+      "quotation": "compaction",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends compaction, and the explanation describes how it preserves continuity while replacing older history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_cs_context_windows",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context windows",
+      "quotation": "context windows of any size suffer from pollution over long tasks",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that context windows of any size suffer from pollution during long tasks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_cs_tool_result_clearing",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool result clearing",
+      "quotation": "tool result clearing removes stale outputs once a threshold is reached",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tool result clearing as removing stale outputs after a threshold is reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_current_objective",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "current objective",
+      "quotation": "current objective",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires compaction to preserve the current objective.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_repair_constraints",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "repair constraints",
+      "quotation": "repair constraints",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires preserving repair constraints during pruning or compaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_unresolved_findings",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "unresolved findings",
+      "quotation": "unresolved findings",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies unresolved findings as information compaction must preserve.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_structured_note_taking",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured note-taking",
+      "quotation": "structured note-taking",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names structured note-taking as a recommended technique for long-horizon context engineering.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_subagents",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "subagents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names subagents as a recommended technique for long-horizon context engineering.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_prune",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Apply tool-output pruning or compaction while preserving the current objective, repair constraints, unresolved findings, and their supporting evidence, and reduce older material that no longer supports the investigation.",
+      "quotation": "Apply tool-output pruning or compaction that preserves the current objective, repair constraints, and unresolved findings, including their supporting evidence, while reducing older material that no longer supports the investigation",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim reproduces the correct answer and explanation’s practical guidance, preserving every essential constraint and qualification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_techniques",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use compaction, structured note-taking, and subagents.",
+      "quotation": "Compaction, structured note-taking, and subagents are its recommended techniques",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes compaction, structured note-taking, and subagents to Anthropic’s recommended techniques.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_summary",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ensure the summary explicitly keeps the repair constraints.",
+      "quotation": "the summary should explicitly keep the repair constraints",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends retaining repair constraints in the summary, though this overlaps with the first recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_test",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test the policy on traces where an early constraint matters late.",
+      "quotation": "The team should test the policy on traces where an early constraint matters late.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends testing the policy on traces where an early constraint becomes important later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_compaction",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+      "quotation": "Claude Platform documentation: Compaction – Choose how to compact",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the supplied compaction reference and directly support the recommended compaction strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_context_engineering",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+      "quotation": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the supplied long-horizon context-engineering reference and directly support managing context pollution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_context_editing",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/context-editing#combining-strategies",
+      "quotation": "Claude Platform documentation: Context editing – Combining strategies",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the supplied context-editing reference and directly support combining context-reduction strategies.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The summary recommendation partially duplicates the first recommendation’s requirement to preserve repair constraints.",
+        "issues": [
+          "The summary recommendation partially duplicates the first recommendation’s requirement to preserve repair constraints."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 50,
+  "takeaway": {
+    "situation": "A content-moderation assistant passes its overall offline evaluation, but false negatives on harmful content are concentrated in a small adversarial slice of the test set.",
+    "solution": "Launch to a small cohort with a separate pass threshold on the adversarial slice, screen inputs with a lightweight model first, monitor flagged outputs, and keep a tested rollback ready.",
+    "cs_concepts": [
+      "false negatives",
+      "test set",
+      "pass threshold",
+      "lightweight model",
+      "rollback"
+    ],
+    "agentic_engineering_concepts": [
+      "offline evaluation",
+      "adversarial slice",
+      "harmlessness-screen pattern",
+      "guardrails",
+      "real traffic"
+    ],
+    "recommendations": [
+      "Give the adversarial slice its own threshold.",
+      "Launch to a small cohort while testing the threshold on real traffic.",
+      "Place a lightweight screening model in front of the main model as a second, independent control.",
+      "Monitor flagged outputs to improve the guardrails.",
+      "Keep a tested rollback ready so regressions can be undone quickly.",
+      "Expand only after obtaining evidence from the slice that matters most."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Jailbreaks and direct prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Continuous monitoring",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – How evals fit with other methods for a holistic understanding of agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q50_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A content-moderation assistant passes its overall offline evaluation",
+      "quotation": "A content-moderation assistant passes its overall offline evaluation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the opening premise of Question 50.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "false negatives on harmful content are concentrated in a small adversarial slice of the test set",
+      "quotation": "false negatives on harmful content are concentrated in a small adversarial slice of the test set",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the question’s stated concentration of harmful-content false negatives in a small adversarial test slice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Launch to a small cohort",
+      "quotation": "Launch to a small cohort",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly states the correct answer’s recommendation to launch to a small cohort.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with a separate pass threshold on the adversarial slice",
+      "quotation": "with a separate pass threshold on the adversarial slice",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly includes a separate pass threshold for the adversarial slice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "screen inputs with a lightweight model first",
+      "quotation": "screen inputs with a lightweight model first",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly recommends screening inputs first with a lightweight model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "monitor flagged outputs",
+      "quotation": "monitor flagged outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly includes monitoring flagged outputs as part of the deployment plan.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep a tested rollback ready",
+      "quotation": "keep a tested rollback ready",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly requires keeping a tested rollback ready.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "false negatives",
+      "quotation": "false negatives",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies false negatives on harmful content as the concentrated safety failure motivating the deployment safeguards.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test set",
+      "quotation": "test set",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly locates the concentrated false negatives within a small adversarial slice of the test set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "pass threshold",
+      "quotation": "pass threshold",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires a separate pass threshold for the adversarial slice to prevent overall results from masking failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "lightweight model",
+      "quotation": "lightweight model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly places a lightweight model before the main model as an independent screening control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rollback",
+      "quotation": "rollback",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires a tested rollback so regressions can be reversed quickly during limited deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "offline evaluation",
+      "quotation": "offline evaluation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the assistant passes its overall offline evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "adversarial slice",
+      "quotation": "adversarial slice",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation explicitly identify the adversarial slice as requiring separate evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "harmlessness-screen pattern",
+      "quotation": "harmlessness-screen pattern",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names the lightweight screening model approach as the harmlessness-screen pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "guardrails",
+      "quotation": "guardrails",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that monitoring flagged outputs feeds improvements back into the guardrails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "real traffic",
+      "quotation": "real traffic",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the adversarial-slice threshold is tested on real traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give the adversarial slice its own threshold.",
+      "quotation": "the adversarial slice needs its own threshold",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the adversarial slice needs its own threshold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Launch to a small cohort while testing the threshold on real traffic.",
+      "quotation": "A small cohort limits how many users are exposed while that threshold is tested on real traffic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends a small cohort while the separate threshold is tested on real traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place a lightweight screening model in front of the main model as a second, independent control.",
+      "quotation": "A lightweight screening model in front of the main model is the harmlessness-screen pattern Anthropic describes, and it adds a second, independent control",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes a lightweight screening model before the main model as Anthropic’s pattern and an independent second control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Monitor flagged outputs to improve the guardrails.",
+      "quotation": "Monitoring flagged outputs feeds improvements back into the guardrails",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that monitoring flagged outputs feeds improvements back into the guardrails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_5",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep a tested rollback ready so regressions can be undone quickly.",
+      "quotation": "a tested rollback means a regression can be undone quickly rather than fixed under pressure",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says a tested rollback allows regressions to be undone quickly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_6",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Expand only after obtaining evidence from the slice that matters most.",
+      "quotation": "Expansion can then follow evidence from the slice that matters most.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly conditions expansion on evidence from the slice that matters most.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The cited guardrails section directly supports front-end screening as an additional defense against adversarial harmful inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The continuous-monitoring section directly supports monitoring production behavior and feeding detected failures into guardrail improvements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+      "quotation": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 88,
+        "explanation": "Exact quotation match; semantic relevance 88/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 88,
+        "relevance_explanation": "The agent-evaluation section supports combining evaluations with complementary methods, aligning with slice-specific thresholds and production monitoring.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits key agentic engineering concepts: small-cohort rollout, a slice-specific pass threshold, flagged-output monitoring, independent layered controls, and tested rollback.",
+        "issues": [
+          "The field omits key agentic engineering concepts: small-cohort rollout, a slice-specific pass threshold, flagged-output monitoring, independent layered controls, and tested rollback."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 88,
+        "explanation": "3 claim(s) assessed; material field issue(s): The references support layered screening, continuous monitoring, and evaluation context, but none directly supports the small-cohort rollout or tested-rollback recommendations.",
+        "issues": [
+          "The references support layered screening, continuous monitoring, and evaluation context, but none directly supports the small-cohort rollout or tested-rollback recommendations."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 88,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

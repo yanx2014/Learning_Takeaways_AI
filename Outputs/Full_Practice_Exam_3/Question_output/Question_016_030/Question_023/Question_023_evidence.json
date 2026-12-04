@@ -1,0 +1,377 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 23,
+  "takeaway": {
+    "situation": "A support agent with about seventy vaguely defined tools from several MCP servers consumes tens of thousands of tokens per request and often selects the wrong tool for customer, order, and shipment lookups.",
+    "solution": "Give each tool a distinct, action-oriented name and a detailed description, and enable tool search with defer_loading so only relevant tools load.",
+    "cs_concepts": [],
+    "agentic_engineering_concepts": [
+      "MCP servers",
+      "tool selection",
+      "tool search",
+      "defer_loading"
+    ],
+    "recommendations": [
+      "Replace generic names like lookup and lookup2 with names and descriptions that say what each tool does and when to use it.",
+      "Use tool search for about seventy tools consuming tens of thousands of tokens."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Tool search tool – When to use tool search",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#when-to-use-tool-search",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Tool search tool – Deferred tool loading",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#deferred-tool-loading",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Writing effective tools for AI agents—using AI agents",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q23_situation_catalog",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support agent with about seventy vaguely defined tools from several MCP servers",
+      "quotation": "The two vague definitions below are part of a support agent's catalog of about seventy tools gathered from several MCP servers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The catalog size and origins match, but the source describes only two of its tool definitions as vague.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_situation_cost",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "consumes tens of thousands of tokens per request",
+      "quotation": "The definitions consume tens of thousands of tokens per request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly states that the definitions consume tens of thousands of tokens per request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_situation_selection",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "often selects the wrong tool for customer, order, and shipment lookups",
+      "quotation": "Claude often picks the wrong tool for customer, order, and shipment lookups.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly states that Claude often chooses the wrong tool for these three types of lookup.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_names",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Give each tool a distinct, action-oriented name and a detailed description",
+      "quotation": "Give each tool a distinct, action-oriented name and a detailed description",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the naming and description guidance in the supplied correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_search",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enable tool search with defer_loading so only relevant tools load",
+      "quotation": "enable tool search with defer_loading so only relevant tools load",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer’s tool search and deferred loading guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_concept_mcp",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP servers",
+      "quotation": "MCP servers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies MCP servers as the source of the tool catalog.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_concept_selection",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool selection",
+      "quotation": "tool selection",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies tool selection as a central problem addressed by clearer names and descriptions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_concept_search",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool search",
+      "quotation": "tool search",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation recommend tool search for the large catalog.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_concept_defer",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "defer_loading",
+      "quotation": "defer_loading",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation specify defer_loading to avoid loading all tool definitions upfront.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_names",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Replace generic names like lookup and lookup2 with names and descriptions that say what each tool does and when to use it.",
+      "quotation": "generic names like lookup and lookup2 should be replaced with names and descriptions that say what each tool does and when to use it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly recommends replacing generic names with names and descriptions stating what each tool does and when to use it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_search",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use tool search for about seventy tools consuming tens of thousands of tokens.",
+      "quotation": "With about seventy tools consuming tens of thousands of tokens, Anthropic recommends tool search.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation recommends tool search for a catalog of about seventy tools consuming tens of thousands of tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_when",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#when-to-use-tool-search",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#when-to-use-tool-search",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL exactly matches the source link for when to use tool search.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_deferred",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#deferred-tool-loading",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool#deferred-tool-loading",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL exactly matches the source link for deferred tool loading.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_writing",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL exactly matches the source link for writing effective tools for agents.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The source identifies two definitions as vague, not the entire catalog of about seventy tools.",
+        "issues": [
+          "The source identifies two definitions as vague, not the entire catalog of about seventy tools."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits relevant concepts: descriptive tool interfaces, tool selection, deferred loading, and context management."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The recommendations omit enabling defer_loading so Claude loads only relevant tool definitions. The naming recommendation omits that tool names should be distinct and action-oriented and descriptions detailed. The tool-search recommendation omits its attribution to Anthropic.",
+        "issues": [
+          "The recommendations omit enabling defer_loading so Claude loads only relevant tool definitions.",
+          "The naming recommendation omits that tool names should be distinct and action-oriented and descriptions detailed.",
+          "The tool-search recommendation omits its attribution to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

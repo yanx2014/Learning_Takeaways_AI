@@ -21,3 +21,8 @@ retains its original prompt hash as a historical record. The field-evidence CSV,
 native-agent replacement and new cleanup ownership rules are not yet fully wired
 into production and must not be reported as complete.
 
+- 2026-12-04 — Resolved rule-ID collisions: the historical refresh retains
+  USR-124 and USR-125; architecture portability and field-evidence rules are
+  renumbered USR-129 and USR-130. Updated their replacement references without
+  changing either rule's scope or implementation status.
+

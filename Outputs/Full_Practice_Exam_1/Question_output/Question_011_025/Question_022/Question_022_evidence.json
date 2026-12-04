@@ -1,0 +1,429 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 22,
+  "takeaway": {
+    "situation": "A nightly job analyzes 8,000 supplier documents against the same 30,000-token compliance policy, while the current synchronous requests place the policy after each document, results are required by the next morning, and Finance seeks the largest cost reduction without lowering quality.",
+    "solution": "Move the identical 30,000-token policy to the start of each request and mark it with a cache breakpoint so later requests read it from the cache, and submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window.",
+    "cs_concepts": [
+      "Prompt caching",
+      "prompt prefix",
+      "cache breakpoint"
+    ],
+    "agentic_engineering_concepts": [
+      "Message Batches API",
+      "large asynchronous workloads",
+      "batch window"
+    ],
+    "recommendations": [
+      "Move the policy to the start of each request, keep its text identical, and mark it with a cache breakpoint so later requests read it from the cache",
+      "Submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – How prompt caching works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Pricing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Using prompt caching with Message Batches",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#using-prompt-caching-with-message-batches",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q22_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A nightly job analyzes 8,000 supplier documents against the same 30,000-token compliance policy",
+      "quotation": "A nightly job analyzes 8,000 supplier documents against the same 30,000-token compliance policy, and results are needed by the next morning.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately preserves the nightly volume, supplier-document workload, shared policy, and 30,000-token size stated in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the current synchronous requests place the policy after each document",
+      "quotation": "The current code sends each document synchronously, with the policy after the document text in each request.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately states that synchronous requests place the policy after each document.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "results are required by the next morning",
+      "quotation": "results are needed by the next morning",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly matches the requirement that results be available by the next morning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Finance seeks the largest cost reduction without lowering quality.",
+      "quotation": "Finance wants the largest cost reduction without lowering quality.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly matches Finance's objective of maximizing cost reduction without reducing quality.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Move the identical 30,000-token policy to the start of each request and mark it with a cache breakpoint so later requests read it from the cache",
+      "quotation": "Move the policy to the start of each request, keep its text identical, and mark it with a cache breakpoint so later requests read it from the cache",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim precisely matches the recommended caching change, including policy placement, identical text, and a cache breakpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window.",
+      "quotation": "Submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim precisely matches the recommended Message Batches change, including asynchronous completion and half-price billing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Prompt caching",
+      "quotation": "Prompt caching reuses a prompt prefix up to a cache breakpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly names prompt caching and explains its reuse behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt prefix",
+      "quotation": "Prompt caching reuses a prompt prefix up to a cache breakpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the prompt prefix as the content reused by prompt caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache breakpoint",
+      "quotation": "Prompt caching reuses a prompt prefix up to a cache breakpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly names a cache breakpoint as the boundary up to which the prompt prefix is reused.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message Batches API",
+      "quotation": "The Message Batches API charges 50% of standard prices for large asynchronous workloads, and batches complete within a window that fits an overnight job.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the Message Batches API as the mechanism for processing the nightly workload asynchronously at reduced cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "large asynchronous workloads",
+      "quotation": "The Message Batches API charges 50% of standard prices for large asynchronous workloads, and batches complete within a window that fits an overnight job.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted explanation explicitly characterizes the API as intended for large asynchronous workloads, directly supporting this concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "batch window",
+      "quotation": "Submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that work can finish asynchronously within the batch window, directly supporting this concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move the policy to the start of each request, keep its text identical, and mark it with a cache breakpoint so later requests read it from the cache",
+      "quotation": "Move the policy to the start of each request, keep its text identical, and mark it with a cache breakpoint so later requests read it from the cache",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exactly matches the first correct answer and explanation’s practical guidance on placing the identical policy prefix before documents for prompt caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window",
+      "quotation": "Submit the nightly documents through the Message Batches API, which bills at half the standard price for work that can finish asynchronously within the batch window",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exactly matches the second correct answer and explanation’s practical guidance to use half-price asynchronous Message Batches for the overnight workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – How prompt caching works — https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited prompt-caching section directly supports how an identical policy prefix and cache breakpoint enable reuse across requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Batch processing – Pricing — https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited batch-pricing section directly supports the claimed cost reduction from submitting the overnight workload through Message Batches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Batch processing – Using prompt caching with Message Batches — https://platform.claude.com/docs/en/build-with-claude/batch-processing#using-prompt-caching-with-message-batches",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#using-prompt-caching-with-message-batches",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited section directly supports combining prompt caching with Message Batches, which is central to the two recommended cost-saving changes.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

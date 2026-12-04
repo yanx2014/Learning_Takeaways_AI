@@ -1,0 +1,321 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 13,
+    "question_start": 22499,
+    "question_end": 24431,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#allow-and-deny-rules",
+        "start": 23885,
+        "end": 24050,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input#handle-tool-approval-requests",
+        "start": 24050,
+        "end": 24242,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated",
+        "start": 24242,
+        "end": 24425,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 13,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "allowedTools",
+      "canUseTool callback",
+      "external approval",
+      "permission controls"
+    ],
+    "cs_concepts": [
+      "tests"
+    ],
+    "situation": "A TypeScript deployment agent needs uninterrupted read-only investigation while each production rollout requires external approval from the release manager.",
+    "solution": "Pre-approve the read-only tools with allowedTools, and handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval.",
+    "recommendations": [
+      "Pre-approve the read-only tools with allowedTools, and handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Configure permissions – Allow and deny rules",
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#allow-and-deny-rules",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Handle approvals and user input – Handle tool approval requests",
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input#handle-tool-approval-requests",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure permissions – How permissions are evaluated",
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q13_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "allowedTools",
+      "quotation": "allowedTools pre-approves the read-only investigation tools, so those calls run without interruption.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies allowedTools as the mechanism for pre-approving read-only agent tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "canUseTool callback",
+      "quotation": "The deploy tool is left out of that list, so its calls reach the canUseTool callback, which fires when Claude wants a tool that nothing earlier has approved.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The canUseTool callback handles the deploy request and obtains a release manager's approval decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "external approval",
+      "quotation": "each production rollout must receive an external approval from the release manager.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "External approval is required from the release manager before each production rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission controls",
+      "quotation": "The Agent SDK's permission controls let different tools follow different rules.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source describes permission controls as governing different rules for the agent's tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tests",
+      "quotation": "inspects a release, runs tests",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly says the deployment agent runs tests, a general software engineering technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A TypeScript deployment agent needs uninterrupted read-only investigation",
+      "quotation": "A TypeScript deployment agent built on the Claude Agent SDK inspects a release, runs tests, and can request a production rollout through a deploy tool. Read-only investigation should run without interruption",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a TypeScript deployment agent whose read-only investigation should run without interruption.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "each production rollout requires external approval from the release manager",
+      "quotation": "each production rollout must receive an external approval from the release manager",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires external approval from the release manager for each production rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pre-approve the read-only tools with allowedTools",
+      "quotation": "Pre-approve the read-only tools with allowedTools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly pre-approves read-only tools using allowedTools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval",
+      "quotation": "handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires the canUseTool callback to obtain release manager approval before allowing deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pre-approve the read-only tools with allowedTools, and handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval",
+      "quotation": "Pre-approve the read-only tools with allowedTools, and handle the deploy tool in a canUseTool callback that asks the release manager and allows the call only after approval",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends pre-approving read-only tools and using the callback to obtain release-manager approval before allowing deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "0/1 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

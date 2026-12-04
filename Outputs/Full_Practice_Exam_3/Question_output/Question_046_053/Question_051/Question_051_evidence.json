@@ -1,0 +1,390 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 51,
+  "takeaway": {
+    "situation": "A developer attributes differing Claude answers to the official TypeScript SDK while the team debugs serialization and retries.",
+    "solution": "Enable the SDK's debug logging to capture its exact request, compare it field by field with the REST request, and test truly identical requests over several runs.",
+    "cs_concepts": [
+      "TypeScript SDK",
+      "REST request",
+      "API",
+      "serialization",
+      "retries",
+      "system field",
+      "parameters"
+    ],
+    "agentic_engineering_concepts": [
+      "debug logging"
+    ],
+    "recommendations": [
+      "Enable the SDK's debug logging to capture the exact request it sends, compare it field by field with the REST request, and test with requests that are truly identical.",
+      "Test truly identical requests over several runs since outputs vary.",
+      "If identical requests behave the same, keep the SDK and focus on serialization logic."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Logging",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#logging",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q51_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A developer attributes differing Claude answers to the official TypeScript SDK",
+      "quotation": "A developer claims the official TypeScript SDK changes Claude's behavior, because answers differ from those of a hand-built REST request with what looks like the same prompt.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says a developer attributes differing Claude answers to the official TypeScript SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team debugs serialization and retries",
+      "quotation": "The team needs to settle this before deciding whether to drop the SDK while it debugs serialization and retries.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team is debugging serialization and retries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Enable the SDK's debug logging to capture its exact request, compare it field by field with the REST request, and test truly identical requests over several runs",
+      "quotation": "Testing with truly identical requests, over several runs since outputs vary, settles whether any real difference remains.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports capturing and comparing requests, then testing identical requests over several runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TypeScript SDK",
+      "quotation": "The TypeScript SDK supports debug logging through the logLevel option or the ANTHROPIC_LOG environment variable, which shows the request it sends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the TypeScript SDK and its debug logging options.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "REST request",
+      "quotation": "Comparing that with the REST request reveals differences such as a missing system field or other parameters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for comparing the SDK request with the REST request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API",
+      "quotation": "The SDKs wrap the same API, so behavior depends on the request that is sent, not on the client library.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the SDKs wrap the same API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "serialization",
+      "quotation": "If identical requests behave the same, the team can keep the SDK and focus on its own serialization logic.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies serialization logic as a potential debugging focus.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retries",
+      "quotation": "The team needs to settle this before deciding whether to drop the SDK while it debugs serialization and retries.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly mentions debugging retries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system field",
+      "quotation": "Comparing that with the REST request reveals differences such as a missing system field or other parameters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation names a missing system field as a possible request difference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "parameters",
+      "quotation": "Comparing that with the REST request reveals differences such as a missing system field or other parameters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies other parameters as possible request differences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "debug logging",
+      "quotation": "The TypeScript SDK supports debug logging through the logLevel option or the ANTHROPIC_LOG environment variable, which shows the request it sends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends SDK debug logging to inspect and compare the request sent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable the SDK's debug logging to capture the exact request it sends, compare it field by field with the REST request, and test with requests that are truly identical.",
+      "quotation": "Enable the SDK's debug logging to capture the exact request it sends, compare it field by field with the REST request, and test with requests that are truly identical",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends debug logging, a field-by-field comparison, and testing truly identical requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test truly identical requests over several runs since outputs vary.",
+      "quotation": "Testing with truly identical requests, over several runs since outputs vary, settles whether any real difference remains.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends testing identical requests over several runs because outputs vary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If identical requests behave the same, keep the SDK and focus on serialization logic.",
+      "quotation": "If identical requests behave the same, the team can keep the SDK and focus on its own serialization logic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation conditionally recommends keeping the SDK and focusing on the team's own serialization logic when identical requests behave the same.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Logging — https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#logging",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#logging",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the logging reference, which is directly relevant to inspecting the SDK request.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the comparison is with a hand-built REST request that appears to use the same prompt, and that the team is considering dropping the SDK.",
+        "issues": [
+          "The situation omits that the comparison is with a hand-built REST request that appears to use the same prompt, and that the team is considering dropping the SDK."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits debug logging and output variability across repeated runs, both central to the recommended comparison.",
+        "issues": [
+          "The field omits debug logging and output variability across repeated runs, both central to the recommended comparison."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): Recommendations 1 and 2 overlap on testing identical requests; recommendation 2 adds the distinct instruction to run several trials. Recommendation 3 omits that the serialization logic belongs to the team.",
+        "issues": [
+          "Recommendations 1 and 2 overlap on testing identical requests; recommendation 2 adds the distinct instruction to run several trials.",
+          "Recommendation 3 omits that the serialization logic belongs to the team."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the API overview authentication and glossary temperature links listed in the question extraction.",
+        "issues": [
+          "The field omits the API overview authentication and glossary temperature links listed in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

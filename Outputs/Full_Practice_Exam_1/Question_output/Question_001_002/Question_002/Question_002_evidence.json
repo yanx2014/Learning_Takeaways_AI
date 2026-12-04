@@ -1,0 +1,394 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 2,
+  "takeaway": {
+    "situation": "A customer-service agent runs long sessions with many CRM searches and recently quoted a customer's superseded account status from an old search result still in context even though a newer result showed the current status.",
+    "solution": "Run account-status lookups in a subagent with its own context window and return only the verified current status and its source to the main agent's conversation; clear older CRM tool results with context editing once the context passes a set token threshold, but only after the agent has saved the verified current facts it still needs to a memory file.",
+    "cs_concepts": [
+      "context window",
+      "token threshold",
+      "placeholders"
+    ],
+    "agentic_engineering_concepts": [
+      "context editing",
+      "subagent",
+      "memory file"
+    ],
+    "recommendations": [
+      "Write the verified current facts to a memory file before clearing older tool results.",
+      "Use subagents with clean context and return condensed results so the main agent never sees superseded statuses."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context editing – Tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context editing – Using with the memory tool",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#using-with-the-memory-tool",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q2_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A customer-service agent runs long sessions with many CRM searches",
+      "quotation": "A customer-service agent runs long sessions with many CRM searches.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states exactly that the customer-service agent runs long sessions involving many CRM searches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "recently quoted a customer's superseded account status from an old search result still in context even though a newer result showed the current status",
+      "quotation": "It recently quoted a customer's superseded account status from an old search result still in context, although a newer result showed the current status.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes quoting a superseded status from an old result despite a newer result showing the current status.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run account-status lookups in a subagent with its own context window and return only the verified current status and its source to the main agent's conversation",
+      "quotation": "Run account-status lookups in a subagent with its own context window, and return only the verified current status and its source to the main agent's conversation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the first correct answer’s subagent isolation, verified-status condensation, source retention, and return to the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "clear older CRM tool results with context editing once the context passes a set token threshold, but only after the agent has saved the verified current facts it still needs to a memory file",
+      "quotation": "Clear older CRM tool results with context editing once the context passes a set token threshold, after the agent has saved the verified current facts it still needs to a memory file",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately preserves the second correct answer’s threshold-based context editing and prerequisite of saving needed verified facts to memory.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_context_window",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "A subagent does the lookup in its own isolated context, where old and new search results can be compared without crowding the main conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The quotation directly describes a subagent’s isolated context, substantively supporting the context-window concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_token_threshold",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token threshold",
+      "quotation": "Clear older CRM tool results with context editing once the context passes a set token threshold, after the agent has saved the verified current facts it still needs to a memory file",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that context editing begins after context passes a set token threshold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_placeholders",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "placeholders",
+      "quotation": "Cleared results are replaced with placeholders, so anything still needed must be saved first.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that cleared results are replaced with placeholders.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_context_editing",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context editing",
+      "quotation": "Context editing clears the oldest tool results once the context grows past a threshold, which removes the stale account status the agent quoted.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies context editing as the mechanism for clearing old CRM tool results and removing stale account status.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_subagent",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagent",
+      "quotation": "A subagent does the lookup in its own isolated context, where old and new search results can be compared without crowding the main conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes a subagent using isolated context to compare results and return only the verified current status.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_memory_file",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "memory file",
+      "quotation": "Writing the verified current facts to a memory file before clearing keeps them available while the bulky, outdated results leave the active context.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says verified current facts are written to a memory file before context clearing so they remain available.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendation_memory",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Write the verified current facts to a memory file before clearing older tool results.",
+      "quotation": "Writing the verified current facts to a memory file before clearing keeps them available while the bulky, outdated results leave the active context.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends saving verified current facts to memory before clearing older tool results and explains the preservation benefit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendation_subagents",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use subagents with clean context and return condensed results so the main agent never sees superseded statuses.",
+      "quotation": "Anthropic's context-engineering guidance describes this pattern: subagents explore with clean context and return condensed results, so the main agent never sees the superseded statuses.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes clean-context subagents returning condensed results that prevent superseded statuses from entering the main agent’s context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_tool_result_clearing",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context editing – Tool result clearing — https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the link URL and its tool-result-clearing anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_long_horizon",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks — https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+      "quotation": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the link URL and its context-engineering-for-long-horizon-tasks anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_memory_tool",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context editing – Using with the memory tool — https://platform.claude.com/docs/en/build-with-claude/context-editing#using-with-the-memory-tool",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-editing#using-with-the-memory-tool",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the link URL and its using-with-the-memory-tool anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The memory recommendation omits clearing via context editing after a configured token threshold, so it preserves only part of the specified change. The subagent recommendation omits returning the verified current status and its source, which are mandatory elements of the correct answer.",
+        "issues": [
+          "The memory recommendation omits clearing via context editing after a configured token threshold, so it preserves only part of the specified change.",
+          "The subagent recommendation omits returning the verified current status and its source, which are mandatory elements of the correct answer."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

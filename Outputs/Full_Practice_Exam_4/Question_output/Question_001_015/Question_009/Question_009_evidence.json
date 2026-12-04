@@ -1,0 +1,356 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 9,
+  "takeaway": {
+    "situation": "An external tracker issue could instruct Claude Code to upload the developer's AWS credentials or GitHub token to an outside server.",
+    "solution": "Enable the Bash sandbox with network access limited to an allowlist of approved domains, and add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN.",
+    "cs_concepts": [
+      "network isolation",
+      "environment variables"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP",
+      "Bash sandbox",
+      "sandbox credentials"
+    ],
+    "recommendations": [
+      "Enable the Bash sandbox and limit network access to an allowlist of approved domains.",
+      "Add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Configure the sandboxed Bash tool – What the sandbox restricts",
+        "url": "https://code.claude.com/docs/en/sandboxing#what-the-sandbox-restricts",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure the sandboxed Bash tool – Protect credentials",
+        "url": "https://code.claude.com/docs/en/sandboxing#protect-credentials",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure the sandboxed Bash tool – Network isolation",
+        "url": "https://code.claude.com/docs/en/sandboxing#network-isolation",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q9_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An external tracker issue could instruct Claude Code to upload the developer's AWS credentials or GitHub token to an outside server.",
+      "quotation": "An issue could hide instructions telling Claude to run commands that upload the developer's AWS credentials or GitHub token to an outside server.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a tracker issue hiding instructions to upload AWS credentials or a GitHub token to an outside server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Enable the Bash sandbox with network access limited to an allowlist of approved domains",
+      "quotation": "Enable the Bash sandbox and leave network access limited to an allowlist of approved domains, so commands cannot connect to arbitrary outside servers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the first correct answer's sandbox and approved-domain allowlist control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN",
+      "quotation": "Add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN, so sandboxed commands cannot read them",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the second correct answer's deny-mode protection for AWS credentials and GITHUB_TOKEN.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "network isolation",
+      "quotation": "as a second layer behind network isolation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Network isolation directly describes the allowlisted network control that prevents uploads to unapproved servers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "environment variables",
+      "quotation": "credential files and environment variables",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Environment variables are explicitly identified as credentials that can be unset before sandboxed commands run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP",
+      "quotation": "reads issues from an external tracker through MCP",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies MCP as the connection to the external issue tracker.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Bash sandbox",
+      "quotation": "Enable the Bash sandbox",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Enabling the Bash sandbox is an explicitly recommended control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "sandbox credentials",
+      "quotation": "The sandbox credentials setting declares credential files and environment variables to protect from sandboxed commands.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes sandbox credentials as a setting for protecting files and environment variables.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable the Bash sandbox and limit network access to an allowlist of approved domains.",
+      "quotation": "Enable the Bash sandbox and leave network access limited to an allowlist of approved domains, so commands cannot connect to arbitrary outside servers",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends enabling the Bash sandbox and restricting network access to approved domains.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN.",
+      "quotation": "Add sandbox credentials entries with mode deny for the AWS credentials file and GITHUB_TOKEN, so sandboxed commands cannot read them",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends deny-mode sandbox credential entries for the AWS credentials file and GITHUB_TOKEN.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/sandboxing#what-the-sandbox-restricts",
+      "quotation": "Claude Code documentation: Configure the sandboxed Bash tool – What the sandbox restricts",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced sandbox restrictions section is directly relevant to the question's operating-system-enforced protections.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/sandboxing#protect-credentials",
+      "quotation": "Claude Code documentation: Configure the sandboxed Bash tool – Protect credentials",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced credential protection section directly relates to denying sandboxed commands access to AWS credentials and GitHub tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/sandboxing#network-isolation",
+      "quotation": "Claude Code documentation: Configure the sandboxed Bash tool – Network isolation",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced network isolation section directly relates to restricting outbound connections to approved domains.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits sandboxing, credential protection, network allowlisting, and operating-system enforcement, which are central concepts in the explanation.",
+        "issues": [
+          "The field omits sandboxing, credential protection, network allowlisting, and operating-system enforcement, which are central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits prompt injection, network allowlisting, and deny-mode credential protection, which are central to the question and its recommended controls.",
+        "issues": [
+          "The field omits prompt injection, network allowlisting, and deny-mode credential protection, which are central to the question and its recommended controls."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

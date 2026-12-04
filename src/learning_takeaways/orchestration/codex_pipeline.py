@@ -933,6 +933,16 @@ def process_semantic_question(
     job_upper: int,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     work_dir.mkdir(parents=True, exist_ok=True)
+    from learning_takeaways.hooks.artifact_registry import ArtifactRegistry
+
+    # Existing unregistered checkpoints are not adopted by this run.
+    artifact_registry = ArtifactRegistry(work_dir, f'question-{number:03d}')
+    def write_owned(path: Path, text: str) -> None:
+        # Refuse to adopt pre-existing temporary files, including on resume.
+        artifact_registry.write(path.relative_to(work_dir).as_posix(), text.encode('utf-8'))
+
+    def write_owned_json(path: Path, value: Any) -> None:
+        write_owned(path, json.dumps(value, indent=2, ensure_ascii=False) + '\n')
     extraction = read_json(extraction_path)
     config = settings()
     sequence = StageExecution(
@@ -941,6 +951,7 @@ def process_semantic_question(
          "effort":getattr(runtime,"effort",config["reasoning"]["effort"]),
          "reasoning_mode":config["reasoning"]["mode"],
          "job_range":[job_lower,job_upper]}, max_attempts=4,
+        artifact_registry=artifact_registry,
     )
     runtime_state = sequence.state['runtime']
     telemetry = runtime_state['telemetry']
@@ -998,7 +1009,7 @@ def process_semantic_question(
     apply_reviews(draft,reviews,extraction)
     retry_records = sequence.output_retry_log
     draft["retry_log"] = retry_records
-    atomic_json(draft_path, draft)
+    write_owned_json(draft_path, draft)
     all_fields_executed = True  # StageExecution blocks before any later field on unavailable review.
     audit_post_path = work_dir / f"Question_{number:03d}_audit_post.json"
     audit_code, audit_stdout, audit_stderr = run_deterministic(
@@ -1015,7 +1026,7 @@ def process_semantic_question(
     if audit_code != 0:
         raise PipelineError(f"Post-verification audit failed: {audit_stdout} {audit_stderr}")
     audit_post = json_output(audit_stdout, "post-verification audit")
-    atomic_json(audit_post_path, audit_post)
+    write_owned_json(audit_post_path, audit_post)
     if not audit_post.get("audit_pass"):
         raise PipelineError(f"Post-verification audit did not pass: {audit_post}")
 
@@ -1023,7 +1034,6 @@ def process_semantic_question(
     evidence_path = question_dir / f"Question_{number:03d}_evidence.json"
     takeaways_path = question_dir / f"Question_{number:03d}_takeaways.md"
     evidence_md_path = question_dir / f"Question_{number:03d}_evidence.md"
-    matrix_path = work_dir / "execution_matrix.json"
     finalize_code, finalize_stdout, finalize_stderr = run_deterministic(
         [
             sys.executable,
@@ -1039,8 +1049,6 @@ def process_semantic_question(
             str(takeaways_path),
             "--evidence-md",
             str(evidence_md_path),
-            "--matrix",
-            str(matrix_path),
             "--execution-mode",
             execution_mode,
         ]
@@ -1052,7 +1060,6 @@ def process_semantic_question(
         number,
         draft_path=draft_path,
         extraction_path=extraction_path,
-        matrix_path=matrix_path,
     )
     validation = {
         "question_number": number,
@@ -1063,13 +1070,13 @@ def process_semantic_question(
         "schema_validation": "PASS" if not validation_errors else "FAIL",
         "errors": validation_errors,
     }
-    atomic_json(work_dir / f"Question_{number:03d}_validation.json", validation)
-    atomic_json(
+    write_owned_json(work_dir / f"Question_{number:03d}_validation.json", validation)
+    write_owned_json(
         work_dir / f"Question_{number:03d}_retry_log.json",
         {"question_number": number, "attempts": retry_records, "retry_count": len(retry_records)},
     )
     evidence = read_json(evidence_path)
-    atomic_text(
+    write_owned(
         work_dir / f"Question_{number:03d}_report.md",
         f"""# Question {number} execution report
 
@@ -1425,21 +1432,26 @@ def compact_job_control(runtime: Any, item: dict[str, Any], lower: int, upper: i
     }
 
 
-def rebuild_exam_matrix(exam: str, *, expected_count: int | None = None) -> list[dict[str, Any]]:
-    from learning_takeaways.reporting.legacy_matrix import write_matrix
+def refresh_exam_report(exam: str, *, expected_count: int | None = None) -> None:
+    """Produce a whole-exam report only after complete evidence validation."""
+    if expected_count is None:
+        return  # Partial ranges cannot establish complete exam coverage.
+    from learning_takeaways.reporting.audit import audit_exam
+    from learning_takeaways.reporting.migration import migrate_exam
+    from learning_takeaways.reporting.preview_apply import Ownership, ReportError
 
-    exam_root = OUTPUTS / exam
-    evidence_files = sorted(
-        exam_root.glob("Question_output/*/Question_*/Question_*_evidence.json"),
-        key=lambda path: str(path).casefold(),
-    )
-    if not evidence_files:
-        return []
-    return write_matrix(
-        evidence_files,
-        exam_root / "execution_matrix.csv",
-        expected_count=expected_count,
-    )
+    owner = Ownership(OUTPUTS, exam, 'pipeline-exam-report')
+    receipt = ROOT / 'State' / 'migrations' / 'historical_takeaway_refresh.json'
+    try:
+        audit = audit_exam(owner, receipt, expected_count=expected_count)
+        if audit['report_matches_preview']:
+            return
+        if audit['existing_report_sha256'] is not None:
+            raise PipelineError('Existing field-evidence report is stale; review before replacement')
+        migrate_exam(owner, receipt, expected_count=expected_count,
+                     reviewed_preview_sha256=audit['preview_sha256'], expected_prior_sha256=None)
+    except ReportError as exc:
+        raise PipelineError(f'Cannot validate field-evidence report: {exc}') from exc
 
 
 def _checkpoint_outputs_valid(output_range: Path, numbers: Iterable[int]) -> bool:
@@ -1725,7 +1737,7 @@ def run_range(manifest: dict[str, Any], item: dict[str, Any]) -> None:
                 for error in result["errors"][-1:]
             )
 
-    rebuild_exam_matrix(item["exam"])
+    refresh_exam_report(item["exam"])
     blocked = [result for result in results if result["status"] != "COMPLETED"]
     if blocked:
         item["status"] = "BLOCKED"
@@ -1803,7 +1815,7 @@ def run_range(manifest: dict[str, Any], item: dict[str, Any]) -> None:
                 f"- Jobs: `{', '.join(f'{lower}-{upper}' for lower, upper in jobs)}`",
                 "- Execution: concurrent across jobs; sequential inside each job",
                 f"- Peak live context in any job: `{observed_peak}` / `{effective_window}` tokens",
-                f"- Output matrix: `{OUTPUTS / item['exam'] / 'execution_matrix.csv'}`",
+                f"- Field evidence: `{OUTPUTS / item['exam'] / 'takeaway_field_evidence.csv'}`",
                 "- Validation: all question outputs restricted to evidence JSON, evidence Markdown, and takeaway Markdown",
                 "",
             ]
@@ -1913,7 +1925,7 @@ def aggregate_exam(manifest: dict[str, Any], source: dict[str, Any]) -> None:
     expected = list(range(1, source["question_count"] + 1))
     if sorted(numbers) != expected or len(numbers) != len(set(numbers)):
         raise PipelineError(f"Cannot aggregate {source['normalized_exam_name']}; found question numbers {numbers}")
-    rebuild_exam_matrix(source["normalized_exam_name"], expected_count=source["question_count"])
+    refresh_exam_report(source["normalized_exam_name"], expected_count=source["question_count"])
     merged = [f"# Full complete takeaways — {source['normalized_exam_name']}", ""]
     for number in expected:
         question_dir_matches = list(exam_root.glob(f"Question_output/*/Question_{number:03d}"))
@@ -2017,7 +2029,7 @@ def migrate_legacy_outputs() -> dict[str, Any]:
             item["updated_at"] = now()
     save_manifest(manifest)
     for source in valid_sources(manifest):
-        rebuild_exam_matrix(source["normalized_exam_name"])
+        refresh_exam_report(source["normalized_exam_name"])
     report = {
         "schema_version": "1.0.0",
         "operation": "recoverable_legacy_output_quarantine",
@@ -2072,12 +2084,14 @@ def verify_all(manifest: dict[str, Any]) -> None:
         if not item.get("compaction_event") or item["compaction_event"].get("item_type") != "contextCompaction":
             raise PipelineError(f"Missing compaction evidence for {item['name']}")
     for source in valid_sources(manifest):
-        exam_root = OUTPUTS / source["normalized_exam_name"]
-        required = [exam_root / "execution_matrix.csv"]
-        for path in required:
-            if not path.exists():
-                raise PipelineError(f"Missing aggregate artifact {path}")
-        rebuild_exam_matrix(source["normalized_exam_name"], expected_count=source["question_count"])
+        from learning_takeaways.reporting.audit import require_current_report
+        from learning_takeaways.reporting.preview_apply import Ownership, ReportError
+        owner = Ownership(OUTPUTS, source['normalized_exam_name'], 'pipeline-verify')
+        receipt = ROOT / 'State' / 'migrations' / 'historical_takeaway_refresh.json'
+        try:
+            require_current_report(owner, receipt, expected_count=source['question_count'])
+        except ReportError as exc:
+            raise PipelineError(f'Field-evidence report validation failed: {exc}') from exc
 
 
 def run_all(max_ranges: int | None = None) -> None:

@@ -1,0 +1,404 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 19,
+  "takeaway": {
+    "situation": "A TypeScript SDK service must route all Claude API traffic through the company's outbound proxy, configured explicitly in the client, on Node.js and later Bun.",
+    "solution": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun.",
+    "cs_concepts": [
+      "TypeScript SDK",
+      "outbound proxy",
+      "fetchOptions",
+      "undici ProxyAgent",
+      "dispatcher",
+      "Node.js",
+      "Bun",
+      "proxy fetch option"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Configuring proxies",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#configuring-proxies",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Fetch options",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#fetch-options",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q19_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A TypeScript SDK service must route all Claude API traffic through the company's outbound proxy",
+      "quotation": "A service built on the TypeScript SDK must route all Claude API traffic through the company's outbound proxy.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the TypeScript SDK service must route all Claude API traffic through the company’s outbound proxy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "configured explicitly in the client",
+      "quotation": "The security team wants the proxy configured explicitly in the client rather than left to each host's settings.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the security team wants the proxy configured in the client rather than through host settings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "on Node.js and later Bun",
+      "quotation": "It runs on Node.js today and will move to Bun next quarter.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the service currently runs on Node.js and will move to Bun next quarter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js",
+      "quotation": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied answer and explanation explicitly prescribe an undici ProxyAgent as the Node.js dispatcher in the client's fetchOptions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use the proxy fetch option on Bun",
+      "quotation": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied answer and explanation explicitly prescribe the proxy option in fetchOptions for Bun.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TypeScript SDK",
+      "quotation": "The TypeScript SDK lets you modify proxy behavior by passing custom fetchOptions that add runtime-specific proxy options to requests.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the TypeScript SDK as the context for configuring proxy behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "outbound proxy",
+      "quotation": "A service built on the TypeScript SDK must route all Claude API traffic through the company's outbound proxy.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires routing Claude API traffic through an outbound proxy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "fetchOptions",
+      "quotation": "The TypeScript SDK lets you modify proxy behavior by passing custom fetchOptions that add runtime-specific proxy options to requests.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies fetchOptions as the mechanism for passing runtime-specific proxy options.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "undici ProxyAgent",
+      "quotation": "On Node.js, the documentation uses an undici ProxyAgent as the dispatcher.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly specifies an undici ProxyAgent for Node.js proxy configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "dispatcher",
+      "quotation": "On Node.js, the documentation uses an undici ProxyAgent as the dispatcher.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies dispatcher as the role of the Node.js ProxyAgent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Node.js",
+      "quotation": "It runs on Node.js today and will move to Bun next quarter.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies Node.js as the service's current runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Bun",
+      "quotation": "It runs on Node.js today and will move to Bun next quarter.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies Bun as the service's planned runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_concept_8",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "proxy fetch option",
+      "quotation": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied answer explicitly specifies the proxy fetch option for Bun.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun.",
+      "quotation": "Pass fetchOptions to the Anthropic client with an undici ProxyAgent as the dispatcher on Node.js, and use the proxy fetch option on Bun",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these runtime-specific fetchOptions for configuring the proxy in the Anthropic client.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Configuring proxies: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#configuring-proxies",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#configuring-proxies",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference points directly to proxy configuration, which addresses the question’s Node.js and Bun routing requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Fetch options: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#fetch-options",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#fetch-options",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference addresses fetch options, the client configuration mechanism used for runtime-specific proxy settings.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "8/8 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference to the TypeScript SDK’s “Customizing the fetch client” section.",
+        "issues": [
+          "The field omits the supplied reference to the TypeScript SDK’s “Customizing the fetch client” section."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

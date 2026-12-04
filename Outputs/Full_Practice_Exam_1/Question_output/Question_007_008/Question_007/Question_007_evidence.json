@@ -1,0 +1,325 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 7,
+  "takeaway": {
+    "situation": "A contract-analysis service produces weaker-than-expected answers, and page references are often off by several pages for documents with roman-numeral front matter.",
+    "solution": "Place each PDF before the instructions and questions in the request content, and refer to pages by their logical page numbers as a PDF viewer shows them, rather than by the numbers printed in each document's footer.",
+    "cs_concepts": [
+      "logical page numbers",
+      "roman-numeral front matter",
+      "prompt caching"
+    ],
+    "agentic_engineering_concepts": [
+      "long-context advice",
+      "documents first, then the request"
+    ],
+    "recommendations": [
+      "Place PDFs before text in your requests.",
+      "Use logical page numbers, as a PDF viewer shows them, in prompts."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: PDF support – Improve performance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#improve-performance",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q7_situation_answers",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A contract-analysis service produces weaker-than-expected answers",
+      "quotation": "Answers are weaker than expected",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly restates the question’s statement that the service’s answers are weaker than expected.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_references",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "page references are often off by several pages for documents with roman-numeral front matter",
+      "quotation": "page references are often off by several pages for documents with roman-numeral front matter",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly matches the question’s description of page references being off for documents with roman-numeral front matter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_order",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Place each PDF before the instructions and questions in the request content",
+      "quotation": "Place each PDF before the instructions and questions in the request content, as Anthropic recommends putting documents ahead of the text",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs placing each PDF before the instructions and questions, exactly supporting the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_pages",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "refer to pages by their logical page numbers as a PDF viewer shows them, rather than by the numbers printed in each document's footer",
+      "quotation": "Refer to pages by their logical page numbers as a PDF viewer shows them, rather than by the numbers printed in each document's footer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states this page-reference guidance verbatim, fully supporting the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_logical_pages",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "logical page numbers",
+      "quotation": "The same list says to use logical page numbers, as a PDF viewer shows them, in prompts.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends logical page numbers shown by the PDF viewer instead of printed footer numbers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_front_matter",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "roman-numeral front matter",
+      "quotation": "Printed footer numbers diverge from logical page numbers in documents with roman-numeral front matter, which explains references that are off by several pages.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies roman-numeral front matter as causing divergence between footer and logical page numbers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_prompt_caching",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "Prompt caching also helps when the same PDF is analyzed repeatedly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly mentions prompt caching for repeated PDF analysis, though it is ancillary to the two requested changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_long_context",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "long-context advice",
+      "quotation": "Putting the document ahead of the long instruction block and questions follows the same pattern as Anthropic's long-context advice: documents first, then the request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 78,
+        "explanation": "Exact quotation match; semantic relevance 78/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 78,
+        "relevance_explanation": "The explanation explicitly attributes the document-first ordering pattern to Anthropic’s long-context advice, though the claim label is vague.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_documents_first",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "documents first, then the request",
+      "quotation": "Putting the document ahead of the long instruction block and questions follows the same pattern as Anthropic's long-context advice: documents first, then the request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states “documents first, then the request” as the recommended ordering pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendation_order",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place PDFs before text in your requests.",
+      "quotation": "Anthropic's PDF guidance lists best practices for better results, and the first is to place PDFs before text in your requests.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends placing each PDF before the instruction and question text in the request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendation_pages",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use logical page numbers, as a PDF viewer shows them, in prompts.",
+      "quotation": "The same list says to use logical page numbers, as a PDF viewer shows them, in prompts.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using logical page numbers shown by the PDF viewer instead of printed footer numbers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_improve_performance",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: PDF support – Improve performance — https://platform.claude.com/docs/en/build-with-claude/pdf-support#improve-performance",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#improve-performance",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked Improve performance section directly supports both recommended changes: placing PDFs before text and using logical PDF page numbers.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits document-first prompt ordering, one of the question’s two correct changes and a central concept in the explanation. Prompt caching is supported by the explanation but is ancillary, not one of the two requested improvements.",
+        "issues": [
+          "The field omits document-first prompt ordering, one of the question’s two correct changes and a central concept in the explanation.",
+          "Prompt caching is supported by the explanation but is ancillary, not one of the two requested improvements."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 78,
+        "explanation": "2 claim(s) assessed; material field issue(s): The two field values substantially duplicate one concept: “long-context advice” is an abstract label for “documents first, then the request.” “long-context advice” is vague and omits the specific actionable ordering recommendation.",
+        "issues": [
+          "The two field values substantially duplicate one concept: “long-context advice” is an abstract label for “documents first, then the request.”",
+          "“long-context advice” is vague and omits the specific actionable ordering recommendation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 78,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

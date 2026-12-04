@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 12,
+  "takeaway": {
+    "situation": "Long pages are saved truncated when the application executes a cut-off tool_use input from a max_tokens response.",
+    "solution": "Check stop_reason before running tools, treat a final tool_use block in a max_tokens response as incomplete, and retry the request with a higher max_tokens value before running the finished call.",
+    "cs_concepts": [
+      "max_tokens",
+      "stop_reason"
+    ],
+    "agentic_engineering_concepts": [
+      "tool_use",
+      "save_page"
+    ],
+    "recommendations": [
+      "Check stop_reason on every response before running tools, and treat a final tool_use block in a max_tokens response as incomplete rather than executing it.",
+      "Retry the request with a higher max_tokens value to get the full tool use, then run the complete call.",
+      "For tools with large inputs such as full pages, set max_tokens with enough headroom from the start to make truncation rare.",
+      "Stream the response when using large max_tokens values on long outputs."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – max_tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – Always check stop_reason",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – Handling tool use workflows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#handling-tool-use-workflows",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q12_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Long pages are saved truncated when the application executes a cut-off tool_use input from a max_tokens response.",
+      "quotation": "For long pages, some responses end with stop_reason max_tokens, and the last content block is a tool_use whose input is cut off. The application runs that call anyway, saving truncated pages.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that executing a cut-off tool call after a max_tokens response saves truncated long pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_check",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Check stop_reason before running tools, treat a final tool_use block in a max_tokens response as incomplete",
+      "quotation": "Check stop_reason before running tools, and treat a final tool_use block in a max_tokens response as incomplete rather than executing it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends checking stop_reason before dispatching tools and treating the final tool_use block as incomplete after max_tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_retry",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "retry the request with a higher max_tokens value before running the finished call.",
+      "quotation": "Retry that request with a higher max_tokens value so Claude can produce the complete tool_use block, then run the finished call",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends retrying with a higher max_tokens value and running the completed tool call afterward.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_max_tokens",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "A max_tokens stop means Claude was cut off at the limit, so the content is incomplete.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies max_tokens as the output limit that can truncate a tool-use block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_stop_reason",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "Anthropic's guidance is to check stop_reason on every response.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies stop_reason as the response field to check before executing tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_tool_use",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use",
+      "quotation": "When the last content block of such a response is a tool_use, its input is incomplete as well, and running it acts on partial arguments, which is how half pages get saved.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly discusses incomplete tool_use blocks and the consequences of executing them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_save_page",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "save_page",
+      "quotation": "A documentation agent calls a save_page tool whose input contains the full page text.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly names save_page as the tool whose incomplete input causes truncated pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_check",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check stop_reason on every response before running tools, and treat a final tool_use block in a max_tokens response as incomplete rather than executing it.",
+      "quotation": "Check stop_reason before running tools, and treat a final tool_use block in a max_tokens response as incomplete rather than executing it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking every response's stop_reason and withholding an incomplete final tool_use block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_retry",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Retry the request with a higher max_tokens value to get the full tool use, then run the complete call.",
+      "quotation": "The documentation addresses this case directly: if a response hits max_tokens and contains an incomplete tool use block, retry the request with a higher max_tokens value to get the full tool use.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends retrying with a higher max_tokens value and running the completed tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_headroom",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For tools with large inputs such as full pages, set max_tokens with enough headroom from the start to make truncation rare.",
+      "quotation": "For tools with large inputs such as full pages, the team can also set max_tokens with enough headroom from the start to make truncation rare.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends allocating enough max_tokens headroom initially for tools with large inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_streaming",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Stream the response when using large max_tokens values on long outputs.",
+      "quotation": "Streaming the response also helps with large max_tokens values on long outputs.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says streaming helps with large max_tokens values on long outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_max_tokens",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Handling stop reasons – max_tokens — https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced max_tokens section directly relates to the response truncation described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_stop_reason",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Handling stop reasons – Always check stop_reason — https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced stop_reason section directly relates to checking the response before executing tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_tool_workflows",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Handling stop reasons – Handling tool use workflows — https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#handling-tool-use-workflows",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#handling-tool-use-workflows",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced tool use workflows section is directly relevant to handling tool calls in the application.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits checking stop_reason before dispatching tools and retrying an incomplete tool call with a higher max_tokens value. save_page is a scenario-specific tool name rather than a general agentic engineering concept.",
+        "issues": [
+          "The field omits checking stop_reason before dispatching tools and retrying an incomplete tool call with a higher max_tokens value.",
+          "save_page is a scenario-specific tool name rather than a general agentic engineering concept."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 12,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'tool use workflows' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

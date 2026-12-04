@@ -1,0 +1,389 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 35,
+  "takeaway": {
+    "situation": "An unattended Claude Code release pipeline must perform approved read and edit operations without confirmation prompts and emit output parseable by a later stage.",
+    "solution": "Run Claude Code with -p, pre-approve only the required tools with allowedTools or settings, and capture --output-format json results.",
+    "cs_concepts": [
+      "structured JSON",
+      "fixed shape"
+    ],
+    "agentic_engineering_concepts": [
+      "non-interactively",
+      "--allowedTools",
+      "permission rules",
+      "--output-format json"
+    ],
+    "recommendations": [
+      "Run Claude Code with -p, pre-approve only the required tools with allowedTools or settings, and capture --output-format json results."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Auto-approve tools",
+        "url": "https://code.claude.com/docs/en/headless#auto-approve-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Get structured output",
+        "url": "https://code.claude.com/docs/en/headless#get-structured-output",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure permissions – Permission rule syntax",
+        "url": "https://code.claude.com/docs/en/permissions#permission-rule-syntax",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q35_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An unattended Claude Code release pipeline must perform approved read and edit operations without confirmation prompts",
+      "quotation": "A software vendor runs Claude Code in an unattended release pipeline to inspect changed files and produce a review artifact. The job must run its approved read and edit operations without confirmation prompts",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that approved read and edit operations must run unattended without confirmation prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "emit output parseable by a later stage",
+      "quotation": "return output that a later pipeline stage can parse without scraping terminal text",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly requires output that a later pipeline stage can parse without scraping terminal text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run Claude Code with -p",
+      "quotation": "Run Claude Code with -p",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first configuration step in the correct answer and directly addresses non-interactive pipeline execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "pre-approve only the required tools with allowedTools or settings",
+      "quotation": "pre-approve only the required tools with allowedTools or settings",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the tool pre-approval requirement and addresses avoiding prompts while restricting operations to approved tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "capture --output-format json results",
+      "quotation": "capture --output-format json results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the structured-output requirement and enables the later pipeline stage to parse results without scraping terminal text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured JSON",
+      "quotation": "Using --output-format json returns structured JSON with the result, session ID, and metadata, which the next stage can parse.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that --output-format json returns structured JSON parseable by the next pipeline stage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "fixed shape",
+      "quotation": "A --json-schema option can further constrain the result if the stage needs a fixed shape.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that --json-schema can constrain results to a fixed shape.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "non-interactively",
+      "quotation": "The -p flag runs Claude Code non-interactively for programmatic use.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the -p flag runs Claude Code non-interactively for programmatic use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "--allowedTools",
+      "quotation": "Listing tools with --allowedTools, or in permission rules, lets Claude use them without prompting, so the approved reads and edits proceed while everything else stays restricted.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies --allowedTools as a mechanism for pre-approving tools so operations proceed without prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission rules",
+      "quotation": "Listing tools with --allowedTools, or in permission rules, lets Claude use them without prompting, so the approved reads and edits proceed while everything else stays restricted.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies permission rules as an alternative mechanism for allowing approved tools without confirmation prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "--output-format json",
+      "quotation": "Using --output-format json returns structured JSON with the result, session ID, and metadata, which the next stage can parse.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that --output-format json returns structured JSON that a later pipeline stage can parse.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run Claude Code with -p, pre-approve only the required tools with allowedTools or settings, and capture --output-format json results.",
+      "quotation": "Run Claude Code with -p, pre-approve only the required tools with allowedTools or settings, and capture --output-format json results",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the correct answer and directly addresses non-interactive execution, approved tool permissions, and machine-parseable JSON output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/headless#auto-approve-tools",
+      "quotation": "Claude Code documentation: Run Claude Code programmatically – Auto-approve tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited auto-approve tools section directly supports pre-approving required tools so unattended Claude Code operations proceed without confirmation prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/headless#get-structured-output",
+      "quotation": "Claude Code documentation: Run Claude Code programmatically – Get structured output",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited structured-output section directly supports returning JSON that later pipeline stages can parse without scraping terminal text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/permissions#permission-rule-syntax",
+      "quotation": "Claude Code documentation: Configure permissions – Permission rule syntax",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited permission-rule syntax section directly supports restricting unattended execution to explicitly approved read and edit operations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

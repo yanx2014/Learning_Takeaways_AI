@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from learning_takeaways.orchestration.takeaway_orchestrator.config import OrchestratorConfig, ProviderConfig, load_config
 from learning_takeaways.orchestration.takeaway_orchestrator.contracts import FIELDS
-from learning_takeaways.orchestration.takeaway_orchestrator.workflow import Orchestrator, load_source
+from learning_takeaways.orchestration.takeaway_orchestrator.workflow import Orchestrator, load_source, _chunks, plan_groups
 
 
 SOURCE = {
@@ -104,12 +104,66 @@ class OrchestratorTests(unittest.TestCase):
             self.assertEqual(provider.timeout_seconds, 1200.0)
             self.assertEqual(provider.max_output_tokens, 2048)
 
+    def test_batch_and_worker_limits_are_enforced_before_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self.config(tmp)
+            for group_size, max_workers in [(4, 1), (1, 6), (0, 1), (1, 0)]:
+                invalid = OrchestratorConfig(base.generator, base.verifier, base.output_root,
+                                             base.state_root, group_size=group_size, max_workers=max_workers)
+                with self.assertRaises(ValueError):
+                    invalid.validate()
+            runner = Orchestrator(base, generator=FakeGenerator(), verifier=FakeVerifier())
+            for questions in ([2, 1], list(range(1, 17)), [True], [1, 3, 5, 7, 9, 11]):
+                with self.assertRaises(ValueError):
+                    runner.run('nonexistent.json', questions)
+            self.assertEqual(list(_chunks([1, 2, 4, 5, 6, 8], 3)), [[1, 2], [4, 5, 6], [8]])
+            self.assertEqual(plan_groups([1, 2, 4, 5], 3)[1], [[1, 2], [4, 5]])
+            with self.assertRaises(ValueError):
+                plan_groups(list(range(1, 17)), 3)
+            with self.assertRaisesRegex(ValueError, 'Resume questions'):
+                runner.run('nonexistent.json', [1], resume_completed=[2])
+            self.assertFalse(base.state_root.exists())
+
     def test_load_source_selects_only_requested_question(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = pathlib.Path(tmp) / "source.json"
             path.write_text(json.dumps([SOURCE, {**SOURCE, "question_number": 2}]), encoding="utf-8")
             selected = load_source(path, [2])
             self.assertEqual([x["question_number"] for x in selected], [2])
+
+    def test_load_source_rejects_duplicate_question_identity(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'source.json'
+            path.write_text(json.dumps([SOURCE, SOURCE]), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'Duplicate question identity'):
+                load_source(path, [1])
+
+    def test_dry_run_uses_same_bounded_job_plan(self):
+        from learning_takeaways.orchestration.takeaway_orchestrator.cli import build_parser
+        from contextlib import redirect_stdout
+        from io import StringIO
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'source.json'
+            path.write_text(json.dumps([{**SOURCE, 'question_number': n} for n in (1, 2, 4)]), encoding='utf-8')
+            parser = build_parser()
+            args = parser.parse_args(['dry-run', '--source', str(path), '--questions', '1', '2', '4'])
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(args.func(args), 0)
+            self.assertEqual(json.loads(output.getvalue())['planned_jobs'], [[1, 2], [4]])
+            args = parser.parse_args(['dry-run', '--source', str(path), '--questions'] + [str(n) for n in range(1, 17)])
+            with self.assertRaises(ValueError):
+                args.func(args)
+
+    def test_different_model_provenance_is_rejected_before_writes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = self.config(tmp)
+            config = OrchestratorConfig(base.generator, ProviderConfig(model='other-model'),
+                                        base.output_root, base.state_root)
+            runner = Orchestrator(config, generator=FakeGenerator(), verifier=FakeVerifier())
+            with self.assertRaisesRegex(ValueError, 'provenance'):
+                runner.run('nonexistent.json', [1])
+            self.assertFalse(base.state_root.exists())
 
     def test_end_to_end_and_field_isolation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -122,7 +176,8 @@ class OrchestratorTests(unittest.TestCase):
             self.assertFalse(result.failed)
             final_path = pathlib.Path(tmp) / "out/question_1/question_1_evidence.json"
             final = json.loads(final_path.read_text(encoding="utf-8"))
-            self.assertEqual(final["independent_verification"]["execution_mode"], "INDEPENDENT_AGENT")
+            self.assertEqual(final["independent_verification"]["execution_mode"], "SEQUENTIAL_SAME_MODEL")
+            self.assertNotEqual(final['overall_verification']['verdict'], 'PASS')
             self.assertEqual(len(verifier.calls), 5)
             self.assertEqual(events,[(phase,field) for field in FIELDS for phase in ('generation','review')])
             self.assertEqual([x["payload"]["current_field"] for x in generator.calls], list(FIELDS))
@@ -133,8 +188,8 @@ class OrchestratorTests(unittest.TestCase):
                 self.assertNotIn("takeaway", payload)
             outputs = list((pathlib.Path(tmp) / "out/question_1").iterdir())
             self.assertEqual({x.name for x in outputs}, {"question_1_evidence.json", "question_1_takeaways.md", "question_1_evidence.md"})
-            self.assertTrue((pathlib.Path(tmp) / "out/execution_matrix.csv").is_file())
-            self.assertTrue((result.state_dir / "execution_matrix.json").is_file())
+            self.assertFalse((pathlib.Path(tmp) / "out/execution_matrix.csv").exists())
+            self.assertFalse((result.state_dir / "execution_matrix.json").exists())
 
     def test_malformed_verifier_response_is_retried(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -181,6 +236,74 @@ class OrchestratorTests(unittest.TestCase):
             final = json.loads((pathlib.Path(tmp)/"out/question_1/question_1_evidence.json").read_text(encoding="utf-8"))
             self.assertEqual(final['schema_version'],'3.0.0')
             self.assertEqual(len(final['retry_log']),4)
+
+    def test_completed_resume_checks_source_and_all_artifact_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = pathlib.Path(tmp) / 'source.json'
+            source.write_text(json.dumps([SOURCE]), encoding='utf-8')
+            generator = FakeGenerator()
+            runner = Orchestrator(self.config(tmp), generator=generator, verifier=FakeVerifier())
+            first = runner.run(source, [1], run_id='resume-integrity')
+            self.assertEqual(first.completed, (1,))
+            self.assertEqual(runner.run(source, [1], run_id='resume-integrity', resume_completed=[1]).completed, (1,))
+            self.assertEqual(len(generator.calls), 5)
+            output = pathlib.Path(tmp) / 'out/question_1/question_1_takeaways.md'
+            output.write_text('changed', encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'artifacts changed'):
+                runner.run(source, [1], run_id='resume-integrity', resume_completed=[1])
+            output.unlink()
+            with self.assertRaisesRegex(ValueError, 'missing or unsafe'):
+                runner.run(source, [1], run_id='resume-integrity', resume_completed=[1])
+            source.write_text(json.dumps([{**SOURCE, 'question': 'Changed source'}]), encoding='utf-8')
+            with self.assertRaisesRegex(ValueError, 'manifest identity'):
+                runner.run(source, [1], run_id='resume-integrity', resume_completed=[1])
+
+    def test_existing_unowned_output_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = pathlib.Path(tmp) / 'source.json'
+            source.write_text(json.dumps([SOURCE]), encoding='utf-8')
+            output = pathlib.Path(tmp) / 'out/question_1'
+            output.mkdir(parents=True)
+            existing = output / 'foreign.txt'
+            existing.write_text('leave intact', encoding='utf-8')
+            generator = FakeGenerator()
+            result = Orchestrator(self.config(tmp), generator=generator, verifier=FakeVerifier()).run(source, [1])
+            self.assertIn('reconciliation is required', result.failed[1])
+            self.assertEqual(existing.read_text(encoding='utf-8'), 'leave intact')
+            self.assertEqual(generator.calls, [])
+
+    def test_source_change_during_extraction_stops_before_writes(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            source = pathlib.Path(tmp) / 'source.json'
+            source.write_text(json.dumps([SOURCE]), encoding='utf-8')
+            def changing_source(path, numbers):
+                values = load_source(path, numbers)
+                source.write_text(json.dumps([{**SOURCE, 'question': 'changed'}]), encoding='utf-8')
+                return values
+            runner = Orchestrator(self.config(tmp), generator=FakeGenerator(), verifier=FakeVerifier())
+            with patch('learning_takeaways.orchestration.takeaway_orchestrator.workflow.load_source', changing_source):
+                with self.assertRaisesRegex(ValueError, 'Source changed'):
+                    runner.run(source, [1])
+            self.assertFalse(runner.config.state_root.exists())
+
+    def test_resume_rejects_path_traversal_before_reading_manifest(self):
+        from learning_takeaways.orchestration.takeaway_orchestrator.cli import build_parser
+        args = build_parser().parse_args(['resume', '--run-id', '../other', '--state-root', 'missing'])
+        with self.assertRaisesRegex(ValueError, 'Invalid run identifier'):
+            args.func(args)
+
+    def test_interrupted_manifest_write_preserves_previous_version(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'manifest.json'
+            path.write_bytes(b'{"old": true}\n')
+            runner = Orchestrator(self.config(tmp), generator=FakeGenerator(), verifier=FakeVerifier())
+            with patch('learning_takeaways.hooks.cleanup.os.replace', side_effect=OSError('interrupted')):
+                with self.assertRaisesRegex(OSError, 'interrupted'):
+                    runner._write_manifest(path, {'new': True})
+            self.assertEqual(path.read_bytes(), b'{"old": true}\n')
+            self.assertEqual([item.name for item in pathlib.Path(tmp).iterdir()], ['manifest.json'])
 
     def test_valid_not_executed_claim_forbids_independent_mode(self):
         class NotExecutedVerifier:

@@ -1,0 +1,378 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 14,
+  "takeaway": {
+    "situation": "A demand-forecasting agent incurs high costs and rarely delegates cleaning tasks to its data-cleaning subagent.",
+    "solution": "In the subagent's AgentDefinition, set the model field to a lower-cost model such as haiku, and replace the vague description with a specific statement of when Claude should use it.",
+    "cs_concepts": [
+      "model ID"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Agent SDK",
+      "subagent",
+      "AgentDefinition",
+      "model field",
+      "description"
+    ],
+    "recommendations": [
+      "Set the subagent's model field to a lower-cost model such as haiku.",
+      "Replace the vague description with a specific statement of when Claude should use it."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – AgentDefinition configuration",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#agentdefinition-configuration",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Automatic invocation",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#automatic-invocation",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q14_situation_cost",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A demand-forecasting agent incurs high costs",
+      "quotation": "Costs are high",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that costs are high for the demand-forecasting agent setup.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_delegation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "rarely delegates cleaning tasks to its data-cleaning subagent",
+      "quotation": "Claude rarely delegates cleaning tasks to the subagent",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude rarely delegates cleaning tasks to the data-cleaning subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_model",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "In the subagent's AgentDefinition, set the model field to a lower-cost model such as haiku",
+      "quotation": "In the subagent's AgentDefinition, set the model field to a lower-cost model such as haiku",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends setting the subagent's model field to a lower-cost model such as haiku.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_description",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "replace the vague description with a specific statement of when Claude should use it",
+      "quotation": "replace the vague description with a specific statement of when Claude should use it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends replacing the vague description with a specific statement of when Claude should use the subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_model_id",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model ID",
+      "quotation": "a full model ID",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 65/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 65,
+        "relevance_explanation": "The explanation explicitly says the subagent model field accepts a full model ID, though aliases are sufficient for the proposed solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_sdk",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Agent SDK",
+      "quotation": "Claude Agent SDK",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Claude Agent SDK as the agent's framework.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_subagent",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagent",
+      "quotation": "subagent",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question centers on configuring a data-cleaning subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_definition",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "AgentDefinition",
+      "quotation": "AgentDefinition",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer identifies AgentDefinition as the configuration for the subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_model_field",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model field",
+      "quotation": "model field",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the model field as the subagent's model override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_description",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "description",
+      "quotation": "description",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation connects the subagent's description to Claude's delegation decisions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_model",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set the subagent's model field to a lower-cost model such as haiku.",
+      "quotation": "set the model field to a lower-cost model such as haiku",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends setting the subagent model field to a lower-cost model such as haiku.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_description",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Replace the vague description with a specific statement of when Claude should use it.",
+      "quotation": "replace the vague description with a specific statement of when Claude should use it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a specific description and attributes guidance on clear descriptions to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_configuration",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/subagents#agentdefinition-configuration",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#agentdefinition-configuration",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the configuration reference in the question extraction and relates to the proposed model-field change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_invocation",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/subagents#automatic-invocation",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#automatic-invocation",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the automatic invocation reference in the question extraction and relates to the proposed description change.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that both agents use the same expensive model and that the subagent's description is the vague term \"helper\".",
+        "issues": [
+          "The situation omits that both agents use the same expensive model and that the subagent's description is the vague term \"helper\"."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits the central concepts of subagent model selection and description-based delegation; model ID is a secondary configuration detail."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The Benefits of using subagents link present in the question extraction is omitted.",
+        "issues": [
+          "The Benefits of using subagents link present in the question extraction is omitted."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 14,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'automatic invocation' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 65,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

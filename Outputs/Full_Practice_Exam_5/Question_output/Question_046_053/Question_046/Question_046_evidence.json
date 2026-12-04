@@ -1,0 +1,388 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 46,
+    "question_start": 91834,
+    "question_end": 93818,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "start": 93070,
+        "end": 93337,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+        "start": 93337,
+        "end": 93570,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#advanced-chain-safeguards",
+        "start": 93570,
+        "end": 93812,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 46,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "jailbreak attempts",
+      "harmlessness screen",
+      "safety classifiers",
+      "forum tools"
+    ],
+    "cs_concepts": [
+      "structured outputs"
+    ],
+    "situation": "A public writing assistant with forum posting tools faces users who deliberately craft messages to make it produce harmful posts.",
+    "solution": "Pre-screen each user message before it reaches the main conversation with a lightweight model such as Haiku, constrained by structured outputs to a simple verdict, and treat any refusal as harmful.",
+    "recommendations": [
+      "For deliberate jailbreak attempts, use a harmlessness screen that pre-screens user input with a lightweight model such as Claude Haiku before it reaches the main conversation.",
+      "Constrain the screen with structured outputs to a simple classification that code can act on.",
+      "Treat a screening refusal as a harmful verdict."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Jailbreaks and direct prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Continuous monitoring",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Advanced: Chain safeguards",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#advanced-chain-safeguards",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q46_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "jailbreak attempts",
+      "quotation": "For deliberate jailbreak attempts, Anthropic recommends a harmlessness screen",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies deliberate jailbreak attempts as the threat addressed by the screening design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "harmlessness screen",
+      "quotation": "a harmlessness screen: a lightweight model such as Claude Haiku pre-screens user input before it reaches the main conversation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The harmlessness screen uses a lightweight model to check user input before the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "safety classifiers",
+      "quotation": "Because Haiku runs its own safety classifiers, a screening request can itself be declined",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Haiku's safety classifiers can decline a screening request, requiring the system to handle that refusal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "forum tools",
+      "quotation": "it stops harmful messages before the forum tools are ever in play",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "Forum tools give the assistant posting capabilities that the screen aims to protect from harmful messages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "Structured outputs constrain the screen to a simple classification that code can act on.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies structured outputs as the constraint producing a classification that code can act on.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A public writing assistant with forum posting tools",
+      "quotation": "A public writing assistant runs on a capable Claude model with tools that can post content to the company's community forum.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes a public writing assistant with tools that can post to the company's community forum.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "users who deliberately craft messages to make it produce harmful posts",
+      "quotation": "Some users deliberately craft messages to make the assistant produce harmful posts.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that some users deliberately craft messages to make the assistant produce harmful posts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pre-screen each user message before it reaches the main conversation with a lightweight model such as Haiku",
+      "quotation": "a lightweight model such as Claude Haiku pre-screens user input before it reaches the main conversation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a lightweight model such as Claude Haiku to screen user input before the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "constrained by structured outputs to a simple verdict",
+      "quotation": "constrained by structured outputs to a simple verdict",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies structured outputs constrained to a simple verdict.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "treat any refusal as harmful",
+      "quotation": "treat any refusal as harmful",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs treating a refusal as harmful, and the explanation identifies this as a screening refusal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For deliberate jailbreak attempts, use a harmlessness screen that pre-screens user input with a lightweight model such as Claude Haiku before it reaches the main conversation.",
+      "quotation": "For deliberate jailbreak attempts, Anthropic recommends a harmlessness screen: a lightweight model such as Claude Haiku pre-screens user input before it reaches the main conversation.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends a lightweight harmlessness screen before user input reaches the main conversation for deliberate jailbreak attempts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Constrain the screen with structured outputs to a simple classification that code can act on.",
+      "quotation": "Pre-screen each message with a lightweight model such as Haiku, constrained by structured outputs to a simple verdict, and treat any refusal as harmful",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends structured outputs that constrain the screen to a simple classification usable by code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Treat a screening refusal as a harmful verdict.",
+      "quotation": "the guidance is to treat a refusal as a harmful verdict",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to treat a screening refusal as a harmful verdict.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the agentic safeguard of treating a screening refusal as a harmful verdict.",
+        "issues": [
+          "The field omits the agentic safeguard of treating a screening refusal as a harmful verdict."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's goal of a cheap, fast check on each user message before it reaches the main conversation.",
+        "issues": [
+          "The situation omits the team's goal of a cheap, fast check on each user message before it reaches the main conversation."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The first recommendation omits attribution of the harmlessness screen to Anthropic.",
+        "issues": [
+          "The first recommendation omits attribution of the harmlessness screen to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

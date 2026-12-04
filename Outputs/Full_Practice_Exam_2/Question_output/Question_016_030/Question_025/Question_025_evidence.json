@@ -1,0 +1,306 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 25,
+    "question_start": 47177,
+    "question_end": 49115,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "start": 48504,
+        "end": 48683,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "start": 48683,
+        "end": 48938,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+        "start": 48938,
+        "end": 49109,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 25,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Context editing",
+      "Compaction"
+    ],
+    "cs_concepts": [],
+    "situation": "A procurement agent overlooks earlier requirements as raw search results accumulate, despite available context space.",
+    "solution": "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions.",
+    "recommendations": [
+      "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions.",
+      "Preserve conclusions and open decisions explicitly.",
+      "Test the policy on complete procurement traces."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context editing – Tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Compaction – Choose how to compact",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q25_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Context editing",
+      "quotation": "Context editing can clear the oldest tool results automatically once context passes a configured threshold, replacing each with a placeholder, because results are rarely needed after Claude has processed them.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Context editing directly addresses accumulating tool results in the agent's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Compaction",
+      "quotation": "Compaction can summarize older turns while keeping recent ones.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Compaction summarizes older turns to retain useful context as the agent continues its work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A procurement agent overlooks earlier requirements as raw search results accumulate",
+      "quotation": "later comparisons overlook earlier requirements as raw results accumulate",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes later comparisons overlooking earlier requirements as raw search results accumulate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "despite available context space",
+      "quotation": "The context window still has room",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the context window still has room.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Summarize or prune older tool results",
+      "quotation": "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends summarizing or pruning older tool results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "retaining active requirements, established conclusions, and outstanding procurement decisions",
+      "quotation": "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to retain active requirements, established conclusions, and outstanding procurement decisions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions.",
+      "quotation": "Summarize or prune older tool results while retaining active requirements, established conclusions, and outstanding procurement decisions",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends summarizing or pruning older tool results while retaining requirements, conclusions, and outstanding decisions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Preserve conclusions and open decisions explicitly.",
+      "quotation": "Either way, conclusions and open decisions should be preserved explicitly.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to preserve conclusions and open decisions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test the policy on complete procurement traces.",
+      "quotation": "The team should test the policy on complete procurement traces.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing the policy on complete procurement traces.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "Omitted “test the policy on complete procurement traces,” a general testing technique explicitly recommended in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The second recommendation repeats the first recommendation's instruction to retain established conclusions and outstanding decisions.",
+        "issues": [
+          "The second recommendation repeats the first recommendation's instruction to retain established conclusions and outstanding decisions."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

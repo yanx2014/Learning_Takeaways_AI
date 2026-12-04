@@ -1,0 +1,269 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 35,
+  "takeaway": {
+    "situation": "A compliance research assistant must cite each claim about current regulations using only official regulator websites, but testing found citations to unacceptable blogs and news sites.",
+    "solution": "Use the server-side web search tool with allowed_domains set to the regulator sites so search results and citations in each answer come only from those official sources.",
+    "cs_concepts": [
+      "domain filtering"
+    ],
+    "agentic_engineering_concepts": [
+      "server-side web search tool",
+      "Citations"
+    ],
+    "recommendations": [
+      "Use the server-side web search tool with allowed_domains set to the regulator sites so search results and citations come only from official sources."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Web search tool – Domain filtering",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#domain-filtering",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Web search tool – Citations",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#citations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q35_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A compliance research assistant must cite each claim about current regulations using only official regulator websites",
+      "quotation": "A compliance research assistant must answer questions about current regulations using only official regulator websites, with a citation for each claim.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires official regulator websites and a citation for each claim about current regulations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "testing found citations to unacceptable blogs and news sites",
+      "quotation": "In testing, answers cited blogs and news sites alongside the regulators, which the compliance team cannot accept as sources for any answer.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that testing found citations to blogs and news sites, which the compliance team cannot accept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use the server-side web search tool with allowed_domains set to the regulator sites so search results and citations in each answer come only from those official sources",
+      "quotation": "Use the server-side web search tool with allowed_domains set to the regulator sites, so that search results and the citations in each answer come only from those official sources",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer and directly addresses restricting search results and citations to official regulator sites.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "domain filtering",
+      "quotation": "The web search tool supports domain filtering.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies domain filtering as the mechanism for restricting web search results to regulator websites.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side web search tool",
+      "quotation": "Use the server-side web search tool with allowed_domains set to the regulator sites, so that search results and the citations in each answer come only from those official sources",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the server-side web search tool as the design's core tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Citations",
+      "quotation": "Citations are always enabled for web search, and each citation includes the source URL and title, so each claim links back to a regulator page that reviewers can check.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies citations as the means for reviewers to trace claims to source pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the server-side web search tool with allowed_domains set to the regulator sites so search results and citations come only from official sources.",
+      "quotation": "Use the server-side web search tool with allowed_domains set to the regulator sites, so that search results and the citations in each answer come only from those official sources",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation closely paraphrases the explanation’s guidance to restrict server-side web search and citations to official regulator domains.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Web search tool – Domain filtering: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#domain-filtering",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#domain-filtering",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced domain-filtering section directly relates to restricting web searches to official regulator domains.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Web search tool – Citations: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#citations",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#citations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced citations section directly relates to the requirement for source citations in answers.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits domain filtering with allowed_domains, the central mechanism for restricting search results to official regulator sites.",
+        "issues": [
+          "The field omits domain filtering with allowed_domains, the central mechanism for restricting search results to official regulator sites."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference link to the documentation section “How web search works.”",
+        "issues": [
+          "The field omits the supplied reference link to the documentation section “How web search works.”"
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

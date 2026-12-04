@@ -1,0 +1,399 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 34,
+  "takeaway": {
+    "situation": "The new ticket classifier exceeds the offline release threshold, but live traffic includes under-represented languages and attachment types, and the business accepts a regression only if few customers see it.",
+    "solution": "Route 2% of live tickets to the new classifier, check label accuracy on a reviewed sample against predefined rollback thresholds, and widen the share in stages only while the thresholds hold.",
+    "cs_concepts": [
+      "ticket classifier",
+      "label accuracy",
+      "A/B-style testing"
+    ],
+    "agentic_engineering_concepts": [
+      "offline evaluation set",
+      "predefined rollback thresholds",
+      "evaluation into production"
+    ],
+    "recommendations": [
+      "Route 2% of live tickets to the new classifier.",
+      "Check label accuracy on a reviewed sample against predefined rollback thresholds.",
+      "Widen the share in stages only while the thresholds hold."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q34_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "The new ticket classifier exceeds the offline release threshold",
+      "quotation": "A new ticket classifier scored 94% on the team's offline evaluation set, above the 90% release threshold.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states the classifier scored above the offline release threshold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "live traffic includes under-represented languages and attachment types",
+      "quotation": "Live traffic includes languages and attachment types that the set under-represents.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that live traffic contains languages and attachment types under-represented in the evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the business accepts a regression only if few customers see it",
+      "quotation": "the business accepts a regression only if few customers see it.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states the business accepts a regression only when few customers encounter it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Route 2% of live tickets to the new classifier",
+      "quotation": "Route 2% of live tickets to the new classifier",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first release step stated in the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check label accuracy on a reviewed sample against predefined rollback thresholds",
+      "quotation": "check label accuracy on a reviewed sample against predefined rollback thresholds",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s live-sample accuracy check and predefined rollback criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "widen the share in stages only while the thresholds hold",
+      "quotation": "widen the share in stages only while the thresholds hold",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s condition for staged traffic expansion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "ticket classifier",
+      "quotation": "A new ticket classifier scored 94% on the team's offline evaluation set",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the evaluated system as a new ticket classifier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "label accuracy",
+      "quotation": "check label accuracy on a reviewed sample",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct release plan explicitly requires checking label accuracy on a reviewed live-traffic sample.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "A/B-style testing",
+      "quotation": "in the way A/B-style testing does.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly characterizes staged production comparison with the baseline as A/B-style testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "offline evaluation set",
+      "quotation": "offline evaluation set",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the classifier scored 94% on the team's offline evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "predefined rollback thresholds",
+      "quotation": "predefined rollback thresholds",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct release plan and explanation explicitly require predefined rollback thresholds for reviewed live-traffic accuracy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation into production",
+      "quotation": "extends the evaluation into production",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says staged widening while thresholds hold extends the evaluation into production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Route 2% of live tickets to the new classifier.",
+      "quotation": "Route 2% of live tickets to the new classifier",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends routing 2% of live tickets to the new classifier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check label accuracy on a reviewed sample against predefined rollback thresholds.",
+      "quotation": "check label accuracy on a reviewed sample against predefined rollback thresholds",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking reviewed-sample label accuracy against predefined rollback thresholds.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Widen the share in stages only while the thresholds hold.",
+      "quotation": "widen the share in stages only while the thresholds hold",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends staged expansion only while the predefined thresholds continue to hold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria — https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The linked section directly supports defining specific, measurable success criteria and thresholds before evaluating or releasing an AI system.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

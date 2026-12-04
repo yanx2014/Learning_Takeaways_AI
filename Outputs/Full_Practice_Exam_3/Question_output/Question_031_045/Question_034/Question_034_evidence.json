@@ -1,0 +1,313 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 34,
+  "takeaway": {
+    "situation": "A developer spends several minutes describing code locations and retyping excerpts from a 2,000-line error log, leaving Claude with incomplete details.",
+    "solution": "Reference the relevant files with @ and pipe the full error log into Claude Code instead of retyping excerpts.",
+    "cs_concepts": [
+      "error log"
+    ],
+    "agentic_engineering_concepts": [
+      "@",
+      "claude -p"
+    ],
+    "recommendations": [
+      "Provide rich content instead of describing it.",
+      "Reference relevant files with @.",
+      "Pipe the full error log into Claude Code.",
+      "Paste images, give documentation URLs, and let Claude fetch context itself with its tools."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Provide rich content",
+        "url": "https://code.claude.com/docs/en/best-practices#provide-rich-content",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Pipe data through Claude",
+        "url": "https://code.claude.com/docs/en/headless#pipe-data-through-claude",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q34_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A developer spends several minutes describing code locations and retyping excerpts from a 2,000-line error log, leaving Claude with incomplete details.",
+      "quotation": "A developer debugging a failing build in Claude Code types long descriptions of where the relevant code lives and retypes excerpts from a 2,000-line error log into the prompt. Claude often works from incomplete details, and each request takes the developer several minutes to prepare.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes the developer's lengthy preparation, retyped excerpts from a 2,000-line log, and Claude working from incomplete details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Reference the relevant files with @ and pipe the full error log into Claude Code instead of retyping excerpts.",
+      "quotation": "Reference the relevant files with @ and pipe the full error log into Claude Code instead of retyping excerpts",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and addresses both file references and the complete error log.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "error log",
+      "quotation": "Data such as an error log can be piped in directly",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies an error log as data that can be piped directly into Claude Code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "@",
+      "quotation": "Using @ to reference a file makes Claude read that file before it responds.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies @ as the way to reference files for Claude to read.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "claude -p",
+      "quotation": "for example by sending the log file to claude -p",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies claude -p as a way to pipe the complete error log into Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Provide rich content instead of describing it.",
+      "quotation": "Claude Code's best practices recommend providing rich content instead of describing it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends providing rich content instead of describing it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Reference relevant files with @.",
+      "quotation": "Reference the relevant files with @ and pipe the full error log into Claude Code instead of retyping excerpts",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends referencing relevant files with @.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pipe the full error log into Claude Code.",
+      "quotation": "Reference the relevant files with @ and pipe the full error log into Claude Code instead of retyping excerpts",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends piping the full error log into Claude Code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Paste images, give documentation URLs, and let Claude fetch context itself with its tools.",
+      "quotation": "The guidance also suggests pasting images, giving documentation URLs, and letting Claude fetch context itself with its tools",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly suggests all three actions: pasting images, supplying documentation URLs, and letting Claude fetch context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/best-practices#provide-rich-content",
+      "quotation": "https://code.claude.com/docs/en/best-practices#provide-rich-content",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference addresses providing rich content, directly relevant to referencing files instead of describing them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/headless#pipe-data-through-claude",
+      "quotation": "https://code.claude.com/docs/en/headless#pipe-data-through-claude",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference addresses piping data through Claude, directly relevant to providing the full error log.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits file references and piping input, which are central concepts in the recommended solution.",
+        "issues": [
+          "The field omits file references and piping input, which are central concepts in the recommended solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The extracted reference to Common workflows – Fix bugs efficiently is omitted from the field.",
+        "issues": [
+          "The extracted reference to Common workflows – Fix bugs efficiently is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

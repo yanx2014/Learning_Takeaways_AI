@@ -1,0 +1,349 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 6,
+    "question_start": 10947,
+    "question_end": 12676,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#how-fast-mode-works",
+        "start": 12209,
+        "end": 12374,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing",
+        "start": 12374,
+        "end": 12515,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#considerations",
+        "start": 12515,
+        "end": 12670,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 6,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt caching"
+    ],
+    "cs_concepts": [
+      "output tokens per second",
+      "time to first token"
+    ],
+    "situation": "Users wait too long for streamed code edits to finish, while the service relies on prompt caching and the product manager is concerned about answer quality.",
+    "solution": "Fast mode runs the same model with no change to intelligence or capabilities, delivers up to 2.5 times faster output mainly through output tokens per second rather than time to first token, costs a multiplier on standard rates, and invalidates the prompt cache when switching between fast and standard speed.",
+    "recommendations": [
+      "Use one speed consistently for requests that share the cached system prompt."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Fast mode – How fast mode works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#how-fast-mode-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Fast mode – Pricing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Fast mode – Considerations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#considerations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q6_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "The service also relies on prompt caching for its large system prompt.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies prompt caching as a mechanism used to retain the service’s large system prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output tokens per second",
+      "quotation": "the benefit is in output tokens per second rather than time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies output tokens per second as the performance measure improved by fast mode.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "time to first token",
+      "quotation": "the benefit is in output tokens per second rather than time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation contrasts time to first token with output throughput when describing the performance benefit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Users wait too long for streamed code edits to finish",
+      "quotation": "A coding assistant on Claude Opus 5.5 streams long code edits, and users complain that edits take too long to finish appearing.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that users complain about long streamed code edits taking too long to finish appearing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the service relies on prompt caching",
+      "quotation": "The service also relies on prompt caching for its large system prompt.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the service relies on prompt caching for its large system prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the product manager is concerned about answer quality",
+      "quotation": "A product manager proposes fast mode but worries it will lower answer quality.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the product manager worries fast mode will lower answer quality.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Fast mode runs the same model with no change to intelligence or capabilities",
+      "quotation": "Fast mode runs the same model with a faster inference configuration, with no change to intelligence or capabilities.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that fast mode uses the same model without changing intelligence or capabilities.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "delivers up to 2.5 times faster output mainly through output tokens per second rather than time to first token",
+      "quotation": "Output can be up to 2.5 times faster, and the benefit is in output tokens per second rather than time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports the up-to-2.5-times speed increase and identifies output tokens per second as the benefit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "costs a multiplier on standard rates",
+      "quotation": "It is priced at a multiplier on standard rates.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that fast mode is priced at a multiplier on standard rates.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "invalidates the prompt cache when switching between fast and standard speed",
+      "quotation": "Switching between fast and standard speed invalidates the prompt cache",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that switching between fast and standard speed invalidates the prompt cache.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use one speed consistently for requests that share the cached system prompt.",
+      "quotation": "Switching between fast and standard speed invalidates the prompt cache, so the service should use one speed consistently for requests that share its cached system prompt.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using one speed consistently for requests sharing the cached system prompt because switching speeds invalidates the cache.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): Omitted \"fast mode\": the source describes a model inference configuration that affects output speed, pricing, and prompt cache reuse.",
+        "issues": [
+          "Omitted \"fast mode\": the source describes a model inference configuration that affects output speed, pricing, and prompt cache reuse."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the product manager proposes fast mode as a potential response to the delay.",
+        "issues": [
+          "The situation omits that the product manager proposes fast mode as a potential response to the delay."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: q6_solution_2 relevance_explanation must be a non-empty explanation of at most 25 words."
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

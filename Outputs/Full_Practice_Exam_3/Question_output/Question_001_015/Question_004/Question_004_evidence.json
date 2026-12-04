@@ -1,0 +1,471 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 4,
+  "takeaway": {
+    "situation": "A travel agent built on the Claude Agent SDK reads untrusted hotel web pages and can change bookings through an internal API that needs an API key, while a page could hide text telling the agent to send stored credentials or traveler details to an outside address.",
+    "solution": "Route the agent's outbound requests through a proxy outside its security boundary that injects the API key, so the credential stays out of the agent's context, and have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent.",
+    "cs_concepts": [
+      "internal API",
+      "API key",
+      "proxy",
+      "allowlist of permitted endpoints",
+      "audit trail"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Agent SDK",
+      "untrusted content",
+      "security boundary",
+      "agent's context",
+      "prompt-level defenses"
+    ],
+    "recommendations": [
+      "Route the agent's outbound requests through a proxy outside its security boundary that injects the API key, so the credential stays out of the agent's context",
+      "Have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – The proxy pattern",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#the-proxy-pattern",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Security boundaries",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#security-boundaries",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q4_situation_agent_capabilities",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A travel agent built on the Claude Agent SDK reads untrusted hotel web pages and can change bookings through an internal API that needs an API key",
+      "quotation": "A travel agent built on the Claude Agent SDK reads untrusted hotel web pages and can change bookings through an internal API that needs an API key.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the question’s agent framework, untrusted web access, booking authority, internal API, and API-key requirement exactly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_hidden_instruction",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a page could hide text telling the agent to send stored credentials or traveler details to an outside address",
+      "quotation": "A page could hide text telling the agent to send stored credentials or traveler details to an outside address.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly captures the hidden-page instruction threat involving exfiltration of stored credentials or traveler details to an external address.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_proxy",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Route the agent's outbound requests through a proxy outside its security boundary that injects the API key, so the credential stays out of the agent's context",
+      "quotation": "Route the agent's outbound requests through a proxy outside its security boundary that injects the API key, so the credential stays out of the agent's context",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the correct answer’s proxy-based credential injection and explicitly states that the API key remains outside the agent’s context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_allowlist_logging",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent",
+      "quotation": "Have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately includes endpoint allowlisting, request logging, and blocking data transmission to destinations outside the agent’s approved list.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_internal_api",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "internal API",
+      "quotation": "internal API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that booking changes occur through an internal API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_api_key",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "API key",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the internal API requires an API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_proxy",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "proxy",
+      "quotation": "proxy",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Both correct protections explicitly route requests through a proxy that injects credentials and enforces controls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_allowlist",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "allowlist of permitted endpoints",
+      "quotation": "allowlist of permitted endpoints",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A correct answer explicitly requires the proxy to enforce an allowlist of permitted endpoints.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_audit_trail",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "audit trail",
+      "quotation": "audit trail",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says proxy request logging provides an audit trail for investigating suspicious behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_sdk",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Agent SDK",
+      "quotation": "Claude Agent SDK",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the travel agent as built on the Claude Agent SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_untrusted_content",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "untrusted content",
+      "quotation": "untrusted content",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes untrusted hotel pages, and the explanation explicitly characterizes their hidden attack content as untrusted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_security_boundary",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "security boundary",
+      "quotation": "security boundary",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires placing the credential-injecting proxy outside the agent's security boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_context",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent's context",
+      "quotation": "agent's context",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that proxy-side key injection keeps the credential out of the agent's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_prompt_defenses",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt-level defenses",
+      "quotation": "prompt-level defenses",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly notes that prompt-level defenses cannot detect every attack hidden in untrusted content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_proxy",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Route the agent's outbound requests through a proxy outside its security boundary that injects the API key, so the credential stays out of the agent's context",
+      "quotation": "Anthropic's secure-deployment guidance recommends running a proxy outside the agent's security boundary that adds credentials to outgoing requests.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an external proxy that injects credentials, keeping the API key outside the agent’s context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_allowlist_logging",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent",
+      "quotation": "Have the proxy enforce an allowlist of permitted endpoints and log each request, so that data cannot be sent to destinations outside the approved list for the agent",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends proxy-enforced endpoint allowlisting and request logging to block unapproved exfiltration and provide an audit trail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_proxy_pattern",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Securely deploying AI agents – The proxy pattern — https://code.claude.com/docs/en/agent-sdk/secure-deployment#the-proxy-pattern",
+      "quotation": "Claude Code documentation: Securely deploying AI agents – The proxy pattern",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The reference title exactly matches the link title and identifies the proxy-pattern documentation section cited by the field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_security_boundaries",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Securely deploying AI agents – Security boundaries — https://code.claude.com/docs/en/agent-sdk/secure-deployment#security-boundaries",
+      "quotation": "Claude Code documentation: Securely deploying AI agents – Security boundaries",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The reference title exactly matches the link title and identifies the security-boundaries documentation section cited by the field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_indirect_injection",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+      "quotation": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The reference title exactly matches the link title and identifies the indirect-prompt-injection documentation section cited by the field.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

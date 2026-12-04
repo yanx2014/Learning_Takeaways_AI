@@ -1,0 +1,418 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 22,
+  "takeaway": {
+    "situation": "A Claude assistant accurately extracts maintenance actions from routine equipment notes but mishandles abbreviations and interrupted sentences.",
+    "solution": "Add the six unusual notes and their reviewed extractions alongside the three routine examples inside example tags, then re-run evaluations on both routine and unusual notes.",
+    "cs_concepts": [
+      "extraction",
+      "evaluations",
+      "regressions"
+    ],
+    "agentic_engineering_concepts": [
+      "Few-shot demonstrations",
+      "example tags",
+      "edge cases"
+    ],
+    "recommendations": [
+      "Include both sides of each reviewed example.",
+      "Use relevant and diverse examples covering edge cases, wrapped in example tags.",
+      "Keep the routine examples alongside the new ones.",
+      "Re-run evaluations on both routine and unusual notes."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Eval design principles",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Structure prompts with XML tags",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q22_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude assistant accurately extracts maintenance actions from routine equipment notes but mishandles abbreviations and interrupted sentences",
+      "quotation": "A Claude assistant extracts maintenance actions from routine equipment notes accurately, but it mishandles notes with abbreviations and interrupted sentences.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the question’s description of routine extraction accuracy and difficulties with abbreviations and interrupted sentences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Add the six unusual notes and their reviewed extractions alongside the three routine examples inside example tags",
+      "quotation": "Add the unusual notes and their reviewed extractions to the routine examples inside example tags",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer directs adding reviewed unusual examples alongside routine examples in example tags; the question supplies their respective counts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "re-run evaluations on both routine and unusual notes",
+      "quotation": "re-run evaluations on both routine and unusual notes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly calls for re-running evaluations on both routine and unusual notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "extraction",
+      "quotation": "the correct extraction for each",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly concerns extracting maintenance actions from equipment notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluations",
+      "quotation": "Re-running evaluations on both kinds of note confirms the change helps without regressions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends rerunning evaluations on routine and unusual notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "regressions",
+      "quotation": "Re-running evaluations on both kinds of note confirms the change helps without regressions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies avoiding regressions as a purpose of reevaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Few-shot demonstrations",
+      "quotation": "Few-shot demonstrations show how the assistant should transform difficult inputs into the desired extractions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies few-shot demonstrations as a way to show the desired extraction behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "example tags",
+      "quotation": "wrapped in example tags to separate them from instructions",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends wrapping examples in example tags to distinguish them from instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "edge cases",
+      "quotation": "covering edge cases so Claude does not pick up unintended patterns",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends covering edge cases to reduce unintended patterns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include both sides of each reviewed example.",
+      "quotation": "Including both sides of each reviewed example gives Claude concrete evidence of the intended handling of abbreviations and broken sentences.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends including each reviewed input and its correct extraction to demonstrate handling difficult notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use relevant and diverse examples covering edge cases, wrapped in example tags.",
+      "quotation": "Anthropic recommends examples that are relevant and diverse, covering edge cases so Claude does not pick up unintended patterns, and wrapped in example tags to separate them from instructions.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes relevant, diverse, edge-case examples wrapped in example tags to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the routine examples alongside the new ones.",
+      "quotation": "Keeping the routine examples alongside the new ones preserves coverage of normal notes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends retaining routine examples alongside new examples to preserve coverage of normal notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Re-run evaluations on both routine and unusual notes.",
+      "quotation": "Re-running evaluations on both kinds of note confirms the change helps without regressions.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends re-running evaluations on routine and unusual notes to check for regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to guidance on using examples, directly relevant to the proposed few-shot demonstrations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the evaluation-design link, relevant to testing routine and unusual notes for regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the XML-tagging link, relevant to separating examples from instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits few-shot prompting, edge-case coverage, and XML example tags, which are central to the proposed solution.",
+        "issues": [
+          "The field omits few-shot prompting, edge-case coverage, and XML example tags, which are central to the proposed solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits evaluation of both routine and unusual notes to detect regressions.",
+        "issues": [
+          "The field omits evaluation of both routine and unusual notes to detect regressions."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

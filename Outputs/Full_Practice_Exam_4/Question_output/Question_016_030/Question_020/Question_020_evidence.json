@@ -1,0 +1,395 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 20,
+  "takeaway": {
+    "situation": "Four specialist agents repeat tool calls, exhaust token budgets, and return conflicting figures that the coordinator publishes unchecked.",
+    "solution": "Strengthen the coordinator to enforce tool and token limits, validate handoff schemas and conflicting claims, and define explicit responsibilities and acceptance rules between specialists before releasing their combined brief.",
+    "cs_concepts": [
+      "token budgets",
+      "handoff schemas"
+    ],
+    "agentic_engineering_concepts": [
+      "delegation",
+      "tool and token limits",
+      "task boundaries",
+      "acceptance rules",
+      "subagent depth",
+      "concurrency",
+      "spend"
+    ],
+    "recommendations": [
+      "Give each subagent an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+      "Enforce tool and token limits, validate each handoff's structure, and compare figures for the same period before anything is published."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: How we built our multi-agent research system – Prompt engineering and evaluations for research agents",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system#prompt-engineering-and-evaluations-for-research-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Cap subagent depth, concurrency, and spend",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q20_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Four specialist agents repeat tool calls, exhaust token budgets, and return conflicting figures that the coordinator publishes unchecked.",
+      "quotation": "specialists repeat identical tool calls, sometimes exhaust their token budgets, and return conflicting figures for the same reporting period, which the coordinator publishes unchecked.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "Exact quotation match; semantic relevance 94/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 94,
+        "relevance_explanation": "The question supports the four agents, repeated calls, conflicting figures, and unchecked publication, but says budget exhaustion happens only sometimes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Strengthen the coordinator to enforce tool and token limits, validate handoff schemas and conflicting claims, and define explicit responsibilities and acceptance rules between specialists before releasing their combined brief.",
+      "quotation": "Strengthen the coordinator to enforce tool and token limits, validate handoff schemas and conflicting claims, and define explicit responsibilities and acceptance rules between specialists before releasing their combined brief",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer and addresses the coordination, resource, handoff, and conflicting-figure failures described in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token budgets",
+      "quotation": "sometimes exhaust their token budgets",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Token budgets are explicitly identified as a resource constraint that specialists sometimes exhaust.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "handoff schemas",
+      "quotation": "validate handoff schemas and conflicting claims",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for validating handoff schemas.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "delegation",
+      "quotation": "the coordinator needs stronger control over delegation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies stronger control over delegation as necessary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool and token limits",
+      "quotation": "enforce tool and token limits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly call for enforcing tool and token limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "task boundaries",
+      "quotation": "clear task boundaries",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies clear task boundaries as a subagent requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceptance rules",
+      "quotation": "explicit responsibilities and acceptance rules",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for acceptance rules between specialists.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagent depth",
+      "quotation": "capping subagent depth, concurrency, and spend",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes capping subagent depth.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "concurrency",
+      "quotation": "capping subagent depth, concurrency, and spend",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes capping concurrency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_7",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "spend",
+      "quotation": "capping subagent depth, concurrency, and spend",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes capping spend.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give each subagent an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+      "quotation": "Anthropic's multi-agent research system found that each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries, or agents duplicate work and leave gaps.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes these four delegation requirements to Anthropic's multi-agent research system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enforce tool and token limits, validate each handoff's structure, and compare figures for the same period before anything is published.",
+      "quotation": "The coordinator should enforce tool and token limits, validate each handoff's structure, and compare figures for the same period before anything is published.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends these coordinator controls and checks before publication.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: How we built our multi-agent research system – Prompt engineering and evaluations for research agents: https://www.anthropic.com/engineering/multi-agent-research-system#prompt-engineering-and-evaluations-for-research-agents",
+      "quotation": "https://www.anthropic.com/engineering/multi-agent-research-system#prompt-engineering-and-evaluations-for-research-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced section directly relates to delegation instructions and task boundaries that address duplicated work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – Cap subagent depth, concurrency, and spend: https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced section addresses subagent resource limits relevant to budget exhaustion and coordinator control.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field overstates token exhaustion: the question says specialists sometimes exhaust their budgets, not that they invariably do so.",
+        "issues": [
+          "The field overstates token exhaustion: the question says specialists sometimes exhaust their budgets, not that they invariably do so."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits handoff schema validation, conflict checking, and explicit specialist responsibilities, which are central to the correct answer.",
+        "issues": [
+          "The field omits handoff schema validation, conflict checking, and explicit specialist responsibilities, which are central to the correct answer."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The recommendations omit explicit acceptance rules between specialists before the combined brief is released.",
+        "issues": [
+          "The recommendations omit explicit acceptance rules between specialists before the combined brief is released."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The production reliability and engineering challenges reference included in the question extraction is omitted.",
+        "issues": [
+          "The production reliability and engineering challenges reference included in the question extraction is omitted."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

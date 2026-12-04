@@ -1,0 +1,274 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 28,
+  "takeaway": {
+    "situation": "A CI job without an attached terminal needs a machine-readable repository summary for a later pipeline step and must exit without waiting for input.",
+    "solution": "Run `claude -p \"Summarize the repository\" --output-format json` non-interactively to print one JSON object containing the result and session metadata, then exit for parsing by a later pipeline step.",
+    "cs_concepts": [
+      "structured JSON",
+      "session metadata"
+    ],
+    "agentic_engineering_concepts": [
+      "non-interactively"
+    ],
+    "recommendations": [
+      "If output must conform to a specific schema, add --json-schema to the same invocation."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Basic usage",
+        "url": "https://code.claude.com/docs/en/headless#basic-usage",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Get structured output",
+        "url": "https://code.claude.com/docs/en/headless#get-structured-output",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q28_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A CI job without an attached terminal needs a machine-readable repository summary for a later pipeline step and must exit without waiting for input.",
+      "quotation": "A CI job must run Claude Code once against the checked-out repository, write a machine-readable result that a later pipeline step parses, and exit without waiting for input. The pipeline has no terminal attached",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a terminal-free CI job requiring a machine-readable repository summary for a later step and an exit without input.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run `claude -p \"Summarize the repository\" --output-format json` non-interactively",
+      "quotation": "claude -p \"Summarize the repository\" --output-format json",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question supplies this exact command, and the correct answer states that -p runs Claude Code non-interactively.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "print one JSON object containing the result and session metadata, then exit for parsing by a later pipeline step",
+      "quotation": "prints one JSON object containing the result and session metadata, and exits, so that a later pipeline step can parse the output",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that the invocation prints one JSON object with the result and session metadata, then exits for later parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured JSON",
+      "quotation": "the output is structured JSON",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured JSON directly describes the machine-readable output required by the pipeline and specified in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "session metadata",
+      "quotation": "session metadata such as the session ID",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Session metadata is explicitly included in the JSON output described by the correct answer and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "non-interactively",
+      "quotation": "runs Claude Code non-interactively",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the -p flag runs Claude Code non-interactively, directly addressing the CI job’s no-input requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If output must conform to a specific schema, add --json-schema to the same invocation.",
+      "quotation": "If the team needed output that conforms to a specific schema, it could add --json-schema to the same invocation.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation accurately preserves the explanation’s conditional suggestion to add --json-schema when a specific output schema is needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/headless#basic-usage",
+      "quotation": "https://code.claude.com/docs/en/headless#basic-usage",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the basic usage link relevant to non-interactive execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/headless#get-structured-output",
+      "quotation": "https://code.claude.com/docs/en/headless#get-structured-output",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the structured output link relevant to machine-readable JSON.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits structured JSON output, session metadata, and the process-and-exit behavior used for pipeline automation.",
+        "issues": [
+          "The field omits structured JSON output, session metadata, and the process-and-exit behavior used for pipeline automation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 28,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 10,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 10,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'structured output' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

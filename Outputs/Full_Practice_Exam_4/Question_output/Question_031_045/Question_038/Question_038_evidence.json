@@ -1,0 +1,295 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 38,
+  "takeaway": {
+    "situation": "A claims workflow's same-conversation confirmation repeatedly agrees with a draft coverage decision despite missed policy exceptions.",
+    "solution": "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions.",
+    "cs_concepts": [],
+    "agentic_engineering_concepts": [
+      "evaluator-optimizer pattern",
+      "iterative refinement"
+    ],
+    "recommendations": [
+      "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions.",
+      "Use a checklist of known exceptions to make the review concrete and testable against cases already found.",
+      "Separate drafting from review so each prompt can be tuned on its own."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – Workflow: Evaluator-optimizer",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations – Advanced techniques",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#advanced-techniques",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Chain complex prompts",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q38_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims workflow's same-conversation confirmation repeatedly agrees with a draft coverage decision despite missed policy exceptions.",
+      "quotation": "The confirmation almost always agrees, even in test cases where a known policy exception was missed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes a claims workflow whose same-conversation confirmation almost always agrees, including when a known policy exception was missed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions.",
+      "quotation": "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and directly addresses the missed-exception review problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluator-optimizer pattern",
+      "quotation": "Anthropic's evaluator-optimizer pattern uses a distinct evaluation step with clear criteria",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the evaluator-optimizer pattern as a distinct evaluation step with clear criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "iterative refinement",
+      "quotation": "its guidance on reducing hallucinations includes iterative refinement, where outputs are checked in follow-up prompts.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names iterative refinement and describes checking outputs in follow-up prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions.",
+      "quotation": "Run a separate review call with the policy, the draft, and a checklist of exceptions, asking for any unsupported conclusions",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a separate review call with the policy, draft, exceptions checklist, and a request to identify unsupported conclusions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a checklist of known exceptions to make the review concrete and testable against cases already found.",
+      "quotation": "A checklist of known exceptions makes the review concrete and testable against the cases already found.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports using known exceptions to make the review concrete and testable against previously identified cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Separate drafting from review so each prompt can be tuned on its own.",
+      "quotation": "Separating drafting from review also lets each prompt be tuned on its own.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that separating drafting from review allows each prompt to be tuned independently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building effective agents – Workflow: Evaluator-optimizer: https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited evaluator-optimizer section directly relates to using a distinct evaluation step to review a draft against criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Reduce hallucinations – Advanced techniques: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#advanced-techniques",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#advanced-techniques",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The cited advanced techniques section is relevant to checking and refining outputs to reduce unsupported conclusions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Chain complex prompts: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The cited prompt chaining section relates to separating a complex workflow into distinct drafting and review steps.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The field omits the evaluator-optimizer pattern and the use of explicit review criteria to check a draft against policy exceptions."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "1/3 claims supported; 2 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

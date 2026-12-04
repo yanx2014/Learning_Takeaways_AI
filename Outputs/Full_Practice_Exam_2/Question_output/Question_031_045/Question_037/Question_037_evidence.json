@@ -1,0 +1,423 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 37,
+    "question_start": 72343,
+    "question_end": 74202,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-it-works",
+        "start": 73649,
+        "end": 73818,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "start": 73818,
+        "end": 73993,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+        "start": 73993,
+        "end": 74196,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 37,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "structured outputs",
+      "stop_reason",
+      "refusal",
+      "max_tokens"
+    ],
+    "cs_concepts": [
+      "decision schema",
+      "parsing",
+      "Business-rule validation",
+      "stable contract"
+    ],
+    "situation": "A claims application needs a stable contract for automatically applying Claude eligibility decisions while preventing malformed, refused, or cut-off responses from updating customer records.",
+    "solution": "Define the decision schema with structured outputs, check stop_reason for refusal or max_tokens before parsing, and validate the decision against business rules before updating customer records.",
+    "recommendations": [
+      "Define the decision schema with structured outputs, check stop_reason for refusal or max_tokens before parsing, and validate the decision against business rules before updating.",
+      "Retry rejected decisions or route them to a person so no record is updated on bad data."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – How it works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Invalid outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – Always check stop_reason",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q37_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "Structured outputs constrain the response to the decision schema, which gives the downstream service the stable contract it needs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs constrain the model's decision to a schema for downstream use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "Checking stop_reason before parsing catches those.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The application checks stop_reason to identify incomplete or refused model responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "refusal",
+      "quotation": "Structured outputs can still fail to match the schema in specific cases, such as a refusal or a response cut off at max_tokens.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A refusal is a model response condition the application must detect before processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "Structured outputs can still fail to match the schema in specific cases, such as a refusal or a response cut off at max_tokens.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A response cut off at max_tokens must be detected before the model's decision is applied.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "decision schema",
+      "quotation": "Structured outputs constrain the response to the decision schema, which gives the downstream service the stable contract it needs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The decision schema defines the structure expected by the downstream service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "parsing",
+      "quotation": "Checking stop_reason before parsing catches those.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly requires checking the stop reason before parsing the response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Business-rule validation",
+      "quotation": "Business-rule validation then checks that the decision makes sense for the claim, so only well-formed, complete, and valid decisions reach customer records.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Business-rule validation checks whether the decision makes sense before customer records are updated.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stable contract",
+      "quotation": "The downstream service needs a stable contract and must reject anything that is malformed, refused, or cut off before a record is updated.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a stable contract for the downstream service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims application needs a stable contract for automatically applying Claude eligibility decisions",
+      "quotation": "A claims application asks Claude for an eligibility decision that another service applies to customer records automatically. The downstream service needs a stable contract",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that a claims application requests Claude eligibility decisions for automatic application and that the downstream service needs a stable contract.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "preventing malformed, refused, or cut-off responses from updating customer records",
+      "quotation": "must reject anything that is malformed, refused, or cut off before a record is updated",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires rejecting malformed, refused, or cut-off responses before customer records are updated.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define the decision schema with structured outputs",
+      "quotation": "Define the decision schema with structured outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for defining the decision schema with structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check stop_reason for refusal or max_tokens before parsing",
+      "quotation": "check stop_reason for refusal or max_tokens before parsing",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for checking stop_reason for refusal or max_tokens before parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate the decision against business rules before updating customer records",
+      "quotation": "Business-rule validation then checks that the decision makes sense for the claim, so only well-formed, complete, and valid decisions reach customer records.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation requires business-rule validation so only valid decisions reach customer records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define the decision schema with structured outputs, check stop_reason for refusal or max_tokens before parsing, and validate the decision against business rules before updating.",
+      "quotation": "Define the decision schema with structured outputs, check stop_reason for refusal or max_tokens before parsing, and validate the decision against business rules before updating",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the schema, stop_reason checks, and business-rule validation before updating records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Retry rejected decisions or route them to a person so no record is updated on bad data.",
+      "quotation": "Rejected decisions can be retried or routed to a person, so no record is updated on bad data.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies retrying rejected decisions or routing them to a person as recovery options.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The source also describes rejected decisions being retried or routed to a person; these agentic recovery and human-interaction concepts are omitted.",
+        "issues": [
+          "The source also describes rejected decisions being retried or routed to a person; these agentic recovery and human-interaction concepts are omitted."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 32,
+    "question_start": 64228,
+    "question_end": 66138,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents",
+        "start": 65520,
+        "end": 65789,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/glossary#temperature",
+        "start": 65789,
+        "end": 65931,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "start": 65931,
+        "end": 66132,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 32,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt revisions",
+      "Outputs vary between runs"
+    ],
+    "cs_concepts": [],
+    "situation": "A troubleshooting assistant’s top-ranked root cause sometimes changes for the same incident evidence, making it difficult to reliably compare two prompt revisions that looked better in a quick demo.",
+    "solution": "Run several trials per case for each revision using the same cases and trial counts, and compare their success rates and critical-failure rates.",
+    "recommendations": [
+      "Think in terms of success rates across trials rather than single results.",
+      "Run several trials per case for each revision, and compare their success rates and critical-failure rates on the same set of cases.",
+      "Compare both revisions on the same cases and trial counts.",
+      "Reuse the same set for later revisions to make future comparisons cheap and consistent."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – How to think about non-determinism in evaluations for agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Glossary – Temperature",
+        "url": "https://platform.claude.com/docs/en/about-claude/glossary#temperature",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q32_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt revisions",
+      "quotation": "The team wants a reliable quality estimate before choosing between two prompt revisions that each looked better in a quick demo.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly compares two prompt revisions for the troubleshooting assistant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Outputs vary between runs",
+      "quotation": "Outputs vary between runs, so a task that passes once can fail the next time.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies varying outputs across runs as the reason to evaluate multiple trials.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A troubleshooting assistant’s top-ranked root cause sometimes changes for the same incident evidence",
+      "quotation": "When the same incident evidence is submitted several times, the top-ranked cause sometimes changes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that repeated submissions of the same incident evidence sometimes change the top-ranked cause.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "making it difficult to reliably compare two prompt revisions that looked better in a quick demo",
+      "quotation": "The team wants a reliable quality estimate before choosing between two prompt revisions that each looked better in a quick demo.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question seeks a reliable quality estimate to choose between two revisions that each looked better in a quick demo.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run several trials per case for each revision",
+      "quotation": "Run several trials per case for each revision, and compare their success rates and critical-failure rates on the same set of cases",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends several trials per case for each revision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "using the same cases and trial counts",
+      "quotation": "Comparing both revisions on the same cases and trial counts turns their difference into a measurement rather than a lucky draw.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends comparing revisions using the same cases and trial counts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compare their success rates and critical-failure rates",
+      "quotation": "Run several trials per case for each revision, and compare their success rates and critical-failure rates on the same set of cases",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends comparing success rates and critical-failure rates.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Think in terms of success rates across trials rather than single results.",
+      "quotation": "Anthropic's eval guidance is to think in terms of success rates across trials rather than single results.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this evaluation guidance to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run several trials per case for each revision, and compare their success rates and critical-failure rates on the same set of cases.",
+      "quotation": "Run several trials per case for each revision, and compare their success rates and critical-failure rates on the same set of cases",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends multiple trials and comparing success and critical-failure rates on the same cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Compare both revisions on the same cases and trial counts.",
+      "quotation": "Comparing both revisions on the same cases and trial counts turns their difference into a measurement rather than a lucky draw.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends comparing revisions using the same cases and trial counts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Reuse the same set for later revisions to make future comparisons cheap and consistent.",
+      "quotation": "The same set can be reused for later revisions, which makes future comparisons cheap and consistent.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports reusing the case set for cheaper, consistent comparisons of later revisions.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the agent evaluation approach: multiple trials per case, comparison of success rates and critical-failure rates, and use of the same cases across prompt revisions.",
+        "issues": [
+          "The field omits the agent evaluation approach: multiple trials per case, comparison of success rates and critical-failure rates, and use of the same cases across prompt revisions."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

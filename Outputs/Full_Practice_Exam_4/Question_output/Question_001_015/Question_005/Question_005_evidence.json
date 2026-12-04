@@ -1,0 +1,434 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 5,
+  "takeaway": {
+    "situation": "Whole-manual processing supports cross-chapter links but can misplace later citations, while chapter-by-chapter processing improves precision but misses links, and the owner has not ranked these needs.",
+    "solution": "Define priorities and acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break, choose a fitting document strategy, and validate it on representative manuals.",
+    "cs_concepts": [
+      "cross-chapter reasoning",
+      "citation precision",
+      "Long-context techniques"
+    ],
+    "agentic_engineering_concepts": [
+      "acceptance criteria",
+      "document strategy"
+    ],
+    "recommendations": [
+      "Set acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break.",
+      "Consider long-context techniques, such as placing the document first and asking Claude to quote relevant passages, or the citations feature to improve whole-manual precision.",
+      "Validate the chosen strategy on representative manuals."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Long context prompting",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Citations – How citations work",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q5_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Whole-manual processing supports cross-chapter links but can misplace later citations",
+      "quotation": "Processing a whole manual connects procedures and warnings across chapters well, but some later citations point to the wrong passage.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly states that whole-manual processing connects across chapters but sometimes points later citations to incorrect passages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "chapter-by-chapter processing improves precision but misses links",
+      "quotation": "Processing chapters separately improves precision but misses cross-chapter links.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly states that separate chapter processing improves precision but misses cross-chapter links.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the owner has not ranked these needs",
+      "quotation": "The owner has not ranked these needs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly states that the owner has not ranked these needs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Define priorities and acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break",
+      "quotation": "It should set acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for priorities and acceptance criteria for both dimensions, including minimum thresholds neither approach may break.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "choose a fitting document strategy",
+      "quotation": "choose the document strategy that fits those priorities",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends choosing the document strategy that fits the defined priorities.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "validate it on representative manuals",
+      "quotation": "The chosen strategy should then be validated on representative manuals.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating the chosen strategy on representative manuals.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cross-chapter reasoning",
+      "quotation": "cross-chapter reasoning",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies cross-chapter reasoning as a priority and acceptance criterion for the summarizer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "citation precision",
+      "quotation": "citation precision",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies citation precision as a priority and acceptance criterion for the summarizer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Long-context techniques",
+      "quotation": "Long-context techniques",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly proposes long-context techniques as potential ways to improve whole-manual citation precision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceptance criteria",
+      "quotation": "acceptance criteria",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for acceptance criteria covering cross-chapter reasoning and citation precision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "document strategy",
+      "quotation": "document strategy",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for choosing a document strategy that fits the defined priorities.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break.",
+      "quotation": "It should set acceptance criteria for cross-chapter reasoning and citation precision, including minimums neither approach may break.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends acceptance criteria and minimum thresholds for both cross-chapter reasoning and citation precision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Consider long-context techniques, such as placing the document first and asking Claude to quote relevant passages, or the citations feature to improve whole-manual precision.",
+      "quotation": "Long-context techniques, such as placing the document first and asking Claude to quote relevant passages, or the citations feature, may improve whole-manual precision.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies these long-context techniques and the citations feature as possible ways to improve whole-manual precision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate the chosen strategy on representative manuals.",
+      "quotation": "The chosen strategy should then be validated on representative manuals.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating the chosen strategy on representative manuals.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and addresses success criteria central to the recommended first step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and concerns long-context prompting relevant to the document strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and concerns citations relevant to source precision.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits validation on representative manuals and the use of measurable criteria for cross-chapter reasoning and citation precision.",
+        "issues": [
+          "The field omits validation on representative manuals and the use of measurable criteria for cross-chapter reasoning and citation precision."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit defining the relative priorities for cross-chapter reasoning and citation precision and choosing a document strategy that fits those priorities.",
+        "issues": [
+          "The recommendations omit defining the relative priorities for cross-chapter reasoning and citation precision and choosing a document strategy that fits those priorities."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

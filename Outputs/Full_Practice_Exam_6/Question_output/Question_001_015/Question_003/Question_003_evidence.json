@@ -1,0 +1,319 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 3,
+    "question_start": 3991,
+    "question_end": 6682,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/output-styles#choose-between-an-output-style-and-other-features",
+        "start": 6146,
+        "end": 6353,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/output-styles#built-in-output-styles",
+        "start": 6353,
+        "end": 6506,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+        "start": 6506,
+        "end": 6676,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 3,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "output style",
+      "CLAUDE.md"
+    ],
+    "cs_concepts": [],
+    "situation": "During onboarding, junior engineers need teaching responses and repository knowledge, while experienced engineers need to retain their usual concise behavior.",
+    "solution": "Have junior engineers select the Explanatory or Learning output style for their sessions, keep experienced engineers on their default or Concise style, and put repository build commands and conventions in the project's CLAUDE.md, which stays loaded whichever style is active.",
+    "recommendations": [
+      "Use an output style when you want every response in a certain voice or format, or Claude in a different role.",
+      "Use CLAUDE.md for what Claude should know and an output style for how it responds."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Output styles – Choose between an output style and other features",
+        "url": "https://code.claude.com/docs/en/output-styles#choose-between-an-output-style-and-other-features",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Output styles – Built-in output styles",
+        "url": "https://code.claude.com/docs/en/output-styles#built-in-output-styles",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – When to add to CLAUDE.md",
+        "url": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q3_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "output style",
+      "quotation": "A style applies to the whole session and can be switched with one command.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies output style as the session-level feature that controls how Claude responds.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "CLAUDE.md holds what Claude should know about the codebase, such as build commands and conventions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies CLAUDE.md as the persistent project context containing build commands and conventions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "During onboarding, junior engineers need teaching responses and repository knowledge",
+      "quotation": "Leads want Claude to explain its reasoning and teach patterns in each response during onboarding sessions, while still knowing the repository's build commands and conventions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that onboarding responses should teach patterns and explain reasoning while retaining repository build commands and conventions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "experienced engineers need to retain their usual concise behavior",
+      "quotation": "Experienced engineers on the same repository should keep their usual concise behavior.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says experienced engineers on the same repository should retain their usual concise behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have junior engineers select the Explanatory or Learning output style for their sessions",
+      "quotation": "An output style such as Explanatory or Learning, which junior engineers select for their sessions, as a style shapes each response across the whole session",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends junior engineers select Explanatory or Learning for their sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep experienced engineers on their default or Concise style",
+      "quotation": "Because each engineer selects a style for their own session, juniors get teaching responses while experienced engineers keep the default or Concise style.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says experienced engineers keep the default or Concise style.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "put repository build commands and conventions in the project's CLAUDE.md",
+      "quotation": "The project's CLAUDE.md for build commands and conventions, as it stays loaded whichever output style each engineer chooses for a session",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer identifies the project's CLAUDE.md as the place for build commands and conventions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "which stays loaded whichever style is active",
+      "quotation": "The documentation notes that it stays loaded whichever style is active.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that CLAUDE.md stays loaded whichever style is active.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use an output style when you want every response in a certain voice or format, or Claude in a different role.",
+      "quotation": "Claude Code's documentation recommends an output style when you want every response in a certain voice or format, or Claude in a different role.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this output-style recommendation to Claude Code documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use CLAUDE.md for what Claude should know and an output style for how it responds.",
+      "quotation": "The documentation describes this combination directly, with CLAUDE.md for what Claude should know and an output style for how it responds.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes CLAUDE.md for project knowledge and output styles for response behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

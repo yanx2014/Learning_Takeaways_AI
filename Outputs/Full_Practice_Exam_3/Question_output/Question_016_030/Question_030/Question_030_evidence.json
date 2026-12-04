@@ -1,0 +1,405 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 30,
+  "takeaway": {
+    "situation": "A contract-review assistant retrieves external clauses that may contain text aimed at the model, while approvals must reflect the signed-in employee's authorization.",
+    "solution": "Enforce the employee's identity and approval scope inside the MCP server using the authenticated session instead of any value the model supplies, and return retrieved clauses as tool results naming their source repository while keeping the review policy and tool rules in trusted instructions.",
+    "cs_concepts": [
+      "authenticated session",
+      "access controls",
+      "Authorization"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP server",
+      "tool results",
+      "trusted instructions"
+    ],
+    "recommendations": [
+      "Enforce the employee's identity and approval scope inside the MCP server using the authenticated session instead of any value the model supplies.",
+      "Return retrieved clauses as tool results that name their source repository, keeping the review policy and tool rules in trusted instructions."
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Tools – Security considerations",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools#security-considerations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Understanding Authorization in MCP",
+        "url": "https://modelcontextprotocol.io/docs/tutorials/security/authorization",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q30_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A contract-review assistant retrieves external clauses that may contain text aimed at the model",
+      "quotation": "A contract-review assistant retrieves clauses from external repositories and can call an approve_contract tool exposed by the company's MCP server. Retrieved clauses may contain text aimed at the model",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the assistant retrieves external clauses that may contain text aimed at the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "approvals must reflect the signed-in employee's authorization",
+      "quotation": "approvals must reflect only what the signed-in employee is authorized to do",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires approvals to reflect only what the signed-in employee is authorized to do.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Enforce the employee's identity and approval scope inside the MCP server using the authenticated session instead of any value the model supplies",
+      "quotation": "Enforce the employee's identity and approval scope inside the MCP server, using the authenticated session instead of any value that the model supplies",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first correct design choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "return retrieved clauses as tool results naming their source repository while keeping the review policy and tool rules in trusted instructions",
+      "quotation": "Return retrieved clauses as tool results that name their source repository, keeping the review policy and tool rules in trusted instructions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the second correct design choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authenticated session",
+      "quotation": "using the authenticated session instead of any value that the model supplies",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires using the authenticated session to establish the employee's identity and approval scope.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "access controls",
+      "quotation": "The MCP specification requires servers to validate tool inputs and implement proper access controls.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies access controls as a server requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Authorization",
+      "quotation": "Authorization belongs in the server that performs the approval.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places authorization in the server performing the approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "the company's MCP server",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the company's MCP server as exposing the approval tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool results",
+      "quotation": "Return retrieved clauses as tool results that name their source repository",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer directs the developer to return retrieved clauses as source-identified tool results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "trusted instructions",
+      "quotation": "keeping the review policy and tool rules in trusted instructions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer places review policy and tool rules in trusted instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enforce the employee's identity and approval scope inside the MCP server using the authenticated session instead of any value the model supplies.",
+      "quotation": "Enforce the employee's identity and approval scope inside the MCP server, using the authenticated session instead of any value that the model supplies",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends server-side authorization based on the authenticated employee session rather than model-supplied values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return retrieved clauses as tool results that name their source repository, keeping the review policy and tool rules in trusted instructions.",
+      "quotation": "Return retrieved clauses as tool results that name their source repository, keeping the review policy and tool rules in trusted instructions",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends source-labeled tool results for retrieved clauses and keeping review policy and tool rules in trusted instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Tools – Security considerations: https://modelcontextprotocol.io/specification/2025-11-25/server/tools#security-considerations",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools#security-considerations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced MCP tool security section directly relates to server-side access controls for the approval tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced indirect prompt injection guidance directly relates to handling retrieved clauses as untrusted tool results with explicit sources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Understanding Authorization in MCP: https://modelcontextprotocol.io/docs/tutorials/security/authorization",
+      "quotation": "https://modelcontextprotocol.io/docs/tutorials/security/authorization",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The MCP authorization reference directly relates to enforcing the employee’s identity and approval scope on the server.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the assistant can call an approve_contract tool exposed by the company's MCP server.",
+        "issues": [
+          "The situation omits that the assistant can call an approve_contract tool exposed by the company's MCP server."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits prompt injection, trust boundaries, and source provenance, which are central to the second design choice. Access controls and authorization substantially overlap, though both are supported.",
+        "issues": [
+          "The field omits prompt injection, trust boundaries, and source provenance, which are central to the second design choice.",
+          "Access controls and authorization substantially overlap, though both are supported."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits server-side authorization based on the authenticated employee's identity and approval scope, and the trust boundary for third-party content.",
+        "issues": [
+          "The field omits server-side authorization based on the authenticated employee's identity and approval scope, and the trust boundary for third-party content."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 30,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 19,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 19,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'authentication' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.agentic_engineering_concepts concept 'prompt injection' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -134,9 +134,9 @@ class NativeJobScheduler:
         async def execute(assignment: JobAssignment) -> JobResult:
             identity = assignment.assignment_id
             self.states[identity] = "QUEUED"
-            async with slots:
-                self.states[identity] = "DISPATCHING"
-                try:
+            try:
+                async with slots:
+                    self.states[identity] = "DISPATCHING"
                     result = await self.adapter.dispatch(assignment)
                     numbers = tuple(q.number for q in assignment.questions)
                     if (not isinstance(result, JobResult) or result.assignment_id != identity
@@ -147,9 +147,21 @@ class NativeJobScheduler:
                         raise ValueError("Worker result does not match assigned source, range or contract")
                     self.states[identity] = "RETURNED"
                     return result
-                except BaseException:
+            except asyncio.CancelledError:
+                if self.states[identity] == "DISPATCHING":
+                    # Cancellation is a request, not proof the host stopped or
+                    # did not deliver a result. Keep the claim for reconciliation.
                     self.states[identity] = "REVIEW_REQUIRED"
-                    raise
+                    try:
+                        await self.adapter.cancel(identity)
+                    except Exception:
+                        pass
+                else:
+                    self.states[identity] = "CANCELLED_UNDISPATCHED"
+                raise
+            except BaseException:
+                self.states[identity] = "REVIEW_REQUIRED"
+                raise
 
         values = await asyncio.gather(*(execute(a) for a in assignments), return_exceptions=True)
         if any(isinstance(value, BaseException) for value in values):

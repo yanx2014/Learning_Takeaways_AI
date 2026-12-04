@@ -1,0 +1,572 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 4,
+  "takeaway": {
+    "situation": "An untracked edit to a production prompt shared by five services caused a regression that took two days to identify because the prompt text producing each result was unknown.",
+    "solution": "Publish immutable, versioned prompts with their evaluation results, have services read the version named by a release pointer, and log the version used for each request, so rollback means moving the pointer.",
+    "cs_concepts": [
+      "immutable versions",
+      "version label",
+      "release pointer",
+      "logging",
+      "pointer change",
+      "code deployment"
+    ],
+    "agentic_engineering_concepts": [
+      "versioned prompts",
+      "evaluation results",
+      "exact prompt",
+      "reproducible behavior"
+    ],
+    "recommendations": [
+      "Publish immutable, versioned prompts with their evaluation results.",
+      "Have services read the version named by a release pointer.",
+      "Log the version used for each request.",
+      "Make rollback a matter of moving the pointer."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Maintain and use the eval long-term",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model IDs and versioning – Dateless IDs are pinned snapshots",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#dateless-ids-are-pinned-snapshots",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q4_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An untracked edit to a production prompt shared by five services caused a regression",
+      "quotation": "Five services share one production prompt for claims triage. Last month an untracked edit caused a regression",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that five services shared one production prompt and an untracked edit caused a regression.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "that took two days to identify",
+      "quotation": "that took two days to identify",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states that identifying the regression took two days.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "because the prompt text producing each result was unknown.",
+      "quotation": "because nobody could tell which prompt text had produced which results.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The quotation directly supports that nobody knew which prompt text produced particular results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Publish immutable, versioned prompts with their evaluation results",
+      "quotation": "Publish immutable, versioned prompts with their evaluation results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports publishing immutable, versioned prompts together with their evaluation results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have services read the version named by a release pointer",
+      "quotation": "have services read the version named by a release pointer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports having services read the prompt version designated by a release pointer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "log the version used for each request",
+      "quotation": "log the version used for each request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports logging the prompt version used for every request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so rollback means moving the pointer.",
+      "quotation": "so rollback means moving the pointer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports performing rollback by moving the release pointer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "immutable versions",
+      "quotation": "Immutable versions mean a given version label always refers to the same text",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly defines immutable versions as labels that always reference identical prompt text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "version label",
+      "quotation": "a given version label always refers to the same text",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies a version label as the stable identifier for unchanged prompt text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "release pointer",
+      "quotation": "A release pointer lets all five services switch versions together",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a release pointer coordinates version switching across all five services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "logging",
+      "quotation": "Logging the version used for each request ties every result back to the exact prompt that produced it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires logging each request’s version to trace results to the exact prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "pointer change",
+      "quotation": "rolling back is a pointer change rather than a code deployment",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly characterizes rollback as a pointer change that enables recovery within minutes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "code deployment",
+      "quotation": "rolling back is a pointer change rather than a code deployment",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly contrasts pointer-based rollback with code deployment, making deployment relevant as the avoided rollback mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "versioned prompts",
+      "quotation": "Publish immutable, versioned prompts with their evaluation results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends publishing immutable, versioned prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation results",
+      "quotation": "keeping each version's evaluation results shows how it performed before release",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires retaining each prompt version's evaluation results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "exact prompt",
+      "quotation": "ties every result back to the exact prompt that produced it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says logging versions ties results to the exact prompt that produced them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "reproducible behavior",
+      "quotation": "The team needs reproducible behavior and rollback within minutes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team needs reproducible behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Publish immutable, versioned prompts with their evaluation results.",
+      "quotation": "Publish immutable, versioned prompts with their evaluation results",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the opening clause of the explanation and preserves both prompt immutability, versioning, and attached evaluation results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Have services read the version named by a release pointer.",
+      "quotation": "have services read the version named by a release pointer",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s guidance that services read the prompt version selected by a release pointer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log the version used for each request.",
+      "quotation": "log the version used for each request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s instruction to log the prompt version used for every request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Make rollback a matter of moving the pointer.",
+      "quotation": "so rollback means moving the pointer",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation faithfully restates the explanation’s rollback mechanism: change the release pointer instead of deploying code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 78,
+        "explanation": "Exact quotation match; semantic relevance 78/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 78,
+        "relevance_explanation": "The documentation directly supports building evaluations, relevant to storing evaluation results with prompt versions, but not version pointers, request logging, or rollback.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term",
+      "quotation": "Anthropic Engineering: Demystifying evals for AI agents – Maintain and use the eval long-term",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 74,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 74/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 74,
+        "relevance_explanation": "Long-term eval maintenance supports regression tracking and release confidence, but only indirectly supports the proposed immutable prompt-versioning and rollback design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#dateless-ids-are-pinned-snapshots",
+      "quotation": "Claude Platform documentation: Model IDs and versioning – Dateless IDs are pinned snapshots",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 71,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 71/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 71,
+        "relevance_explanation": "Pinned snapshot identifiers directly illustrate immutable version references, though the source concerns model IDs rather than production prompt configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "UNSUPPORTED",
+        "score": 71,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The links support evaluations and immutable version pinning, but none directly supports release pointers, per-request prompt-version logging, or coordinated rollback across services."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 71,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 34,
+  "takeaway": {
+    "situation": "A coding agent's custom edit_file and run_command tools receive malformed arguments and recover poorly from errors.",
+    "solution": "Use the Anthropic-schema text_editor and bash tools instead of custom equivalents, while the team still executes each operation and controls what each command and edit is allowed to do.",
+    "cs_concepts": [
+      "custom schemas",
+      "shell commands"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "text_editor",
+      "bash"
+    ],
+    "recommendations": [
+      "Use the Anthropic-schema text_editor and bash tools instead of custom equivalents while the team still executes each operation."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: How tool use works – Anthropic-schema tools (client-executed)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#anthropic-schema-tools-client-executed",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: How tool use works – Where tools run",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#where-tools-run",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q34_01",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A coding agent's custom edit_file and run_command tools receive malformed arguments and recover poorly from errors",
+      "quotation": "traces show Claude often calling them with malformed arguments and recovering poorly from errors",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude calls the custom tools with malformed arguments and recovers poorly from errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_02",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use the Anthropic-schema text_editor and bash tools instead of custom equivalents",
+      "quotation": "Use the Anthropic-schema text_editor and bash tools instead of its custom equivalents",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends replacing the custom tools with Anthropic-schema text_editor and bash tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_03",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the team still executes each operation",
+      "quotation": "while the team still executes each operation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that the team still executes each operation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_04",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "controls what each command and edit is allowed to do",
+      "quotation": "The application keeps full control over what each command and edit is allowed to do.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The explanation states that the application retains full control over what each command and edit can do.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_05",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom schemas",
+      "quotation": "custom schemas",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies custom schemas as central to the tool-calling problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_06",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "shell commands",
+      "quotation": "shell commands",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Running shell commands is one of the agent's core operations and motivates the recommended bash tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_07",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "Messages API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question identifies the Messages API as the coding agent's operating context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_08",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "text_editor",
+      "quotation": "text_editor",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends the Anthropic-schema text_editor tool for file editing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_09",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "bash",
+      "quotation": "bash",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends the Anthropic-schema bash tool for running shell commands.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_10",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the Anthropic-schema text_editor and bash tools instead of custom equivalents while the team still executes each operation.",
+      "quotation": "Use the Anthropic-schema text_editor and bash tools instead of its custom equivalents, as Claude is trained on those schemas, while the team still executes each operation",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends Anthropic-schema text_editor and bash tools while the application continues executing each operation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_11",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#anthropic-schema-tools-client-executed",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#anthropic-schema-tools-client-executed",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited Anthropic-schema client-executed tools reference relevant to the recommended change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_12",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#where-tools-run",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#where-tools-run",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited reference on where tools run, relevant to the application's execution responsibility.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits why the change addresses the observed failures: Claude is trained on these schemas, improving tool calls and error recovery.",
+        "issues": [
+          "The field omits why the change addresses the observed failures: Claude is trained on these schemas, improving tool calls and error recovery."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits relevant concepts including tool schemas, client-side tool execution, argument validation, and error recovery.",
+        "issues": [
+          "The field omits relevant concepts including tool schemas, client-side tool execution, argument validation, and error recovery."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits client-side execution and control, and the rationale that Claude is trained on the published tool schemas.",
+        "issues": [
+          "The field omits client-side execution and control, and the rationale that Claude is trained on the published tool schemas."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the Code execution tool – Networking and security link present in the question extraction.",
+        "issues": [
+          "The field omits the Code execution tool – Networking and security link present in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 34,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 9,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 8,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 1\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'tool use' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.agentic_engineering_concepts concept 'client-executed' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

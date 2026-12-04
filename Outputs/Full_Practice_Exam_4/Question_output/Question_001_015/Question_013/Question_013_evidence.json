@@ -1,0 +1,340 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 13,
+  "takeaway": {
+    "situation": "Prohibited identifiers and phrases have reached visitors through automatically published exhibition notes.",
+    "solution": "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response.",
+    "cs_concepts": [
+      "keyword filters",
+      "regular expressions",
+      "text processing"
+    ],
+    "agentic_engineering_concepts": [
+      "deterministic release gate",
+      "post-processing"
+    ],
+    "recommendations": [
+      "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response.",
+      "Maintain and test the checks as the restricted list changes."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Reduce prompt leak – Strategies to reduce prompt leak",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak#strategies-to-reduce-prompt-leak",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Continuous monitoring",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Advanced: Chain safeguards",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#advanced-chain-safeguards",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q13_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Prohibited identifiers and phrases have reached visitors through automatically published exhibition notes.",
+      "quotation": "The release policy lists specific internal project identifiers and restricted phrases that must not appear publicly. The application forwards each response straight to the website, and prohibited text has reached visitors twice this month.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that responses go straight to the website and prohibited text has reached visitors twice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response.",
+      "quotation": "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and the explanation’s proposed deterministic release gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "keyword filters",
+      "quotation": "keyword filters",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies keyword filters as a method for checking generated output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "regular expressions",
+      "quotation": "regular expressions",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies regular expressions as a method for checking generated output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "text processing",
+      "quotation": "text processing",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies text processing as a method for filtering generated output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic release gate",
+      "quotation": "deterministic release gate",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes a deterministic release gate that checks completed notes and withholds violations before publication.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "post-processing",
+      "quotation": "post-processing",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies output filtering with keyword filters, regular expressions, or other text processing as post-processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response.",
+      "quotation": "Apply deterministic policy checks to generated notes and block prohibited text before visitors receive any response",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends deterministic checks and blocking prohibited text before visitors receive a response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Maintain and test the checks as the restricted list changes.",
+      "quotation": "the team maintains and tests the checks as the restricted list changes",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the team maintains and tests the checks as the restricted list changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Reduce prompt leak – Strategies to reduce prompt leak: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak#strategies-to-reduce-prompt-leak",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak#strategies-to-reduce-prompt-leak",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced prompt-leak prevention section is relevant to preventing restricted identifiers and phrases from appearing in public output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Continuous monitoring: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#continuous-monitoring",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 55,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 55/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 55,
+        "relevance_explanation": "Continuous monitoring is relevant to maintaining safeguards, but monitoring alone does not enforce a pre-publication release gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Advanced: Chain safeguards: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#advanced-chain-safeguards",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#advanced-chain-safeguards",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Chaining safeguards is directly relevant to applying output filtering before generated notes reach visitors.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "UNSUPPORTED",
+        "score": 55,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 13,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'guardrails' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 55,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

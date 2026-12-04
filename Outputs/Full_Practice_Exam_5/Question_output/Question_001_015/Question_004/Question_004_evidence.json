@@ -1,0 +1,419 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 4,
+  "takeaway": {
+    "situation": "A newer model improves reasoning by 11 percent but breaks the required output structure in 4 percent of responses, while the current model meets it.",
+    "solution": "Revise the system prompt for the newer model, repeat representative and regression evaluations, and migrate only after the results resolve the observed formatting regression while retaining the reasoning improvement.",
+    "cs_concepts": [
+      "output structure"
+    ],
+    "agentic_engineering_concepts": [
+      "system prompt",
+      "regression evaluations",
+      "capability evals",
+      "model migration"
+    ],
+    "recommendations": [
+      "Adjust prompts for a new model.",
+      "Regression evals should pass at nearly 100 percent.",
+      "Migrate once the revised prompt resolves the regression and keeps the reasoning improvement."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Migration considerations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migration-considerations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Capability vs. regression evals",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q4_situation_reasoning",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A newer model improves reasoning by 11 percent",
+      "quotation": "A newer model scores 11 percent higher on its reasoning evaluation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The source reports an 11 percent higher reasoning evaluation score, though the claim generalizes that result to reasoning improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_format",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "breaks the required output structure in 4 percent of responses, while the current model meets it",
+      "quotation": "4 percent of its responses break the required output structure, which the current model meets",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly states that 4 percent of the newer model's responses break the required structure, which the current model meets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_prompt",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Revise the system prompt for the newer model",
+      "quotation": "Revise the system prompt for the newer model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for revising the system prompt for the newer model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_evaluations",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "repeat representative and regression evaluations",
+      "quotation": "repeat representative and regression evaluations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for repeating representative and regression evaluations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_migration",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "migrate only after the results resolve the observed formatting regression while retaining the reasoning improvement",
+      "quotation": "migrate only after the results resolve the observed formatting regression while retaining the reasoning improvement",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer conditions migration on resolving the formatting regression while retaining the reasoning improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_concept_output",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output structure",
+      "quotation": "required output structure",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the required output structure as a constraint violated by some responses from the newer model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_concept_prompt",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "system prompt",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer calls for revising the system prompt for the newer model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_concept_regression",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "regression evaluations",
+      "quotation": "regression evaluations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for repeating regression evaluations to detect formatting backsliding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_concept_capability",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "capability evals",
+      "quotation": "capability evals",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies capability evaluations as the means of measuring the reasoning gain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_concept_migration",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model migration",
+      "quotation": "model migration",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation frames model migration as contingent on resolving the regression while retaining the improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_prompt",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Adjust prompts for a new model.",
+      "quotation": "Anthropic's migration guidance expects prompts to be adjusted for a new model",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that Anthropic's migration guidance expects prompts to be adjusted for a new model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_regression",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Regression evals should pass at nearly 100 percent.",
+      "quotation": "Regression evals, which should pass at nearly 100 percent",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says regression evaluations should pass at nearly 100 percent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendation_migration",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Migrate once the revised prompt resolves the regression and keeps the reasoning improvement.",
+      "quotation": "Migration becomes appropriate once the revised prompt resolves the regression and keeps the reasoning improvement.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly makes migration appropriate once the revised prompt resolves the regression and retains the reasoning improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_migration",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migration-considerations",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migration-considerations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the migration guidance link, which is relevant to adjusting prompts when changing models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_evals",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+      "quotation": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the capability and regression evaluations link, directly relevant to measuring improvement and preventing formatting regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_link_build",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the evaluation-building link, relevant to testing the revised prompt against workload requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the transport operator's incident-report routing use case and its goal of retaining the reasoning gain without a formatting regression. The reasoning claim generalizes an 11 percent higher evaluation score into an overall improvement in reasoning.",
+        "issues": [
+          "The field omits the transport operator's incident-report routing use case and its goal of retaining the reasoning gain without a formatting regression.",
+          "The reasoning claim generalizes an 11 percent higher evaluation score into an overall improvement in reasoning."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits relevant concepts of reasoning evaluation, regression testing, and model migration.",
+        "issues": [
+          "The field omits relevant concepts of reasoning evaluation, regression testing, and model migration."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit repeating representative and regression evaluations after revising the system prompt. The prompt-adjustment recommendation omits attribution to Anthropic's migration guidance and does not specify the system prompt.",
+        "issues": [
+          "The recommendations omit repeating representative and regression evaluations after revising the system prompt.",
+          "The prompt-adjustment recommendation omits attribution to Anthropic's migration guidance and does not specify the system prompt."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

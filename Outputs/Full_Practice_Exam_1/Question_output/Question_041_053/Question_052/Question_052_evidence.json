@@ -1,0 +1,345 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 52,
+  "takeaway": {
+    "situation": "A web application appends every signed-in user's turns to one server-side conversation history, causing users to see details from other people's conversations.",
+    "solution": "Store a separate history for each user and conversation, load it only after checking that the authenticated user owns it, and send just that history with each request to the API.",
+    "cs_concepts": [
+      "server-side conversation history",
+      "authenticated user",
+      "Access checks"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "full conversation"
+    ],
+    "recommendations": [
+      "Keep access checks next to the data so the boundary remains enforceable and auditable."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Multiple conversational turns",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Security boundaries",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#security-boundaries",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q52_situation_shared_history",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A web application appends every signed-in user's turns to one server-side conversation history",
+      "quotation": "A web application built on the Messages API keeps one server-side conversation history and appends every signed-in user's turns to it.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field precisely restates that one server-side history receives every signed-in user's turns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_cross_user_details",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing users to see details from other people's conversations",
+      "quotation": "Users have started seeing details from other people's conversations in their answers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly states the reported consequence that users see details from other people's conversations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_separate_history",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Store a separate history for each user and conversation",
+      "quotation": "Store a separate history for each user and conversation, load it only after checking that the authenticated user owns it, and send just that history with each request to the API",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires a separate conversation history for each user and conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_ownership_check",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "load it only after checking that the authenticated user owns it",
+      "quotation": "Store a separate history for each user and conversation, load it only after checking that the authenticated user owns it, and send just that history with each request to the API",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires verifying that the authenticated user owns the history before loading it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_request_history",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "send just that history with each request to the API",
+      "quotation": "Store a separate history for each user and conversation, load it only after checking that the authenticated user owns it, and send just that history with each request to the API",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs sending only the authorized conversation history with each API request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_server_history",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side conversation history",
+      "quotation": "one server-side conversation history",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies one server-side conversation history as the shared state causing cross-user leakage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_authenticated_user",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authenticated user",
+      "quotation": "the authenticated user owns it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly require confirming that the authenticated user owns the requested history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_access_checks",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Access checks",
+      "quotation": "Access checks belong next to the data",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that access checks belong next to the data to keep authorization enforceable and auditable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_agentic_messages_api",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "The Messages API is stateless",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the Messages API and describes its stateless behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_agentic_full_conversation",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "full conversation",
+      "quotation": "each request contains the full conversation Claude sees",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that each request contains the full conversation Claude sees.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendation_access_checks",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep access checks next to the data so the boundary remains enforceable and auditable.",
+      "quotation": "Access checks belong next to the data, which keeps the boundary enforceable and auditable.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation precisely restates the explanation’s guidance to colocate access checks with data for an enforceable, auditable boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_link_messages_api",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field URL exactly matches the cited Messages API multiple-turn conversation reference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_link_security_boundaries",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#security-boundaries",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#security-boundaries",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field URL exactly matches the cited secure-deployment security-boundaries reference.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The API and data retention reference included in the question extraction is omitted from the field value.",
+        "issues": [
+          "The API and data retention reference included in the question extraction is omitted from the field value."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

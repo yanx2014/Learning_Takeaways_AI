@@ -1,0 +1,436 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 33,
+  "takeaway": {
+    "situation": "Claude Code can write secrets copied from logs to configuration files before a PostToolUse secret scanner runs.",
+    "solution": "Use a PreToolUse hook on Write and Edit to scan proposed content and block matches with exit code 2 and a reason on stderr, or a deny decision.",
+    "cs_concepts": [
+      "exit code 2",
+      "stderr",
+      "JSON"
+    ],
+    "agentic_engineering_concepts": [
+      "PostToolUse",
+      "PreToolUse",
+      "Write",
+      "Edit",
+      "permissionDecision",
+      "permissionDecisionReason"
+    ],
+    "recommendations": [
+      "Move the scanner to a PreToolUse hook on Write and Edit that checks the proposed content and blocks matches by exiting with code 2 and a reason on stderr, or with a deny decision."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Exit code 2 behavior per event",
+        "url": "https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – PreToolUse decision control",
+        "url": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – PostToolUse decision control",
+        "url": "https://code.claude.com/docs/en/hooks#posttooluse-decision-control",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q33_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code can write secrets copied from logs to configuration files",
+      "quotation": "Claude Code sometimes writes configuration files containing secrets copied from logs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says Claude Code sometimes writes configuration files containing secrets copied from logs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "before a PostToolUse secret scanner runs",
+      "quotation": "The current settings run a secret scanner after each write, shown below, by which point the secret is already on disk.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states the scanner runs after each write, and the settings identify it as a PostToolUse hook.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a PreToolUse hook on Write and Edit to scan proposed content",
+      "quotation": "Move the scanner to a PreToolUse hook on Write and Edit that checks the proposed content",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a PreToolUse hook on Write and Edit to check proposed content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "block matches with exit code 2 and a reason on stderr, or a deny decision",
+      "quotation": "blocks matches by exiting with code 2 and a reason on stderr, or with a deny decision",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly supports blocking matches with exit code 2 and a stderr reason or a deny decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "exit code 2",
+      "quotation": "Exit code 2 from a PreToolUse hook blocks the tool call",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exit code 2 is explicitly identified as the mechanism that blocks a PreToolUse tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stderr",
+      "quotation": "the stderr message is fed back to Claude as the reason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says stderr supplies the blocking reason to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON",
+      "quotation": "the hook can return a JSON decision",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies JSON as the alternative format for returning a deny decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PostToolUse",
+      "quotation": "\"PostToolUse\"",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "PostToolUse is the existing hook event that runs the scanner after the write.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PreToolUse",
+      "quotation": "PreToolUse hooks run before a tool call happens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "PreToolUse is the recommended hook event because it runs before the tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Write",
+      "quotation": "PreToolUse hook on Write and Edit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Write is one of the tool calls the recommended hook should intercept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Edit",
+      "quotation": "PreToolUse hook on Write and Edit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Edit is one of the tool calls the recommended hook should intercept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permissionDecision",
+      "quotation": "permissionDecision set to deny",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies permissionDecision set to deny as an alternative blocking mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permissionDecisionReason",
+      "quotation": "a permissionDecisionReason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies permissionDecisionReason as the reason accompanying the JSON deny decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move the scanner to a PreToolUse hook on Write and Edit that checks the proposed content and blocks matches by exiting with code 2 and a reason on stderr, or with a deny decision.",
+      "quotation": "Move the scanner to a PreToolUse hook on Write and Edit that checks the proposed content and blocks matches by exiting with code 2 and a reason on stderr, or with a deny decision",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends this PreToolUse scanner design and both supported blocking methods.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event",
+      "quotation": "https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced exit-code behavior directly addresses blocking the write and reporting a reason.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control",
+      "quotation": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "PreToolUse decision control directly addresses denying a proposed write before execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/hooks#posttooluse-decision-control",
+      "quotation": "https://code.claude.com/docs/en/hooks#posttooluse-decision-control",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "PostToolUse decision control is relevant to explaining why the existing after-write hook cannot prevent the write.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's goal of blocking the write before the file changes and giving Claude a clear reason.",
+        "issues": [
+          "The situation omits the team's goal of blocking the write before the file changes and giving Claude a clear reason."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits PreToolUse hooks, proposed tool input, and deny decisions, which are central concepts in the explanation.",
+        "issues": [
+          "The field omits PreToolUse hooks, proposed tool input, and deny decisions, which are central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits exit code 2, stderr feedback, and scanning proposed tool input, which are central to the recommended hook design.",
+        "issues": [
+          "The field omits exit code 2, stderr feedback, and scanning proposed tool input, which are central to the recommended hook design."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

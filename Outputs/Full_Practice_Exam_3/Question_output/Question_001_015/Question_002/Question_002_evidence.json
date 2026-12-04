@@ -1,0 +1,414 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 2,
+  "takeaway": {
+    "situation": "A courier availability service times out several times a day, causing the scheduling assistant to sometimes incorrectly say no delivery is possible.",
+    "solution": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails.",
+    "cs_concepts": [
+      "input schema",
+      "timeout"
+    ],
+    "agentic_engineering_concepts": [
+      "custom tool",
+      "tool descriptions",
+      "tool_result",
+      "is_error"
+    ],
+    "recommendations": [
+      "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails.",
+      "Return a tool_result with is_error set to true and a clear message when the lookup fails."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Handle tool calls – Handling errors with is_error",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define tools – Best practices for tool definitions",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Writing effective tools for AI agents—using AI agents – Returning meaningful context from your tools",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents#returning-meaningful-context-from-your-tools",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q2_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A courier availability service times out several times a day",
+      "quotation": "The tool queries a courier's availability service and returns delivery slots, and that service times out several times a day.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the courier availability service times out several times a day.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing the scheduling assistant to sometimes incorrectly say no delivery is possible",
+      "quotation": "Users have complained that the assistant sometimes says no delivery is possible when the service was simply unreachable.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the assistant sometimes reports no delivery is possible when the service is unreachable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define an explicit input schema",
+      "quotation": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for an input schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "describe when Claude should call the tool",
+      "quotation": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for describing when Claude should call the tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "return meaningful error results when the availability service fails",
+      "quotation": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for meaningful error results when the availability service fails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input schema",
+      "quotation": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires an input schema for the custom tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "timeout",
+      "quotation": "Returning a tool_result with is_error set to true and a clear message, such as a timeout, tells Claude the lookup failed rather than finding no slots.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a timeout as an availability service failure that should be reported clearly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom tool",
+      "quotation": "A reliable custom tool needs a clear input contract and a description that explains when to use it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses designing a reliable custom tool for the scheduling assistant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool descriptions",
+      "quotation": "Anthropic calls detailed tool descriptions the most important factor in tool performance.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies tool descriptions as important and says they should explain when to call the tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result",
+      "quotation": "Returning a tool_result with is_error set to true and a clear message, such as a timeout, tells Claude the lookup failed rather than finding no slots.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly uses tool_result to communicate an availability lookup failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "is_error",
+      "quotation": "Returning a tool_result with is_error set to true and a clear message, such as a timeout, tells Claude the lookup failed rather than finding no slots.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly sets is_error to true to distinguish a failed lookup from no available slots.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails.",
+      "quotation": "Define an explicit input schema, describe when Claude should call the tool, and return meaningful error results when the availability service fails",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an input schema, tool-use description, and meaningful error results for service failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return a tool_result with is_error set to true and a clear message when the lookup fails.",
+      "quotation": "Returning a tool_result with is_error set to true and a clear message, such as a timeout, tells Claude the lookup failed rather than finding no slots.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifically recommends an error-marked tool result with a clear message to distinguish lookup failure from no available slots.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Handle tool calls – Handling errors with is_error: https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL directly matches the cited link and targets error handling relevant to reporting service timeouts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define tools – Best practices for tool definitions: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL directly matches the cited link and targets tool definition practices relevant to schemas and descriptions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Writing effective tools for AI agents—using AI agents – Returning meaningful context from your tools: https://www.anthropic.com/engineering/writing-tools-for-agents#returning-meaningful-context-from-your-tools",
+      "quotation": "https://www.anthropic.com/engineering/writing-tools-for-agents#returning-meaningful-context-from-your-tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference URL directly matches the cited link and targets meaningful tool context relevant to communicating service failures.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits meaningful error reporting, including is_error, and the role of tool descriptions in indicating when to call the tool.",
+        "issues": [
+          "The field omits meaningful error reporting, including is_error, and the role of tool descriptions in indicating when to call the tool."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the explicit input schema and meaningful error results, both central to the recommended implementation.",
+        "issues": [
+          "The field omits the explicit input schema and meaningful error results, both central to the recommended implementation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 40,
+    "question_start": 79280,
+    "question_end": 81246,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "start": 80603,
+        "end": 80814,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#example-evals",
+        "start": 80814,
+        "end": 81007,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#collect-tasks-for-the-initial-eval-dataset",
+        "start": 81007,
+        "end": 81240,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 40,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt revision",
+      "generate more test cases from a baseline set",
+      "automated grading"
+    ],
+    "cs_concepts": [
+      "edge cases",
+      "test cases",
+      "expected outputs",
+      "automated checks"
+    ],
+    "situation": "A product-description prompt fails on conflicting or missing attributes, while twelve hand-written test cases are too few to assess revisions and expanding them by hand would take weeks.",
+    "solution": "Have Claude generate many edge cases from the twelve seed examples, including conflicting and missing attributes, review their expected outputs, and grade revisions with code.",
+    "recommendations": [
+      "Use more test cases with automated checks to assess prompt revisions.",
+      "Use Claude to generate more test cases from a baseline set.",
+      "Seed generation with the twelve examples and request conflicting and missing attributes.",
+      "Review the expected outputs to keep the test set trustworthy.",
+      "Compare each prompt revision on the same larger test set using automated grading."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Eval design principles",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Example evals",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#example-evals",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Collect tasks for the initial eval dataset",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#collect-tasks-for-the-initial-eval-dataset",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q40_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt revision",
+      "quotation": "Each prompt revision can then be compared on the same larger set in minutes rather than weeks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source explicitly compares prompt revisions, making this relevant to improving model instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "generate more test cases from a baseline set",
+      "quotation": "It also suggests using Claude to generate more test cases from a baseline set.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly uses Claude to generate additional test cases from a baseline set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "automated grading",
+      "quotation": "Reviewing the expected outputs keeps the set trustworthy, and automated grading lets each revision be compared quickly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Automated grading evaluates model outputs across prompt revisions, making it relevant to model evaluation in this question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "edge cases",
+      "quotation": "Have Claude generate many edge cases from the twelve seed examples",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly calls for generating edge cases to test conflicting and missing attributes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test cases",
+      "quotation": "The team has only twelve hand-written test cases",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies the team's limited set of hand-written test cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "expected outputs",
+      "quotation": "review their expected outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly calls for reviewing expected outputs for the generated cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "automated checks",
+      "quotation": "more test cases with automated checks give more signal than a few hand-graded ones",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends automated checks to assess more test cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A product-description prompt fails on conflicting or missing attributes",
+      "quotation": "A product-description prompt does well on common items but fails when attributes conflict or required values are missing.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the prompt fails when attributes conflict or required values are missing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "twelve hand-written test cases are too few to assess revisions",
+      "quotation": "The team has only twelve hand-written test cases, too few to tell whether a revision helps",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that twelve hand-written test cases are too few to determine whether a revision helps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "expanding them by hand would take weeks",
+      "quotation": "writing hundreds more by hand would take weeks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question says writing hundreds more test cases by hand would take weeks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have Claude generate many edge cases from the twelve seed examples, including conflicting and missing attributes",
+      "quotation": "Have Claude generate many edge cases from the twelve seed examples, including conflicting and missing attributes",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for Claude to generate edge cases from the twelve examples, targeting conflicting and missing attributes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "review their expected outputs",
+      "quotation": "review their expected outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for reviewing the generated cases' expected outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "grade revisions with code",
+      "quotation": "grade revisions with code",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for grading revisions with code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use more test cases with automated checks to assess prompt revisions.",
+      "quotation": "Anthropic's eval guidance favors volume and automated grading: more test cases with automated checks give more signal than a few hand-graded ones.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes more test cases and automated checks to Anthropic’s evaluation guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use Claude to generate more test cases from a baseline set.",
+      "quotation": "It also suggests using Claude to generate more test cases from a baseline set.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes generating more test cases with Claude from a baseline set to the guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Seed generation with the twelve examples and request conflicting and missing attributes.",
+      "quotation": "Seeding generation with the twelve examples, and asking specifically for conflicting and missing attributes, targets the failure modes the team has seen.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends using the twelve examples as seeds and requesting conflicting and missing attributes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review the expected outputs to keep the test set trustworthy.",
+      "quotation": "Reviewing the expected outputs keeps the set trustworthy, and automated grading lets each revision be compared quickly.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that reviewing expected outputs keeps the test set trustworthy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_5",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Compare each prompt revision on the same larger test set using automated grading.",
+      "quotation": "Each prompt revision can then be compared on the same larger set in minutes rather than weeks.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports automated grading and comparing each revision on the same larger test set.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

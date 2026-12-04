@@ -1,0 +1,477 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 26,
+  "takeaway": {
+    "situation": "A central inventory service must serve Claude clients across offices over a network, authenticate users through the corporate identity provider, and work with standard HTTP infrastructure.",
+    "solution": "Deploy the server with the Streamable HTTP transport on a single MCP endpoint, protect it with the MCP OAuth authorization flow, and validate Origin headers.",
+    "cs_concepts": [
+      "HTTP POST and GET",
+      "OAuth-based flow",
+      "DNS rebinding attacks"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP",
+      "Streamable HTTP transport",
+      "MCP endpoint",
+      "MCP OAuth authorization flow"
+    ],
+    "recommendations": [
+      "Deploy the server with the Streamable HTTP transport on a single MCP endpoint.",
+      "Protect it with the MCP OAuth authorization flow.",
+      "Validate Origin headers."
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Transports – Streamable HTTP",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Authorization – Overview",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#overview",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Authorization – Authorization Server Discovery",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#authorization-server-discovery",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q26_situation_service",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A central inventory service must serve Claude clients across offices over a network",
+      "quotation": "A company is exposing a central inventory service to Claude clients in several offices through MCP.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The question describes a central inventory service serving Claude clients in several offices, with clients connecting over the network.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_identity",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "authenticate users through the corporate identity provider",
+      "quotation": "must authenticate users through the corporate identity provider",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires user authentication through the corporate identity provider.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_http",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "work with standard HTTP infrastructure",
+      "quotation": "should work with standard HTTP infrastructure such as load balancers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question specifies compatibility with standard HTTP infrastructure as a preference, including load balancers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_transport",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Deploy the server with the Streamable HTTP transport on a single MCP endpoint",
+      "quotation": "Deploy the server with the Streamable HTTP transport on a single MCP endpoint",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends Streamable HTTP on a single MCP endpoint for remote access through standard HTTP infrastructure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_auth",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "protect it with the MCP OAuth authorization flow",
+      "quotation": "protect it with the MCP OAuth authorization flow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends the MCP OAuth authorization flow to support authentication through the corporate identity provider.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_origin",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate Origin headers",
+      "quotation": "validate Origin headers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends validating Origin headers, and the explanation connects this measure to DNS rebinding protection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_http",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTP POST and GET",
+      "quotation": "HTTP POST and GET",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies HTTP POST and GET as methods used by the Streamable HTTP transport.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_oauth",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "OAuth-based flow",
+      "quotation": "OAuth-based flow",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes an OAuth-based authorization flow for the corporate identity provider.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_dns",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "DNS rebinding attacks",
+      "quotation": "DNS rebinding attacks",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies DNS rebinding attacks as the threat addressed by Origin header validation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_mcp",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP",
+      "quotation": "MCP",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "MCP is the protocol central to the question and proposed design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_transport",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Streamable HTTP transport",
+      "quotation": "Streamable HTTP transport",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Streamable HTTP is the specified transport for remote clients and standard HTTP infrastructure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_endpoint",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP endpoint",
+      "quotation": "MCP endpoint",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed design uses a single MCP endpoint for HTTP POST and GET connections.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_auth",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP OAuth authorization flow",
+      "quotation": "MCP OAuth authorization flow",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed design uses the MCP OAuth authorization flow for corporate identity provider authentication.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_transport",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Deploy the server with the Streamable HTTP transport on a single MCP endpoint.",
+      "quotation": "Deploy the server with the Streamable HTTP transport on a single MCP endpoint",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends Streamable HTTP on a single MCP endpoint for remote access and standard HTTP infrastructure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_auth",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Protect it with the MCP OAuth authorization flow.",
+      "quotation": "protect it with the MCP OAuth authorization flow",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the MCP OAuth authorization flow and associates it with the corporate identity provider.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_origin",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate Origin headers.",
+      "quotation": "The transport specification also requires servers to validate the Origin header on incoming connections",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating Origin headers and attributes this requirement to the transport specification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_transport",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Transports – Streamable HTTP: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#streamable-http",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced Streamable HTTP section directly relates to the transport and Origin validation in the answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_auth_overview",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Authorization – Overview: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#overview",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#overview",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced authorization overview directly relates to the OAuth authorization flow in the answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_auth_discovery",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Authorization – Authorization Server Discovery: https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#authorization-server-discovery",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization#authorization-server-discovery",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced discovery section is relevant to finding an authorization server for the corporate identity provider.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits that the service is exposed through MCP. The source says the service should work with standard HTTP infrastructure; the field presents this preference as mandatory.",
+        "issues": [
+          "The field omits that the service is exposed through MCP.",
+          "The source says the service should work with standard HTTP infrastructure; the field presents this preference as mandatory."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits Streamable HTTP transport and Origin header validation, central concepts in the explanation.",
+        "issues": [
+          "The field omits Streamable HTTP transport and Origin header validation, central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): Origin header validation is a material omitted concept in the stated MCP design.",
+        "issues": [
+          "Origin header validation is a material omitted concept in the stated MCP design."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

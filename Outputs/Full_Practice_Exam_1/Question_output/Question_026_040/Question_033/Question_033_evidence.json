@@ -1,0 +1,428 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 33,
+  "takeaway": {
+    "situation": "A support agent must remember each customer's preferred contact channel and tone across separate sessions without retaining raw transcripts, while providing auditable storage history and preventing cross-customer access.",
+    "solution": "Attach a per-customer memory store to each session, save only the validated preference there, start each session with a fresh conversation, and audit through the store's versions.",
+    "cs_concepts": [
+      "immutable version",
+      "isolation structurally"
+    ],
+    "agentic_engineering_concepts": [
+      "per-customer memory store",
+      "validated preference",
+      "fresh conversation"
+    ],
+    "recommendations": [
+      "Use focused stores, such as one per user."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Using agent memory – Best practices for memory management",
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory#best-practices-for-memory-management",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using agent memory – Audit memory changes",
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using agent memory – Attach a memory store to a session",
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q33_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support agent must remember each customer's preferred contact channel and tone across separate sessions",
+      "quotation": "A support agent on Claude Managed Agents should remember each customer's preferred contact channel and tone across separate sessions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim precisely restates the requirement to remember each customer’s channel and tone preferences across separate sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without retaining raw transcripts",
+      "quotation": "Compliance forbids keeping raw transcripts beyond the session",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The claim accurately captures the compliance prohibition on retaining raw transcripts beyond each session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "providing auditable storage history",
+      "quotation": "auditors want to see what the agent stored and when.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The claim faithfully summarizes auditors’ need to inspect what was stored and when.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "preventing cross-customer access.",
+      "quotation": "Customers must never see another customer's preferences.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 97,
+        "explanation": "Exact quotation match; semantic relevance 97/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 97,
+        "relevance_explanation": "The claim correctly expresses the requirement that customers cannot access another customer’s preferences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Attach a per-customer memory store to each session",
+      "quotation": "Attach a per-customer memory store to each session, save only the validated preference there, start each session with a fresh conversation, and audit through the store's versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs attaching a per-customer memory store to each session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "save only the validated preference there",
+      "quotation": "Attach a per-customer memory store to each session, save only the validated preference there, start each session with a fresh conversation, and audit through the store's versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that only the validated preference should be saved in the store.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "start each session with a fresh conversation",
+      "quotation": "Attach a per-customer memory store to each session, save only the validated preference there, start each session with a fresh conversation, and audit through the store's versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires starting each session with a fresh conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "audit through the store's versions.",
+      "quotation": "Attach a per-customer memory store to each session, save only the validated preference there, start each session with a fresh conversation, and audit through the store's versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs auditing through the memory store's versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "immutable version",
+      "quotation": "Every change to a memory creates an immutable version",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that every memory change creates an immutable version.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "isolation structurally",
+      "quotation": "which enforces isolation structurally rather than by instruction.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says per-customer stores enforce isolation structurally rather than through instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "per-customer memory store",
+      "quotation": "Attach a per-customer memory store to each session",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly prescribes attaching a per-customer memory store to each session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "validated preference",
+      "quotation": "save only the validated preference there",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that only the validated preference should be saved.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fresh conversation",
+      "quotation": "start each session with a fresh conversation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly requires starting every session with a fresh conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use focused stores, such as one per user.",
+      "quotation": "Anthropic recommends focused stores, such as one per user.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes to Anthropic the recommendation to use focused stores, including one store per user.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using agent memory – Best practices for memory management — https://platform.claude.com/docs/en/managed-agents/memory#best-practices-for-memory-management",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/memory#best-practices-for-memory-management",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL and anchor exactly correspond to the titled documentation section on memory-management best practices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using agent memory – Audit memory changes — https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/memory#audit-memory-changes",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL and anchor exactly correspond to the titled documentation section about auditing memory changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using agent memory – Attach a memory store to a session — https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL and anchor exactly correspond to the titled documentation section about attaching a memory store to a session.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): “isolation structurally” is an awkward fragment; “structural isolation” would express the cited concept more clearly.",
+        "issues": [
+          "“isolation structurally” is an awkward fragment; “structural isolation” would express the cited concept more clearly."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

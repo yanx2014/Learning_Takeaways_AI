@@ -1,0 +1,462 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 21,
+    "question_start": 39321,
+    "question_end": 41650,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "start": 41065,
+        "end": 41267,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns",
+        "start": 41267,
+        "end": 41485,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+        "start": 41485,
+        "end": 41644,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 21,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "deterministic workflow stages",
+      "bounded agent",
+      "evidence tools",
+      "approved read-only tools",
+      "turn budget",
+      "human approval step"
+    ],
+    "cs_concepts": [
+      "audit record"
+    ],
+    "situation": "A compliance system must run three mandatory checks in a fixed order for each case, investigate case-specific evidence, secure human approval for the final decision, and show auditors that no case skipped the checks.",
+    "solution": "Implement the three mandatory checks and human approval step as deterministic workflow stages in code, ensuring each case passes through them in the same order and leaves an audit record, and let a bounded agent within the investigation stage choose evidence tools for each case from approved read-only tools within a turn budget.",
+    "recommendations": [
+      "Implement the mandatory checks and the approval step as deterministic workflow stages in code, so that each case passes through them in the same order and leaves an audit record.",
+      "Use workflows for well-defined steps that need predictability.",
+      "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – Combining and customizing these patterns",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#combining-and-customizing-these-patterns",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – Turns and budget",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q21_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic workflow stages",
+      "quotation": "Implement the mandatory checks and the approval step as deterministic workflow stages in code",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer places mandatory checks and approval in deterministic workflow stages that govern the agent's investigation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "bounded agent",
+      "quotation": "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer assigns case-specific investigation choices to a bounded agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evidence tools",
+      "quotation": "let a bounded agent choose which evidence tools to call for each case",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The bounded agent selects evidence tools according to the case and its findings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "approved read-only tools",
+      "quotation": "limited to approved read-only tools and a turn budget",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Approved read-only tools constrain which actions the investigation agent can take.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "turn budget",
+      "quotation": "Bounding it to approved read-only tools and a turn budget keeps its autonomy inside the stage",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The turn budget limits the agent's autonomy within the investigation stage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "human approval step",
+      "quotation": "The final decision must pass a human approval step",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A human approval step controls the final decision at a fixed point in the workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "audit record",
+      "quotation": "Every case passes through them in order, and the workflow writes the audit record itself.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The workflow writes an audit record so auditors can verify that each case passed the required checks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A compliance system must run three mandatory checks in a fixed order for each case",
+      "quotation": "A compliance system must run three mandatory checks on each case in a fixed order",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires three mandatory checks in a fixed order for each case.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "investigate case-specific evidence",
+      "quotation": "then carry out an investigation whose evidence sources differ from case to case",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question requires an investigation with evidence sources that vary by case.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "secure human approval for the final decision",
+      "quotation": "The final decision must pass a human approval step",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a human approval step for the final decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "show auditors that no case skipped the checks",
+      "quotation": "auditors must see that no case skipped the checks",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires auditors to see that no case skipped the checks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Implement the three mandatory checks and human approval step as deterministic workflow stages in code",
+      "quotation": "Implement the mandatory checks and the approval step as deterministic workflow stages in code",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies implementing the mandatory checks and approval as deterministic workflow stages in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "ensuring each case passes through them in the same order and leaves an audit record",
+      "quotation": "so that each case passes through them in the same order and leaves an audit record",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states that each case passes through the stages in the same order and leaves an audit record.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "let a bounded agent within the investigation stage choose evidence tools for each case from approved read-only tools within a turn budget",
+      "quotation": "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer places a bounded agent in the investigation stage, choosing evidence tools under read-only and turn-budget limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Implement the mandatory checks and the approval step as deterministic workflow stages in code, so that each case passes through them in the same order and leaves an audit record.",
+      "quotation": "Implement the mandatory checks and the approval step as deterministic workflow stages in code, so that each case passes through them in the same order and leaves an audit record",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends deterministic stages for mandatory checks and approval, preserving their order and producing an audit record.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use workflows for well-defined steps that need predictability.",
+      "quotation": "Anthropic recommends workflows for well-defined steps that need predictability.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this recommendation to Anthropic, although the field value omits that attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget.",
+      "quotation": "Inside the investigation stage, let a bounded agent choose which evidence tools to call for each case, limited to approved read-only tools and a turn budget",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a bounded investigation agent using approved read-only evidence tools within a turn budget.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The second recommendation omits the explanation's attribution to Anthropic.",
+        "issues": [
+          "The second recommendation omits the explanation's attribution to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

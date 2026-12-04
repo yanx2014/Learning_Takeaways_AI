@@ -1,0 +1,363 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 53,
+    "question_start": 105453,
+    "question_end": 107882,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 107379,
+        "end": 107545,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#understand-how-features-load",
+        "start": 107545,
+        "end": 107719,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#context-cost-by-feature",
+        "start": 107719,
+        "end": 107882,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 53,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Skills",
+      "subagents",
+      "context window",
+      "main conversation",
+      "summary report",
+      "Skill's description"
+    ],
+    "cs_concepts": [],
+    "situation": "A team needs an API-design checklist during endpoint development and a dependency audit of hundreds of files that returns a short report without filling the main conversation.",
+    "solution": "Package the API-design checklist as a Skill that loads into the current conversation when endpoint work makes it relevant, and run the dependency audit as a subagent with its own context window so only its summary report returns to the main conversation.",
+    "recommendations": [
+      "Package the API-design checklist as a Skill so it loads into the current conversation when endpoint work makes it relevant.",
+      "Run the dependency audit as a subagent with its own context window so only its summary report returns to the main conversation."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Understand how features load",
+        "url": "https://code.claude.com/docs/en/features-overview#understand-how-features-load",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Context cost by feature",
+        "url": "https://code.claude.com/docs/en/features-overview#context-cost-by-feature",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q53_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skills",
+      "quotation": "Anthropic distinguishes Skills as reusable content that can be loaded into any context",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Skills are reusable content Claude loads into a relevant conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "subagents as isolated workers that run separately from the main conversation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Subagents perform isolated work and return results to the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "A subagent works in a separate context window with its own input and output tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The separate context window keeps the subagent's audit work out of the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "main conversation",
+      "quotation": "subagents as isolated workers that run separately from the main conversation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The main conversation is the developer's ongoing context, separated from the subagent's work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "summary report",
+      "quotation": "only its summary report returns to the main conversation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The summary report is the concise result returned from the subagent to the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skill's description",
+      "quotation": "The Skill's description tells Claude when the checklist applies",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The Skill's description tells Claude when the checklist applies, guiding relevant loading.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team needs an API-design checklist during endpoint development",
+      "quotation": "First, an API-design checklist that Claude should apply while developers are writing endpoint code in their normal sessions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes an API-design checklist applied while developers write endpoint code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a dependency audit of hundreds of files that returns a short report without filling the main conversation",
+      "quotation": "Second, a dependency audit that reads hundreds of files and should return only a short report without filling the developer's main conversation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question specifies an audit reading hundreds of files and returning a short report without filling the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Package the API-design checklist as a Skill that loads into the current conversation when endpoint work makes it relevant",
+      "quotation": "Package the API-design checklist as a Skill, so that Claude loads it into the current conversation when endpoint work makes it relevant",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed Skill directly matches the correct answer for loading the API-design checklist during relevant endpoint work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "run the dependency audit as a subagent with its own context window so only its summary report returns to the main conversation",
+      "quotation": "Run the dependency audit as a subagent with its own context window, so that only its summary report returns to the main conversation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed subagent and summary-only return directly match the correct answer for the dependency audit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Package the API-design checklist as a Skill so it loads into the current conversation when endpoint work makes it relevant.",
+      "quotation": "Package the API-design checklist as a Skill, so that Claude loads it into the current conversation when endpoint work makes it relevant",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends packaging the checklist as a Skill that loads into the current conversation when endpoint work makes it relevant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run the dependency audit as a subagent with its own context window so only its summary report returns to the main conversation.",
+      "quotation": "Run the dependency audit as a subagent with its own context window, so that only its summary report returns to the main conversation",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends an isolated subagent for the dependency audit, returning only its summary to the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the team uses Claude Code and wants both capabilities to be reusable.",
+        "issues": [
+          "The situation omits that the team uses Claude Code and wants both capabilities to be reusable."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

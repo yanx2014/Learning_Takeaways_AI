@@ -1,0 +1,458 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 38,
+  "takeaway": {
+    "situation": "A claims service uses the same four-step process for every claim, only policy interpretation needs language understanding, and auditors require a predictable execution path with a recorded result for each step.",
+    "solution": "Code the four steps as a fixed workflow, validate the JSON schema in code, call Claude only for policy interpretation, route exceptions to a human adjuster, and log each step's output to build the required audit trail.",
+    "cs_concepts": [
+      "JSON schema",
+      "deterministic check",
+      "logging"
+    ],
+    "agentic_engineering_concepts": [
+      "fixed workflow",
+      "workflows over agents",
+      "human routing step"
+    ],
+    "recommendations": [
+      "Use workflows over agents for fixed, well-defined tasks requiring predictability and consistency.",
+      "Implement schema validation in code.",
+      "Use Claude only for the step requiring language understanding.",
+      "Log each workflow step's output independently of the model."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q38_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims service uses the same four-step process for every claim",
+      "quotation": "A claims service runs the same four steps for every claim: extract fields, validate them against a JSON schema, interpret the policy wording, and route exceptions to a human adjuster.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that every claim follows the same four-step process.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "only policy interpretation needs language understanding",
+      "quotation": "Only the policy interpretation needs language understanding.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states that only policy interpretation requires language understanding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "auditors require a predictable execution path with a recorded result for each step",
+      "quotation": "Auditors require a predictable execution path and a recorded result for each step.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports auditors requiring a predictable execution path and a recorded result for every step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Code the four steps as a fixed workflow",
+      "quotation": "Code the four steps as a fixed workflow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes coding the four steps as a fixed workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate the JSON schema in code",
+      "quotation": "validate the schema in code",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that schema validation should be performed in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "call Claude only for policy interpretation",
+      "quotation": "call Claude only for the policy interpretation step",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly limits Claude's role to the policy interpretation step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "route exceptions to a human adjuster",
+      "quotation": "route exceptions to a human adjuster",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly specifies routing exceptions to a human adjuster, and the explanation preserves that step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "log each step's output to build the required audit trail",
+      "quotation": "log each step's output to build the audit trail auditors need",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires logging each step's output to create the audit trail auditors need.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON schema",
+      "quotation": "JSON schema",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires validation against a JSON schema, making this concept directly relevant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic check",
+      "quotation": "deterministic check",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly characterizes schema validation as a deterministic check performed in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "logging",
+      "quotation": "Logging each step's output from the workflow",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer and explanation explicitly require logging every step’s output to create the audit trail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fixed workflow",
+      "quotation": "fixed workflow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes coding the four steps as a fixed workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "workflows over agents",
+      "quotation": "workflows over agents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that Anthropic recommends workflows over agents for fixed, well-defined processes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "human routing step",
+      "quotation": "human routing step",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a human routing step for consequential decisions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use workflows over agents for fixed, well-defined tasks requiring predictability and consistency.",
+      "quotation": "Anthropic recommends workflows over agents: they offer predictability and consistency for well-defined tasks.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes to Anthropic the recommendation to prefer predictable, consistent workflows for fixed, well-defined tasks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Implement schema validation in code.",
+      "quotation": "Schema validation is a deterministic check, so it belongs in code, where it either passes or fails the same way each time.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends implementing deterministic JSON schema validation in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use Claude only for the step requiring language understanding.",
+      "quotation": "Claude is used only for the step that needs language understanding.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that Claude should be used only for the step needing language understanding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log each workflow step's output independently of the model.",
+      "quotation": "Logging each step's output from the workflow gives auditors a record that does not depend on the model remembering to write it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 99,
+        "explanation": "Exact quotation match; semantic relevance 99/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 99,
+        "relevance_explanation": "The explanation directly recommends logging every workflow step’s output to create a record independent of model memory.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+      "quotation": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked Anthropic section directly supports choosing predictable workflows over autonomous agents for fixed, well-defined processes such as the described claims pipeline.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 99,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 99,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

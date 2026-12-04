@@ -1,0 +1,402 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 47,
+  "takeaway": {
+    "situation": "A streaming-media service needs twelve topic labels for about two million short programme descriptions weekly, with responses within a second and cost per classification a concern.",
+    "solution": "Choose a smaller, faster Claude model that meets classification-quality checks and the workload's end-to-end latency and per-request cost targets at the expected weekly volume.",
+    "cs_concepts": [
+      "classification",
+      "end-to-end latency",
+      "per-request cost"
+    ],
+    "agentic_engineering_concepts": [
+      "classification-quality checks",
+      "efficiency-first",
+      "labeled sample"
+    ],
+    "recommendations": [
+      "Start with a fast, low-cost model such as Haiku and test it thoroughly against the use case.",
+      "If the smaller model meets the quality bar at the required latency and cost, choose it; otherwise, compare larger models or adjust effort.",
+      "Make the decision for the specific workload rather than assuming smaller always wins."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Option 1: Start efficiency-first",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#option-1-start-efficiency-first",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Model selection matrix",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#model-selection-matrix",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q47_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A streaming-media service needs twelve topic labels for about two million short programme descriptions weekly",
+      "quotation": "A streaming-media service uses Claude to assign one of twelve simple topic labels to about two million short programme descriptions each week.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source supports the service, volume, and descriptions, but specifies assigning one of twelve labels to each description.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "responses within a second and cost per classification a concern",
+      "quotation": "Labels must come back within a second for the editing tool, and cost per classification matters at this volume.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly requires labels within a second and identifies classification cost as a concern at this volume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Choose a smaller, faster Claude model that meets classification-quality checks and the workload's end-to-end latency and per-request cost targets at the expected weekly volume",
+      "quotation": "Choose a smaller, faster Claude model that meets classification-quality checks while fitting the workload's end-to-end latency and per-request cost targets at the expected weekly volume",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the correct answer, including quality, end-to-end latency, cost, and expected workload volume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "classification",
+      "quotation": "cost per classification matters at this volume",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes assigning topic labels and refers to cost per classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "end-to-end latency",
+      "quotation": "the workload's end-to-end latency and per-request cost targets",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies end-to-end latency as a model-selection target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "per-request cost",
+      "quotation": "the workload's end-to-end latency and per-request cost targets",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies per-request cost as a model-selection target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "classification-quality checks",
+      "quotation": "meets classification-quality checks",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires the selected model to meet classification-quality checks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "efficiency-first",
+      "quotation": "Anthropic's efficiency-first approach",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies Anthropic's efficiency-first approach as suitable for this workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled sample",
+      "quotation": "The team has a labeled sample for evaluation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team has a labeled sample for evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Start with a fast, low-cost model such as Haiku and test it thoroughly against the use case.",
+      "quotation": "high-volume, straightforward tasks with tight latency and cost needs start with a fast, low-cost model such as Haiku, tested thoroughly against the use case.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation supports starting with Haiku and thorough testing for high-volume, straightforward tasks with tight latency and cost requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If the smaller model meets the quality bar at the required latency and cost, choose it; otherwise, compare larger models or adjust effort.",
+      "quotation": "If the smaller model meets the quality bar at the required latency and cost, it is the right choice; if not, the team compares larger models or adjusts effort.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports choosing the smaller model if it meets quality, latency, and cost targets, otherwise comparing larger models or adjusting effort.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Make the decision for the specific workload rather than assuming smaller always wins.",
+      "quotation": "This is a workload-specific decision, not a rule that smaller always wins.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the decision as workload-specific and rejects a universal preference for smaller models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Choosing the right model – Option 1: Start efficiency-first: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#option-1-start-efficiency-first",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#option-1-start-efficiency-first",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The exact URL appears in the references and directly concerns the efficiency-first model selection approach relevant to this workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Choosing the right model – Model selection matrix: https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#model-selection-matrix",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#model-selection-matrix",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The exact URL appears in the references and its model selection matrix is relevant to balancing classification quality, latency, and cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The exact URL appears in the references and defining success criteria supports evaluating classification quality and operational targets.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the team has a labeled sample for evaluation. The wording could imply twelve labels per description; the question specifies one of twelve labels.",
+        "issues": [
+          "The situation omits that the team has a labeled sample for evaluation.",
+          "The wording could imply twelve labels per description; the question specifies one of twelve labels."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits evaluation of classification quality using labeled data, a central concept in the model-selection decision.",
+        "issues": [
+          "The field omits evaluation of classification quality using labeled data, a central concept in the model-selection decision."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The first recommendation omits its stated scope: high-volume, straightforward tasks with tight latency and cost requirements. The first recommendation does not attribute the efficiency-first approach to Anthropic. The recommendations omit using the labeled sample for evaluation and explicitly checking end-to-end latency and per-request cost at the expected weekly volume.",
+        "issues": [
+          "The first recommendation omits its stated scope: high-volume, straightforward tasks with tight latency and cost requirements.",
+          "The first recommendation does not attribute the efficiency-first approach to Anthropic.",
+          "The recommendations omit using the labeled sample for evaluation and explicitly checking end-to-end latency and per-request cost at the expected weekly volume."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

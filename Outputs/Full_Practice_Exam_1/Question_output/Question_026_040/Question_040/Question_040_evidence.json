@@ -1,0 +1,436 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 40,
+  "takeaway": {
+    "situation": "A general-purpose Claude assistant handling university application inquiries repeats completed work, loses track of which issue remains open, and must cover areas needing distinct tools and expertise.",
+    "solution": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results.",
+    "cs_concepts": [
+      "orchestrator",
+      "delegation",
+      "tool restrictions"
+    ],
+    "agentic_engineering_concepts": [
+      "dedicated subagents",
+      "own context",
+      "separate threads"
+    ],
+    "recommendations": [
+      "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results.",
+      "The orchestrator still tracks progress so delegation does not create gaps."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Tool restrictions",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#tool-restrictions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: How we built our multi-agent research system – Architecture overview for Research",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system#architecture-overview-for-research",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q40_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A general-purpose Claude assistant handling university application inquiries repeats completed work",
+      "quotation": "A Claude assistant handles university application inquiries that combine admissions documents, scholarship questions, and housing issues in varying orders. The general-purpose agent repeats completed work and loses track of which issue remains open.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the general-purpose agent repeats completed work while handling university application inquiries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "loses track of which issue remains open",
+      "quotation": "The general-purpose agent repeats completed work and loses track of which issue remains open.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted question directly states that the agent loses track of which issue remains open.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "must cover areas needing distinct tools and expertise",
+      "quotation": "Each area needs distinct tools and expertise, and the team wants focused, coordinated handling.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says each inquiry area requires distinct tools and expertise.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Introduce an orchestrator",
+      "quotation": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes introducing an orchestrator.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents",
+      "quotation": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly assigns admissions, scholarship, and housing tasks to dedicated subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "reconciles their results",
+      "quotation": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that the orchestrator reconciles the subagents’ results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "orchestrator",
+      "quotation": "An orchestrator can identify the relevant sub-issues, delegate each to a specialist, and combine the results while keeping responsibility for overall completion.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes an orchestrator identifying sub-issues, delegating them, combining results, and retaining overall responsibility.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "delegation",
+      "quotation": "The orchestrator still tracks progress so delegation does not create gaps.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports delegation by explaining that the orchestrator tracks progress to prevent gaps in delegated work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool restrictions",
+      "quotation": "In the Agent SDK, each subagent runs in its own context with its own prompt and tool restrictions, and returns only its result, so specialist work does not crowd the main conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that each subagent operates with its own tool restrictions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "dedicated subagents",
+      "quotation": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly recommends assigning distinct inquiry tasks to dedicated subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "own context",
+      "quotation": "In the Agent SDK, each subagent runs in its own context with its own prompt and tool restrictions, and returns only its result, so specialist work does not crowd the main conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that each subagent runs in its own context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "separate threads",
+      "quotation": "Anthropic's multi-agent research system uses the same pattern: a lead agent plans and delegates while subagents work on separate threads.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that subagents work on separate threads.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results.",
+      "quotation": "Introduce an orchestrator that assigns the inquiry's admissions, scholarship, and housing tasks to dedicated subagents and reconciles their results",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exactly matches the correct answer and explanation’s recommended orchestrator-and-specialist-subagent architecture.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "The orchestrator still tracks progress so delegation does not create gaps.",
+      "quotation": "The orchestrator still tracks progress so delegation does not create gaps.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Directly preserves the explanation’s requirement that the orchestrator track progress to prevent delegation gaps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents — https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Claude Code subagents benefits title, URL, and anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – Tool restrictions — https://code.claude.com/docs/en/agent-sdk/subagents#tool-restrictions",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#tool-restrictions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Claude Code subagents tool restrictions title, URL, and anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: How we built our multi-agent research system – Architecture overview for Research — https://www.anthropic.com/engineering/multi-agent-research-system#architecture-overview-for-research",
+      "quotation": "https://www.anthropic.com/engineering/multi-agent-research-system#architecture-overview-for-research",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the claimed Anthropic multi-agent research architecture title, URL, and anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 40,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 14,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'progress tracking' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

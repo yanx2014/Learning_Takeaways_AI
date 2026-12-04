@@ -1,0 +1,300 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 17,
+    "question_start": 34036,
+    "question_end": 35915,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+        "start": 35384,
+        "end": 35537,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-tool-use",
+        "start": 35537,
+        "end": 35698,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels-for-claude-opus-5-5",
+        "start": 35698,
+        "end": 35909,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 17,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "effort",
+      "tool calls"
+    ],
+    "cs_concepts": [],
+    "situation": "After a document-analysis agent moved from Claude Sonnet 5.5 to Claude Opus 5.5 without changing request parameters, evaluations showed shorter analyses and fewer tool calls than expected, with no effort value set in any request.",
+    "solution": "Set output_config effort to high explicitly and re-run the evaluations, as Claude Opus 5.5 defaults to medium effort while Claude Sonnet 5.5 defaults to high.",
+    "recommendations": [
+      "Set output_config effort to high explicitly and re-run the evaluations.",
+      "Then decide whether high is enough or whether xhigh is worth the extra tokens for this workload."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Effort – How effort works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Effort with tool use",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-tool-use",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Recommended effort levels for Claude Opus 5.5",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels-for-claude-opus-5-5",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q17_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "effort",
+      "quotation": "Effort affects all output tokens, including tool calls, and lower effort tends to produce fewer tool calls and terser responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Effort controls the model's analysis depth and influences tool use in this agent workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool calls",
+      "quotation": "Effort affects all output tokens, including tool calls, and lower effort tends to produce fewer tool calls and terser responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Tool calls are agent interactions whose frequency is affected by the effort setting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a document-analysis agent moved from Claude Sonnet 5.5 to Claude Opus 5.5 without changing request parameters",
+      "quotation": "A team moved its document-analysis agent from Claude Sonnet 5.5 to Claude Opus 5.5 without changing request parameters.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes the model migration and unchanged request parameters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "evaluations showed shorter analyses and fewer tool calls than expected",
+      "quotation": "Evaluations show shorter analyses and fewer tool calls than expected for the larger model",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly reports shorter analyses and fewer tool calls than expected.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "no effort value set in any request",
+      "quotation": "no effort value is set in any request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that no request sets an effort value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Set output_config effort to high explicitly and re-run the evaluations",
+      "quotation": "Set output_config effort to high explicitly and re-run the evaluations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends setting output_config effort to high and rerunning the evaluations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude Opus 5.5 defaults to medium effort while Claude Sonnet 5.5 defaults to high",
+      "quotation": "Claude Opus 5.5 defaults to medium effort while Claude Sonnet 5.5 defaults to high",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied answer and explanation state that Opus 5.5 defaults to medium effort and Sonnet 5.5 defaults to high.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set output_config effort to high explicitly and re-run the evaluations.",
+      "quotation": "Set output_config effort to high explicitly and re-run the evaluations, as Claude Opus 5.5 defaults to medium effort while Claude Sonnet 5.5 defaults to high",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends setting effort to high in output_config and rerunning evaluations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Then decide whether high is enough or whether xhigh is worth the extra tokens for this workload.",
+      "quotation": "The team can then decide whether high is enough or whether xhigh is worth the extra tokens for this workload.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends deciding whether high suffices or xhigh justifies its extra tokens for the workload.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

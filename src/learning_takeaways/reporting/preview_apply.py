@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import stat
 import tempfile
+from jsonschema.exceptions import ValidationError
 
 from .field_evidence import build_exam_rows, csv_text
 from learning_takeaways.generation.finalize_takeaway import validate_final_document
@@ -111,7 +112,11 @@ def prepare(owner: Ownership, evidence_paths, receipt_path: Path, *, expected_co
         for path in evidence:
             _validate_document(json.loads(path.read_text(encoding='utf-8-sig')))
         rows = build_exam_rows(owner.exam, evidence, receipt, expected_count=expected_count)
-    except (OSError, ValueError, TypeError) as exc:
+        # Portable output paths avoid publishing the user's local home directory.
+        root = _absolute(Path(owner.outputs_root))
+        for row in rows:
+            row['evidence_json_path'] = Path(row['evidence_json_path']).relative_to(root).as_posix()
+    except (OSError, ValueError, TypeError, ValidationError) as exc:
         raise ReportError(f"Cannot build validated preview: {exc}") from exc
     if before != tuple((path, _hash_file(path)) for path in inputs):
         raise ReportError("Input changed while building the preview")

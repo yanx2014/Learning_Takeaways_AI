@@ -1,0 +1,287 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 41,
+    "question_start": 81246,
+    "question_end": 83048,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#filter-usage-by-api-keys-and-workspaces",
+        "start": 82475,
+        "end": 82694,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#usage-api",
+        "start": 82694,
+        "end": 82853,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance",
+        "start": 82853,
+        "end": 83042,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 41,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "cache read and write tokens",
+      "API key"
+    ],
+    "situation": "A Claude publishing application's token bill is growing faster than its traffic, but aggregate usage logging prevents engineers from identifying which feature is driving the increase.",
+    "solution": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence.",
+    "recommendations": [
+      "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence.",
+      "Give each feature its own API key to make attribution available at the organization level.",
+      "Test targeted changes for their effect on quality, latency, and cost."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Filter usage by API keys and workspaces",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#filter-usage-by-api-keys-and-workspaces",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Usage API",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/usage-cost-api#usage-api",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Tracking cache performance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q41_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache read and write tokens",
+      "quotation": "Each response reports input, output, and cache read and write tokens, which the application can log per feature.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation identifies cache read and write tokens as response usage measurements that can be logged per feature.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "Its tagging, summarization, and translation features all use one API key and log only aggregate usage, so engineers cannot tell which feature is driving the increase.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The shared API key prevents feature-level attribution, and separate keys enable usage breakdowns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude publishing application's token bill is growing faster than its traffic",
+      "quotation": "A Claude publishing application's token bill is growing faster than its traffic.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the application's token bill is growing faster than its traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "aggregate usage logging prevents engineers from identifying which feature is driving the increase",
+      "quotation": "Its tagging, summarization, and translation features all use one API key and log only aggregate usage, so engineers cannot tell which feature is driving the increase.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that aggregate usage logging leaves engineers unable to identify the feature driving the increase.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence",
+      "quotation": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The solution exactly matches the correct answer and addresses the missing feature-level cost attribution needed before targeted changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence.",
+      "quotation": "Record token usage by feature so engineers can identify the main cost drivers and evaluate targeted changes using actual workload evidence",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends recording token usage by feature to identify cost drivers and evaluate changes using workload evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give each feature its own API key to make attribution available at the organization level.",
+      "quotation": "giving each feature its own key makes attribution available at the organization level as well.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says separate feature keys enable usage attribution at the organization level.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test targeted changes for their effect on quality, latency, and cost.",
+      "quotation": "Targeted changes can then be tested for their effect on quality, latency, and cost.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing targeted changes for effects on quality, latency, and cost.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits recording token usage by feature to attribute model costs to actual workloads and guide targeted changes."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits logging usage by feature, usage aggregation, and testing changes for quality, latency, and cost.",
+        "issues": [
+          "The field omits logging usage by feature, usage aggregation, and testing changes for quality, latency, and cost."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

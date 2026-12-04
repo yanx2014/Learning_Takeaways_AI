@@ -1,0 +1,432 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 24,
+  "takeaway": {
+    "situation": "An Agent SDK supplier research service returns free-form reports that break database parsing when wording changes, and some runs produce no usable data.",
+    "solution": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries and a success result without structured_output as failures.",
+    "cs_concepts": [
+      "JSON schema",
+      "typed data",
+      "parsing"
+    ],
+    "agentic_engineering_concepts": [
+      "structured outputs",
+      "outputFormat",
+      "structured_output",
+      "error_max_structured_output_retries"
+    ],
+    "recommendations": [
+      "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure.",
+      "Treat a success result with no structured_output value as a failure."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Structured outputs in the SDK – Output format configuration",
+        "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#output-format-configuration",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Structured outputs in the SDK – Error handling",
+        "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#error-handling",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Structured outputs in the SDK – Why structured outputs?",
+        "url": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#why-structured-outputs",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q24_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An Agent SDK supplier research service returns free-form reports that break database parsing when wording changes",
+      "quotation": "An Agent SDK service researches suppliers on the web and returns a report that downstream code must load into a database. The agent's final message is free-form text, and the parsing code breaks whenever the wording changes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes free-form supplier research reports whose wording changes break downstream database parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "some runs produce no usable data",
+      "quotation": "Some runs also end without producing usable data.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that some runs end without usable data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Set outputFormat with a JSON schema",
+      "quotation": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to set outputFormat with a JSON schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "read structured_output from the result message",
+      "quotation": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to read structured_output from the result message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "treat error_max_structured_output_retries and a success result without structured_output as failures",
+      "quotation": "When no valid output can be produced, the result has the error_max_structured_output_retries subtype. The documentation adds that a success result with no structured_output value should also be treated as a failure.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies both the retry error and a success result without structured_output as failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON schema",
+      "quotation": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a JSON schema as the output format.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "typed data",
+      "quotation": "The result then carries typed data that the application can pass directly to its database, instead of free-form text it must parse.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the result as carrying typed data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "parsing",
+      "quotation": "The agent's final message is free-form text, and the parsing code breaks whenever the wording changes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies fragile parsing of free-form output as the problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "The Agent SDK supports structured outputs: the outputFormat option in TypeScript, or output_format in Python, takes type json_schema and a JSON Schema, which can be generated from a Zod schema or a Pydantic model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs directly address the unreliable parsing of free-form agent responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "outputFormat",
+      "quotation": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies outputFormat as the option for configuring the JSON schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured_output",
+      "quotation": "The documentation adds that a success result with no structured_output value should also be treated as a failure.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies structured_output as the result value to read and check for absence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "error_max_structured_output_retries",
+      "quotation": "When no valid output can be produced, the result has the error_max_structured_output_retries subtype.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies this subtype as the failure condition when valid structured output cannot be produced.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure.",
+      "quotation": "Set outputFormat with a JSON schema, read structured_output from the result message, and treat error_max_structured_output_retries as a failure",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends configuring a JSON schema, reading structured_output, and treating the retry exhaustion subtype as a failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Treat a success result with no structured_output value as a failure.",
+      "quotation": "The documentation adds that a success result with no structured_output value should also be treated as a failure.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this additional failure condition to the documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Structured outputs in the SDK – Output format configuration: https://code.claude.com/docs/en/agent-sdk/structured-outputs#output-format-configuration",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#output-format-configuration",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced output format configuration directly addresses specifying a JSON schema for structured results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Structured outputs in the SDK – Error handling: https://code.claude.com/docs/en/agent-sdk/structured-outputs#error-handling",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#error-handling",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced error handling section directly relates to detecting runs that fail to produce usable structured data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Structured outputs in the SDK – Why structured outputs?: https://code.claude.com/docs/en/agent-sdk/structured-outputs#why-structured-outputs",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/structured-outputs#why-structured-outputs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced rationale for structured outputs relates to replacing fragile free-form parsing with a reliable data contract.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the JSON Schema contract and the instruction to treat a success result without structured_output as a failure.",
+        "issues": [
+          "The field omits the JSON Schema contract and the instruction to treat a success result without structured_output as a failure."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

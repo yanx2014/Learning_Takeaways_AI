@@ -1,0 +1,526 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 16,
+    "question_start": 31397,
+    "question_end": 34036,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#common-success-criteria",
+        "start": 33462,
+        "end": 33676,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "start": 33676,
+        "end": 33827,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "start": 33827,
+        "end": 34030,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 16,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "hand off to an agent on request",
+      "conversation tests"
+    ],
+    "cs_concepts": [
+      "functional requirements",
+      "infrastructure requirements",
+      "Concurrency",
+      "rate-limit tier",
+      "capacity planning",
+      "load testing",
+      "request and token throughput",
+      "latency",
+      "test cases",
+      "monitoring"
+    ],
+    "situation": "A bank's phone-based voice assistant specification mixes functional and infrastructure requirements.",
+    "solution": "Classify answering balance questions and handing off on request as functional requirements, and handling 300 concurrent calls as an infrastructure requirement that drives the rate-limit tier, capacity planning, and load testing before launch.",
+    "recommendations": [
+      "Translate 300 concurrent calls into requests and tokens per minute before launch.",
+      "Plan and load test concurrency as an infrastructure requirement, and give the operations team clear monitoring targets.",
+      "Turn the functional requirements into test cases for the correct account balance and a transfer whenever a caller asks for a person.",
+      "Keep functional requirements separate from infrastructure items, evaluate behavior with conversation tests, and address capacity and latency in the platform design.",
+      "Give each requirement an owner and a way to verify it before launch."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Common success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#common-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Rate limits – About rate limits",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reduce latency – How to measure latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q16_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hand off to an agent on request",
+      "quotation": "hand off to an agent on request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The assistant transfers callers to a human agent upon request, an interaction between an AI system and people.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "conversation tests",
+      "quotation": "evaluate behavior with conversation tests",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation uses conversation tests to evaluate the voice assistant's behavior, making them relevant to agent evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "functional requirements",
+      "quotation": "functional requirements, which define what the assistant does",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies functional requirements as defining what the assistant does.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "infrastructure requirements",
+      "quotation": "The architect must separate functional from infrastructure requirements.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly asks the architect to distinguish infrastructure requirements from functional requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Concurrency",
+      "quotation": "Concurrency describes the load the system must sustain",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Concurrency describes the system load that infrastructure must sustain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate-limit tier",
+      "quotation": "the rate-limit tier, capacity planning, and load testing before launch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies the rate-limit tier as an infrastructure decision driven by concurrent calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "capacity planning",
+      "quotation": "the rate-limit tier, capacity planning, and load testing before launch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies capacity planning as necessary for handling concurrent calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "load testing",
+      "quotation": "the rate-limit tier, capacity planning, and load testing before launch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source calls for load testing before launch to assess infrastructure capacity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request and token throughput",
+      "quotation": "the rate-limit tier, request and token throughput, and capacity testing",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies request and token throughput as capacity figures affected by concurrent calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_8",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency",
+      "quotation": "handle capacity and latency in the platform design",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly places latency in platform design and specifies a first-audio timing requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_9",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test cases",
+      "quotation": "Each becomes a set of test cases",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation says functional requirements become test cases used to verify behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_10",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "monitoring",
+      "quotation": "clear targets for monitoring once calls go live",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation calls for monitoring live calls against clear operational targets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A bank's phone-based voice assistant specification mixes functional and infrastructure requirements",
+      "quotation": "A bank is specifying a phone-based voice assistant built on Claude. Stakeholder notes mix items such as \"answer balance questions,\" \"hand off to an agent on request,\" \"first audio within 800 ms,\" and \"handle 300 concurrent calls.\" The architect must separate functional from infrastructure requirements.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a bank's phone-based voice assistant and stakeholder notes combining functional and infrastructure requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Classify answering balance questions and handing off on request as functional requirements",
+      "quotation": "Answering balance questions and handing off on request are functional requirements, which define what the assistant does",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly classifies answering balance questions and handing off on request as functional requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "handling 300 concurrent calls as an infrastructure requirement that drives the rate-limit tier, capacity planning, and load testing before launch",
+      "quotation": "Handling 300 concurrent calls is an infrastructure requirement, which drives the rate-limit tier, capacity planning, and load testing before launch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly classifies 300 concurrent calls as an infrastructure requirement driving the rate-limit tier, capacity planning, and prelaunch load testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Translate 300 concurrent calls into requests and tokens per minute before launch.",
+      "quotation": "Anthropic's rate limits are measured in requests and tokens per minute, so 300 concurrent calls must be translated into those figures before launch.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends translating 300 concurrent calls into requests and tokens per minute before launch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Plan and load test concurrency as an infrastructure requirement, and give the operations team clear monitoring targets.",
+      "quotation": "Classifying it as infrastructure ensures it is planned and load tested rather than treated as a prompt or feature question. It also gives the operations team clear targets for monitoring once calls go live.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation connects infrastructure classification with planning, load testing, and operational monitoring targets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Turn the functional requirements into test cases for the correct account balance and a transfer whenever a caller asks for a person.",
+      "quotation": "Each becomes a set of test cases: the right balance for the right account, and a transfer whenever a caller asks for a person.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies test cases for the correct account balance and transfer when a caller requests a person.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep functional requirements separate from infrastructure items, evaluate behavior with conversation tests, and address capacity and latency in the platform design.",
+      "quotation": "Keeping them separate from infrastructure items lets the team evaluate behavior with conversation tests and handle capacity and latency in the platform design.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends separating functional and infrastructure items, using conversation tests, and addressing capacity and latency in platform design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_5",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give each requirement an owner and a way to verify it before launch.",
+      "quotation": "Each requirement then has an owner and a way to verify it before launch.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says each requirement should have an owner and a way to verify it before launch.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "10/10 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

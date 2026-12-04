@@ -62,6 +62,39 @@ def test_removal_preserves_unknown_and_modified_files(tmp_path):
     assert json.loads(registry.manifest.read_text(encoding='utf-8'))['artifacts']['owned']['status'] == 'REMOVED'
 
 
+def test_remove_all_prevalidates_and_preserves_unknown_files(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('one', b'one')
+    registry.create('two', b'two')
+    (tmp_path / 'unknown').write_bytes(b'keep')
+    (tmp_path / 'two').write_bytes(b'changed')
+    with pytest.raises(CleanupError, match='hash changed'):
+        registry.remove_all()
+    assert (tmp_path / 'one').read_bytes() == b'one'
+    (tmp_path / 'two').write_bytes(b'two')
+    assert registry.remove_all() == ['one', 'two']
+    assert registry.remove_all() == []
+    assert (tmp_path / 'unknown').read_bytes() == b'keep'
+
+
+def test_remove_all_interruption_retains_uncertain_marker(tmp_path, monkeypatch):
+    import learning_takeaways.hooks.artifact_registry as module
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('one', b'one')
+    original = module.atomic_json
+    def interrupt(path, state):
+        if state['artifacts']['one']['status'] == 'REMOVED':
+            raise OSError('simulated interruption')
+        return original(path, state)
+    monkeypatch.setattr(module, 'atomic_json', interrupt)
+    with pytest.raises(OSError, match='interruption'):
+        registry.remove_all()
+    state = json.loads(registry.manifest.read_text(encoding='utf-8'))
+    assert state['artifacts']['one']['status'] == 'DELETING'
+    with pytest.raises(CleanupError, match='reconciliation'):
+        registry.remove_all()
+
+
 def test_interrupted_removal_blocks_replay(tmp_path, monkeypatch):
     registry = ArtifactRegistry(tmp_path, 'run-1')
     registry.create('owned', b'original')
@@ -111,6 +144,29 @@ def test_replace_owned_file_and_reject_external_changes(tmp_path):
     with pytest.raises(CleanupError, match='changed'):
         registry.replace('checkpoint', b'third')
     assert (tmp_path / 'checkpoint').read_bytes() == b'external'
+
+
+def test_read_requires_owned_unchanged_file(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    (tmp_path / 'unknown').write_bytes(b'unknown')
+    with pytest.raises(CleanupError, match='not confirmed'):
+        registry.read('unknown')
+    registry.create('owned', b'original')
+    assert registry.read('owned') == b'original'
+    (tmp_path / 'owned').write_bytes(b'changed')
+    with pytest.raises(CleanupError, match='hash changed'):
+        registry.read('owned')
+
+
+def test_write_creates_and_updates_only_owned_files(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.write('owned', b'first')
+    registry.write('owned', b'second')
+    assert registry.read('owned') == b'second'
+    (tmp_path / 'unknown').write_bytes(b'preserve')
+    with pytest.raises(CleanupError, match='not confirmed'):
+        registry.write('unknown', b'replacement')
+    assert (tmp_path / 'unknown').read_bytes() == b'preserve'
 
 
 def test_interrupted_replace_requires_review(tmp_path, monkeypatch):

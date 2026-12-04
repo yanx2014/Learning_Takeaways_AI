@@ -1,0 +1,342 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 47,
+    "question_start": 92484,
+    "question_end": 94249,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#downloading-a-file",
+        "start": 93758,
+        "end": 93917,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 93917,
+        "end": 94086,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#get-file-metadata",
+        "start": 94086,
+        "end": 94243,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 47,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "code execution tool",
+      "skills"
+    ],
+    "cs_concepts": [
+      "Files API",
+      "metadata",
+      "file retention settings"
+    ],
+    "situation": "An analytics app's generated chart downloads succeed, but its uploaded spreadsheet downloads return a 400 error.",
+    "solution": "The Files API permits downloads only for files created by skills or the code execution tool, so uploaded spreadsheets return a 400 error and the app should keep the originals in its own storage at upload time for an audit copy.",
+    "recommendations": [
+      "Keep the originals of uploaded spreadsheets in the app's own storage at upload time for an audit copy."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Files API – Downloading a file",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#downloading-a-file",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – Get file metadata",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#get-file-metadata",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q47_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "code execution tool",
+      "quotation": "Claude's code execution tool turns them into chart images",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The code execution tool is Claude's tool for generating chart images, making it directly relevant to model tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "skills",
+      "quotation": "Only files created by skills or the code execution tool are downloadable",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Skills are explicitly identified as another source of generated downloadable files, relevant to model-driven capabilities.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "The Files API lets you download files that were created by skills or the code execution tool.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Files API governs the uploads and downloads central to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "metadata",
+      "quotation": "A file's metadata shows \"downloadable\": true only for generated files, which is why the charts succeed and the spreadsheets fail.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "File metadata indicates whether a file is downloadable, explaining the different outcomes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file retention settings",
+      "quotation": "Keeping originals also avoids depending on file retention settings.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 70/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 70,
+        "relevance_explanation": "File retention settings are relevant to preserving audit copies, though they do not explain the download error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An analytics app's generated chart downloads succeed, but its uploaded spreadsheet downloads return a 400 error",
+      "quotation": "Chart downloads succeed, but each spreadsheet download returns a 400 error.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that chart downloads succeed while uploaded spreadsheet downloads return a 400 error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "The Files API permits downloads only for files created by skills or the code execution tool",
+      "quotation": "Only files created by skills or the code execution tool are downloadable",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly limits downloads to files created by skills or the code execution tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "uploaded spreadsheets return a 400 error",
+      "quotation": "Files you upload cannot be downloaded, and downloading an uploaded file returns a 400 error.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that downloading uploaded files returns a 400 error, covering the uploaded spreadsheets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the app should keep the originals in its own storage at upload time for an audit copy",
+      "quotation": "For an audit copy of uploaded spreadsheets, the app should keep the originals in its own storage at upload time",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends retaining the original spreadsheets in the app's own storage at upload time for an audit copy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the originals of uploaded spreadsheets in the app's own storage at upload time for an audit copy.",
+      "quotation": "For an audit copy of uploaded spreadsheets, the app should keep the originals in its own storage at upload time, since the Files API is not a retrieval store for them.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends retaining uploaded spreadsheet originals in the app's own storage at upload time for an audit copy.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1/2 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits the source concepts \"400 error\" and \"storage\", which explain the failed downloads and the audit-copy solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 70,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 1 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

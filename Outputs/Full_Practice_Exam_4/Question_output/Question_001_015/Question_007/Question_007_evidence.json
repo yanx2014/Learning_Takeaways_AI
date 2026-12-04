@@ -1,0 +1,466 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 7,
+  "takeaway": {
+    "situation": "Multi-step inventory tasks stop halfway when a subsequent lookup never runs.",
+    "solution": "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason.",
+    "cs_concepts": [
+      "while loop",
+      "maximum-iteration guard",
+      "running message list"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "client tools",
+      "stop_reason",
+      "tool_use",
+      "tool_result",
+      "end_turn",
+      "SDK tool runner"
+    ],
+    "recommendations": [
+      "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason.",
+      "Keep a running message list so each turn sees the full history.",
+      "Use a maximum-iteration guard to prevent runaway loops."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: How tool use works – The agentic loop (client tools)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#the-agentic-loop-client-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Build a tool-using agent – Ring 2: The agentic loop",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – tool_use",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#tool-use",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q7_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Multi-step inventory tasks stop halfway when a subsequent lookup never runs",
+      "quotation": "Multi-step tasks often stop halfway, with that reply announcing another lookup that never runs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question describes inventory tasks often stopping halfway because an announced subsequent lookup never runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason",
+      "quotation": "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and describes the loop needed to execute successive tool requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_while",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "while loop",
+      "quotation": "The canonical shape is a while loop keyed on stop_reason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a while loop keyed on stop_reason as the canonical pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_guard",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "maximum-iteration guard",
+      "quotation": "a maximum-iteration guard prevents runaway loops",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a maximum-iteration guard to prevent runaway loops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_messages",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "running message list",
+      "quotation": "Keeping a running message list means each turn sees the full history",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes maintaining a running message list so each turn sees the conversation history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_api",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "An inventory agent on the Messages API uses a hand-written loop",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Messages API as the agent's interface.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_client",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "client tools",
+      "quotation": "Client tools require the application to drive a loop.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that client tools require the application to drive the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_stop",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "The canonical shape is a while loop keyed on stop_reason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies stop_reason as the condition controlling the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_tool_use",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use",
+      "quotation": "as long as Claude responds with tool_use",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says the application continues the loop while Claude responds with tool_use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_result",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result",
+      "quotation": "a user message with the tool_result blocks",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies returning tool_result blocks in a user message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_end",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "end_turn",
+      "quotation": "The loop exits on end_turn or any other stop reason.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies end_turn as one stop reason that exits the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agent_runner",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "SDK tool runner",
+      "quotation": "The SDK tool runner can manage this loop automatically.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the SDK tool runner can manage the loop automatically.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_rec_loop",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason.",
+      "quotation": "Keep looping while stop_reason is tool_use, appending Claude's assistant turn and a user message with the tool results each time, and stop on end_turn or another stop reason",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly gives this loop, message-appending procedure, and exit condition as the correct fix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_rec_history",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep a running message list so each turn sees the full history.",
+      "quotation": "Keeping a running message list means each turn sees the full history",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that a running message list gives each turn the full history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_rec_guard",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a maximum-iteration guard to prevent runaway loops.",
+      "quotation": "a maximum-iteration guard prevents runaway loops",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that a maximum-iteration guard prevents runaway loops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_loop",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#the-agentic-loop-client-tools",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#the-agentic-loop-client-tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced client-tool agentic loop directly addresses how to continue executing tool requests across turns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_build",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced agentic loop section directly relates to implementing the repeated tool-use cycle described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_stop",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#tool-use",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#tool-use",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced tool_use stop reason is central to deciding when the application should continue the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits that the hand-written loop executes only the first requested tool and returns the next reply without continuing the loop. The field implies the failure occurs generally, while the question says multi-step tasks often stop halfway.",
+        "issues": [
+          "The field omits that the hand-written loop executes only the first requested tool and returns the next reply without continuing the loop.",
+          "The field implies the failure occurs generally, while the question says multi-step tasks often stop halfway."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits the agentic loop, maintaining conversation history, and the maximum-iteration guard described in the explanation.",
+        "issues": [
+          "The field omits the agentic loop, maintaining conversation history, and the maximum-iteration guard described in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 7,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 21,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 21,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'agentic loop' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

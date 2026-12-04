@@ -1,0 +1,383 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 47,
+  "takeaway": {
+    "situation": "A long-running research agent on Claude Sonnet 5 makes many tool calls, and a developer plans to count tokens after each call and insert remaining-token notes so Claude can pace its work before the context window fills.",
+    "solution": "Sonnet 5 already receives its total budget in the system prompt of every request and a remaining-capacity update after each tool call from the API, so the custom note is unnecessary.",
+    "cs_concepts": [
+      "context window",
+      "system prompt",
+      "tokens"
+    ],
+    "agentic_engineering_concepts": [
+      "research agent",
+      "tool calls",
+      "context awareness",
+      "task budgets"
+    ],
+    "recommendations": [
+      "Remove the custom counting step to save the tokens each note would add."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context windows – Context awareness",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – How it works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q47_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A long-running research agent on Claude Sonnet 5 makes many tool calls",
+      "quotation": "A long-running research agent on Claude Sonnet 5 makes many tool calls.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the question’s opening sentence describing the model, agent duration, and many tool calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a developer plans to count tokens after each call and insert remaining-token notes so Claude can pace its work before the context window fills",
+      "quotation": "A developer plans to add a step that counts tokens after each call and inserts a note such as \"120,000 tokens remain\" into the conversation, so Claude can pace its work before the context window fills.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately preserves the developer’s proposed token counting, remaining-capacity notes, and pacing rationale from the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Sonnet 5 already receives its total budget in the system prompt of every request",
+      "quotation": "The API gives Claude its total budget in the system prompt of every request",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the API supplies Claude’s total budget in every request’s system prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a remaining-capacity update after each tool call from the API",
+      "quotation": "after each tool call, an update on remaining capacity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the API provides a remaining-capacity update after each tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the custom note is unnecessary",
+      "quotation": "Sonnet 5 already receives its total budget and a remaining-capacity update after each tool call from the API, so the custom note is unnecessary",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly concludes that the custom note is unnecessary because the API already supplies both context-awareness updates.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "they track their remaining context window throughout a conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says context-aware models track their remaining context window throughout a conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "The API gives Claude its total budget in the system prompt of every request",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the API supplies Claude’s total budget through the system prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tokens",
+      "quotation": "Removing the custom step also saves the tokens each note would add.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tokens as the resource added by each unnecessary custom note.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "research agent",
+      "quotation": "A long-running research agent on Claude Sonnet 5 makes many tool calls.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a long-running research agent, providing exact support for this concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool calls",
+      "quotation": "A long-running research agent on Claude Sonnet 5 makes many tool calls.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the research agent makes many tool calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context awareness",
+      "quotation": "Claude Sonnet 5, Claude Sonnet 4.6, and some earlier models have context awareness: they track their remaining context window throughout a conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies context awareness and defines it as tracking the remaining context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "task budgets",
+      "quotation": "The documentation notes that some newer models do not receive these tags and can use task budgets instead.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that some newer models can use task budgets instead of context-awareness tags.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Remove the custom counting step to save the tokens each note would add.",
+      "quotation": "Removing the custom step also saves the tokens each note would add.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation precisely preserves the explanation’s guidance that removing custom counting saves the tokens consumed by each inserted note.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – Context awareness — https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-awareness",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the URL for the context-awareness documentation link in the audited field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – How it works — https://platform.claude.com/docs/en/build-with-claude/context-windows#how-it-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-it-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the URL for the how-it-works documentation link in the audited field.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

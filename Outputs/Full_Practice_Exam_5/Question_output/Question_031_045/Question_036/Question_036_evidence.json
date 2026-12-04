@@ -1,0 +1,320 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 36,
+    "question_start": 71822,
+    "question_end": 73526,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/skills#where-synced-skills-load",
+        "start": 73037,
+        "end": 73199,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills#where-skills-live",
+        "start": 73199,
+        "end": 73354,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 73354,
+        "end": 73520,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 36,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "project skill",
+      "Skills synced from claude.ai"
+    ],
+    "cs_concepts": [
+      "API key",
+      "repository"
+    ],
+    "situation": "A release-notes skill created in claude.ai settings appears in Claude Code sessions signed in with claude.ai but not for a teammate using an API key, while the whole team needs it in the repository.",
+    "solution": "Add the skill to the repository as a project skill in .claude/skills and commit it, so it loads for each teammate however they sign in.",
+    "recommendations": [
+      "Add the skill to the repository as a project skill in .claude/skills and commit it, so it loads for each teammate however they sign in"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Where synced skills load",
+        "url": "https://code.claude.com/docs/en/skills#where-synced-skills-load",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Choose where skills load",
+        "url": "https://code.claude.com/docs/en/skills#where-skills-live",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q36_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "project skill",
+      "quotation": "Committing the skill as a project skill under .claude/skills puts it in the repository itself, so each teammate gets it regardless of how they authenticate.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The project skill is the repository-shared agent capability central to the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skills synced from claude.ai",
+      "quotation": "Skills synced from claude.ai load in Cowork and cloud sessions, and in terminal sessions signed in with a claude.ai account.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Skills synced from claude.ai explain why the developer sees the skill but the API-key teammate does not.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "A teammate who runs Claude Code with an API key never sees the skill",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The API key is an authentication credential that explains why the teammate cannot access account-synced skills.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "repository",
+      "quotation": "the whole team needs it in this repository",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The repository stores the committed project skill so teammates can access it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A release-notes skill created in claude.ai settings appears in Claude Code sessions signed in with claude.ai",
+      "quotation": "A developer created a release-notes skill in claude.ai settings, and it appears automatically in their Claude Code terminal sessions signed in with claude.ai.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the skill appears automatically in the developer’s Claude Code terminal sessions signed in with claude.ai.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "not for a teammate using an API key",
+      "quotation": "A teammate who runs Claude Code with an API key never sees the skill",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that a teammate using an API key never sees the skill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the whole team needs it in the repository",
+      "quotation": "the whole team needs it in this repository",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the whole team needs the skill in the repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add the skill to the repository as a project skill in .claude/skills and commit it",
+      "quotation": "Add the skill to the repository as a project skill in .claude/skills and commit it, so it loads for each teammate however they sign in",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs committing the skill as a project skill under .claude/skills.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so it loads for each teammate however they sign in",
+      "quotation": "Committing the skill as a project skill under .claude/skills puts it in the repository itself, so each teammate gets it regardless of how they authenticate.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the repository skill reaches teammates regardless of how they authenticate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add the skill to the repository as a project skill in .claude/skills and commit it, so it loads for each teammate however they sign in",
+      "quotation": "Add the skill to the repository as a project skill in .claude/skills and commit it, so it loads for each teammate however they sign in",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends committing the skill under .claude/skills so all teammates can load it regardless of authentication.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

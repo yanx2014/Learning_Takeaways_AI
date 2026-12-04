@@ -1,0 +1,348 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 6,
+  "takeaway": {
+    "situation": "Release reviewers rejected an invoice-extraction service requirement as untestable.",
+    "solution": "Use a labeled set covering all twelve supplier layouts and a minimum field-level accuracy release gate, and enforce a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window.",
+    "cs_concepts": [
+      "field-level accuracy",
+      "95th-percentile end-to-end latency"
+    ],
+    "agentic_engineering_concepts": [
+      "labeled set",
+      "release gate",
+      "regressions"
+    ],
+    "recommendations": [
+      "Build a labeled set covering all twelve supplier layouts, score each required field against its label, and set a minimum field-level accuracy that the service must meet before release.",
+      "State a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window, and fail the release when that measured limit is exceeded."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/eval-tool",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reducing latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+        "source_sections": [
+          "explanation"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q6_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Release reviewers rejected an invoice-extraction service requirement as untestable.",
+      "quotation": "Release reviewers rejected it as untestable.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that release reviewers rejected the invoice-extraction service requirement as untestable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_accuracy",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a labeled set covering all twelve supplier layouts and a minimum field-level accuracy release gate",
+      "quotation": "Build a labeled set covering all twelve supplier layouts, score each required field against its label, and set a minimum field-level accuracy that the service must meet before release",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source supports the labeled set and release threshold, though the claim omits scoring each required field against its label.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_latency",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enforce a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window",
+      "quotation": "State a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window, and fail the release when that measured limit is exceeded",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source specifies the same percentile, end-to-end measurement, peak rate, test window, and release failure condition.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_accuracy",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "field-level accuracy",
+      "quotation": "A minimum field-level accuracy then becomes a release gate.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies field-level accuracy as a measurable release gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_latency",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "95th-percentile end-to-end latency",
+      "quotation": "State a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window, and fail the release when that measured limit is exceeded",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly specifies a 95th-percentile end-to-end latency limit under the stated peak load.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agent_set",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled set",
+      "quotation": "A labeled set that covers every supplier layout defines exactly which inputs the accuracy claim applies to.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a labeled set covering every supplier layout as the basis for evaluating accuracy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agent_gate",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "release gate",
+      "quotation": "A minimum field-level accuracy then becomes a release gate.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the minimum field-level accuracy as a release gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agent_regressions",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "regressions",
+      "quotation": "The same set and threshold can be rerun after every prompt or model change, so regressions show up as a failed gate rather than a user complaint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says rerunning the set and threshold after changes reveals regressions through a failed gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendation_accuracy",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Build a labeled set covering all twelve supplier layouts, score each required field against its label, and set a minimum field-level accuracy that the service must meet before release.",
+      "quotation": "Build a labeled set covering all twelve supplier layouts, score each required field against its label, and set a minimum field-level accuracy that the service must meet before release",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a labeled set covering all layouts, field-level scoring, and a minimum accuracy release gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendation_latency",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "State a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window, and fail the release when that measured limit is exceeded.",
+      "quotation": "State a 95th-percentile end-to-end latency limit measured at 30 requests per minute over a defined test window, and fail the release when that measured limit is exceeded",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a 95th-percentile end-to-end latency limit at peak load, a defined test window, and a release failure condition.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_evaluation",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations — https://platform.claude.com/docs/en/test-and-evaluate/eval-tool",
+      "quotation": "Claude Platform documentation: Define success criteria and build evaluations",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes its labeled evaluation and measurable accuracy discussion to the named Claude Platform documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_latency",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Reducing latency — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "quotation": "Claude Platform documentation: Reducing latency",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes its latency measurement discussion to the named Claude Platform documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits the requirement's vague accuracy and speed wording and the stated operating conditions.",
+        "issues": [
+          "The situation omits the requirement's vague accuracy and speed wording and the stated operating conditions."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The accuracy solution omits explicitly scoring each required field against its label.",
+        "issues": [
+          "The accuracy solution omits explicitly scoring each required field against its label."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits the latency release gate: a 95th-percentile end-to-end limit measured at peak load over a defined test window.",
+        "issues": [
+          "The field omits the latency release gate: a 95th-percentile end-to-end limit measured at peak load over a defined test window."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits three links listed in the question extraction's references: success criteria, latency measurement, and evaluation design principles. The supplied explanation supports the link titles but does not independently establish that either URL resolves to the stated documentation.",
+        "issues": [
+          "The field omits three links listed in the question extraction's references: success criteria, latency measurement, and evaluation design principles.",
+          "The supplied explanation supports the link titles but does not independently establish that either URL resolves to the stated documentation."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 6,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 20,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 20,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.links URL 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency' must have exactly one matching evidence claim; found 2.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 6,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 18,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 18,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.links URL 'https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency' must have exactly one matching evidence claim; found 2.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

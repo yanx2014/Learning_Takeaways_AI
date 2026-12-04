@@ -1,0 +1,291 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 21,
+  "takeaway": {
+    "situation": "A support assistant using embeddings and BM25 often misses manual chunks that do not identify their product.",
+    "solution": "Use Claude to generate a short chunk-specific context from the full document, including the product and section, and prepend it to each chunk before embedding and BM25 indexing.",
+    "cs_concepts": [
+      "embeddings",
+      "BM25",
+      "BM25 indexing"
+    ],
+    "agentic_engineering_concepts": [
+      "Contextual Retrieval",
+      "prompt caching"
+    ],
+    "recommendations": [
+      "Use Claude to write a short chunk-specific context, such as the product and the section, and prepend it to each chunk before embedding and BM25 indexing."
+    ],
+    "links": [
+      {
+        "title": "Anthropic: Introducing Contextual Retrieval – Introducing Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval#introducing-contextual-retrieval",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic: Introducing Contextual Retrieval – Implementing Contextual Retrieval",
+        "url": "https://www.anthropic.com/news/contextual-retrieval#implementing-contextual-retrieval",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q21_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support assistant using embeddings and BM25 often misses manual chunks that do not identify their product.",
+      "quotation": "A support assistant retrieves chunks from thousands of product manuals using embeddings and BM25. It often misses the right chunk because chunks like \"Reset the unit by holding the button for ten seconds\" do not say which product they belong to.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that embeddings and BM25 retrieval often misses the right chunk because it lacks product identification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use Claude to generate a short chunk-specific context from the full document, including the product and section, and prepend it to each chunk before embedding and BM25 indexing.",
+      "quotation": "Use Claude to write a short chunk-specific context, such as the product and the section, and prepend it to each chunk before embedding and BM25 indexing\n\nAnthropic's Contextual Retrieval technique prepends chunk-specific explanatory context to each chunk before creating the embeddings and the BM25 index. A chunk about resetting a unit gains the product and section it belongs to, so searches for that product can find it.\n\nClaude generates the context for each chunk from the full document",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports generating chunk-specific context from the full document and prepending it before embedding and BM25 indexing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "embeddings",
+      "quotation": "using embeddings and BM25",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies embeddings as a retrieval method.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "BM25",
+      "quotation": "using embeddings and BM25",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies BM25 as a retrieval method.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "BM25 indexing",
+      "quotation": "before embedding and BM25 indexing",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for adding context before BM25 indexing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Contextual Retrieval",
+      "quotation": "Anthropic's Contextual Retrieval technique",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names Contextual Retrieval as the technique used to improve retrieval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "prompt caching keeps the cost of processing each document low",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies prompt caching as a way to reduce document-processing costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use Claude to write a short chunk-specific context, such as the product and the section, and prepend it to each chunk before embedding and BM25 indexing.",
+      "quotation": "Use Claude to write a short chunk-specific context, such as the product and the section, and prepend it to each chunk before embedding and BM25 indexing",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and correct answer, including chunk-specific context and its use before embedding and BM25 indexing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic: Introducing Contextual Retrieval – Introducing Contextual Retrieval: https://www.anthropic.com/news/contextual-retrieval#introducing-contextual-retrieval",
+      "quotation": "https://www.anthropic.com/news/contextual-retrieval#introducing-contextual-retrieval",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference points to the introduction of Contextual Retrieval, directly relevant to the recommended retrieval approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic: Introducing Contextual Retrieval – Implementing Contextual Retrieval: https://www.anthropic.com/news/contextual-retrieval#implementing-contextual-retrieval",
+      "quotation": "https://www.anthropic.com/news/contextual-retrieval#implementing-contextual-retrieval",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference points to implementing Contextual Retrieval, directly relevant to adding context before embedding and BM25 indexing.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits contextual retrieval: prepending chunk-specific context before embedding and BM25 indexing. BM25 and BM25 indexing overlap as concepts.",
+        "issues": [
+          "The field omits contextual retrieval: prepending chunk-specific context before embedding and BM25 indexing.",
+          "BM25 and BM25 indexing overlap as concepts."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the third reference supplied in the question extraction: “A note on simply using a longer prompt.”",
+        "issues": [
+          "The field omits the third reference supplied in the question extraction: “A note on simply using a longer prompt.”"
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

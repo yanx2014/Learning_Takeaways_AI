@@ -1,0 +1,301 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 44,
+    "question_start": 88058,
+    "question_end": 89978,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#how-claude-resizes-and-pads-images",
+        "start": 89309,
+        "end": 89522,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#resize-your-image-before-uploading",
+        "start": 89522,
+        "end": 89735,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize",
+        "start": 89735,
+        "end": 89972,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 44,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "absolute pixel coordinates",
+      "resizing",
+      "aspect-preserving size",
+      "pads the image",
+      "rescale the returned coordinates"
+    ],
+    "situation": "A form-processing app draws consistently shifted and scaled boxes on original 1920×1080 screenshots using Claude’s input-field coordinates.",
+    "solution": "Claude returns absolute pixel coordinates relative to the resized image it sees, so pre-resize the screenshot to the size Claude will use or rescale the returned coordinates to the original dimensions.",
+    "recommendations": [
+      "Pre-resize the image to the size Claude will use, or rescale the returned coordinates back to the original dimensions."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Vision coordinates – How Claude resizes and pads images",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#how-claude-resizes-and-pads-images",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Vision coordinates – Resize your image before uploading",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#resize-your-image-before-uploading",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Vision coordinates – Rescale coordinates when you cannot pre-resize",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates#rescale-coordinates-when-you-cannot-pre-resize",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q44_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "absolute pixel coordinates",
+      "quotation": "Claude returns absolute pixel coordinates relative to the image it sees after resizing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies absolute pixel coordinates as the coordinate format returned relative to the resized image.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "resizing",
+      "quotation": "Claude returns absolute pixel coordinates relative to the image it sees after resizing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Resizing changes the image dimensions and explains why coordinates drawn on the original image are misplaced.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "aspect-preserving size",
+      "quotation": "Claude finds the largest aspect-preserving size within the model's edge and visual-token limits, then pads the image.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation specifies aspect-preserving size as a constraint on the resized image.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "pads the image",
+      "quotation": "Claude finds the largest aspect-preserving size within the model's edge and visual-token limits, then pads the image.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation explicitly states that the image is padded after resizing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rescale the returned coordinates",
+      "quotation": "The fix is to pre-resize the image to the size Claude will use, or to rescale the returned coordinates back to the original dimensions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Rescaling the returned coordinates to the original dimensions is an explicitly stated fix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A form-processing app draws consistently shifted and scaled boxes on original 1920×1080 screenshots using Claude’s input-field coordinates",
+      "quotation": "A form-processing app sends 1920×1080 screenshots to Claude and asks for the pixel coordinates of each input field, then draws boxes on the original image. Every box lands noticeably off target, shifted and scaled the same way.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a form-processing app drawing consistently shifted and scaled boxes on original 1920×1080 screenshots using Claude’s input-field coordinates.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude returns absolute pixel coordinates relative to the resized image it sees",
+      "quotation": "Claude returns absolute pixel coordinates relative to the image it sees after resizing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that Claude returns absolute pixel coordinates relative to the image it sees after resizing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "pre-resize the screenshot to the size Claude will use or rescale the returned coordinates to the original dimensions",
+      "quotation": "The fix is to pre-resize the image to the size Claude will use, or to rescale the returned coordinates back to the original dimensions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly gives pre-resizing and rescaling coordinates to the original dimensions as alternative fixes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pre-resize the image to the size Claude will use, or rescale the returned coordinates back to the original dimensions.",
+      "quotation": "The fix is to pre-resize the image to the size Claude will use, or to rescale the returned coordinates back to the original dimensions.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends pre-resizing the image or rescaling returned coordinates to the original dimensions.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

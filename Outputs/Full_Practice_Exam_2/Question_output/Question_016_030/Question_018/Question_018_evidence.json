@@ -1,0 +1,342 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 18,
+    "question_start": 33106,
+    "question_end": 35260,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-results-from-client-tools",
+        "start": 34612,
+        "end": 34831,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#the-agentic-loop-client-tools",
+        "start": 34831,
+        "end": 35044,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+        "start": 35044,
+        "end": 35254,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 18,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "tool_use block",
+      "tool result",
+      "assistant turn",
+      "stored history"
+    ],
+    "cs_concepts": [],
+    "situation": "The API rejects a tool result because the stored history omits the assistant turn containing its tool call.",
+    "solution": "Store Claude's assistant turn exactly as returned, including its tool_use block, and send it between the user request and the user message carrying the tool_result, with tool_use_id copied from that block's id.",
+    "recommendations": [
+      "Store the assistant message exactly as returned, including its tool_use block, and send it before the user message that carries the tool_result.",
+      "Copy tool_use_id from the tool_use block's id in the response rather than inventing it.",
+      "Keep the full assistant turn in stored history to prevent the same error on later tool calls."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Handle tool calls – Handling results from client tools",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-results-from-client-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: How tool use works – The agentic loop (client tools)",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works#the-agentic-loop-client-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Multiple conversational turns",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q18_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use block",
+      "quotation": "A tool result answers a specific tool_use block in the previous assistant turn.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The tool_use block records Claude's tool call and must be retained for its result to be matched.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool result",
+      "quotation": "A tool result answers a specific tool_use block in the previous assistant turn.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The tool result returns the executed tool's output and must correspond to the preceding tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "assistant turn",
+      "quotation": "Keeping the full assistant turn in stored history prevents the same error on every later tool call.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The assistant turn contains the tool call and must be preserved in the conversation sequence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stored history",
+      "quotation": "Keeping the full assistant turn in stored history prevents the same error on every later tool call.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Stored history retains the assistant turn so subsequent requests preserve the context needed to match tool results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "The API rejects a tool result because the stored history omits the assistant turn containing its tool call",
+      "quotation": "The application ran the tool and appended the result, but it saved only user messages in its history. The API rejects the request because the tool result cannot be matched to a tool call.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation state that the omitted assistant turn prevents the API from matching the tool result to its tool call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Store Claude's assistant turn exactly as returned, including its tool_use block",
+      "quotation": "The fix is to store the assistant message exactly as returned, including its tool_use block",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly instructs storing the assistant message exactly as returned, including its tool_use block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "send it between the user request and the user message carrying the tool_result",
+      "quotation": "Store Claude's assistant turn with its tool_use block, and send it between the user request and the tool result",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer places the assistant turn between the user request and the tool result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "tool_use_id copied from that block's id",
+      "quotation": "The tool_use_id must be the id from that block, copied from the response rather than invented.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires copying tool_use_id from the tool_use block's id.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Store the assistant message exactly as returned, including its tool_use block, and send it before the user message that carries the tool_result.",
+      "quotation": "The fix is to store the assistant message exactly as returned, including its tool_use block, and send it before the user message that carries the tool_result.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends preserving the assistant message and sending it before the user message containing the tool result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Copy tool_use_id from the tool_use block's id in the response rather than inventing it.",
+      "quotation": "The tool_use_id must be the id from that block, copied from the response rather than invented.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to copy tool_use_id from the tool_use block’s response ID rather than inventing it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the full assistant turn in stored history to prevent the same error on later tool calls.",
+      "quotation": "Keeping the full assistant turn in stored history prevents the same error on every later tool call.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that retaining the full assistant turn prevents the same error on later tool calls.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

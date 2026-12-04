@@ -1,0 +1,372 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 38,
+    "question_start": 75548,
+    "question_end": 77434,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#grammar-compilation-and-caching",
+        "start": 76825,
+        "end": 77032,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations",
+        "start": 77032,
+        "end": 77225,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "start": 77225,
+        "end": 77428,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 38,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "structured outputs",
+      "constrained sampling"
+    ],
+    "cs_concepts": [
+      "JSON schema",
+      "grammar",
+      "compiled grammars",
+      "cache"
+    ],
+    "situation": "A form-extraction service using a new JSON schema for each request experiences extra latency before generation, unlike a sister service that reuses a fixed schema.",
+    "solution": "Each new JSON schema structure requires grammar compilation on first use; reusing a small set of fixed schemas keeps compiled grammars cached for later requests, avoiding per-request compilation delays.",
+    "recommendations": [
+      "Reuse a small set of fixed schemas to keep compiled grammars cached and avoid per-request compilation delays."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – Grammar compilation and caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#grammar-compilation-and-caching",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Important considerations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#important-considerations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reduce latency – How to measure latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q38_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "A form-extraction service builds a new JSON schema for each request with structured outputs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly uses structured outputs to constrain the form-extraction service's generated responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "constrained sampling",
+      "quotation": "Structured outputs use constrained sampling with compiled grammar artifacts.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies constrained sampling as the model-generation mechanism behind structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON schema",
+      "quotation": "A form-extraction service builds a new JSON schema for each request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The schema defines the request structure, and changes to it trigger compilation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "grammar",
+      "quotation": "The first time a specific schema is used, there is extra latency while its grammar compiles.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Grammar compilation explains the initial latency for each schema structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "compiled grammars",
+      "quotation": "reuse fixed schemas so that compiled grammars stay cached for later requests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Compiled grammars are reused through caching when schema structures remain fixed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache",
+      "quotation": "the cache is invalidated when the JSON schema structure changes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cache stores compiled grammars and is invalidated when the schema structure changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A form-extraction service using a new JSON schema for each request experiences extra latency before generation",
+      "quotation": "A form-extraction service builds a new JSON schema for each request with structured outputs, adding or dropping optional properties to match each customer's form. Every request shows extra latency before generation starts",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a new schema is built for each request and every request has extra latency before generation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "unlike a sister service that reuses a fixed schema",
+      "quotation": "unlike a sister service that reuses one fixed schema for all requests",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly contrasts the service with a sister service that reuses one fixed schema for all requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Each new JSON schema structure requires grammar compilation on first use",
+      "quotation": "Each new schema structure needs its grammar compiled on first use",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that each new schema structure requires grammar compilation on first use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "reusing a small set of fixed schemas keeps compiled grammars cached for later requests, avoiding per-request compilation delays",
+      "quotation": "Reusing a small set of fixed schemas, as the sister service does, keeps compiled grammars in the cache and removes the per-request compilation delay.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly links reuse of a small set of fixed schemas to cached grammars and removal of per-request compilation delays.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Reuse a small set of fixed schemas to keep compiled grammars cached and avoid per-request compilation delays.",
+      "quotation": "Reusing a small set of fixed schemas, as the sister service does, keeps compiled grammars in the cache and removes the per-request compilation delay.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends reusing a small set of fixed schemas to cache compiled grammars and eliminate per-request compilation delays.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-6088-7493-b4e6-229070eb1528 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-7407-7971-86ca-e5f5472d7d89 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

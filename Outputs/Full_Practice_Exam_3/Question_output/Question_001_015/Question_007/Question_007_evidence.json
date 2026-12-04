@@ -1,0 +1,549 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 7,
+  "takeaway": {
+    "situation": "A Claude Agent SDK release-coordination run scanning 60 microservices for dependency risks spawned dozens of subagents, including nested subagents, and cost several times the expected amount.",
+    "solution": "Set the subagent concurrency and depth limits through the env option, and set a spend cap for the whole query that also counts the subagents' costs, preserving parallel scans up to the concurrency limit.",
+    "cs_concepts": [
+      "dependency risks",
+      "environment variables",
+      "nesting depth",
+      "concurrent subagents",
+      "total spend",
+      "concurrency limit"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Agent SDK",
+      "subagents",
+      "API requests",
+      "env option",
+      "query option",
+      "spend limit"
+    ],
+    "recommendations": [
+      "Set the subagent concurrency and depth limits through the env option.",
+      "Set a spend cap for the whole query that also counts the subagents' costs."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Cap subagent depth, concurrency, and spend",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – Turns and budget",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q7_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude Agent SDK release-coordination run scanning 60 microservices for dependency risks",
+      "quotation": "A release coordinator on the Claude Agent SDK asks Claude to scan 60 microservices for dependency risks",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately restates the scenario’s Claude Agent SDK release coordinator scanning 60 microservices for dependency risks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "spawned dozens of subagents, including nested subagents",
+      "quotation": "Claude spawned dozens of subagents at once, some spawning their own",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field precisely captures that dozens of subagents ran concurrently and some spawned nested subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "cost several times the expected amount.",
+      "quotation": "one run cost several times the expected amount.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field directly matches the stated outcome that one run cost several times the expected amount.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Set the subagent concurrency and depth limits through the env option",
+      "quotation": "Set the subagent concurrency and depth limits through the env option",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states verbatim that subagent concurrency and depth limits are set through the env option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "set a spend cap for the whole query that also counts the subagents' costs",
+      "quotation": "set a spend cap for the whole query that also counts the subagents' costs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states verbatim that the whole-query spend cap includes subagent costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "preserving parallel scans up to the concurrency limit.",
+      "quotation": "Scans still run in parallel up to the concurrency limit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says scans continue running in parallel up to the configured concurrency limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "dependency risks",
+      "quotation": "dependency risks",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies dependency risks as the subject of the microservice scans.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "environment variables",
+      "quotation": "Depth and concurrency are set as environment variables through the env option",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that depth and concurrency are configured as environment variables through the env option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "nesting depth",
+      "quotation": "The SDK provides three caps: nesting depth, concurrent subagents, and total spend.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies nesting depth as one of the SDK's three caps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "concurrent subagents",
+      "quotation": "The SDK provides three caps: nesting depth, concurrent subagents, and total spend.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies concurrent subagents as one of the SDK's three caps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "total spend",
+      "quotation": "The SDK provides three caps: nesting depth, concurrent subagents, and total spend.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies total spend as one of the SDK's three caps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "concurrency limit",
+      "quotation": "Scans still run in parallel up to the concurrency limit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that scans remain parallel up to the concurrency limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Agent SDK",
+      "quotation": "Claude Agent SDK",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Claude Agent SDK as the system being configured.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "Each subagent makes its own API requests, and subagents can spawn their own",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly discusses subagents, including concurrent execution and nested spawning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "API requests",
+      "quotation": "Each subagent makes its own API requests",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that each subagent makes its own API requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "env option",
+      "quotation": "Depth and concurrency are set as environment variables through the env option",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly identifies the env option as the mechanism for setting depth and concurrency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "query option",
+      "quotation": "the spend limit is a query option whose total includes subagent costs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the spend limit as a query option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "spend limit",
+      "quotation": "the spend limit is a query option whose total includes subagent costs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer and explanation directly require a whole-query spend cap that includes subagent costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set the subagent concurrency and depth limits through the env option.",
+      "quotation": "Set the subagent concurrency and depth limits through the env option, and set a spend cap for the whole query that also counts the subagents' costs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s guidance to configure subagent concurrency and nesting-depth limits through the env option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set a spend cap for the whole query that also counts the subagents' costs.",
+      "quotation": "Set the subagent concurrency and depth limits through the env option, and set a spend cap for the whole query that also counts the subagents' costs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s guidance to cap total query spend, explicitly including all subagent costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – Cap subagent depth, concurrency, and spend — https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#cap-subagent-depth-concurrency-and-spend",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced section directly addresses the depth, concurrency, and spend caps central to the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: How the agent loop works – Turns and budget — https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced turns-and-budget section directly supports bounding the overall query through budget controls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents — https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced benefits section supports retaining parallel subagent scans while applying limits.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

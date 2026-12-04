@@ -1,0 +1,450 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 48,
+  "takeaway": {
+    "situation": "A legal assistant caches a 60,000-token case file in each conversation, but most follow-ups after lawyers’ 10-to-30-minute review intervals show cache misses and slow first tokens, while a classifier reuses its short system prompt several times a minute.",
+    "solution": "Use a 1-hour TTL on the case-file cache_control for the conversations, and keep the 5-minute cache for the classifier, which refreshes at no extra cost.",
+    "cs_concepts": [
+      "TTL",
+      "cache misses",
+      "cache hits",
+      "time to first token"
+    ],
+    "agentic_engineering_concepts": [
+      "cache_control",
+      "cache_creation details"
+    ],
+    "recommendations": [
+      "Use the 1-hour cache for prompts used less often than every five minutes but more often than every hour.",
+      "Keep prompts reused more often than every five minutes on the 5-minute cache.",
+      "Confirm the change using the response's cache_creation details."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – When to use the 1-hour cache",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#when-to-use-the-1-hour-cache",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – 1-hour cache duration",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Mixing different TTLs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#mixing-different-ttls",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_situation_case_file",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A legal assistant caches a 60,000-token case file in each conversation",
+      "quotation": "A legal assistant caches a 60,000-token case file in each conversation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the source’s legal-assistant scenario and 60,000-token case-file caching detail exactly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_follow_ups",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "most follow-ups after lawyers’ 10-to-30-minute review intervals show cache misses and slow first tokens",
+      "quotation": "Lawyers usually reply every 10 to 30 minutes after reviewing drafts, and most follow-ups show cache misses and slow first tokens.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately preserves the lawyers’ 10-to-30-minute reply intervals, prevalent cache misses, and slow first tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_classifier",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "while a classifier reuses its short system prompt several times a minute.",
+      "quotation": "A separate classifier reuses its short system prompt several times a minute.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately states that the separate classifier reuses its short system prompt several times per minute.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_case_file",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a 1-hour TTL on the case-file cache_control for the conversations",
+      "quotation": "Use a 1-hour TTL on the case-file cache_control for the conversations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The evidence exactly supports using a 1-hour cache TTL for the case file in conversations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_classifier",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep the 5-minute cache for the classifier",
+      "quotation": "keep the 5-minute cache for the classifier",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The evidence exactly supports retaining the 5-minute cache for the frequently reused classifier prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_refresh_cost",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "which refreshes at no extra cost.",
+      "quotation": "which refreshes at no extra cost",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The evidence explicitly states that the classifier’s 5-minute cache is refreshed at no additional charge.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_ttl",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TTL",
+      "quotation": "Use a 1-hour TTL on the case-file cache_control for the conversations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes a 1-hour TTL for the case-file cache.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_cache_misses",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache misses",
+      "quotation": "most follow-ups show cache misses and slow first tokens.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies cache misses as the recurring problem affecting follow-up requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_cache_hits",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache hits",
+      "quotation": "which restores cache hits and faster time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that extending the TTL restores cache hits between lawyers’ replies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_time_to_first_token",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "time to first token",
+      "quotation": "which restores cache hits and faster time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly connects restored cache hits with faster time to first token.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_cache_control",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache_control",
+      "quotation": "Setting ttl to 1h in the case file's cache_control keeps the entry alive between lawyers' replies, which restores cache hits and faster time to first token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies cache_control as the mechanism for setting the case-file cache TTL to one hour.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_cache_creation_details",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache_creation details",
+      "quotation": "The response's cache_creation details show the 1-hour writes, so the team can confirm the change.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that cache_creation details reveal one-hour cache writes and enable confirmation of the change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_one_hour",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the 1-hour cache for prompts used less often than every five minutes but more often than every hour.",
+      "quotation": "Anthropic recommends the 1-hour cache for prompts used less often than every five minutes but more often than every hour, such as a chat where the user may not reply within five minutes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation precisely restates Anthropic’s specified reuse-frequency window for choosing the 1-hour cache.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_five_minute",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep prompts reused more often than every five minutes on the 5-minute cache.",
+      "quotation": "Prompts reused more often than every five minutes should stay on the 5-minute cache, which is refreshed at no additional charge, so the classifier gains nothing from the costlier 1-hour writes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the guidance to retain the 5-minute cache for prompts reused more frequently than every five minutes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_confirm",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Confirm the change using the response's cache_creation details.",
+      "quotation": "The response's cache_creation details show the 1-hour writes, so the team can confirm the change.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation directly preserves the stated method of confirming 1-hour writes through the response’s cache_creation details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_link_when_to_use",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#when-to-use-the-1-hour-cache",
+      "quotation": "Claude Platform documentation: Prompt caching – When to use the 1-hour cache",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section directly supports choosing a one-hour cache for conversational prompts reused after five minutes but within an hour.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_link_duration",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#1-hour-cache-duration",
+      "quotation": "Claude Platform documentation: Prompt caching – 1-hour cache duration",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The linked section directly documents the one-hour cache duration applied to the case-file workload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_link_mixing_ttls",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#mixing-different-ttls",
+      "quotation": "Claude Platform documentation: Prompt caching – Mixing different TTLs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The linked section supports using different TTLs across workloads, including retaining the five-minute cache for frequently reused classifier prompts.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

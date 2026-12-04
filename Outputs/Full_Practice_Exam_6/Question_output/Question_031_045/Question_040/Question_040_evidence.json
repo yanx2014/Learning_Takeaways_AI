@@ -1,0 +1,402 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 40,
+    "question_start": 79477,
+    "question_end": 81328,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#usage",
+        "start": 80779,
+        "end": 80934,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "start": 80934,
+        "end": 81131,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "start": 81131,
+        "end": 81322,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 40,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "structured outputs"
+    ],
+    "cs_concepts": [
+      "regular expressions",
+      "schema",
+      "typed object",
+      "business rules",
+      "numeric constraints"
+    ],
+    "situation": "A Python insurance service needs claim fields for downstream code, but its regular-expression extraction breaks when headings or punctuation change.",
+    "solution": "Define the claim category, confidence value, and short rationale as a Pydantic model, call the SDK's messages.parse with structured outputs, and validate business rules such as the confidence range on the parsed object.",
+    "recommendations": [
+      "Define the fields as a Pydantic model and call the SDK's messages.parse with structured outputs.",
+      "Validate business rules such as the confidence range on the parsed object after parsing."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – Usage",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#usage",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – JSON Schema limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q40_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "Structured outputs constrain Claude's response to a schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs constrain Claude’s response to a schema, directly addressing how the model delivers fields to downstream code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "regular expressions",
+      "quotation": "Today it extracts the fields from free-form prose with regular expressions",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Regular expressions are the existing field-extraction technique whose brittleness motivates the replacement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "Structured outputs constrain Claude's response to a schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A schema specifies the expected field names and types.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "typed object",
+      "quotation": "messages.parse returns a typed object",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The parsed result is a typed object usable by downstream code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "business rules",
+      "quotation": "Business rules such as the confidence range still need a check after parsing",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Business rules require validation after parsing, including the confidence range.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "numeric constraints",
+      "quotation": "some numeric constraints cannot be expressed in the schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Numeric constraints are relevant because some cannot be expressed in the schema and need separate checks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Python insurance service needs claim fields for downstream code",
+      "quotation": "An insurance service in Python needs Claude to return a claim category, a confidence value, and a short rationale for downstream code.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that a Python insurance service needs claim category, confidence, and rationale fields for downstream code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its regular-expression extraction breaks when headings or punctuation change",
+      "quotation": "Today it extracts the fields from free-form prose with regular expressions, which break whenever headings or punctuation change.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says its regular-expression extraction breaks when headings or punctuation change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define the claim category, confidence value, and short rationale as a Pydantic model",
+      "quotation": "An insurance service in Python needs Claude to return a claim category, a confidence value, and a short rationale for downstream code.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies the three fields the insurance service needs returned.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define the claim category, confidence value, and short rationale as a Pydantic model",
+      "quotation": "Define the fields as a Pydantic model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs defining the fields as a Pydantic model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "call the SDK's messages.parse with structured outputs",
+      "quotation": "call the SDK's messages.parse with structured outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for the SDK's messages.parse with structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate business rules such as the confidence range on the parsed object",
+      "quotation": "validate business rules such as the confidence range on the parsed object",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires validating business rules such as the confidence range on the parsed object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define the fields as a Pydantic model and call the SDK's messages.parse with structured outputs.",
+      "quotation": "Define the fields as a Pydantic model and call the SDK's messages.parse with structured outputs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends defining a Pydantic model and using messages.parse with structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate business rules such as the confidence range on the parsed object after parsing.",
+      "quotation": "Business rules such as the confidence range still need a check after parsing",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for checking business rules, such as the confidence range, after parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the Pydantic model and parsing, both central to defining and processing the structured data.",
+        "issues": [
+          "The field omits the Pydantic model and parsing, both central to defining and processing the structured data."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

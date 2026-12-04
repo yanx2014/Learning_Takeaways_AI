@@ -1,0 +1,461 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 34,
+    "question_start": 66159,
+    "question_end": 68195,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45",
+        "start": 67565,
+        "end": 67786,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model",
+        "start": 67786,
+        "end": 67995,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#request-requirements",
+        "start": 67995,
+        "end": 68189,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 34,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "assistant prefill",
+      "structured outputs"
+    ],
+    "cs_concepts": [
+      "JSON",
+      "tokenizer",
+      "token counts",
+      "evaluations"
+    ],
+    "situation": "A regulated extraction service must migrate from the retiring Claude Sonnet 4.5 while preserving its accuracy requirements and addressing incompatible request settings.",
+    "solution": "Follow the Sonnet 5.5 migration guide: replace the prefill with structured outputs, remove the sampling parameter, recount tokens, then pass the existing evaluations before switching.",
+    "recommendations": [
+      "Follow the Sonnet 5.5 migration guide: replace the prefill with structured outputs, remove the sampling parameter, recount tokens, then pass the existing evaluations before switching.",
+      "Recheck token counts and costs.",
+      "Start well before November 30 to leave time to fix anything the evaluations reveal."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Migrating to Claude Sonnet 5.5 – Migrating from Claude Sonnet 4.5 or earlier",
+        "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model deprecations – 2026-09-30: Claude Sonnet 4.5 model",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Migrating to Claude Sonnet 5.5 – Request requirements",
+        "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#request-requirements",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q34_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "assistant prefill",
+      "quotation": "Its requests use an assistant prefill to force JSON",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies assistant prefill as the current method for directing the model to produce JSON.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "Replacing the prefill with structured outputs keeps the JSON guarantee",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies structured outputs as the replacement for prefill to guarantee JSON responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON",
+      "quotation": "Its requests use an assistant prefill to force JSON and set temperature to 0.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "JSON is the data format the service must continue to produce.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tokenizer",
+      "quotation": "Newer models also use a different tokenizer, so token counts and costs should be rechecked.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The tokenizer is a text-processing mechanism whose change requires token counts to be rechecked.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token counts",
+      "quotation": "Newer models also use a different tokenizer, so token counts and costs should be rechecked.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Token counts measure the output of tokenization and must be rechecked during migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluations",
+      "quotation": "Passing the existing evaluations before switching shows that the regulated accuracy requirements still hold.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Existing evaluations test whether the replacement meets the service's accuracy requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A regulated extraction service must migrate from the retiring Claude Sonnet 4.5",
+      "quotation": "Sonnet 4.5 is retiring, so the service has to move.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies a regulated extraction service using Sonnet 4.5, and the explanation states that the model is retiring.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "preserving its accuracy requirements",
+      "quotation": "The current model meets every accuracy requirement.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The current model meets every accuracy requirement, and the explanation requires evaluations to confirm those requirements still hold after migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "addressing incompatible request settings",
+      "quotation": "a prefilled assistant turn and sampling parameters such as temperature both return a 400 error.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that assistant prefill and sampling parameters return 400 errors with the replacement model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Follow the Sonnet 5.5 migration guide",
+      "quotation": "Follow the Sonnet 5.5 migration guide: replace the prefill with structured outputs, remove the sampling parameter, recount tokens, then pass the existing evaluations before switching",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends following the Sonnet 5.5 migration guide.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "replace the prefill with structured outputs",
+      "quotation": "replace the prefill with structured outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs replacing the prefill with structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "remove the sampling parameter",
+      "quotation": "remove the sampling parameter",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs removing the sampling parameter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "recount tokens",
+      "quotation": "recount tokens",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs recounting tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "pass the existing evaluations before switching",
+      "quotation": "pass the existing evaluations before switching",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires passing existing evaluations before switching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Follow the Sonnet 5.5 migration guide: replace the prefill with structured outputs, remove the sampling parameter, recount tokens, then pass the existing evaluations before switching.",
+      "quotation": "Follow the Sonnet 5.5 migration guide: replace the prefill with structured outputs, remove the sampling parameter, recount tokens, then pass the existing evaluations before switching",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these migration steps and passing existing evaluations before switching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Recheck token counts and costs.",
+      "quotation": "Newer models also use a different tokenizer, so token counts and costs should be rechecked.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends rechecking token counts and costs because newer models use a different tokenizer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q34_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Start well before November 30 to leave time to fix anything the evaluations reveal.",
+      "quotation": "Starting well before November 30 leaves time to fix anything the evaluations reveal.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends starting well before November 30 to address issues revealed by evaluations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The model sampling parameter “temperature” is omitted; it controls model generation and is central to the migration.",
+        "issues": [
+          "The model sampling parameter “temperature” is omitted; it controls model generation and is central to the migration."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

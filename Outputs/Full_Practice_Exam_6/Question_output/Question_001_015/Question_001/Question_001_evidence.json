@@ -1,0 +1,382 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 1,
+    "question_start": 0,
+    "question_end": 1853,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#automatic-compaction",
+        "start": 1341,
+        "end": 1508,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#what-consumes-context",
+        "start": 1508,
+        "end": 1677,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+        "start": 1677,
+        "end": 1847,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 1,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context window",
+      "Compaction",
+      "compact_boundary",
+      "CLAUDE.md",
+      "settingSources",
+      "summary instructions"
+    ],
+    "cs_concepts": [],
+    "situation": "A long-running support-operations agent starts ignoring its initial rule against restarting production services without a ticket number, with compact_boundary messages appearing shortly before each lapse.",
+    "solution": "Move the rule against restarting production services without a ticket number into the project's CLAUDE.md, loaded through settingSources, and add summary instructions there telling the compactor what it must preserve.",
+    "recommendations": [
+      "Move the rule into the project's CLAUDE.md, loaded through settingSources, and add summary instructions there that tell the compactor what it must preserve.",
+      "Place persistent rules in CLAUDE.md, loaded through settingSources, rather than in the initial prompt."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How the agent loop works – Automatic compaction",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#automatic-compaction",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – What consumes context",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#what-consumes-context",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – When to add to CLAUDE.md",
+        "url": "https://code.claude.com/docs/en/memory#when-to-add-to-claude-md",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q1_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "When the context window approaches its limit, the SDK compacts the conversation and emits a compact_boundary message.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The context window limit triggers compaction, explaining why the agent can lose earlier instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Compaction",
+      "quotation": "Compaction replaces older messages with a summary, so specific instructions from early in the conversation may not be preserved.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Compaction summarizes older conversation content and can omit the agent's initial rule.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "compact_boundary",
+      "quotation": "When the context window approaches its limit, the SDK compacts the conversation and emits a compact_boundary message.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The compact_boundary message signals compaction and links the observed lapses to context management.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "The documentation says persistent rules belong in CLAUDE.md, loaded through settingSources, rather than in the initial prompt, because CLAUDE.md content is re-injected on every request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "CLAUDE.md holds persistent agent instructions and provides guidance to the compactor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "settingSources",
+      "quotation": "The documentation says persistent rules belong in CLAUDE.md, loaded through settingSources, rather than in the initial prompt, because CLAUDE.md content is re-injected on every request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "settingSources loads CLAUDE.md so the agent receives the persistent rule.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "summary instructions",
+      "quotation": "Move the rule into the project's CLAUDE.md, loaded through settingSources, and add summary instructions there that tell the compactor what it must preserve",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Summary instructions tell the compactor which rules and decisions to preserve.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A long-running support-operations agent starts ignoring its initial rule against restarting production services without a ticket number",
+      "quotation": "A support-operations agent built on the Claude Agent SDK runs for hours per incident. Its initial prompt includes a rule never to restart production services without a ticket number, and late in long runs the agent starts ignoring that rule.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a long-running support agent ignoring its initial ticket-number rule for production service restarts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "compact_boundary messages appearing shortly before each lapse",
+      "quotation": "Logs show compact_boundary messages shortly before each lapse.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that logs show compact_boundary messages shortly before each lapse.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Move the rule against restarting production services without a ticket number into the project's CLAUDE.md, loaded through settingSources",
+      "quotation": "Its initial prompt includes a rule never to restart production services without a ticket number",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question identifies the ticket-number rule, while the correct answer supplies its destination and loading mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Move the rule against restarting production services without a ticket number into the project's CLAUDE.md, loaded through settingSources",
+      "quotation": "Move the rule into the project's CLAUDE.md, loaded through settingSources",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs moving the rule into CLAUDE.md and loading it through settingSources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "add summary instructions there telling the compactor what it must preserve",
+      "quotation": "add summary instructions there that tell the compactor what it must preserve",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for summary instructions telling the compactor what to preserve.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move the rule into the project's CLAUDE.md, loaded through settingSources, and add summary instructions there that tell the compactor what it must preserve.",
+      "quotation": "Move the rule into the project's CLAUDE.md, loaded through settingSources, and add summary instructions there that tell the compactor what it must preserve",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends moving the rule into CLAUDE.md via settingSources and adding instructions for the compactor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place persistent rules in CLAUDE.md, loaded through settingSources, rather than in the initial prompt.",
+      "quotation": "The documentation says persistent rules belong in CLAUDE.md, loaded through settingSources, rather than in the initial prompt",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this persistent-rule placement guidance to the documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The second recommendation duplicates the persistent-rule placement already covered by the first.",
+        "issues": [
+          "The second recommendation duplicates the persistent-rule placement already covered by the first."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

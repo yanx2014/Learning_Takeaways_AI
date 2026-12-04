@@ -1,0 +1,407 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 40,
+  "takeaway": {
+    "situation": "Claude Code sessions in a repository have become slower to start and use more context after several plugins were installed, and the team does not know which plugins are still used.",
+    "solution": "Run claude plugin details for each plugin to measure its per-session token cost, and use the Not used recently list in /plugin to turn off unused plugins.",
+    "cs_concepts": [
+      "tokens",
+      "context"
+    ],
+    "agentic_engineering_concepts": [
+      "plugins",
+      "skills",
+      "agents",
+      "MCP servers"
+    ],
+    "recommendations": [
+      "Run claude plugin details for each plugin to see the tokens it adds to each session.",
+      "Use the Not used recently list in /plugin to turn off unused plugins.",
+      "Repeat the checks periodically to keep plugin cost under control as new plugins are added."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Install and manage plugins – See what an installed plugin adds to your sessions",
+        "url": "https://code.claude.com/docs/en/discover-plugins#see-what-an-installed-plugin-adds-to-your-sessions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Install and manage plugins – Find plugins you no longer use",
+        "url": "https://code.claude.com/docs/en/discover-plugins#find-plugins-you-no-longer-use",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q40_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code sessions in a repository have become slower to start and use more context",
+      "quotation": "Developers report that Claude Code sessions in a repository start more slowly and use more context than they did a month ago.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that repository sessions start more slowly and use more context than a month earlier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "after several plugins were installed",
+      "quotation": "The team has installed several plugins since then",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the team installed several plugins during the intervening period.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team does not know which plugins are still used",
+      "quotation": "nobody is sure which ones are still used",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that nobody is sure which installed plugins are still used.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run claude plugin details for each plugin to measure its per-session token cost",
+      "quotation": "Run claude plugin details for each plugin to see the tokens it adds to each session",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends checking each plugin's token contribution to every session with claude plugin details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use the Not used recently list in /plugin to turn off unused plugins",
+      "quotation": "use the Not used recently list in /plugin to turn off unused plugins",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends using the Not used recently list in /plugin to turn off unused plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tokens",
+      "quotation": "see the tokens it adds to each session",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Tokens are explicitly identified as the measure of each plugin’s session cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "use more context than they did a month ago",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Context use is the central resource concern in the question and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "plugins",
+      "quotation": "The team has installed several plugins since then",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies installed plugins as central to the reported startup and context costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "skills",
+      "quotation": "some of which add skills, agents, and MCP servers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies skills as components added by some plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agents",
+      "quotation": "some of which add skills, agents, and MCP servers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies agents as components added by some plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP servers",
+      "quotation": "some of which add skills, agents, and MCP servers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies MCP servers as components added by some plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run claude plugin details for each plugin to see the tokens it adds to each session.",
+      "quotation": "Run claude plugin details for each plugin to see the tokens it adds to each session",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends running claude plugin details for each plugin to measure its per-session token cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the Not used recently list in /plugin to turn off unused plugins.",
+      "quotation": "use the Not used recently list in /plugin to turn off unused plugins",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using the Not used recently list in /plugin to turn off unused plugins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Repeat the checks periodically to keep plugin cost under control as new plugins are added.",
+      "quotation": "The same checks can become a periodic habit, so plugin cost stays under control as new ones are added.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation proposes repeating these checks periodically to control plugin costs as new plugins are added.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/discover-plugins#see-what-an-installed-plugin-adds-to-your-sessions",
+      "quotation": "https://code.claude.com/docs/en/discover-plugins#see-what-an-installed-plugin-adds-to-your-sessions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced section directly relates to measuring what installed plugins add to sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/discover-plugins#find-plugins-you-no-longer-use",
+      "quotation": "https://code.claude.com/docs/en/discover-plugins#find-plugins-you-no-longer-use",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced section directly relates to identifying plugins that are no longer used.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference to the Claude Code documentation section on how features load.",
+        "issues": [
+          "The field omits the supplied reference to the Claude Code documentation section on how features load."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

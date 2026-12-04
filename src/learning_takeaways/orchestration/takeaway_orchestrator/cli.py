@@ -8,11 +8,11 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from learning_takeaways.generation import finalize_takeaway as finalizer
+from learning_takeaways.generation.semantic_contract import STAGE_ORDER
 
 from .config import OrchestratorConfig, ProviderConfig, load_config
-from .workflow import Orchestrator, load_source
-from .matrix import write_csv
+from .workflow import Orchestrator, load_source, plan_groups, require_representable_provenance, validate_run_id
+from learning_takeaways.reporting import migration as report_migration
 
 
 def _common(parser: argparse.ArgumentParser) -> None:
@@ -56,11 +56,14 @@ def validate_config(args: argparse.Namespace) -> int:
 
 def dry_run(args: argparse.Namespace) -> int:
     config = _config(args)
+    require_representable_provenance(config)
+    _, groups = plan_groups(args.questions, config.group_size)
     records = load_source(args.source, args.questions)
     _result({
         "valid": True, "mode": "DRY_RUN", "model_calls_executed": 0,
         "questions": [item["question_number"] for item in records],
-        "planned_calls_per_question": {"generator": 1, "field_verifiers": 6},
+        "planned_jobs": groups,
+        "planned_calls_per_question": {"generator": len(STAGE_ORDER), "field_verifiers": len(STAGE_ORDER)},
         "generator": config.generator.public_dict(), "verifier": config.verifier.public_dict(),
     })
     return 0
@@ -77,7 +80,10 @@ def run_command(args: argparse.Namespace) -> int:
 
 
 def resume_command(args: argparse.Namespace) -> int:
+    validate_run_id(args.run_id)
     manifest_path = Path(args.state_root) / args.run_id / "manifest.json"
+    from learning_takeaways.hooks.cleanup import _assert_lexical_within
+    _assert_lexical_within(manifest_path, Path(args.state_root))
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     generator_values = dict(manifest["generator"])
     verifier_values = dict(manifest["verifier"])
@@ -103,17 +109,17 @@ def resume_command(args: argparse.Namespace) -> int:
 
 
 def aggregate_command(args: argparse.Namespace) -> int:
-    documents = [json.loads(Path(path).read_text(encoding="utf-8")) for path in args.inputs]
-    schema = Path(finalizer.__file__).with_name("takeaway_output_schema.json")
-    for document in documents:
-        finalizer.validate_final_document(document, schema)
-    documents.sort(key=lambda item: item["question_number"])
-    output = Path(args.output_root)
-    output.mkdir(parents=True, exist_ok=True)
-    matrix_path = output / "execution_matrix.csv"
-    rows = write_csv([Path(path) for path in args.inputs], matrix_path, args.expected_count)
-    _result({"question_count": len(documents), "matrix": matrix_path, "rows": rows})
-    return 0
+    # Use the same reviewed-preview and ownership checks as the main workflow.
+    argv = ['--outputs-root', args.outputs_root, '--exam', args.exam,
+            '--receipt', args.receipt, '--run-id', args.run_id,
+            '--expected-count', str(args.expected_count)]
+    if args.apply:
+        argv.append('--apply')
+    if args.reviewed_preview_sha256:
+        argv.extend(['--reviewed-preview-sha256', args.reviewed_preview_sha256])
+    if args.expected_prior:
+        argv.extend(['--expected-prior', args.expected_prior])
+    return report_migration.main(argv)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -134,9 +140,12 @@ def build_parser() -> argparse.ArgumentParser:
     resume.add_argument("--timeout-seconds", type=float)
     resume.add_argument("--max-output-tokens", type=int)
     resume.set_defaults(func=resume_command)
-    aggregate = sub.add_parser("aggregate", help="validate finalized question files and rebuild the execution matrix")
-    aggregate.add_argument("--inputs", nargs="+", required=True); aggregate.add_argument("--output-root", required=True)
-    aggregate.add_argument("--expected-count", type=int)
+    aggregate = sub.add_parser("aggregate", help="preview or apply a complete exam field-evidence report")
+    aggregate.add_argument("--outputs-root", required=True); aggregate.add_argument("--exam", required=True)
+    aggregate.add_argument("--receipt", required=True); aggregate.add_argument("--run-id", required=True)
+    aggregate.add_argument("--expected-count", type=int, default=53)
+    aggregate.add_argument("--apply", action="store_true")
+    aggregate.add_argument("--reviewed-preview-sha256"); aggregate.add_argument("--expected-prior")
     aggregate.set_defaults(func=aggregate_command)
     return parser
 

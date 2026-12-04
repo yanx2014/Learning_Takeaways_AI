@@ -1,0 +1,490 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 20,
+  "takeaway": {
+    "situation": "A support platform must reduce model spend across 400,000 daily routine ticket classifications while preserving careful multi-step reasoning for a few hundred policy appeals ahead of a new model generation next quarter.",
+    "solution": "Evaluate candidate tiers separately on representative ticket and appeal sets, route each family to the cheapest tier that meets its bar, and re-run both evaluations before a model change.",
+    "cs_concepts": [
+      "ticket classifications",
+      "multi-step reasoning",
+      "behavior changes"
+    ],
+    "agentic_engineering_concepts": [
+      "candidate tiers",
+      "use-case-specific evaluation set",
+      "model-selection guidance"
+    ],
+    "recommendations": [
+      "Measure the two task families separately.",
+      "Center model selection and changes on a use-case-specific evaluation set.",
+      "Route each task family to the cheapest tier that meets its bar.",
+      "Re-run both evaluations before adopting the new model generation."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Decide whether to upgrade or change models",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Combine models",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Establish key criteria",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q20_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support platform must reduce model spend",
+      "quotation": "Finance wants lower model spend",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The source explicitly states finance wants lower model spend, directly supporting the platform’s cost-reduction requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "across 400,000 daily routine ticket classifications",
+      "quotation": "about 400,000 routine ticket classifications a day",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly states approximately 400,000 routine ticket classifications per day.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "while preserving careful multi-step reasoning for a few hundred policy appeals",
+      "quotation": "a few hundred policy appeals that need careful multi-step reasoning",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly states that a few hundred policy appeals require careful multi-step reasoning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "ahead of a new model generation next quarter.",
+      "quotation": "A new model generation is due next quarter.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The source explicitly says a new model generation is due next quarter; “ahead of” reasonably frames the resulting timing constraint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Evaluate candidate tiers separately on representative ticket and appeal sets",
+      "quotation": "Evaluate candidate tiers separately on representative ticket and appeal sets",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first prescribed action in the correct answer and is reinforced by the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "route each family to the cheapest tier that meets its bar",
+      "quotation": "route each family to the cheapest tier that meets its bar",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s cost-aware routing strategy while preserving each task family’s required performance bar.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "re-run both evaluations before a model change.",
+      "quotation": "re-run both evaluations before a model change",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s requirement to repeat both evaluations before adopting a model change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "ticket classifications",
+      "quotation": "routine ticket classifications",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes routine ticket classifications as one of the two task families.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-step reasoning",
+      "quotation": "multi-step reasoning",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that policy appeals require careful multi-step reasoning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "behavior changes",
+      "quotation": "behavior changes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies behavior changes as a risk that reevaluation before model adoption should catch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "candidate tiers",
+      "quotation": "candidate tiers",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends evaluating candidate tiers separately for the two task families.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "use-case-specific evaluation set",
+      "quotation": "use-case-specific evaluation set",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly centers model choice on a use-case-specific evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model-selection guidance",
+      "quotation": "model-selection guidance",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this evaluation-centered approach to Anthropic's model-selection guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Measure the two task families separately.",
+      "quotation": "The two task families have very different needs, so they should be measured separately.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the two task families should be measured separately because their needs differ.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Center model selection and changes on a use-case-specific evaluation set.",
+      "quotation": "Anthropic's model-selection guidance puts a use-case-specific evaluation set at the center of choosing or changing models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The explanation explicitly attributes use-case-specific evaluation sets as central to model selection or changes, preserving the guidance without overstating it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Route each task family to the cheapest tier that meets its bar.",
+      "quotation": "route each family to the cheapest tier that meets its bar",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly preserves the explanation’s instruction to route each task family to the cheapest tier meeting its required bar.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Re-run both evaluations before adopting the new model generation.",
+      "quotation": "Re-running both evaluations before adopting the new generation catches behavior changes before they reach production",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends rerunning both evaluations before adopting the new model generation to detect behavior changes before production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claimed URL exactly matches the references quotation and the corresponding link URL in the extracted answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claimed URL exactly matches the references quotation and the corresponding link URL in the extracted answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claimed URL exactly matches the references quotation and the corresponding link URL in the extracted answer.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 96,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

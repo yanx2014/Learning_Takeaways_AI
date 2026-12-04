@@ -1,0 +1,375 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 30,
+  "takeaway": {
+    "situation": "A response parser rewrite must be assessed for safe merge before Friday's release after the old parser crashed on non-text content.",
+    "solution": "Use table-driven tests that feed recorded responses with text, tool_use, refusal, and max_tokens stop reasons through the new parser and assert the expected handling for each case.",
+    "cs_concepts": [
+      "Table-driven tests",
+      "deterministic",
+      "CI"
+    ],
+    "agentic_engineering_concepts": [
+      "tool_use",
+      "stop_reason",
+      "refusal",
+      "max_tokens"
+    ],
+    "recommendations": [
+      "Check stop_reason for every response."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – Always check stop_reason",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – refusal",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – max_tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q30_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A response parser rewrite must be assessed for safe merge before Friday's release",
+      "quotation": "The old parser crashed on non-text content, and the reviewer must decide before Friday's release whether the change is safe to merge.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the reviewer must decide whether the parser rewrite is safe to merge before Friday's release.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the old parser crashed on non-text content",
+      "quotation": "The old parser crashed on non-text content",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the old parser crashed on non-text content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use table-driven tests that feed recorded responses with text, tool_use, refusal, and max_tokens stop reasons through the new parser and assert the expected handling for each case.",
+      "quotation": "Table-driven tests that feed recorded responses with text, tool_use, refusal, and max_tokens stop reasons through the new parser and assert the expected handling for each case",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and directly addresses the parser's four response cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Table-driven tests",
+      "quotation": "Table-driven tests also stay in the suite",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies table-driven tests as evidence for the parser change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic",
+      "quotation": "Recorded responses also make the tests deterministic",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that recorded responses make the tests deterministic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "CI",
+      "quotation": "fail in CI instead of in production",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes regression failures being caught in CI.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use",
+      "quotation": "text, tool_use, refusal, and max_tokens stop reasons",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly includes tool_use among the response cases tested by the parser.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "Anthropic recommends checking stop_reason for every response",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking stop_reason for every response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "refusal",
+      "quotation": "a refusal arrives as a normal successful response rather than an error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies refusal as a normal successful response that the parser must handle.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "text, tool_use, refusal, and max_tokens stop reasons",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly includes max_tokens among the cases tested by the parser.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check stop_reason for every response.",
+      "quotation": "Anthropic recommends checking stop_reason for every response",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that Anthropic recommends checking stop_reason for every response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#always-check-stop-reason",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies guidance relevant to checking response stop reasons.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies the refusal case covered by the proposed parser tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies the max_tokens case covered by the proposed parser tests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits response parsing, stop reasons, and assertions covering text, tool use, refusals, and truncated responses.",
+        "issues": [
+          "The field omits response parsing, stop reasons, and assertions covering text, tool use, refusals, and truncated responses."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The recommendation omits its attribution to Anthropic.",
+        "issues": [
+          "The recommendation omits its attribution to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 48,
+    "question_start": 93722,
+    "question_end": 95446,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work",
+        "start": 94950,
+        "end": 95130,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://modelcontextprotocol.io/docs/learn/architecture#primitives",
+        "start": 95130,
+        "end": 95274,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 95274,
+        "end": 95440,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 48,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Skill",
+      "MCP server",
+      "Skills load progressively",
+      "tools, resources, and prompts"
+    ],
+    "cs_concepts": [
+      "standard protocol"
+    ],
+    "situation": "Archive teams using Claude in different applications need reusable cataloging procedures and live collection lookups without copying application code between teams.",
+    "solution": "Package independently installable cataloging procedures as a Skill and expose live collection service operations through one shared MCP server interface for compatible applications, without copying application code between teams.",
+    "recommendations": [
+      "Package procedures as a Skill and expose shared service operations through an MCP server for independent teams."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Agent Skills overview – How Skills work",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Architecture overview – Primitives",
+        "url": "https://modelcontextprotocol.io/docs/learn/architecture#primitives",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skill",
+      "quotation": "A Skill packages the procedural guidance",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A Skill packages the reusable procedural guidance Claude can load.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "an MCP server exposes the service operations to any compatible client",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "An MCP server exposes shared service operations to compatible client applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skills load progressively",
+      "quotation": "Skills load progressively: only metadata is always present, with instructions and resources loaded when relevant.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Progressive loading governs when Claude receives Skill metadata, instructions, and resources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tools, resources, and prompts",
+      "quotation": "MCP servers expose tools, resources, and prompts through a standard protocol that each team's application can connect to.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "These MCP primitives describe the interface through which applications access shared agent tools and context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "standard protocol",
+      "quotation": "MCP servers expose tools, resources, and prompts through a standard protocol that each team's application can connect to.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly identifies a standard protocol as the means by which applications connect to MCP servers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Archive teams using Claude in different applications need reusable cataloging procedures and live collection lookups",
+      "quotation": "Several archive teams want reusable Claude guidance for cataloging procedures and live lookups against a shared collection service. Each team uses Claude in a different application.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes archive teams seeking reusable cataloging guidance and live collection lookups across different Claude applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without copying application code between teams",
+      "quotation": "They want procedures that can be installed independently and one shared tool interface, without copying application code between teams.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that teams want to avoid copying application code between them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Package independently installable cataloging procedures as a Skill",
+      "quotation": "They want procedures that can be installed independently",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly requires independently installable procedures, which the proposed Skill packages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Package independently installable cataloging procedures as a Skill",
+      "quotation": "A Skill packages the procedural guidance",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a Skill packages the procedural guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "expose live collection service operations through one shared MCP server interface for compatible applications",
+      "quotation": "an MCP server exposes the service operations to any compatible client",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says an MCP server exposes service operations to compatible clients.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "without copying application code between teams",
+      "quotation": "without copying application code between teams",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires avoiding copying application code between teams.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Package procedures as a Skill and expose shared service operations through an MCP server for independent teams.",
+      "quotation": "Package procedures as a Skill and expose shared service operations through an MCP server for independent teams",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends packaging procedures as a Skill and exposing shared service operations through an MCP server for independent teams.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the complementary use of a Skill to explain how to use the MCP tools.",
+        "issues": [
+          "The field omits the complementary use of a Skill to explain how to use the MCP tools."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the requirement for independently installable procedures and one shared tool interface.",
+        "issues": [
+          "The situation omits the requirement for independently installable procedures and one shared tool interface."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

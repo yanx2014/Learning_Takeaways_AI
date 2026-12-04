@@ -1,0 +1,554 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 16,
+  "takeaway": {
+    "situation": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled, but its handler renders only text_delta events and saves the final message for the next turn while reviewers need the reasoning summary in a collapsible panel and multi-turn tool use to keep working.",
+    "solution": "Render thinking_delta events in the collapsible reasoning panel, keep each thinking block with its signature from signature_delta in the saved message for later turns so multi-turn tool use keeps working, and leave text_delta handling for the answer unchanged.",
+    "cs_concepts": [
+      "TypeScript",
+      "streaming",
+      "text_delta events",
+      "content blocks",
+      "integrity"
+    ],
+    "agentic_engineering_concepts": [
+      "adaptive thinking",
+      "summarized display",
+      "thinking_delta events",
+      "signature_delta event",
+      "multi-turn tool use"
+    ],
+    "recommendations": [
+      "Render thinking_delta events in the panel.",
+      "Keep each thinking block with its signature from signature_delta in the saved message.",
+      "Keep the text_delta handling for the answer as it is."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Streaming messages – Thinking delta",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#thinking-delta",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Streaming request with thinking",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-request-with-thinking",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Content block delta types",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#content-block-delta-types",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q16_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled",
+      "quotation": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the app’s language, streaming mode, adaptive thinking, and summarized display settings exactly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its handler renders only text_delta events and saves the final message for the next turn",
+      "quotation": "Its handler renders only text_delta events and saves the final message for the next turn.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly states that the handler renders only text_delta events and saves the final message for the next turn.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "reviewers need the reasoning summary in a collapsible panel and multi-turn tool use to keep working",
+      "quotation": "Reviewers want the reasoning summary shown in a collapsible panel, and multi-turn tool use must keep working.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately captures both requirements: a collapsible reasoning-summary panel and continued multi-turn tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Render thinking_delta events in the collapsible reasoning panel",
+      "quotation": "Render thinking_delta events in the panel",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs rendering thinking_delta events in the panel.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep each thinking block with its signature from signature_delta in the saved message for later turns",
+      "quotation": "keep each thinking block with its signature from signature_delta in the saved message",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires saving each thinking block together with its signature from signature_delta.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "multi-turn tool use keeps working",
+      "quotation": "Keeping each thinking block with its signature in the saved message lets later turns pass it back, which multi-turn tool use with thinking depends on.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that preserving signed thinking blocks is required for multi-turn tool use with thinking.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "leave text_delta handling for the answer unchanged",
+      "quotation": "The text_delta handling for the answer stays as it is.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the answer's text_delta handling remains unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TypeScript",
+      "quotation": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the chat application as TypeScript.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "streaming",
+      "quotation": "With thinking and streaming enabled, thinking content arrives through thinking_delta events, which correspond to the thinking field of thinking content blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses behavior when streaming is enabled.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "text_delta events",
+      "quotation": "Its handler renders only text_delta events and saves the final message for the next turn.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the handler renders only text_delta events.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "content blocks",
+      "quotation": "With thinking and streaming enabled, thinking content arrives through thinking_delta events, which correspond to the thinking field of thinking content blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies thinking content blocks and relates their thinking field to thinking_delta events.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "integrity",
+      "quotation": "Just before each thinking block closes, a signature_delta event delivers the signature that verifies the block's integrity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation directly states that a signature verifies a thinking block’s integrity, though the standalone concept is underspecified.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "adaptive thinking",
+      "quotation": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that adaptive thinking is enabled in the TypeScript chat app.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "summarized display",
+      "quotation": "A TypeScript chat app streams responses with adaptive thinking and summarized display enabled.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that summarized display is enabled and requests rendering its reasoning summary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thinking_delta events",
+      "quotation": "With thinking and streaming enabled, thinking content arrives through thinking_delta events, which correspond to the thinking field of thinking content blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies thinking_delta events as carrying thinking content for the reasoning panel.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "signature_delta event",
+      "quotation": "Just before each thinking block closes, a signature_delta event delivers the signature that verifies the block's integrity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that signature_delta delivers the integrity-verifying signature before a thinking block closes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-turn tool use",
+      "quotation": "Keeping each thinking block with its signature in the saved message lets later turns pass it back, which multi-turn tool use with thinking depends on.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation explicitly connect preserved thinking blocks and signatures to continued multi-turn tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Render thinking_delta events in the panel.",
+      "quotation": "Render thinking_delta events in the panel",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends rendering thinking_delta events in the panel to display the reasoning summary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep each thinking block with its signature from signature_delta in the saved message.",
+      "quotation": "keep each thinking block with its signature from signature_delta in the saved message",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends saving each thinking block with its signature_delta signature to preserve multi-turn tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the text_delta handling for the answer as it is.",
+      "quotation": "The text_delta handling for the answer stays as it is.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that text_delta handling for the answer remains unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Streaming messages – Thinking delta — https://platform.claude.com/docs/en/build-with-claude/streaming#thinking-delta",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/streaming#thinking-delta",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited thinking-delta section directly supports rendering streamed thinking content in the reasoning panel.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Streaming messages – Streaming request with thinking — https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-request-with-thinking",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-request-with-thinking",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The streaming-with-thinking example directly supports handling thinking and signature deltas while preserving the streamed response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Streaming messages – Content block delta types — https://platform.claude.com/docs/en/build-with-claude/streaming#content-block-delta-types",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/streaming#content-block-delta-types",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The delta-types section directly documents thinking_delta and signature_delta, supporting both panel rendering and signature retention.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the central concepts thinking_delta events, signature_delta events, thinking blocks, saved-message preservation, and multi-turn tool use. “integrity” is overly broad; the evidence specifically concerns a signature verifying a thinking block’s integrity.",
+        "issues": [
+          "The field omits the central concepts thinking_delta events, signature_delta events, thinking blocks, saved-message preservation, and multi-turn tool use.",
+          "“integrity” is overly broad; the evidence specifically concerns a signature verifying a thinking block’s integrity."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the central persistence requirement: saving each thinking block together with its signature for reuse in later turns.",
+        "issues": [
+          "The field omits the central persistence requirement: saving each thinking block together with its signature for reuse in later turns."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

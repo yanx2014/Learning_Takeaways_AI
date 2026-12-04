@@ -1,0 +1,324 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 23,
+  "takeaway": {
+    "situation": "A publisher must extract catalog fields from 18,000 archived book descriptions independently every Sunday, with cost as the main concern and results needed by Monday morning.",
+    "solution": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, handle each request's result or expiration, match results by custom_id, and resubmit expired or retryable failures.",
+    "cs_concepts": [
+      "asynchronous processing",
+      "custom_id"
+    ],
+    "agentic_engineering_concepts": [
+      "bulk extraction"
+    ],
+    "recommendations": [
+      "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, and handle each request's result or expiration.",
+      "Match results by custom_id and resubmit any expired or retryable failures."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Batch processing – How the Message Batches API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#how-the-message-batches-api-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Pricing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Batch processing – Retrieving batch results",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#retrieving-batch-results",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q23_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A publisher must extract catalog fields from 18,000 archived book descriptions independently every Sunday, with cost as the main concern and results needed by Monday morning.",
+      "quotation": "A publisher uses Claude to extract catalog fields from 18,000 archived book descriptions every Sunday. The job runs without user interaction, each description is processed independently, cost is the main concern, and results are not needed until Monday morning.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question supports the publisher, extraction volume, independent processing, Sunday schedule and cost priority, but does not explicitly require completion by Monday morning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, handle each request's result or expiration",
+      "quotation": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, and handle each request's result or expiration",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer directly supports asynchronous Message Batches processing at batch pricing and handling each request's result or expiration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "match results by custom_id, and resubmit expired or retryable failures",
+      "quotation": "Results are not guaranteed to return in input order, so the job should match them by custom_id and resubmit any expired or retryable failures.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends matching results by custom_id and resubmitting expired or retryable failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "asynchronous processing",
+      "quotation": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, and handle each request's result or expiration",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies asynchronous processing as the approach for the catalog requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom_id",
+      "quotation": "Results are not guaranteed to return in input order, so the job should match them by custom_id and resubmit any expired or retryable failures.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to match results by custom_id because they may arrive out of input order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "bulk extraction",
+      "quotation": "The Message Batches API processes large sets of independent, non-interactive requests asynchronously, which suits bulk extraction that does not need immediate results.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies bulk extraction as a suitable use for asynchronous batch processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, and handle each request's result or expiration.",
+      "quotation": "Submit the catalog requests through the Message Batches API for asynchronous processing at batch pricing, and handle each request's result or expiration",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends asynchronous Message Batches processing at batch pricing and handling each request's result or expiration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Match results by custom_id and resubmit any expired or retryable failures.",
+      "quotation": "Results are not guaranteed to return in input order, so the job should match them by custom_id and resubmit any expired or retryable failures.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends matching unordered results by custom_id and resubmitting expired or retryable failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Batch processing – How the Message Batches API works: https://platform.claude.com/docs/en/build-with-claude/batch-processing#how-the-message-batches-api-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#how-the-message-batches-api-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the reference and points to the batch-processing section relevant to the recommended API approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Batch processing – Pricing: https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#pricing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the reference and identifies the pricing section relevant to the question's cost concern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Batch processing – Retrieving batch results: https://platform.claude.com/docs/en/build-with-claude/batch-processing#retrieving-batch-results",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/batch-processing#retrieving-batch-results",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the reference and identifies the results section relevant to handling individual batch outcomes.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits that the job runs without user interaction. The source says results are not needed until Monday morning; it does not explicitly require them by then.",
+        "issues": [
+          "The field omits that the job runs without user interaction.",
+          "The source says results are not needed until Monday morning; it does not explicitly require them by then."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The explanation's claim that an overnight window fits easily within the 24-hour limit does not establish that results will arrive by Monday morning.",
+        "issues": [
+          "The explanation's claim that an overnight window fits easily within the 24-hour limit does not establish that results will arrive by Monday morning."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 23,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 12,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 2\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'independent requests' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.cs_concepts concept 'batch processing' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

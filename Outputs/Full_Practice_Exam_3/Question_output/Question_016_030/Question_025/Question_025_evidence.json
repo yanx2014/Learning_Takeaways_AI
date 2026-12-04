@@ -1,0 +1,370 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 25,
+  "takeaway": {
+    "situation": "A claims service sees near-zero cache reads because a timestamp near the start of its repeated prompt changes on every request.",
+    "solution": "Move the timestamp and customer facts after the stable policy, tools, and rules so the reusable prefix stays byte-for-byte identical, place a cache breakpoint after the stable content, and confirm cache_read_input_tokens rises on repeated requests.",
+    "cs_concepts": [
+      "Caching",
+      "prompt prefix"
+    ],
+    "agentic_engineering_concepts": [
+      "cache breakpoint",
+      "cache_read_input_tokens"
+    ],
+    "recommendations": [
+      "Move the timestamp and customer facts after the stable policy, tools, and rules, so that the reusable prefix stays byte-for-byte identical across requests.",
+      "Place a cache breakpoint after the stable content, then confirm cache_read_input_tokens rises on repeated requests in the usage data."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – What invalidates the cache",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Structuring your prompt",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Tracking cache performance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q25_01",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims service sees near-zero cache reads",
+      "quotation": "Usage shows cache reads near zero",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the claims service's usage shows cache reads near zero.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_02",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "because a timestamp near the start of its repeated prompt changes on every request",
+      "quotation": "A timestamp near the start changes the system section on every request, which invalidates the cache for it and everything after it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the changing timestamp near the start invalidates the cache for that section and everything after it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_03",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Move the timestamp and customer facts after the stable policy, tools, and rules so the reusable prefix stays byte-for-byte identical",
+      "quotation": "Move the timestamp and customer facts after the stable policy, tools, and rules, so that the reusable prefix stays byte-for-byte identical across requests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer directly states this ordering and its purpose of preserving an identical reusable prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_04",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "place a cache breakpoint after the stable content",
+      "quotation": "Place a cache breakpoint after the stable content, then confirm cache_read_input_tokens rises on repeated requests in the usage data",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a cache breakpoint after the stable content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_05",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "confirm cache_read_input_tokens rises on repeated requests",
+      "quotation": "Place a cache breakpoint after the stable content, then confirm cache_read_input_tokens rises on repeated requests in the usage data",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for checking that cache_read_input_tokens rises on repeated requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_06",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Caching",
+      "quotation": "Caching reuses a prompt prefix only when it matches exactly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Caching is the central concept in the explanation, which describes reusing a matching prompt prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_07",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt prefix",
+      "quotation": "Caching reuses a prompt prefix only when it matches exactly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the prompt prefix as the reusable portion that must match exactly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_08",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache breakpoint",
+      "quotation": "A cache breakpoint marks where the reusable prefix ends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly defines a cache breakpoint as the end of the reusable prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_09",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache_read_input_tokens",
+      "quotation": "Watching cache_read_input_tokens in the usage data confirms the fix: it should rise on repeated requests once the prefix is stable.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies cache_read_input_tokens as the usage metric for confirming repeated cache reads.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_10",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move the timestamp and customer facts after the stable policy, tools, and rules, so that the reusable prefix stays byte-for-byte identical across requests.",
+      "quotation": "Move the timestamp and customer facts after the stable policy, tools, and rules, so that the reusable prefix stays byte-for-byte identical across requests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends moving changing timestamp and customer facts after the stable content to preserve an identical cacheable prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_11",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place a cache breakpoint after the stable content, then confirm cache_read_input_tokens rises on repeated requests in the usage data.",
+      "quotation": "Place a cache breakpoint after the stable content, then confirm cache_read_input_tokens rises on repeated requests in the usage data",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends placing a breakpoint after stable content and checking cache_read_input_tokens on repeated requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_12",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – What invalidates the cache: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#what-invalidates-the-cache",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the cache invalidation link and addresses why a changing timestamp disrupts reuse.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_13",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Structuring your prompt: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the prompt structuring link and relates to placing stable content before changing content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_14",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Tracking cache performance: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the cache performance link and relates to checking cache usage after the change.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

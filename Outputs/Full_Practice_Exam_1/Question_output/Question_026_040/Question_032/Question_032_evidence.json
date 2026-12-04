@@ -1,0 +1,490 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 32,
+  "takeaway": {
+    "situation": "A support classifier maps customer messages to eight opaque internal label codes; common requests classify well, but rare categories are often confused because the codes do not convey what each label means.",
+    "solution": "Define each label in the prompt with what it covers and how to tell it apart from similar labels, and explain how the labels are used downstream.",
+    "cs_concepts": [
+      "support classifier",
+      "internal labels",
+      "rare categories"
+    ],
+    "agentic_engineering_concepts": [
+      "prompt",
+      "context",
+      "examples"
+    ],
+    "recommendations": [
+      "Explain the task as precisely as possible and provide context on the team's norms.",
+      "Define each label, including how it differs from similar labels.",
+      "Explain why the labels matter downstream.",
+      "Add examples later if definitions alone do not resolve the confusion."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Be clear and direct",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Add context to improve performance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q32_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support classifier maps customer messages to eight opaque internal label codes",
+      "quotation": "A support classifier maps customer messages to eight internal labels such as L-ESC-2 and L-RTN-B.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The quotation directly supports eight internal coded labels; describing examples like L-ESC-2 as opaque is faithful to the stated lack of meaning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "common requests classify well",
+      "quotation": "Common requests go well",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that common requests go well, directly supporting the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "rare categories are often confused",
+      "quotation": "rare categories are often confused",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states that rare categories are often confused.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the codes do not convey what each label means",
+      "quotation": "the codes give Claude no hint of what each label means.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly says the codes provide no hint of each label's meaning, directly supporting the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define each label in the prompt with what it covers",
+      "quotation": "Define each label in the prompt with what it covers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the claim and directly states that each label should be defined by its coverage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "how to tell it apart from similar labels",
+      "quotation": "how to tell it apart from similar labels",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the claim and directly requires distinguishing each label from similar labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "explain how the labels are used downstream",
+      "quotation": "explain how the labels are used downstream",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the claim and directly requires explaining the labels’ downstream use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "support classifier",
+      "quotation": "A support classifier maps customer messages to eight internal labels",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a support classifier that maps customer messages to internal labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "internal labels",
+      "quotation": "eight internal labels such as L-ESC-2 and L-RTN-B",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies eight internal labels and provides two example codes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rare categories",
+      "quotation": "rare categories are often confused",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that rare categories are often confused.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt",
+      "quotation": "The prompt lists only the codes and says to classify accurately.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the prompt’s inadequate label-code-only instructions as the source of classification confusion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "Anthropic advises treating Claude like a brilliant new employee who lacks context on the team's norms",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly emphasizes supplying task, label, distinction, and downstream-use context to improve classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "examples",
+      "quotation": "Examples can follow later if definitions alone do not resolve the confusion.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that examples may be added later if definitions do not resolve confusion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Explain the task as precisely as possible and provide context on the team's norms.",
+      "quotation": "Anthropic advises treating Claude like a brilliant new employee who lacks context on the team's norms: the more precisely the task is explained, the better the result.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes precise task description and team-norm context to Anthropic’s advice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define each label, including how it differs from similar labels.",
+      "quotation": "Defining each label, including how it differs from similar ones, gives Claude the information it is missing.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends defining every label and distinguishing it from similar labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Explain why the labels matter downstream.",
+      "quotation": "Explaining why the labels matter downstream helps Claude generalize to unfamiliar phrasings.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation and correct answer explicitly recommend explaining the labels’ downstream use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add examples later if definitions alone do not resolve the confusion.",
+      "quotation": "Examples can follow later if definitions alone do not resolve the confusion.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says examples can follow if definitions alone do not resolve confusion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+      "quotation": "Claude Platform documentation: Prompting best practices – Be clear and direct",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section on clear, direct prompting directly supports defining opaque label codes and distinguishing similar categories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance",
+      "quotation": "Claude Platform documentation: Prompting best practices – Add context to improve performance",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked context section directly supports explaining label meanings and downstream usage so Claude can classify unfamiliar requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+      "quotation": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The examples section supports the stated follow-up strategy, though examples are secondary to the recommended first change of adding definitions and context.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

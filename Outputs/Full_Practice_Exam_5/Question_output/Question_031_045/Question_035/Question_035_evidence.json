@@ -1,0 +1,361 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 35,
+    "question_start": 69936,
+    "question_end": 71822,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-the-response-contains",
+        "start": 71225,
+        "end": 71428,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#billing-and-rate-limits",
+        "start": 71428,
+        "end": 71625,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback",
+        "start": 71625,
+        "end": 71816,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 35,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "server-side fallback",
+      "fallback content block"
+    ],
+    "cs_concepts": [
+      "usage.iterations array",
+      "top-level usage",
+      "model field"
+    ],
+    "situation": "A research assistant's billing report reads only top-level usage and assumes the requested model produced each response, causing invoice discrepancies when server-side fallback handles refusals.",
+    "solution": "Record each entry in usage.iterations at its own model's rates because top-level usage covers only the returned attempt, and log the response's model field and each fallback content block.",
+    "recommendations": [
+      "Record each entry in usage.iterations at its own model's rates.",
+      "Log the response's model field and each fallback content block."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Refusals and fallback – What the response contains",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#what-the-response-contains",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Refusals and fallback – Billing and rate limits",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#billing-and-rate-limits",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Refusals and fallback – Server-side fallback",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q35_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side fallback",
+      "quotation": "With server-side fallback, each attempt is billed at the rates of the model that ran it, and the usage.iterations array is the per-attempt record of what you are billed.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Server-side fallback controls model handoffs after refusals and directly affects usage attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fallback content block",
+      "quotation": "The response's top-level model field reports which model produced the message, and a fallback content block marks each handoff.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "A fallback content block marks each model handoff, making it relevant to tracking fallback behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "usage.iterations array",
+      "quotation": "the usage.iterations array is the per-attempt record of what you are billed",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The usage.iterations array records billable usage per attempt, making its data structure central to the reporting problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "top-level usage",
+      "quotation": "The top-level usage counts describe only the attempt that produced the returned message",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Top-level usage is a response data field whose limited scope explains the billing undercount.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model field",
+      "quotation": "The response's top-level model field reports which model produced the message",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The model field identifies the model that produced the response and supports accurate reporting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research assistant's billing report reads only top-level usage and assumes the requested model produced each response",
+      "quotation": "Its billing report reads the top-level usage fields and assumes each response came from the requested model.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the billing report reads top-level usage and assumes responses came from the requested model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "causing invoice discrepancies when server-side fallback handles refusals",
+      "quotation": "Reading only those fields undercounts days with many refusals.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that reading only top-level usage undercounts days with many refusals, consistent with the reported invoice discrepancy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Record each entry in usage.iterations at its own model's rates",
+      "quotation": "Record each entry in usage.iterations at its own model's rates",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs recording each usage.iterations entry at the rates of its own model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "top-level usage covers only the returned attempt",
+      "quotation": "top-level usage covers only the returned attempt",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source states that top-level usage covers only the attempt that produced the returned message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "log the response's model field and each fallback content block",
+      "quotation": "The response's top-level model field reports which model produced the message, and a fallback content block marks each handoff. Logging both lets the report attribute cost correctly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says the model field identifies the producing model, fallback content blocks mark handoffs, and logging both supports attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record each entry in usage.iterations at its own model's rates.",
+      "quotation": "Record each entry in usage.iterations at its own model's rates",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends recording each usage.iterations entry at the rates of the model that ran it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log the response's model field and each fallback content block.",
+      "quotation": "The response's top-level model field reports which model produced the message, and a fallback content block marks each handoff. Logging both lets the report attribute cost correctly.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends logging the response's model field and fallback content blocks to attribute costs correctly.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

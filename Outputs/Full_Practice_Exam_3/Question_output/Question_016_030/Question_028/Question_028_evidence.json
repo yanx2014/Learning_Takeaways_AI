@@ -1,0 +1,316 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 28,
+  "takeaway": {
+    "situation": "Finance sees Opus spending spike on some days despite similar request counts and token totals.",
+    "solution": "Group usage by speed and model in the Usage and Cost API and check usage.speed in responses to determine whether premium-priced fast mode explains the spikes.",
+    "cs_concepts": [
+      "API",
+      "usage.speed"
+    ],
+    "agentic_engineering_concepts": [
+      "fast mode"
+    ],
+    "recommendations": [
+      "Group usage by speed and model and check usage.speed in responses to determine whether fast-mode traffic explains the spikes.",
+      "If fast mode explains the spikes, limit it to demos that genuinely need it."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Fast mode – Checking which speed was used",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Fast mode",
+        "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#fast-mode",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Pricing – Fast mode pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q28_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Finance sees Opus spending spike on some days despite similar request counts and token totals.",
+      "quotation": "A finance team sees Claude spending on Opus jump on some days even though request counts and token totals look similar to quieter days.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes Opus spending spikes despite similar request counts and token totals on quieter days.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Group usage by speed and model in the Usage and Cost API and check usage.speed in responses",
+      "quotation": "Grouping by speed and model shows directly whether fast-mode traffic explains the spikes, which is the evidence finance asked for.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports grouping usage by speed and model and checking the speed field in each response's usage object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "premium-priced fast mode",
+      "quotation": "Fast mode runs the same model with faster output at premium pricing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that fast mode provides faster output at premium pricing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API",
+      "quotation": "Usage and Cost API",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the Usage and Cost API as the source for grouping usage by speed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "usage.speed",
+      "quotation": "check usage.speed in responses",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs checking usage.speed in responses to identify the speed used.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fast mode",
+      "quotation": "fast mode bills Opus at a premium rate for the same number of tokens served",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Fast mode is the central concept explaining the potential cost increase and the measurement approach described in the source.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Group usage by speed and model and check usage.speed in responses to determine whether fast-mode traffic explains the spikes.",
+      "quotation": "Group usage by the speed dimension in the Usage and Cost API, and check usage.speed in responses, as fast mode bills Opus at a premium rate for the same number of tokens served",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports grouping by speed and model and checking response speed to determine whether fast-mode traffic explains the spending spikes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If fast mode explains the spikes, limit it to demos that genuinely need it.",
+      "quotation": "If fast mode explains the spikes, the team can limit it to demos that genuinely need it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends limiting fast mode to demos that need it if fast mode explains the spikes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/fast-mode#checking-which-speed-was-used",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link for checking which response speed was used, directly supporting the proposed measurement approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#fast-mode",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#fast-mode",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the Usage and Cost API fast-mode link, directly relevant to grouping usage by speed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/pricing#fast-mode-pricing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the fast-mode pricing link, relevant to explaining higher spending for similar token totals.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits that internal tools recently added a faster-response setting for demos and that Finance wants to confirm the cause from data.",
+        "issues": [
+          "The situation omits that internal tools recently added a faster-response setting for demos and that Finance wants to confirm the cause from data."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the speed dimension used to group usage and the premium pricing distinction that explains the spending spikes.",
+        "issues": [
+          "The field omits the speed dimension used to group usage and the premium pricing distinction that explains the spending spikes."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

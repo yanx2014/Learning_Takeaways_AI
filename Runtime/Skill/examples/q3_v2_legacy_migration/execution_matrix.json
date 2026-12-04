@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "questions": [
+    {
+      "question_number": 3,
+      "claim_count": 19,
+      "exact_match_count": 19,
+      "semantic_checks_completed": 0,
+      "supported_claim_count": 0,
+      "score": 0,
+      "execution_mode": "NOT_EXECUTED",
+      "overall_verdict": "NEEDS_HUMAN_REVIEW"
+    }
+  ]
+}

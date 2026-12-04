@@ -1,0 +1,364 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 33,
+  "takeaway": {
+    "situation": "A single commit changes authentication, logging, and database access together, making an integration test failure hard to isolate and preventing a revert that preserves the desired logging improvements.",
+    "solution": "Ask Claude Code to redo the work as separate commits, with one behavior-preserving change per concern and focused tests, so failures can be isolated and each change reverted on its own.",
+    "cs_concepts": [
+      "authentication",
+      "logging",
+      "database access",
+      "integration test",
+      "bisecting",
+      "behavior-preserving change",
+      "focused tests"
+    ],
+    "agentic_engineering_concepts": [
+      "success criteria"
+    ],
+    "recommendations": [
+      "Redo the work as separate commits, with one behavior-preserving change per concern and focused tests.",
+      "Use focused tests as concrete success criteria for each step."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "explanation"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q33_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A single commit changes authentication, logging, and database access together",
+      "quotation": "Claude Code produced a single large commit that changes authentication, logging, and database access together.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that one large commit changes authentication, logging, and database access together.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "making an integration test failure hard to isolate and preventing a revert that preserves the desired logging improvements",
+      "quotation": "An integration test now fails, reviewers cannot tell which change caused it, and reverting the commit would also remove several logging improvements the team wants to keep.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that reviewers cannot identify the cause and reverting the commit would remove desired logging improvements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Ask Claude Code to redo the work as separate commits, with one behavior-preserving change per concern and focused tests, so failures can be isolated and each change reverted on its own",
+      "quotation": "Ask Claude Code to redo the work as separate commits, one behavior-preserving change per concern with focused tests, so failures can be isolated and each change reverted on its own",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer and directly addresses isolating failures and reverting changes independently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authentication",
+      "quotation": "Claude Code produced a single large commit that changes authentication, logging, and database access together.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies authentication as one of the concerns changed in the large commit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "logging",
+      "quotation": "Claude Code produced a single large commit that changes authentication, logging, and database access together.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies logging as a changed concern and describes improvements the team wants to retain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "database access",
+      "quotation": "Claude Code produced a single large commit that changes authentication, logging, and database access together.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies database access as one of the concerns changed in the large commit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "integration test",
+      "quotation": "An integration test now fails, reviewers cannot tell which change caused it, and reverting the commit would also remove several logging improvements the team wants to keep.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that an integration test now fails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "bisecting",
+      "quotation": "Small commits that each change one concern let a failing test point to a specific change, and tools such as bisecting become useful again.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says small commits make bisecting useful again.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "behavior-preserving change",
+      "quotation": "Ask Claude Code to redo the work as separate commits, one behavior-preserving change per concern with focused tests, so failures can be isolated and each change reverted on its own",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends one behavior-preserving change per concern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "focused tests",
+      "quotation": "Behavior-preserving steps with focused tests show that each concern still works before the next one changes, and Claude Code can run those tests itself after each step.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends focused tests to check each concern before the next change.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_concept_8",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "success criteria",
+      "quotation": "Focused tests also act as concrete success criteria for each step, which is the same discipline Anthropic recommends for evaluating any change.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies focused tests as concrete success criteria for each step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Redo the work as separate commits, with one behavior-preserving change per concern and focused tests.",
+      "quotation": "Ask Claude Code to redo the work as separate commits, one behavior-preserving change per concern with focused tests, so failures can be isolated and each change reverted on its own",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends separate commits, one behavior-preserving change per concern, and focused tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use focused tests as concrete success criteria for each step.",
+      "quotation": "Focused tests also act as concrete success criteria for each step, which is the same discipline Anthropic recommends for evaluating any change.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies focused tests as concrete success criteria for each step and attributes the broader evaluation discipline to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria — https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+      "quotation": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The link exactly matches the explanation's cited documentation and supports its connection between focused tests and defined success criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits separate commits organized by concern and independent reversion, which are central to the recommended practice.",
+        "issues": [
+          "The field omits separate commits organized by concern and independent reversion, which are central to the recommended practice."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits three links listed in the question extraction's references: verifying Claude's work, refactoring code, and rewinding with checkpoints.",
+        "issues": [
+          "The field omits three links listed in the question extraction's references: verifying Claude's work, refactoring code, and rewinding with checkpoints."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

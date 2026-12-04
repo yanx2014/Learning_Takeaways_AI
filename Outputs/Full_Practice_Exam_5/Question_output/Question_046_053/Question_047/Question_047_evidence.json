@@ -1,0 +1,404 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 47,
+    "question_start": 93818,
+    "question_end": 96212,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#cross-surface-availability",
+        "start": 95671,
+        "end": 95864,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work",
+        "start": 95864,
+        "end": 96035,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features",
+        "start": 96035,
+        "end": 96206,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 47,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Skills",
+      "custom Skills",
+      "MCP server",
+      "tools",
+      "Access control"
+    ],
+    "cs_concepts": [
+      "read and update operations",
+      "defined inputs",
+      "contract"
+    ],
+    "situation": "A development organization needs consistent code-review guidance across Claude Code and an API-based review bot, plus live issue-tracker access for multiple Claude applications.",
+    "solution": "Package the review procedure as a Skill and install it on each surface because custom Skills do not sync between Claude Code and the API on their own, and expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data.",
+    "recommendations": [
+      "Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own",
+      "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Agent Skills – Cross-surface availability",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#cross-surface-availability",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Agent Skills – How Skills work",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Understanding MCP servers – Core server features",
+        "url": "https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q47_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skills",
+      "quotation": "Skills package instructions and reference material that Claude loads when a task calls for them",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Skills package task-specific instructions and reference material for Claude to load when needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom Skills",
+      "quotation": "custom Skills do not sync between Claude Code and the API on their own",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Custom Skills require separate installation across Claude Code and API surfaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "An MCP server exposes tools that many Claude applications can share",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "An MCP server provides shared live issue-tracker access to multiple Claude applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tools",
+      "quotation": "Read and update operations become tools with defined inputs",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The issue tracker's operations become tools available to Claude applications through the server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Access control",
+      "quotation": "Access control for the tracker can also be enforced once, inside the server.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Access control governs the permissions available through the shared tracker integration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "read and update operations",
+      "quotation": "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source explicitly identifies read and update operations as the issue tracker capabilities exposed through the server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "defined inputs",
+      "quotation": "Read and update operations become tools with defined inputs, so each application gets the same contract without duplicating integration code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Defined inputs describe a general interface specification, even though the inputs belong to agent-accessible tools here.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "contract",
+      "quotation": "Read and update operations become tools with defined inputs, so each application gets the same contract without duplicating integration code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The shared contract describes a general software interface agreement across applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A development organization needs consistent code-review guidance across Claude Code and an API-based review bot",
+      "quotation": "One is a documented code-review procedure that should guide Claude the same way in Claude Code and in an API-based review bot.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly calls for the same documented code-review guidance in Claude Code and an API-based review bot.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "plus live issue-tracker access for multiple Claude applications",
+      "quotation": "The other is live access to an internal issue tracker that several Claude applications need to query and update.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question specifies live access to an internal issue tracker for several Claude applications, including querying and updating.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Package the review procedure as a Skill and install it on each surface because custom Skills do not sync between Claude Code and the API on their own",
+      "quotation": "Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly recommends installing the review Skill on each surface because custom Skills do not sync automatically.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+      "quotation": "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly recommends a shared MCP server exposing issue-tracker read and update operations for live access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own",
+      "quotation": "Package the review procedure as a Skill and install it on each surface that needs it, as custom Skills do not sync between Claude Code and the API on their own",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends installing the review Skill on each surface because custom Skills do not sync across surfaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q47_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+      "quotation": "Expose the issue tracker's read and update operations through one MCP server that each Claude application connects to for live data",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a shared MCP server exposing issue-tracker read and update operations for live access.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "4/5 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the internal issue tracker must support both queries and updates.",
+        "issues": [
+          "The situation omits that the internal issue tracker must support both queries and updates."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

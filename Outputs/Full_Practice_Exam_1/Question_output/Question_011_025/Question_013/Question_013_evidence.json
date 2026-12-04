@@ -1,0 +1,405 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 13,
+  "takeaway": {
+    "situation": "A document service rejects some requests before calling Claude because its guard estimates size from characters while the complete requests also contain a system prompt, two tool definitions, and sometimes images.",
+    "solution": "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model, then compare that count plus reserved output tokens with the limit.",
+    "cs_concepts": [
+      "character guard",
+      "input token count",
+      "different tokenizer"
+    ],
+    "agentic_engineering_concepts": [
+      "system prompt",
+      "tools",
+      "images",
+      "token counting endpoint",
+      "target model",
+      "output tokens"
+    ],
+    "recommendations": [
+      "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model, then compare that count plus reserved output tokens with the limit"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Token counting – How to count message tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q13_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A document service rejects some requests before calling Claude",
+      "quotation": "A document service rejects some requests before calling Claude",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the document service rejects some requests before calling Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its guard estimates size from characters",
+      "quotation": "The guard below estimates size from characters.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the guard estimates request size from characters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the complete requests also contain a system prompt, two tool definitions, and sometimes images",
+      "quotation": "Each request carries a system prompt, two tool definitions, and sometimes images",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that each request includes a system prompt, two tool definitions, and sometimes images.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model",
+      "quotation": "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer exactly states sending the complete structured request, including system prompt, tools, and images, to the target model’s token counting endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compare that count plus reserved output tokens with the limit.",
+      "quotation": "compare that count plus reserved output tokens with the limit",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer exactly states comparing the input count plus reserved output tokens against the limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "character guard",
+      "quotation": "That covers every part of the request that the character guard ignores.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the character guard as ignoring parts of the complete request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input token count",
+      "quotation": "returns the input token count for the model you name.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the endpoint returns the named model’s input token count.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "different tokenizer",
+      "quotation": "newer models use a different tokenizer",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that newer models use a different tokenizer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "including the system prompt, tools, and images",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the system prompt as part of the complete request sent for token counting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tools",
+      "quotation": "including the system prompt, tools, and images",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tools as structured request inputs that the token-counting guard must include.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "images",
+      "quotation": "including the system prompt, tools, and images",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies images as request content that must be included in token counting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "token counting endpoint",
+      "quotation": "The token counting endpoint accepts the same structured inputs as a Messages request",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends the token counting endpoint and describes its acceptance of Messages-style structured inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "target model",
+      "quotation": "Counting for the target model matters",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires counting for the target model because models may tokenize identical text differently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_concept_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "output tokens",
+      "quotation": "Adding the output tokens the service intends to allow before comparing with the limit leaves room for the reply",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires adding reserved output tokens before comparing the total against the context limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model, then compare that count plus reserved output tokens with the limit",
+      "quotation": "Send the complete request, with its system prompt, tools, and images, to the token counting endpoint for the target model, then compare that count plus reserved output tokens with the limit",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the correct answer and explanation, preserving complete-request counting, target-model selection, reserved output tokens, and limit comparison.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited token-counting documentation and directly supports using the endpoint to count complete structured requests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the same documents succeed when sent directly. The situation omits the move to a newer model with different tokenization, which materially strengthens the case against character-based estimation.",
+        "issues": [
+          "The situation omits that the same documents succeed when sent directly.",
+          "The situation omits the move to a newer model with different tokenization, which materially strengthens the case against character-based estimation."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits central concepts: structured request token counting, system prompts, tool definitions, images, target-model selection, and reserved output tokens.",
+        "issues": [
+          "The field omits central concepts: structured request token counting, system prompts, tool definitions, images, target-model selection, and reserved output tokens."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits two referenced supporting links: context-window overflow behavior and token-counting supported models.",
+        "issues": [
+          "The field omits two referenced supporting links: context-window overflow behavior and token-counting supported models."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

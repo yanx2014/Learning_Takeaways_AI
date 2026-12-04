@@ -1,0 +1,431 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 11,
+  "takeaway": {
+    "situation": "Technician notes may contain badge numbers and door access codes that company policy prohibits sending to external model services and reports never need.",
+    "solution": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application.",
+    "cs_concepts": [
+      "data-minimization principle",
+      "sensitive information disclosure"
+    ],
+    "agentic_engineering_concepts": [
+      "outbound trust boundary",
+      "filtering or redaction",
+      "sanitization"
+    ],
+    "recommendations": [
+      "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application.",
+      "Stop the request when it cannot meet the condition that the model service receives only permitted content.",
+      "If Claude does not need information to do the task, do not include it.",
+      "Validate the path with representative identifier formats."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Reduce prompt leak – Strategies to reduce prompt leak",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak#strategies-to-reduce-prompt-leak",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "OWASP Gen AI Security Project: LLM02:2025 Sensitive Information Disclosure",
+        "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q11_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Technician notes may contain badge numbers and door access codes",
+      "quotation": "technician notes that may contain badge numbers and door access codes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that technician notes may contain badge numbers and door access codes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "company policy prohibits sending to external model services",
+      "quotation": "Company policy prohibits sending either kind of identifier to any external model service",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly prohibits sending either identifier to any external model service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "reports never need",
+      "quotation": "the reports never need them",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the reports never need these identifiers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Define the outbound trust boundary",
+      "quotation": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for defining the outbound trust boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "identify permitted content",
+      "quotation": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for identifying permitted content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "filter or redact prohibited identifiers before any request leaves the application",
+      "quotation": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires filtering or redacting prohibited identifiers before a request leaves the application.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "data-minimization principle",
+      "quotation": "data-minimization principle",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies data minimization as the principle behind excluding information the model does not need.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "sensitive information disclosure",
+      "quotation": "sensitive information disclosure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies sensitive information disclosure as a risk addressed by sanitization before data reaches the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "outbound trust boundary",
+      "quotation": "outbound trust boundary",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for defining the outbound trust boundary before sending information to the model service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "filtering or redaction",
+      "quotation": "filtering or redaction",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires filtering or redacting prohibited identifiers before transmission.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "sanitization",
+      "quotation": "sanitization",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies sanitization before data reaches the model as a defense against sensitive information disclosure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application.",
+      "quotation": "Define the outbound trust boundary, identify permitted content, and filter or redact prohibited identifiers before any request leaves the application",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends defining the outbound boundary, identifying permitted content, and filtering or redacting prohibited identifiers before transmission.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Stop the request when it cannot meet the condition that the model service receives only permitted content.",
+      "quotation": "removes the rest, or stops the request when it cannot meet that condition",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends stopping the request when the service cannot be limited to permitted content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If Claude does not need information to do the task, do not include it.",
+      "quotation": "if Claude does not need information to do the task, do not include it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this data-minimization principle to Anthropic's guidance and states the recommendation directly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate the path with representative identifier formats.",
+      "quotation": "The team should validate the path with representative identifier formats.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating the path with representative identifier formats.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Reduce prompt leak – Strategies to reduce prompt leak: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak#strategies-to-reduce-prompt-leak",
+      "quotation": "Claude Platform documentation: Reduce prompt leak – Strategies to reduce prompt leak",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced prompt-leak guidance is relevant to minimizing sensitive information sent to the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "OWASP Gen AI Security Project: LLM02:2025 Sensitive Information Disclosure: https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+      "quotation": "OWASP Gen AI Security Project: LLM02:2025 Sensitive Information Disclosure",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Sensitive information disclosure guidance directly relates to sanitizing identifiers before model input.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The solution omits stopping requests when prohibited identifiers cannot be removed and validating the handling path with representative identifier formats.",
+        "issues": [
+          "The solution omits stopping requests when prohibited identifiers cannot be removed and validating the handling path with representative identifier formats."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits identifying permitted content, stopping requests that cannot meet the policy, and validating the path with representative identifier formats.",
+        "issues": [
+          "The field omits identifying permitted content, stopping requests that cannot meet the policy, and validating the path with representative identifier formats."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the API and data retention link listed in the question extraction's references.",
+        "issues": [
+          "The field omits the API and data retention link listed in the question extraction's references."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

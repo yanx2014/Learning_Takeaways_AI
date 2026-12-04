@@ -1,0 +1,371 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 1,
+  "takeaway": {
+    "situation": "A Python service pinned to an older anthropic SDK cannot pass a new optional request parameter to its create method, and its scheduled SDK upgrade is three weeks away.",
+    "solution": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade.",
+    "cs_concepts": [
+      "optional request parameter",
+      "unexpected keyword argument",
+      "typed responses",
+      "retries",
+      "timeouts"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade.",
+      "Use extra_ parameters only with trusted input data.",
+      "Keep the call inside the SDK to preserve its retries, timeouts, and typed responses."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Python SDK – Undocumented request params",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#undocumented-request-params",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Making custom/undocumented requests",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#making-custom-undocumented-requests",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q1_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Python service pinned to an older anthropic SDK cannot pass a new optional request parameter to its create method",
+      "quotation": "A Python service pins the anthropic SDK to an older version. Anthropic has released a new optional request parameter the team wants to try, but the pinned SDK's create method rejects it as an unexpected keyword argument.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the older pinned SDK rejects the new optional parameter as an unexpected keyword argument.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its scheduled SDK upgrade is three weeks away",
+      "quotation": "The scheduled SDK upgrade is three weeks away.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the scheduled SDK upgrade is three weeks away.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Pass the parameter through extra_body with trusted values in a test environment",
+      "quotation": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends passing the parameter through extra_body with trusted values in a test environment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "move it to the named argument after the upgrade",
+      "quotation": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends moving the value to the named argument after the scheduled SDK upgrade.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "optional request parameter",
+      "quotation": "Anthropic has released a new optional request parameter the team wants to try",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies a newly released optional request parameter as the feature to test.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "unexpected keyword argument",
+      "quotation": "the pinned SDK's create method rejects it as an unexpected keyword argument",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the pinned SDK rejects the parameter as an unexpected keyword argument.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "typed responses",
+      "quotation": "Keeping the call inside the SDK preserves its retries, timeouts, and typed responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies typed responses as a benefit preserved by using the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retries",
+      "quotation": "Keeping the call inside the SDK preserves its retries, timeouts, and typed responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies retries as a benefit preserved by using the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "timeouts",
+      "quotation": "Keeping the call inside the SDK preserves its retries, timeouts, and typed responses.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies timeouts as a benefit preserved by using the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade.",
+      "quotation": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends testing with trusted values through extra_body and switching to the named argument after the upgrade.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use extra_ parameters only with trusted input data.",
+      "quotation": "they should be used only with trusted input data",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes the trusted-input restriction for extra_ parameters to the documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the call inside the SDK to preserve its retries, timeouts, and typed responses.",
+      "quotation": "Keeping the call inside the SDK preserves its retries, timeouts, and typed responses.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that keeping the call inside the SDK preserves retries, timeouts, and typed responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Undocumented request params: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#undocumented-request-params",
+      "quotation": "Claude Platform documentation: Python SDK – Undocumented request params",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced section directly concerns request parameters unknown to the pinned SDK, matching the question's workaround.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Making custom/undocumented requests: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#making-custom-undocumented-requests",
+      "quotation": "Claude Platform documentation: Python SDK – Making custom/undocumented requests",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The referenced section concerns custom requests in the Python SDK and is relevant to testing an unsupported parameter.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits extra_body, the central request option used to test the parameter, and the trusted-input and parameter-override considerations.",
+        "issues": [
+          "The field omits extra_body, the central request option used to test the parameter, and the trusted-input and parameter-override considerations."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit the documented caveat that extra_ parameters override documented parameters with the same name.",
+        "issues": [
+          "The recommendations omit the documented caveat that extra_ parameters override documented parameters with the same name."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "2 claim(s) assessed; material field issue(s): The semantic versioning reference included in the question extraction is omitted from the field.",
+        "issues": [
+          "The semantic versioning reference included in the question extraction is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

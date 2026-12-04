@@ -1,0 +1,386 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 45,
+    "question_start": 87681,
+    "question_end": 89644,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+        "start": 89121,
+        "end": 89274,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking",
+        "start": 89274,
+        "end": 89435,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking",
+        "start": 89435,
+        "end": 89638,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 45,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "multi-step reasoning",
+      "adaptive thinking",
+      "thinking blocks",
+      "effort parameter",
+      "complex-case route"
+    ],
+    "cs_concepts": [
+      "labeled set",
+      "latency"
+    ],
+    "situation": "A fraud-analysis prompt performs well on ordinary cases but misses long chains of evidence across many transactions despite prompt improvements.",
+    "solution": "Enable adaptive thinking with a higher effort setting for the complex-case route only, then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency.",
+    "recommendations": [
+      "Enable adaptive thinking with a higher effort setting for the complex-case route only, then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Effort – How effort works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#how-effort-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Effort with thinking",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Extended thinking – Migrating to adaptive thinking",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q45_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-step reasoning",
+      "quotation": "the remaining gap is in multi-step reasoning",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies multi-step reasoning as the remaining model performance gap.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "adaptive thinking",
+      "quotation": "Enable adaptive thinking with a higher effort setting for the complex-case route only",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Adaptive thinking is the recommended model reasoning setting for complex cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thinking blocks",
+      "quotation": "Adaptive thinking lets Claude reason in thinking blocks before answering",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation describes thinking blocks as the means by which Claude reasons before answering.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "effort parameter",
+      "quotation": "the effort parameter controls how much work it puts into the response",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The effort parameter controls how much work the model applies to its response, including thinking depth and frequency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "complex-case route",
+      "quotation": "Raising effort only for the complex-case route spends extra tokens where they help",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The complex-case route targets additional model reasoning effort to cases where it is needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled set",
+      "quotation": "measured the remaining gap on a labeled set of complex cases",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The labeled set is a general evaluation dataset used to measure performance on complex cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency",
+      "quotation": "shows the added cost and latency",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Latency is a general computing performance measure used to assess the change's response-time trade-off.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A fraud-analysis prompt performs well on ordinary cases but misses long chains of evidence across many transactions",
+      "quotation": "A fraud-analysis prompt on a current Claude model performs well on ordinary cases but misses long chains of evidence spread across many transactions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the fraud-analysis prompt handles ordinary cases well but misses evidence chains across many transactions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "despite prompt improvements",
+      "quotation": "The team has already clarified the instructions, added examples, and measured the remaining gap on a labeled set of complex cases.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The team clarified instructions and added examples, yet the question says a gap remains on complex cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Enable adaptive thinking with a higher effort setting for the complex-case route only",
+      "quotation": "Enable adaptive thinking with a higher effort setting for the complex-case route only",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed targeted adaptive thinking and higher effort setting exactly match the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency",
+      "quotation": "then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed evaluation of the labeled complex cases, cost, and latency exactly matches the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable adaptive thinking with a higher effort setting for the complex-case route only, then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency.",
+      "quotation": "Enable adaptive thinking with a higher effort setting for the complex-case route only, then re-run the labeled set of complex cases to confirm the gap closes at an acceptable cost and latency",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this targeted adaptive-thinking change and reevaluation of the labeled cases against cost and latency.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23d58-be13-7aa3-b429-d1affce09b1c ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23d58-c5de-7c73-8a79-acbda9c2c0f1 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23d58-d430-7e31-8aa8-fe033a07e363 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23d58-e750-7b72-8e9b-9339a568ec91 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

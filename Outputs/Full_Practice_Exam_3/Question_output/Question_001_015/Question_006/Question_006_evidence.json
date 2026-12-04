@@ -1,0 +1,354 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 6,
+  "takeaway": {
+    "situation": "An event organizer's Claude assistant handles ordinary attendee inquiries reliably but struggles with increasingly common accessibility requests.",
+    "solution": "Refine the prompt for accessibility inquiries, evaluate the revised behavior across relevant categories, and continue iterating on the results.",
+    "cs_concepts": [
+      "regression"
+    ],
+    "agentic_engineering_concepts": [
+      "capability evals",
+      "regression evals"
+    ],
+    "recommendations": [
+      "Use the evaluation evidence to refine the instructions for accessibility inquiries.",
+      "Use an accessibility set to measure the gain and an ordinary-attendee set to catch any regression.",
+      "Continue iterating based on the measured results."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Capability vs. regression evals",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Eval design principles",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q6_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An event organizer's Claude assistant handles ordinary attendee inquiries reliably but struggles with increasingly common accessibility requests.",
+      "quotation": "Evaluations show reliable answers for ordinary attendees but weak handling of accessibility requests, which now make up a much larger share of inquiries.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes reliable ordinary-attendee answers, weak accessibility handling, and a growing share of accessibility inquiries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Refine the prompt for accessibility inquiries",
+      "quotation": "Refine the prompt for accessibility inquiries, evaluate the revised behavior across relevant categories, and continue iterating on the results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends refining instructions for accessibility inquiries in response to the identified weakness.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "evaluate the revised behavior across relevant categories",
+      "quotation": "Refine the prompt for accessibility inquiries, evaluate the revised behavior across relevant categories, and continue iterating on the results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation calls for evaluating accessibility gains and checking ordinary-attendee behavior for regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "continue iterating on the results",
+      "quotation": "Iteration then follows the measured results.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says iteration follows the measured results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "regression",
+      "quotation": "the ordinary-attendee set to catch any regression",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Regression is explicitly identified as the risk of losing existing ordinary-attendee performance when revising the prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "capability evals",
+      "quotation": "Anthropic distinguishes capability evals, which target what the assistant handles poorly and leave room to improve, from regression evals, which should pass at nearly 100 percent and protect existing behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies capability evals as tests targeting weak assistant behavior with room for improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "regression evals",
+      "quotation": "Anthropic distinguishes capability evals, which target what the assistant handles poorly and leave room to improve, from regression evals, which should pass at nearly 100 percent and protect existing behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies regression evals as tests that protect existing behavior and should pass nearly all the time.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the evaluation evidence to refine the instructions for accessibility inquiries.",
+      "quotation": "The team should use that evidence to refine the instructions for accessibility inquiries rather than leave the prompt static.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using evaluation evidence to refine instructions for accessibility inquiries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use an accessibility set to measure the gain and an ordinary-attendee set to catch any regression.",
+      "quotation": "The revised prompt needs both: the accessibility set to measure the gain and the ordinary-attendee set to catch any regression.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for accessibility evaluations to measure improvement and ordinary-attendee evaluations to detect regressions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Continue iterating based on the measured results.",
+      "quotation": "Iteration then follows the measured results.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that iteration follows the measured results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Demystifying evals for AI agents – Capability vs. regression evals https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+      "quotation": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and its capability-versus-regression topic directly supports the question’s evaluation strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The URL exactly matches the supplied reference, and its stated evaluation-building topic is relevant to testing revised behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Eval design principles https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The URL exactly matches the supplied reference, and its stated evaluation-design topic is relevant to assessing performance across categories.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The supplied evidence contains URLs only, so the linked pages’ titles, section content, and availability cannot be independently checked.",
+        "issues": [
+          "The supplied evidence contains URLs only, so the linked pages’ titles, section content, and availability cannot be independently checked."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

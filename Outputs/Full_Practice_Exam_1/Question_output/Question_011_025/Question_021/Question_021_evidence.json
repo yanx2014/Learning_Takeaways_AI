@@ -1,0 +1,645 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 21,
+  "takeaway": {
+    "situation": "An unattended backend order service needs to call Claude from its own code, use Python, pass structured tool definitions, execute requested tools, and store their results in a database.",
+    "solution": "Call the Messages API through the official Python SDK, pass the tool definitions in each request, handle tool_use responses inside the order service by running the tools and returning tool_result blocks, store results in a database, use typed request and response models, and rely on automatic retries with backoff for connection errors, rate limits, and server errors, all with no user interface.",
+    "cs_concepts": [
+      "database",
+      "typed request and response models",
+      "built-in retries",
+      "backoff",
+      "connection errors",
+      "rate limits",
+      "server errors"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "official Python SDK",
+      "tool definitions",
+      "tool_use blocks",
+      "tool_result blocks",
+      "unattended backend"
+    ],
+    "recommendations": [],
+    "links": [
+      {
+        "title": "Claude Platform documentation: SDKs, CLI, and libraries – Client SDKs",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Tool use",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#tool-use",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Retries",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q21_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An unattended backend order service needs to call Claude from its own code",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that a backend order service must call Claude from its own code without human involvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "use Python",
+      "quotation": "The team writes Python and wants typed responses and built-in retries rather than hand-written HTTP handling.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that the team writes Python.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "pass structured tool definitions",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly requires the backend service to pass structured tool definitions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "execute requested tools",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly requires the service to run the tools Claude requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_5",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "store their results in a database",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly requires the service to store tool results in a database.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Call the Messages API through the official Python SDK",
+      "quotation": "Call the Messages API through the official Python SDK, passing the tool definitions in each request and handling tool_use responses inside the order service",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes calling the Messages API through the official Python SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "pass the tool definitions in each request",
+      "quotation": "Tool definitions are passed in the request, and the service handles tool_use blocks by running the tools and returning tool_result blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that tool definitions are passed in the request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "handle tool_use responses inside the order service by running the tools and returning tool_result blocks",
+      "quotation": "Tool definitions are passed in the request, and the service handles tool_use blocks by running the tools and returning tool_result blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the service runs requested tools and returns tool_result blocks for tool_use blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "store results in a database",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the backend order service to store results in a database.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use typed request and response models",
+      "quotation": "The Messages API is the programmatic surface for applications, and the official Python SDK wraps it with typed request and response models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the official Python SDK provides typed request and response models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_6",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "rely on automatic retries with backoff for connection errors, rate limits, and server errors",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the SDK automatically retries connection errors, rate limits, and server errors with backoff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_7",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "all with no user interface",
+      "quotation": "Everything runs inside the service's own code with no user interface, which matches an unattended backend.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that everything runs in service code without a user interface.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "database",
+      "quotation": "A backend order service must call Claude from its own code, pass structured tool definitions, run the tools Claude requests, and store results in a database, with no person involved.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the backend service to store results in a database.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "typed request and response models",
+      "quotation": "The Messages API is the programmatic surface for applications, and the official Python SDK wraps it with typed request and response models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the official Python SDK provides typed request and response models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "built-in retries",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the SDK automatically retries specified failures, satisfying the built-in retries requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backoff",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that automatic retries use backoff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "connection errors",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies connection errors as automatically retried by the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate limits",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies rate limits as automatically retried by the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server errors",
+      "quotation": "The SDK also retries connection errors, rate limits, and server errors automatically with backoff, which covers the built-in retries the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies server errors as automatically retried by the SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "The Messages API is the programmatic surface for applications, and the official Python SDK wraps it with typed request and response models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the Messages API as the programmatic application surface.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "official Python SDK",
+      "quotation": "The Messages API is the programmatic surface for applications, and the official Python SDK wraps it with typed request and response models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly names the official Python SDK and describes its typed request and response models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "Tool definitions are passed in the request, and the service handles tool_use blocks by running the tools and returning tool_result blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that tool definitions are passed in the request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use blocks",
+      "quotation": "Tool definitions are passed in the request, and the service handles tool_use blocks by running the tools and returning tool_result blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes handling tool_use blocks by running the requested tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result blocks",
+      "quotation": "Tool definitions are passed in the request, and the service handles tool_use blocks by running the tools and returning tool_result blocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that tool execution results are returned in tool_result blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "unattended backend",
+      "quotation": "Everything runs inside the service's own code with no user interface, which matches an unattended backend.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly characterizes execution without a user interface as an unattended backend.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: SDKs, CLI, and libraries – Client SDKs — https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/overview#client-sdks",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited client SDK documentation directly supports choosing an official SDK for programmatic backend access to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Tool use — https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#tool-use",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#tool-use",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited Python SDK tool-use section directly supports passing tool definitions and handling Claude-requested tools in application code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Retries — https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited Python SDK retries section directly supports the requirement for built-in retries instead of hand-written HTTP retry handling.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "7/7 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "7/7 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits automatic retries with backoff, a central agentic engineering concept explicitly tied to the team’s requirements. The field omits service-side logging and validation of tool calls, which the explanation identifies as benefits of keeping tool handling in backend code.",
+        "issues": [
+          "The field omits automatic retries with backoff, a central agentic engineering concept explicitly tied to the team’s requirements.",
+          "The field omits service-side logging and validation of tool calls, which the explanation identifies as benefits of keeping tool handling in backend code."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The field is empty despite the explanation recommending the official Python SDK with the Messages API, per-request tool definitions, service-side tool_use handling, validation, and logging."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

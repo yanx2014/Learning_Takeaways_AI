@@ -1,0 +1,456 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 15,
+  "takeaway": {
+    "situation": "A Messages API backend needs Claude to access only two read-only tools on a remote MCP server running over Streamable HTTP behind OAuth, without the team implementing an MCP client.",
+    "solution": "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes, and use an mcp_toolset that defaults to disabled and enables only the two tools.",
+    "cs_concepts": [
+      "HTTPS",
+      "OAuth",
+      "allowlist",
+      "Streamable HTTP"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "MCP connector",
+      "MCP client",
+      "mcp_servers",
+      "authorization_token",
+      "mcp_toolset"
+    ],
+    "recommendations": [
+      "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes.",
+      "Use an mcp_toolset that sets the default to disabled and enables only the two read-only tools."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: MCP connector – MCP server configuration",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-server-configuration",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: MCP connector – Allowlist: enable only specific tools",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#allowlist-enable-only-specific-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: MCP connector – Limitations",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#limitations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q15_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Messages API backend needs Claude to access only two read-only tools on a remote MCP server running over Streamable HTTP behind OAuth, without the team implementing an MCP client.",
+      "quotation": "A backend service built on the Messages API must let Claude call tools from the company's remote MCP server, which runs over Streamable HTTP behind OAuth. The team does not want to implement an MCP client, and Claude should see only the two read-only tools the service needs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the question’s backend, server transport, OAuth, tool restriction, and no-client-implementation requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes",
+      "quotation": "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes, and use an mcp_toolset that enables only the two tools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies the HTTPS server entry and an OAuth token obtained and refreshed by the service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use an mcp_toolset that defaults to disabled and enables only the two tools",
+      "quotation": "An mcp_toolset that sets the default to disabled and enables only specific tools acts as an allowlist, so Claude sees only the two read-only tools.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes disabling tools by default and enabling only the two required read-only tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTPS",
+      "quotation": "Each entry in mcp_servers has a URL that must use HTTPS, a name, and an optional authorization_token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires HTTPS for the MCP server URL.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "OAuth",
+      "quotation": "API consumers handle the OAuth flow and refresh the token themselves.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the consumer's responsibility for the OAuth flow and token refresh.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "allowlist",
+      "quotation": "An mcp_toolset that sets the default to disabled and enables only specific tools acts as an allowlist, so Claude sees only the two read-only tools.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies selective tool enablement as an allowlist.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Streamable HTTP",
+      "quotation": "A backend service built on the Messages API must let Claude call tools from the company's remote MCP server, which runs over Streamable HTTP behind OAuth.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the remote MCP server uses Streamable HTTP.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "The MCP connector lets the Messages API connect to remote MCP servers without implementing an MCP client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the Messages API as the interface using the MCP connector.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP connector",
+      "quotation": "The MCP connector lets the Messages API connect to remote MCP servers without implementing an MCP client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the MCP connector as the mechanism for connecting remote servers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP client",
+      "quotation": "The MCP connector lets the Messages API connect to remote MCP servers without implementing an MCP client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the connector avoids the need to implement an MCP client.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "mcp_servers",
+      "quotation": "Each entry in mcp_servers has a URL that must use HTTPS, a name, and an optional authorization_token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies mcp_servers as the request configuration containing server entries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "authorization_token",
+      "quotation": "Each entry in mcp_servers has a URL that must use HTTPS, a name, and an optional authorization_token.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies authorization_token as an optional field in each server entry.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agent_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "mcp_toolset",
+      "quotation": "An mcp_toolset that sets the default to disabled and enables only specific tools acts as an allowlist, so Claude sees only the two read-only tools.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies mcp_toolset as the mechanism for enabling only the selected tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes.",
+      "quotation": "Add the server to the request's mcp_servers with its HTTPS URL and an OAuth token the service obtains and refreshes, and use an mcp_toolset that enables only the two tools",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends the HTTPS server configuration and says API consumers obtain and refresh the OAuth token.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use an mcp_toolset that sets the default to disabled and enables only the two read-only tools.",
+      "quotation": "An mcp_toolset that sets the default to disabled and enables only specific tools acts as an allowlist, so Claude sees only the two read-only tools.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends disabling tools by default and enabling only the two required read-only tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: MCP connector – MCP server configuration: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-server-configuration",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#mcp-server-configuration",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced server configuration section directly relates to adding the remote MCP server and its authorization token.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: MCP connector – Allowlist: enable only specific tools: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#allowlist-enable-only-specific-tools",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#allowlist-enable-only-specific-tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced allowlist section directly relates to enabling only the two required tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: MCP connector – Limitations: https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#limitations",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#limitations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced limitations section is relevant to assessing whether the connector fits the described service and transport.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the Model Context Protocol (MCP), the central protocol underlying the remote server and connector.",
+        "issues": [
+          "The field omits the Model Context Protocol (MCP), the central protocol underlying the remote server and connector."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits OAuth token acquisition and refresh, Streamable HTTP, and the tool allowlist configuration central to the solution.",
+        "issues": [
+          "The field omits OAuth token acquisition and refresh, Streamable HTTP, and the tool allowlist configuration central to the solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

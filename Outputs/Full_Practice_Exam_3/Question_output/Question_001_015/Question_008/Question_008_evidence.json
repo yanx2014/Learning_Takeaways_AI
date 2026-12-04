@@ -1,0 +1,372 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 8,
+  "takeaway": {
+    "situation": "A compliance service cannot send an entire 850-page policy manual with each customer case, and the pages that get through incur high token costs.",
+    "solution": "Split the manual into chapters, upload each chapter once through the Files API, and send only the chapters relevant to each case, staying within the per-request page limit.",
+    "cs_concepts": [
+      "token cost",
+      "request payloads"
+    ],
+    "agentic_engineering_concepts": [
+      "Files API",
+      "file_id"
+    ],
+    "recommendations": [
+      "Split the manual into chapters, upload each chapter once through the Files API, and send only the chapters relevant to each case, staying within the per-request page limit."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: PDF support – Check PDF requirements",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#check-pdf-requirements",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: PDF support – Estimate your costs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#estimate-your-costs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q8_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A compliance service cannot send an entire 850-page policy manual with each customer case",
+      "quotation": "A compliance service compares customer cases against an 850-page policy manual in PDF form. Requests that include the whole manual fail",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that requests including the entire 850-page manual fail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the pages that get through incur high token costs",
+      "quotation": "the token cost of the pages that do get through is high",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the pages that get through have high token costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Split the manual into chapters",
+      "quotation": "Split the manual into its chapters",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends splitting the manual into chapters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "upload each chapter once through the Files API",
+      "quotation": "upload each chapter once through the Files API",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends uploading each chapter once through the Files API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "send only the chapters relevant to each case",
+      "quotation": "send only the chapters relevant to each case",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends sending only chapters relevant to each case.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "staying within the per-request page limit",
+      "quotation": "staying within the per-request page limit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires staying within the per-request page limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token cost",
+      "quotation": "the token cost of the pages that do get through is high",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Token cost is explicitly identified as a problem and is reduced by sending fewer relevant pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request payloads",
+      "quotation": "Uploading each chapter once through the Files API keeps request payloads small",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that uploading chapters once keeps request payloads small.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "upload each chapter once through the Files API",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the Files API as the mechanism for uploading each chapter once.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "file_id",
+      "quotation": "lets every case reference the chapters it needs by file_id",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says each case can reference its required chapters by file_id.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Split the manual into chapters, upload each chapter once through the Files API, and send only the chapters relevant to each case, staying within the per-request page limit.",
+      "quotation": "Split the manual into its chapters, upload each chapter once through the Files API, and send only the chapters relevant to each case, staying within the per-request page limit",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends splitting and uploading chapters once, then sending only relevant chapters within the per-request page limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#check-pdf-requirements",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#check-pdf-requirements",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced PDF requirements section directly relates to the per-request limits motivating chapter splitting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#estimate-your-costs",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#estimate-your-costs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced PDF cost section directly relates to reducing page processing and token costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced Files API section directly relates to uploading chapters once and referencing them in requests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the manual is organized into chapters and each case usually needs only two or three.",
+        "issues": [
+          "The situation omits that the manual is organized into chapters and each case usually needs only two or three."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits relevant concepts: per-request page and size limits, chapter-level document selection, file references, and PDF text and image processing.",
+        "issues": [
+          "The field omits relevant concepts: per-request page and size limits, chapter-level document selection, file references, and PDF text and image processing."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

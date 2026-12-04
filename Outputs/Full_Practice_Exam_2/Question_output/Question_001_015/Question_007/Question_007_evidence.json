@@ -1,0 +1,424 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 7,
+    "question_start": 11408,
+    "question_end": 13155,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#explore-first-then-plan-then-code",
+        "start": 12646,
+        "end": 12825,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work",
+        "start": 12825,
+        "end": 13008,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/common-workflows#refactor-code",
+        "start": 13008,
+        "end": 13149,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 7,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "plan mode",
+      "tests that Claude runs after each step"
+    ],
+    "cs_concepts": [
+      "authentication module",
+      "security behavior",
+      "commit"
+    ],
+    "situation": "Modernizing a widely used authentication module spanning about forty files risks silently changing security behavior in a large patch that reviewers cannot approve unless they can review it in pieces.",
+    "solution": "Explore and plan in plan mode first, then implement in bounded steps, each with its own commit and with tests that Claude runs after each step to verify security behavior.",
+    "recommendations": [
+      "Explore and plan before coding, using plan mode to separate research from implementation.",
+      "Implement in bounded steps, each with its own commit.",
+      "Give Claude tests it can run after each step to verify that security behavior is unchanged.",
+      "Provide reviewers with small, tested changes they can approve one at a time."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices – Explore first, then plan, then code",
+        "url": "https://code.claude.com/docs/en/best-practices#explore-first-then-plan-then-code",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices – Give Claude a way to verify its work",
+        "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Common workflows – Refactor code",
+        "url": "https://code.claude.com/docs/en/common-workflows#refactor-code",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q7_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "plan mode",
+      "quotation": "using plan mode to separate research from implementation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Plan mode structures Claude's exploration and planning before implementation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tests that Claude runs after each step",
+      "quotation": "with tests that Claude runs after each step to verify security behavior",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Claude runs tests after each step to verify its work and preserve security behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authentication module",
+      "quotation": "A developer asks Claude Code to modernize a widely used authentication module that spans about forty files.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The authentication module is the software component being modernized and represents a general security concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "security behavior",
+      "quotation": "A single large patch could silently change security behavior",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Security behavior is the property that the changes and tests must preserve.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "commit",
+      "quotation": "each commit can be reverted on its own if something goes wrong",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Each commit records a bounded change that can be reviewed and reverted independently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Modernizing a widely used authentication module spanning about forty files",
+      "quotation": "A developer asks Claude Code to modernize a widely used authentication module that spans about forty files.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes modernizing a widely used authentication module spanning about forty files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "risks silently changing security behavior in a large patch",
+      "quotation": "A single large patch could silently change security behavior",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a single large patch could silently change security behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "reviewers cannot approve unless they can review it in pieces",
+      "quotation": "reviewers have said they will not approve a change they cannot review in pieces",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The question states that reviewers will not approve a change they cannot review in pieces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Explore and plan in plan mode first",
+      "quotation": "Explore and plan in plan mode first",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for exploring and planning in plan mode before implementation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "implement in bounded steps, each with its own commit",
+      "quotation": "implement in bounded steps, each with its own commit",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends bounded implementation steps, each with its own commit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "tests that Claude runs after each step to verify security behavior",
+      "quotation": "tests that Claude runs after each step to verify security behavior",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies tests Claude runs after each step to verify security behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Explore and plan before coding, using plan mode to separate research from implementation.",
+      "quotation": "Anthropic's Claude Code best practices recommend exploring and planning before coding, using plan mode to separate research from implementation.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes exploration and planning before coding, with plan mode separating research from implementation, to Anthropic's best practices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Implement in bounded steps, each with its own commit.",
+      "quotation": "Explore and plan in plan mode first, then implement in bounded steps, each with its own commit and with tests that Claude runs after each step to verify security behavior",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends implementing in bounded steps, each with its own commit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give Claude tests it can run after each step to verify that security behavior is unchanged.",
+      "quotation": "Giving Claude tests it can run after each step lets it verify that security behavior is unchanged, rather than stopping when the work merely looks done.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends giving Claude tests to run after each step to verify that security behavior remains unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Provide reviewers with small, tested changes they can approve one at a time.",
+      "quotation": "Reviewers receive a series of small, tested changes they can approve one at a time.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says reviewers receive small, tested changes they can approve one at a time.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits implementing in bounded steps and delivering small changes for reviewers to approve one at a time, both relevant to agent workflow and human review.",
+        "issues": [
+          "The field omits implementing in bounded steps and delivering small changes for reviewers to approve one at a time, both relevant to agent workflow and human review."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

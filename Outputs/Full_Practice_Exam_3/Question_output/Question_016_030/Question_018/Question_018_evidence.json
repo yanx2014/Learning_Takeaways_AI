@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 18,
+  "takeaway": {
+    "situation": "Eight TypeScript services use separate hand-written HTTP helpers that handle a new content block type inconsistently and require eight fixes.",
+    "solution": "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately.",
+    "cs_concepts": [
+      "TypeScript",
+      "type definitions",
+      "request parameters",
+      "response fields",
+      "semantic versioning",
+      "backward-incompatible changes",
+      "schema"
+    ],
+    "agentic_engineering_concepts": [
+      "content block type",
+      "structured outputs"
+    ],
+    "recommendations": [
+      "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately.",
+      "Where a service needs responses that match its own schema, use structured outputs."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Request and response types",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#request-and-response-types",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Semantic versioning",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#semantic-versioning",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q18_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Eight TypeScript services use separate hand-written HTTP helpers",
+      "quotation": "Eight services call Claude through separate hand-written HTTP helpers that each parse responses differently.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that eight TypeScript services use separate hand-written HTTP helpers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "handle a new content block type inconsistently and require eight fixes",
+      "quotation": "A newly released content block type now needs eight separate fixes, and two services already handle it differently.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the new block type needs eight fixes and two services already handle it differently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately.",
+      "quotation": "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and addresses the inconsistent response handling across services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TypeScript",
+      "quotation": "The team writes all eight services in TypeScript.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that all eight services use TypeScript.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "type definitions",
+      "quotation": "The official TypeScript SDK includes type definitions for all request parameters and response fields",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies SDK type definitions as the maintained contract.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request parameters",
+      "quotation": "The official TypeScript SDK includes type definitions for all request parameters and response fields",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the SDK provides type definitions for request parameters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "response fields",
+      "quotation": "The official TypeScript SDK includes type definitions for all request parameters and response fields",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the SDK provides type definitions for response fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "semantic versioning",
+      "quotation": "The SDK generally follows semantic versioning, though some backward-incompatible changes can arrive in minor releases.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses the SDK's general adherence to semantic versioning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backward-incompatible changes",
+      "quotation": "The SDK generally follows semantic versioning, though some backward-incompatible changes can arrive in minor releases.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly notes that backward-incompatible changes can occur in minor releases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "Where a service needs responses that match its own schema, structured outputs add a schema guarantee on top of the SDK's typed parsing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses schema guarantees provided by structured outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "content block type",
+      "quotation": "A newly released content block type now needs eight separate fixes, and two services already handle it differently.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The new content block type directly triggers the inconsistent parsing and repeated maintenance described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "Where a service needs responses that match its own schema, structured outputs add a schema guarantee on top of the SDK's typed parsing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "The explanation identifies structured outputs as an optional schema guarantee for services that need responses matching their own schemas.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately.",
+      "quotation": "Replace the helpers with one shared module built on the official TypeScript SDK and its typed responses, pinned to a tested SDK version that is upgraded deliberately",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states this refactoring verbatim and identifies it as the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Where a service needs responses that match its own schema, use structured outputs.",
+      "quotation": "Where a service needs responses that match its own schema, structured outputs add a schema guarantee on top of the SDK's typed parsing.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation conditionally recommends structured outputs when a service needs responses matching its own schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Structured outputs – Why use structured outputs: https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+      "quotation": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 65/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 65,
+        "relevance_explanation": "The structured outputs link relates to the explanation's schema guarantee but is secondary to the shared SDK refactoring.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Request and response types: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#request-and-response-types",
+      "quotation": "Claude Platform documentation: TypeScript SDK – Request and response types",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The request and response types link directly relates to using the official TypeScript SDK's typed responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Semantic versioning: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#semantic-versioning",
+      "quotation": "Claude Platform documentation: TypeScript SDK – Semantic versioning",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The semantic versioning link directly relates to pinning a tested SDK version and upgrading deliberately.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits shared modules, typed response parsing, version pinning, and structured outputs, which are central to the explanation.",
+        "issues": [
+          "The field omits shared modules, typed response parsing, version pinning, and structured outputs, which are central to the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the central concepts of a shared SDK-backed module, typed responses, and deliberate SDK version pinning and upgrades.",
+        "issues": [
+          "The field omits the central concepts of a shared SDK-backed module, typed responses, and deliberate SDK version pinning and upgrades."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The supplied extraction includes a Messages API basic request and response reference that is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 65,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

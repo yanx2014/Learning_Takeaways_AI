@@ -1,0 +1,426 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 29,
+    "question_start": 57035,
+    "question_end": 59176,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "start": 58581,
+        "end": 58772,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-sdk-transformation-works",
+        "start": 58772,
+        "end": 58973,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "start": 58973,
+        "end": 59170,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 29,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "structured outputs"
+    ],
+    "cs_concepts": [
+      "JSON Schema",
+      "Numerical constraints",
+      "string constraints",
+      "email string format",
+      "parsing",
+      "validates the parsed response"
+    ],
+    "situation": "An onboarding service's structured output schema causes every signup request to fail with a 400 error before generation, while full names must be 2–60 characters and applicants must be adults.",
+    "solution": "Remove minLength, maxLength, and minimum from the schema, keep the email format, and check in application code after parsing each response that full names are 2–60 characters and applicants are adults.",
+    "recommendations": [
+      "Take minLength, maxLength, and minimum out of the schema, keep the email format, and check name length and age in application code after parsing each response",
+      "Validate the parsed response in application code and handle failures."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – JSON Schema limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – How SDK transformation works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-sdk-transformation-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q29_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "An onboarding service sends the JSON schema below with structured outputs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs govern the model-generated response format and are central to the question’s schema limitations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON Schema",
+      "quotation": "Structured outputs support standard JSON Schema with limitations.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "JSON Schema defines the response structure and its constraints in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Numerical constraints",
+      "quotation": "Numerical constraints such as minimum and string constraints such as minLength and maxLength are not supported",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Numerical constraints include the minimum age restriction that must be checked in application code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "string constraints",
+      "quotation": "Numerical constraints such as minimum and string constraints such as minLength and maxLength are not supported",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "String constraints include the name length limits that must be checked in application code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "email string format",
+      "quotation": "The email string format is supported",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The email string format is a supported schema format retained in the proposed solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "parsing",
+      "quotation": "check name length and age in application code after parsing each response",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Parsing each response precedes the application-level checks in the proposed solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "validates the parsed response",
+      "quotation": "application code, which validates the parsed response and handles failures",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Application code validates the parsed response to enforce requirements unsupported by the schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An onboarding service's structured output schema causes every signup request to fail with a 400 error before generation",
+      "quotation": "An onboarding service sends the JSON schema below with structured outputs, and every signup request fails with a 400 error before generation starts.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that every signup request fails with a 400 error before generation when the schema is sent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "full names must be 2–60 characters and applicants must be adults",
+      "quotation": "The product team still requires that full names stay between 2 and 60 characters and that each applicant is an adult.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires full names between 2 and 60 characters and every applicant to be an adult.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Remove minLength, maxLength, and minimum from the schema, keep the email format",
+      "quotation": "Take minLength, maxLength, and minimum out of the schema, keep the email format",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs removing these constraints while retaining the email format.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check in application code after parsing each response that full names are 2–60 characters and applicants are adults",
+      "quotation": "check name length and age in application code after parsing each response",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies checking name length and age in application code after parsing each response; the question supplies the requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "full names are 2–60 characters and applicants are adults",
+      "quotation": "full names stay between 2 and 60 characters and that each applicant is an adult",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires names of 2–60 characters and adult applicants.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Take minLength, maxLength, and minimum out of the schema, keep the email format, and check name length and age in application code after parsing each response",
+      "quotation": "Take minLength, maxLength, and minimum out of the schema, keep the email format, and check name length and age in application code after parsing each response",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends removing those constraints, retaining the email format, and checking name length and age in application code after parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate the parsed response in application code and handle failures.",
+      "quotation": "Rules the API cannot enforce move into application code, which validates the parsed response and handles failures.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says application code validates the parsed response and handles failures.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "generation: Stage quotation is not an exact source match"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

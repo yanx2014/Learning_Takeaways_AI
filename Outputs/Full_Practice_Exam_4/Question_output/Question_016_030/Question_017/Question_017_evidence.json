@@ -1,0 +1,396 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 17,
+  "takeaway": {
+    "situation": "Reports confuse which inspection photo shows each transformer defect, and fine gauge labels become illegible after processing.",
+    "solution": "Introduce each photo with a short text label such as Image 1 and Image 2, ask Claude to refer to those labels when describing each defect, and crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending.",
+    "cs_concepts": [
+      "downscaling",
+      "maximum native image resolution"
+    ],
+    "agentic_engineering_concepts": [
+      "short text label",
+      "traceable to a specific photo"
+    ],
+    "recommendations": [
+      "Introduce each image with a short text label, such as Image 1 and Image 2, so prompts and follow-up turns can refer to them by name.",
+      "Ask Claude to cite those labels in its findings to make each defect traceable to a specific photo.",
+      "Crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Vision – Multiple images",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision#multiple-images",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Vision – Image quality guidance",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision#image-quality-guidance",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Vision – Resolution and token cost",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q17_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Reports confuse which inspection photo shows each transformer defect",
+      "quotation": "Reports often mix up which photo shows which defect",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says reports often mix up which photo shows which defect in the transformer inspection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "fine gauge labels become illegible after processing",
+      "quotation": "fine labels on gauges sometimes appear illegible after processing, although they are readable in the originals",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The question supports gauge labels becoming illegible after processing, but specifies this happens only sometimes and the originals remain readable.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Introduce each photo with a short text label such as Image 1 and Image 2",
+      "quotation": "Introduce each photo with a short text label such as Image 1 and Image 2",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends introducing each photo with a short label such as Image 1 and Image 2.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "ask Claude to refer to those labels when describing each defect",
+      "quotation": "ask Claude to refer to photos by those labels when it describes each defect",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends asking Claude to use the labels when describing each defect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending",
+      "quotation": "Crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends cropping each photo to the relevant component and resizing it within the model's resolution limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "downscaling",
+      "quotation": "so detail is not lost to downscaling",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Downscaling directly explains why fine image details may become illegible and why cropping and resizing help.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "maximum native image resolution",
+      "quotation": "Each model has a maximum native image resolution",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The model's maximum native image resolution determines when larger images are downscaled before processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "short text label",
+      "quotation": "introducing each image with a short text label",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends introducing each image with a short text label.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "traceable to a specific photo",
+      "quotation": "makes each defect traceable to a specific photo",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that citing labels makes each defect traceable to a specific photo.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Introduce each image with a short text label, such as Image 1 and Image 2, so prompts and follow-up turns can refer to them by name.",
+      "quotation": "Anthropic recommends introducing each image with a short text label, such as Image 1 and Image 2, so prompts and follow-up turns can refer to them by name.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes image labels and their use in prompts and follow-up turns to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ask Claude to cite those labels in its findings to make each defect traceable to a specific photo.",
+      "quotation": "Asking Claude to cite those labels in its findings makes each defect traceable to a specific photo",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends citing labels in findings to associate each defect with its photo.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_rec_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending.",
+      "quotation": "Crop each photo to the relevant gauge or component and resize it within the model's resolution limit before sending, so detail is not lost to downscaling",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends cropping relevant components and resizing within the model's resolution limit to preserve detail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Vision – Multiple images: https://platform.claude.com/docs/en/build-with-claude/vision#multiple-images",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/vision#multiple-images",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link, and its multiple-images topic directly relates to labeling inspection photos.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Vision – Image quality guidance: https://platform.claude.com/docs/en/build-with-claude/vision#image-quality-guidance",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/vision#image-quality-guidance",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link, and its image-quality topic directly relates to preserving readable gauge details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Vision – Resolution and token cost: https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/vision#evaluate-image-size",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link, and its image-size topic directly relates to resolution limits and downscaling.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits that gauge labels are readable in the original photos and overstates the problem by omitting that illegibility occurs only sometimes.",
+        "issues": [
+          "The field omits that gauge labels are readable in the original photos and overstates the problem by omitting that illegibility occurs only sometimes."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits cropping and resizing images within the model's resolution limit to preserve fine detail. The labels are fragments and do not explicitly state that Claude should cite photo labels when describing defects.",
+        "issues": [
+          "The field omits cropping and resizing images within the model's resolution limit to preserve fine detail.",
+          "The labels are fragments and do not explicitly state that Claude should cite photo labels when describing defects."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

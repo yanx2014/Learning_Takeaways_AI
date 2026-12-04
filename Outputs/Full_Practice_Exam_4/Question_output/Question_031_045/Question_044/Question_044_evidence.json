@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 44,
+  "takeaway": {
+    "situation": "After an operations agent’s model was upgraded based on public coding benchmarks without task-specific tests, some valid business requests called different tools and two refunds entered the wrong workflow.",
+    "solution": "Before promotion, run a task-specific evaluation of tool selection and argument accuracy on representative requests for both models and compare failures.",
+    "cs_concepts": [
+      "public coding benchmarks",
+      "accuracy",
+      "edge-case handling"
+    ],
+    "agentic_engineering_concepts": [
+      "tool selection",
+      "argument accuracy",
+      "task-specific evaluation",
+      "staged rollout"
+    ],
+    "recommendations": [
+      "Create benchmark tests specific to the use case, test with actual prompts and data, and compare accuracy and edge-case handling across models.",
+      "Evaluate representative requests with expected tool choices and arguments for both the current and candidate model.",
+      "Use a staged rollout after the evaluation as a further check against surprises in production."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Decide whether to upgrade or change models",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Writing effective tools for AI agents—using AI agents",
+        "url": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q44_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After an operations agent’s model was upgraded based on public coding benchmarks without task-specific tests",
+      "quotation": "A team upgraded the model behind an operations agent because the newer model scored higher on public coding benchmarks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the team upgraded the agent’s model based on public coding benchmarks and ran no task-specific tests before promotion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without task-specific tests",
+      "quotation": "No task-specific tests were run before promotion.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that no task-specific tests were run before promotion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "some valid business requests called different tools and two refunds entered the wrong workflow",
+      "quotation": "After deployment, a small share of valid business requests began calling different tools, and two refunds went to the wrong workflow.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports the changed tool calls and the two refunds sent to the wrong workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Before promotion, run a task-specific evaluation of tool selection and argument accuracy on representative requests for both models and compare failures",
+      "quotation": "Run a task-specific evaluation of tool selection and argument accuracy on representative requests for both models, and compare failures before promotion",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim restates the correct answer, including representative requests, both models, tool and argument accuracy, failure comparison, and timing before promotion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "public coding benchmarks",
+      "quotation": "public coding benchmarks",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question identifies public coding benchmarks as the basis for the model upgrade.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "accuracy",
+      "quotation": "compare accuracy and edge-case handling across models",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends comparing accuracy across models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "edge-case handling",
+      "quotation": "compare accuracy and edge-case handling across models",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends comparing edge-case handling across models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool selection",
+      "quotation": "tool selection and argument accuracy",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for evaluating tool selection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "argument accuracy",
+      "quotation": "tool selection and argument accuracy",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for evaluating argument accuracy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "task-specific evaluation",
+      "quotation": "Run a task-specific evaluation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a task-specific evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "staged rollout",
+      "quotation": "A staged rollout after the evaluation adds a further check against surprises in production.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends a staged rollout after evaluation as an additional production check.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Create benchmark tests specific to the use case, test with actual prompts and data, and compare accuracy and edge-case handling across models.",
+      "quotation": "Anthropic's guidance on changing models is to create benchmark tests specific to the use case, test with actual prompts and data, and compare accuracy and edge-case handling across models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes these use-case benchmarking and model-comparison recommendations to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Evaluate representative requests with expected tool choices and arguments for both the current and candidate model.",
+      "quotation": "For an agent, that means representative requests with expected tool choices and arguments, scored for both the current and candidate model.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation calls for scoring representative requests against expected tool choices and arguments for both models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a staged rollout after the evaluation as a further check against surprises in production.",
+      "quotation": "A staged rollout after the evaluation adds a further check against surprises in production.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation presents a staged rollout after evaluation as an additional check for production surprises.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#decide-whether-to-upgrade-or-change-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced model-selection guidance directly relates to evaluating whether to upgrade or change models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced evaluation guidance directly relates to building task-specific tests before promotion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The article on agent tools is relevant to assessing tool selection and arguments for representative requests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits task-specific evaluation, representative test cases, tool selection, argument accuracy, and comparison of failures across models.",
+        "issues": [
+          "The field omits task-specific evaluation, representative test cases, tool selection, argument accuracy, and comparison of failures across models."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits comparing both models on representative requests and reviewing failures before promotion.",
+        "issues": [
+          "The field omits comparing both models on representative requests and reviewing failures before promotion."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit comparing failures before promotion, including their business impact.",
+        "issues": [
+          "The recommendations omit comparing failures before promotion, including their business impact."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

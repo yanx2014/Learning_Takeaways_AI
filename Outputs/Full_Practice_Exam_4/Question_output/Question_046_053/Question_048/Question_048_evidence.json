@@ -1,0 +1,376 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 48,
+  "takeaway": {
+    "situation": "A producer fills an unbounded asyncio queue faster than a slow browser connection drains it, causing memory growth and streams to continue after users close the page.",
+    "solution": "Use a bounded asyncio.Queue so the producer waits when it is full, and close the Claude stream when the browser disconnects.",
+    "cs_concepts": [
+      "backpressure",
+      "asyncio.Queue",
+      "unbounded queue"
+    ],
+    "agentic_engineering_concepts": [
+      "stream"
+    ],
+    "recommendations": [
+      "Use a bounded asyncio.Queue so the producer waits when it is full.",
+      "Close the Claude stream when the browser disconnects."
+    ],
+    "links": [
+      {
+        "title": "Python documentation: asyncio Queues",
+        "url": "https://docs.python.org/3/library/asyncio-queue.html",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Streaming helpers",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#streaming-helpers",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Streaming with SDKs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_01",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A producer fills an unbounded asyncio queue faster than a slow browser connection drains it",
+      "quotation": "The producer puts each stream event on an unbounded queue as fast as events arrive",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes an unbounded queue fed as events arrive and drained by a slow browser connection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_02",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing memory growth and streams to continue after users close the page",
+      "quotation": "memory grows during long responses, and streams keep running after users close the page",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question reports both outcomes, but does not state that queue growth causes streams to continue after users leave.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_03",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a bounded asyncio.Queue so the producer waits when it is full",
+      "quotation": "Use a bounded asyncio.Queue so the producer waits when it is full",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a bounded asyncio.Queue that makes the producer wait when full.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_04",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "close the Claude stream when the browser disconnects",
+      "quotation": "close the Claude stream when the browser disconnects",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends closing the Claude stream when the browser disconnects.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_05",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backpressure",
+      "quotation": "The problem is missing backpressure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies missing backpressure as the problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_06",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "asyncio.Queue",
+      "quotation": "An asyncio.Queue created with a maxsize makes put wait while the queue is full",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies asyncio.Queue and describes how its maxsize provides backpressure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_07",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "unbounded queue",
+      "quotation": "an unbounded queue grows without limit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies an unbounded queue as the cause of unchecked queue growth.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_08",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stream",
+      "quotation": "close the Claude stream when the browser disconnects",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 65/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 65,
+        "relevance_explanation": "The explanation explicitly discusses closing the Claude stream, but the standalone term omits the relevant lifecycle action.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_09",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a bounded asyncio.Queue so the producer waits when it is full.",
+      "quotation": "Use a bounded asyncio.Queue so the producer waits when it is full",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a bounded queue so the producer waits when it is full.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_10",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Close the Claude stream when the browser disconnects.",
+      "quotation": "close the Claude stream when the browser disconnects",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends closing the Claude stream when the browser disconnects.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_11",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Python documentation: asyncio Queues — https://docs.python.org/3/library/asyncio-queue.html",
+      "quotation": "https://docs.python.org/3/library/asyncio-queue.html",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited asyncio queue documentation directly relates to bounded queues and producer backpressure in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_12",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Python SDK – Streaming helpers — https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#streaming-helpers",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#streaming-helpers",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The cited Python SDK streaming helpers are directly relevant to managing and closing the Claude stream.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_13",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Streaming messages – Streaming with SDKs — https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The cited SDK streaming documentation is relevant to consuming Claude output and managing the stream lifecycle.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The wording implies that the unbounded queue causes streams to continue after users close the page; the source identifies these as separate problems.",
+        "issues": [
+          "The wording implies that the unbounded queue causes streams to continue after users close the page; the source identifies these as separate problems."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits stream cancellation or cleanup on browser disconnect, a key concept in the correct answer.",
+        "issues": [
+          "The field omits stream cancellation or cleanup on browser disconnect, a key concept in the correct answer."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits backpressure, bounded queues, and stream cancellation on browser disconnect; “stream” alone does not capture the operational concepts."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 48,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 13,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'streaming' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 48,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 14,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'stream events' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 48,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 14,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'streaming' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 65,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

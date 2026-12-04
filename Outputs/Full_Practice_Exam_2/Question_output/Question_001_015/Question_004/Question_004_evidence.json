@@ -1,0 +1,360 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 4,
+    "question_start": 5462,
+    "question_end": 7319,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#tool-use-pricing",
+        "start": 6761,
+        "end": 6911,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#count-tokens-in-messages-with-tools",
+        "start": 6911,
+        "end": 7118,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "start": 7118,
+        "end": 7313,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 4,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "tool definitions",
+      "tool-use system prompt",
+      "tool result blocks"
+    ],
+    "cs_concepts": [
+      "input tokens",
+      "schemas",
+      "Counting tokens"
+    ],
+    "situation": "A request with twenty detailed tool definitions reports unexpectedly higher input_tokens than a request with the same 2,000-token user prompt and no tools, raising suspicion of a billing error before any tool is called.",
+    "solution": "Tool names, descriptions, and schemas count as input tokens, and the API adds a tool-use system prompt when tools are present, so the second request is larger before any tool runs.",
+    "recommendations": [
+      "Count tokens for the full request, including tools, to estimate input before sending."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Pricing – Tool use pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#tool-use-pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Token counting – Count tokens in messages with tools",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#count-tokens-in-messages-with-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q4_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "the second adds twenty detailed tool definitions",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies tool definitions as the added request content responsible for higher input token usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool-use system prompt",
+      "quotation": "the API adds a tool-use system prompt when tools are present",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly identifies the tool-use system prompt as additional input when tools are present.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool result blocks",
+      "quotation": "Tool use and tool result blocks then add further tokens in later turns.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The explanation identifies tool result blocks as additional token-bearing content in later turns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input tokens",
+      "quotation": "Their names, descriptions, and schemas are input tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Input tokens measure request size and directly explain the observed difference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schemas",
+      "quotation": "Their names, descriptions, and schemas are input tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Schemas are general structures for describing data and contribute to the request's input tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Counting tokens",
+      "quotation": "Counting tokens for the full request, tools included, gives an accurate estimate before sending.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Counting tokens is a general measurement technique used here to estimate the full request size.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A request with twenty detailed tool definitions reports unexpectedly higher input_tokens than a request with the same 2,000-token user prompt and no tools",
+      "quotation": "A developer compares two requests with the same 2,000-token user prompt. The first has no tools; the second adds twenty detailed tool definitions. The second request's input_tokens is far higher than expected",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly compares the same 2,000-token prompt with no tools and twenty detailed tool definitions, reporting higher input_tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "raising suspicion of a billing error before any tool is called",
+      "quotation": "the developer suspects a billing error before Claude has called any tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the developer suspects a billing error before Claude has called any tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Tool names, descriptions, and schemas count as input tokens",
+      "quotation": "Tool names, descriptions, and schemas count as input tokens",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that tool names, descriptions, and schemas count as input tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the API adds a tool-use system prompt when tools are present",
+      "quotation": "the API adds a tool-use system prompt when tools are present",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that the API adds a tool-use system prompt when tools are present.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the second request is larger before any tool runs",
+      "quotation": "the second request is larger before any tool runs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly concludes that the second request is larger before any tool runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Count tokens for the full request, including tools, to estimate input before sending.",
+      "quotation": "Counting tokens for the full request, tools included, gives an accurate estimate before sending.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends counting tokens for the full request, including tools, to estimate input before sending.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,384 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 33,
+    "question_start": 66138,
+    "question_end": 67962,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "start": 67387,
+        "end": 67589,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "start": 67589,
+        "end": 67787,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-it-works",
+        "start": 67787,
+        "end": 67956,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 33,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "persistent memory",
+      "dynamic routing"
+    ],
+    "cs_concepts": [
+      "output schema",
+      "business rules",
+      "deterministic validation"
+    ],
+    "situation": "A small application needs a fixed two-step process to extract invoice fields and check them against fixed business rules, while its developer is considering a full agent framework.",
+    "solution": "Call the Messages API directly to extract invoice fields with a defined output schema, then check fixed business rules in code, keeping the two-step sequence explicit and easy to debug.",
+    "recommendations": [
+      "Call the Messages API directly for extraction with a defined output schema, then run the business-rule checks in code, keeping the two-step sequence explicit and easy to debug.",
+      "Find the simplest solution that works and add complexity only when needed.",
+      "If the process later grows open-ended, add agentic pieces where they are justified."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – When and how to use frameworks",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – How it works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q33_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "persistent memory",
+      "quotation": "a full agent framework with persistent memory, dynamic routing, and several layers of abstraction",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies persistent memory as a capability of the agent framework being considered.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "dynamic routing",
+      "quotation": "a full agent framework with persistent memory, dynamic routing, and several layers of abstraction",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies dynamic routing as an agent framework capability considered for the fixed workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output schema",
+      "quotation": "A defined output schema makes extraction reliable",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies a defined output schema as a structure for reliable extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "business rules",
+      "quotation": "checking business rules in code gives deterministic validation every time",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source specifies checking fixed business rules in code after extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic validation",
+      "quotation": "checking business rules in code gives deterministic validation every time",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly describes checking business rules in code as deterministic validation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A small application needs a fixed two-step process to extract invoice fields and check them against fixed business rules",
+      "quotation": "A small application needs a fixed two-step process: extract fields from an invoice, then check them against fixed business rules.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a small application that extracts invoice fields and checks them against fixed business rules in two steps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its developer is considering a full agent framework",
+      "quotation": "The developer is considering a full agent framework with persistent memory, dynamic routing, and several layers of abstraction for this task.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the developer is considering a full agent framework for this task.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Call the Messages API directly to extract invoice fields with a defined output schema",
+      "quotation": "Call the Messages API directly for extraction with a defined output schema",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies direct Messages API extraction with a defined output schema, and the question identifies invoice fields as the extraction target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then check fixed business rules in code",
+      "quotation": "then run the business-rule checks in code",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer calls for business-rule checks in code, and the question specifies that the rules are fixed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keeping the two-step sequence explicit and easy to debug",
+      "quotation": "keeping the two-step sequence explicit and easy to debug",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends keeping the two-step sequence explicit and easy to debug.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Call the Messages API directly for extraction with a defined output schema, then run the business-rule checks in code, keeping the two-step sequence explicit and easy to debug.",
+      "quotation": "Call the Messages API directly for extraction with a defined output schema, then run the business-rule checks in code, keeping the two-step sequence explicit and easy to debug",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends this explicit two-step design for extraction, rule checking, and debugging.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Find the simplest solution that works and add complexity only when needed.",
+      "quotation": "Anthropic recommends finding the simplest solution that works and adding complexity only when needed.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this simplicity recommendation to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If the process later grows open-ended, add agentic pieces where they are justified.",
+      "quotation": "If the process later grows open-ended, the team can add agentic pieces where they are justified.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation conditionally recommends adding agentic pieces if the process becomes open-ended.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The source also identifies debugging as a relevant general computing technique, omitted from the field.",
+        "issues": [
+          "The source also identifies debugging as a relevant general computing technique, omitted from the field."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 26,
+  "takeaway": {
+    "situation": "Developers spend many turns correcting results from short Claude Code requests for small tasks.",
+    "solution": "Scope each task by naming the file, scenario, and testing preferences, such as a specific edge case and no mocks, and point Claude to an existing implementation in the codebase as the pattern to follow.",
+    "cs_concepts": [
+      "edge case",
+      "mocks",
+      "git history"
+    ],
+    "agentic_engineering_concepts": [
+      "scoping the task",
+      "referencing existing patterns"
+    ],
+    "recommendations": [
+      "Scope each task by naming the file, the scenario to cover, and any testing preferences, such as a specific edge case and no mocks.",
+      "Point Claude to an existing implementation in the codebase as the pattern to follow, such as a similar widget on the same page.",
+      "Point Claude to sources, such as a file's git history, for questions about why code looks the way it does."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Provide specific context in your prompts",
+        "url": "https://code.claude.com/docs/en/best-practices#provide-specific-context-in-your-prompts",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Communicate effectively",
+        "url": "https://code.claude.com/docs/en/best-practices#communicate-effectively",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q26_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Developers spend many turns correcting results from short Claude Code requests for small tasks.",
+      "quotation": "Developers on a team give Claude Code short requests such as \"add tests for foo.py\" or \"add a calendar widget,\" then spend many turns correcting the results.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes developers making short Claude Code requests and spending many turns correcting the results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_scope",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Scope each task by naming the file, scenario, and testing preferences, such as a specific edge case and no mocks",
+      "quotation": "Scope each task by naming the file, the scenario to cover, and any testing preferences, such as a specific edge case and no mocks",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the first correct practice, including its examples of an edge case and avoiding mocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_pattern",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "point Claude to an existing implementation in the codebase as the pattern to follow",
+      "quotation": "Point Claude to an existing implementation in the codebase as the pattern to follow, such as a similar widget on the same page",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the second correct practice of referencing an existing implementation as a pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_edge_case",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "edge case",
+      "quotation": "The documentation's example turns \"add tests for foo.py\" into a test for a specific logged-out edge case, without mocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a logged-out edge case as the scenario for a scoped test request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_mocks",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "mocks",
+      "quotation": "The documentation's example turns \"add tests for foo.py\" into a test for a specific logged-out edge case, without mocks.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly mentions avoiding mocks as a testing preference in the scoped request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_git_history",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "git history",
+      "quotation": "Pointing Claude to sources, such as a file's git history, is a related practice for questions about why code looks the way it does.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly mentions a file's git history as a related source for understanding existing code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_scope",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "scoping the task",
+      "quotation": "Scoping the task means specifying which file, what scenario, and any testing preferences.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies scoping the task as specifying the file, scenario, and testing preferences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agent_patterns",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "referencing existing patterns",
+      "quotation": "The same guidance recommends referencing existing patterns: pointing Claude to how similar features are already implemented in the codebase.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends referencing existing patterns by pointing Claude to similar implementations in the codebase.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_scope",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Scope each task by naming the file, the scenario to cover, and any testing preferences, such as a specific edge case and no mocks.",
+      "quotation": "Scope each task by naming the file, the scenario to cover, and any testing preferences, such as a specific edge case and no mocks",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends naming the file, scenario, and testing preferences, including the edge case and no-mocks example.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_pattern",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Point Claude to an existing implementation in the codebase as the pattern to follow, such as a similar widget on the same page.",
+      "quotation": "The same guidance recommends referencing existing patterns: pointing Claude to how similar features are already implemented in the codebase.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends referencing existing implementations and gives a similar widget as the pattern for a calendar widget.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommend_sources",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Point Claude to sources, such as a file's git history, for questions about why code looks the way it does.",
+      "quotation": "Pointing Claude to sources, such as a file's git history, is a related practice for questions about why code looks the way it does.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies pointing Claude to git history as a related practice for understanding why code looks as it does.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_context",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Best practices for Claude Code – Provide specific context in your prompts: https://code.claude.com/docs/en/best-practices#provide-specific-context-in-your-prompts",
+      "quotation": "https://code.claude.com/docs/en/best-practices#provide-specific-context-in-your-prompts",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies guidance directly relevant to the question’s two recommended practices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_communicate",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Best practices for Claude Code – Communicate effectively: https://code.claude.com/docs/en/best-practices#communicate-effectively",
+      "quotation": "https://code.claude.com/docs/en/best-practices#communicate-effectively",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies the broader communication guidance relevant to making requests more effective.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 2,
+  "takeaway": {
+    "situation": "A database migration assistant must resolve schema differences found when testing a generated script against a disposable copy.",
+    "solution": "Use an evaluator-optimizer loop to propose the migration script, evaluate the resulting schema against the target, and revise using specific differences until it passes or reaches a retry limit.",
+    "cs_concepts": [
+      "database migration",
+      "schema",
+      "retry limit"
+    ],
+    "agentic_engineering_concepts": [
+      "evaluator-optimizer loop",
+      "iterative refinement"
+    ],
+    "recommendations": [
+      "Use an evaluator-optimizer workflow when evaluation criteria are clear and iterative refinement adds measurable value.",
+      "Use a retry limit so a migration that cannot converge stops for human review."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – Workflow: Evaluator-optimizer",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q2_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A database migration assistant must resolve schema differences found when testing a generated script against a disposable copy.",
+      "quotation": "A database migration assistant generates a migration script, runs it against a disposable copy of the database, and compares the resulting schema with the target. When the comparison fails, the assistant must revise the script using the specific differences found, then test again until it passes or reaches a retry limit.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question describes testing a generated migration script on a disposable database copy and using identified schema differences to revise it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use an evaluator-optimizer loop to propose the migration script, evaluate the resulting schema against the target, and revise using specific differences until it passes or reaches a retry limit.",
+      "quotation": "An evaluator-optimizer loop, in which one step proposes the script and an evaluation step returns specific feedback for the next revision",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer identifies the evaluator-optimizer loop, while the question supplies the schema comparison, revision feedback, and stopping conditions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "evaluate the resulting schema against the target, and revise using specific differences until it passes or reaches a retry limit",
+      "quotation": "When the comparison fails, the assistant must revise the script using the specific differences found, then test again until it passes or reaches a retry limit.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes comparing schemas, revising using specific differences, and retesting until success or the retry limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "database migration",
+      "quotation": "A database migration assistant generates a migration script",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a database migration assistant generating a migration script.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "compares the resulting schema with the target",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly compares the resulting database schema with the target schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retry limit",
+      "quotation": "until it passes or reaches a retry limit",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly sets a retry limit to bound repeated revisions and tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluator-optimizer loop",
+      "quotation": "An evaluator-optimizer loop, in which one step proposes the script and an evaluation step returns specific feedback for the next revision",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the evaluator-optimizer loop as the best-fitting pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "iterative refinement",
+      "quotation": "Anthropic notes that it works well when there are clear evaluation criteria and iterative refinement adds measurable value.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies iterative refinement as valuable in this evaluator-optimizer workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use an evaluator-optimizer workflow when evaluation criteria are clear and iterative refinement adds measurable value.",
+      "quotation": "Anthropic notes that it works well when there are clear evaluation criteria and iterative refinement adds measurable value.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes these suitability criteria for the evaluator-optimizer workflow to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a retry limit so a migration that cannot converge stops for human review.",
+      "quotation": "A retry limit keeps the loop bounded, so a migration that cannot converge stops for human review instead of looping indefinitely.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a retry limit to stop nonconverging migrations for human review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building effective agents – Workflow: Evaluator-optimizer: https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced evaluator-optimizer section directly relates to the iterative generation, evaluation, and feedback pattern described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits that the assistant revises and retests the script until the schema matches the target or a retry limit is reached.",
+        "issues": [
+          "The situation omits that the assistant revises and retests the script until the schema matches the target or a retry limit is reached."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The solution omits that the migration script is run against a disposable copy of the database.",
+        "issues": [
+          "The solution omits that the migration script is run against a disposable copy of the database."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

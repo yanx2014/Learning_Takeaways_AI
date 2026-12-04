@@ -1,0 +1,357 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 20,
+  "takeaway": {
+    "situation": "A Messages API pull-request review bot ignores repository CLAUDE.md conventions that Claude Code follows.",
+    "solution": "Load the conventions from CLAUDE.md in the bot's code, send them in the request's system field, and test the bot's reviews against sample diffs.",
+    "cs_concepts": [
+      "Messages API",
+      "system field"
+    ],
+    "agentic_engineering_concepts": [
+      "CLAUDE.md",
+      "mid-conversation system message"
+    ],
+    "recommendations": [
+      "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs.",
+      "If an instruction applies only partway through a review, use a mid-conversation system message after a user turn."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mid-conversation system messages – When to use a mid-conversation system message",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#when-to-use-a-mid-conversation-system-message",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – CLAUDE.md files",
+        "url": "https://code.claude.com/docs/en/memory#claude-md-files",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using the Messages API – System role in messages",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#system-role-in-messages",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q20_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Messages API pull-request review bot ignores repository CLAUDE.md conventions that Claude Code follows",
+      "quotation": "The team then builds a pull-request review bot on the Messages API that reads diffs from the same repository, but the bot's reviews ignore those conventions entirely.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude Code follows the repository conventions while the Messages API review bot ignores them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Load the conventions from CLAUDE.md in the bot's code",
+      "quotation": "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to load the conventions from CLAUDE.md in the bot's code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "send them in the request's system field",
+      "quotation": "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to send the conventions in the request's system field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "test the bot's reviews against sample diffs",
+      "quotation": "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for testing the bot's reviews against sample diffs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "A direct Messages API request includes only what the application sends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the Messages API as the interface used by the bot and distinguishes its request behavior from Claude Code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system field",
+      "quotation": "Reading the conventions in the bot's code and placing them in the system field gives the API request the same guidance developers get in Claude Code, from one shared source.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the system field as the place to send the loaded review conventions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agent_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "CLAUDE.md is a Claude Code feature: Claude Code loads it at the start of each session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies CLAUDE.md as the source of review conventions automatically loaded by Claude Code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agent_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "mid-conversation system message",
+      "quotation": "If the bot later needs an instruction that applies only partway through a review, a mid-conversation system message after a user turn is the place for it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly mentions a mid-conversation system message for instructions needed partway through a review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs.",
+      "quotation": "Load the conventions from CLAUDE.md in the bot's code and send them in the request's system field, then test the bot's reviews against sample diffs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends loading CLAUDE.md conventions into the system field and testing reviews against sample diffs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "If an instruction applies only partway through a review, use a mid-conversation system message after a user turn.",
+      "quotation": "If the bot later needs an instruction that applies only partway through a review, a mid-conversation system message after a user turn is the place for it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a mid-conversation system message after a user turn for an instruction needed partway through a review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Mid-conversation system messages – When to use a mid-conversation system message — https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#when-to-use-a-mid-conversation-system-message",
+      "quotation": "Claude Platform documentation: Mid-conversation system messages – When to use a mid-conversation system message",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 65/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 65,
+        "relevance_explanation": "The link matches the explanation's cited source and addresses the optional mid-conversation instruction scenario.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: How Claude remembers your project – CLAUDE.md files — https://code.claude.com/docs/en/memory#claude-md-files",
+      "quotation": "Claude Code documentation: How Claude remembers your project – CLAUDE.md files",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The link matches a supplied reference and directly relates to the CLAUDE.md conventions central to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using the Messages API – System role in messages — https://platform.claude.com/docs/en/build-with-claude/working-with-messages#system-role-in-messages",
+      "quotation": "Claude Platform documentation: Using the Messages API – System role in messages",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The link matches a supplied reference and directly relates to providing system instructions through the Messages API.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits CLAUDE.md, the shared source of review conventions and a central concept in the question.",
+        "issues": [
+          "The field omits CLAUDE.md, the shared source of review conventions and a central concept in the question."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits loading repository conventions into the Messages API system field and testing the bot against sample diffs.",
+        "issues": [
+          "The field omits loading repository conventions into the Messages API system field and testing the bot against sample diffs."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits the supplied prompting best practices reference on giving Claude a role."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 65,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

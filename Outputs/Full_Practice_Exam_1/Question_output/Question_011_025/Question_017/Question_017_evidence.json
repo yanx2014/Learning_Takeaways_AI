@@ -1,0 +1,488 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 17,
+  "takeaway": {
+    "situation": "Claude Code relies on unauthenticated GitHub API calls that often hit rate limits and pull large JSON responses into the session because the gh CLI is not installed.",
+    "solution": "Install and authenticate the gh CLI and tell Claude to use it, as CLI tools are the most context-efficient way to work with external services.",
+    "cs_concepts": [
+      "GitHub API",
+      "rate limits",
+      "JSON responses",
+      "--help output"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Code",
+      "gh CLI",
+      "CLI tools",
+      "external services"
+    ],
+    "recommendations": [
+      "Install and authenticate the gh CLI.",
+      "Tell Claude to use CLI tools such as gh when working with external services."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Use CLI tools",
+        "url": "https://code.claude.com/docs/en/best-practices#use-cli-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Configure your environment",
+        "url": "https://code.claude.com/docs/en/best-practices#configure-your-environment",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Common workflows – Create pull requests",
+        "url": "https://code.claude.com/docs/en/common-workflows#create-pull-requests",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q17_situation_api",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code relies on unauthenticated GitHub API calls",
+      "quotation": "Claude fetches issue data through unauthenticated GitHub API calls",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude fetches issue data through unauthenticated GitHub API calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_limits",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "often hit rate limits",
+      "quotation": "often hits rate limits",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the unauthenticated GitHub API calls often hit rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_json",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "pull large JSON responses into the session",
+      "quotation": "pulls large JSON responses into the session",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude pulls large JSON responses into the session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_cli_missing",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the gh CLI is not installed.",
+      "quotation": "The gh CLI is not installed on the machine.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the gh CLI is not installed on the machine.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_install_auth",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Install and authenticate the gh CLI",
+      "quotation": "Install and authenticate the gh CLI",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to install and authenticate the gh CLI.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_use",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "tell Claude to use it",
+      "quotation": "tell Claude to use it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to tell Claude to use the authenticated gh CLI.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_efficiency",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "CLI tools are the most context-efficient way to work with external services.",
+      "quotation": "CLI tools are the most context-efficient way to work with external services",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly identify CLI tools as the most context-efficient way to work with external services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_github_api",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "GitHub API",
+      "quotation": "GitHub API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation explicitly identify the GitHub API as Claude’s fallback method for retrieving GitHub data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_rate_limits",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate limits",
+      "quotation": "rate limits",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation explicitly state that unauthenticated GitHub API requests often encounter rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_json_responses",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON responses",
+      "quotation": "JSON responses",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says Claude pulls large JSON responses into the session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_help_output",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "--help output",
+      "quotation": "--help output",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says Claude can learn unfamiliar CLI tools by reading their --help output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_claude_code",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code",
+      "quotation": "Claude Code",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Claude Code is the agent explicitly performing the GitHub issue triage and pull-request workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_gh_cli",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "gh CLI",
+      "quotation": "gh CLI",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The prescribed solution explicitly requires installing, authenticating, and directing Claude to use the gh CLI.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_cli_tools",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLI tools",
+      "quotation": "CLI tools",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies CLI tools as the most context-efficient interface for agent interactions with external services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_external_services",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "external services",
+      "quotation": "external services",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "External services are explicitly discussed as the systems agents should access through context-efficient CLI tools, with GitHub as the concrete example.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommend_install_auth",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Install and authenticate the gh CLI.",
+      "quotation": "Install and authenticate the gh CLI and tell Claude to use it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly instructs installing and authenticating the gh CLI, exactly supporting the recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommend_use_cli",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Tell Claude to use CLI tools such as gh when working with external services.",
+      "quotation": "Claude Code's best practices recommend telling Claude to use CLI tools such as gh, aws, gcloud, and sentry-cli when working with external services",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this guidance to Claude Code best practices and recommends CLI tools such as gh for external services.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_use_cli",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/best-practices#use-cli-tools",
+      "quotation": "Claude Code documentation: Best practices for Claude Code – Use CLI tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Directly supports installing and directing Claude to use gh because CLI tools provide context-efficient external-service access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_environment",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/best-practices#configure-your-environment",
+      "quotation": "Claude Code documentation: Best practices for Claude Code – Configure your environment",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 92,
+        "explanation": "Exact quotation match; semantic relevance 92/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 92,
+        "relevance_explanation": "Supports configuring and authenticating gh so GitHub requests use the developer’s account rather than unauthenticated API limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_link_pull_requests",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/common-workflows#create-pull-requests",
+      "quotation": "Claude Code documentation: Common workflows – Create pull requests",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 88,
+        "explanation": "Exact quotation match; semantic relevance 88/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 88,
+        "relevance_explanation": "Supports the stated workflow that Claude can use gh to create pull requests while triaging GitHub issues.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 88,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 88,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

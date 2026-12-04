@@ -1105,8 +1105,9 @@ def finalize_command(args: argparse.Namespace) -> int:
     if args.evidence_md:
         path = Path(args.evidence_md); path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(render_evidence_md(document), encoding="utf-8")
-    matrix_path = Path(args.matrix) if args.matrix else output_path.parent / "execution_matrix.json"
-    matrix = write_execution_matrix([document], matrix_path)
+    # Legacy matrix output is opt-in for historical consumers only.
+    matrix_path = Path(args.matrix) if args.matrix else None
+    matrix = write_execution_matrix([document], matrix_path) if matrix_path else None
     print(json.dumps({
         "question_number": qn,
         "evidence_claims": len(document["evidence"]),
@@ -1116,7 +1117,7 @@ def finalize_command(args: argparse.Namespace) -> int:
         "evidence_json": str(output_path),
         "takeaways_md": args.takeaways_md,
         "evidence_md": args.evidence_md,
-        "execution_matrix_json": str(matrix_path),
+        "execution_matrix_json": str(matrix_path) if matrix_path else None,
         "execution_matrix": matrix,
     }, ensure_ascii=False))
     return 0
@@ -1200,7 +1201,7 @@ def main() -> int:
     finalize.add_argument("--execution-mode", choices=sorted(EXECUTION_MODES), help="verification runtime that actually ran")
     finalize.add_argument("--takeaways-md")
     finalize.add_argument("--evidence-md")
-    finalize.add_argument("--matrix", help="execution_matrix.json output; defaults to the evidence JSON directory")
+    finalize.add_argument("--matrix", help="optional legacy execution_matrix.json output")
     finalize.set_defaults(func=finalize_command)
     audit = sub.add_parser("audit", help="deterministically check source quotations and claim coverage")
     audit.add_argument("--input", required=True)

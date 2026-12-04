@@ -1,0 +1,341 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 25,
+  "takeaway": {
+    "situation": "A coding agent's relative file paths lead to edits in the wrong files after it changes directories, despite detailed prompt instructions.",
+    "solution": "Require absolute paths in file tools so the argument format prevents the mistake wherever the agent is working.",
+    "cs_concepts": [
+      "relative file paths",
+      "absolute paths",
+      "current working directory"
+    ],
+    "agentic_engineering_concepts": [
+      "poka-yoke tools",
+      "tool definitions",
+      "prompt engineering"
+    ],
+    "recommendations": [
+      "Give tool definitions as much prompt engineering attention as the main prompt.",
+      "Change tool arguments to make mistakes harder to make.",
+      "Require absolute paths in file tools to prevent errors regardless of the current directory."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – Appendix 2: Prompt engineering your tools",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#appendix-2-prompt-engineering-your-tools",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q25_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A coding agent's relative file paths lead to edits in the wrong files after it changes directories",
+      "quotation": "During long runs the agent changes directories to run tests, and later edits land in the wrong files.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes relative paths, directory changes during tests, and subsequent edits landing in the wrong files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "despite detailed prompt instructions",
+      "quotation": "The prompt already explains the directory rules in detail, yet the mistakes continue.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that detailed directory rules are already in the prompt but mistakes continue.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Require absolute paths in file tools so the argument format prevents the mistake wherever the agent is working",
+      "quotation": "Change the file tools to require absolute paths, so the argument format itself prevents the mistake wherever the agent is working",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer and explanation: requiring absolute paths prevents working-directory changes from misdirecting file operations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "relative file paths",
+      "quotation": "The model made mistakes with relative file paths after the agent moved out of the root directory",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Relative file paths are central to the described mistakes after the agent changes directories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "absolute paths",
+      "quotation": "changing the tool to always require absolute paths made the model use it flawlessly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Requiring absolute paths is the recommended change to prevent directory-dependent errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "current working directory",
+      "quotation": "A coding agent's file tools accept paths relative to the current working directory.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The current working directory determines how the file tools resolve relative paths.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "poka-yoke tools",
+      "quotation": "One recommendation is to poka-yoke tools: change the arguments so that mistakes become harder to make.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends poka-yoking tool arguments to make mistakes harder.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "Anthropic's guidance on building agents says tool definitions deserve as much prompt engineering attention as the main prompt.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tool definitions as deserving substantial prompt engineering attention.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt engineering",
+      "quotation": "Anthropic's guidance on building agents says tool definitions deserve as much prompt engineering attention as the main prompt.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly connects prompt engineering to tool definitions and the main prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give tool definitions as much prompt engineering attention as the main prompt.",
+      "quotation": "Anthropic's guidance on building agents says tool definitions deserve as much prompt engineering attention as the main prompt.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes equal prompt engineering attention for tool definitions and the main prompt to Anthropic’s guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Change tool arguments to make mistakes harder to make.",
+      "quotation": "One recommendation is to poka-yoke tools: change the arguments so that mistakes become harder to make.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends changing tool arguments to make mistakes harder, describing this as poka-yoke.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Require absolute paths in file tools to prevent errors regardless of the current directory.",
+      "quotation": "Change the file tools to require absolute paths, so the argument format itself prevents the mistake wherever the agent is working",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends requiring absolute paths to prevent the relative-path mistake regardless of the current directory.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/building-effective-agents#appendix-2-prompt-engineering-your-tools",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#appendix-2-prompt-engineering-your-tools",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced appendix directly supports the question’s recommendation to require absolute paths in file tools.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

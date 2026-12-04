@@ -1,0 +1,332 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 12,
+    "question_start": 20894,
+    "question_end": 22499,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks",
+        "start": 22001,
+        "end": 22175,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#event-types",
+        "start": 22175,
+        "end": 22333,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-events",
+        "start": 22333,
+        "end": 22493,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 12,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "server-sent events",
+      "content_block_delta events",
+      "error event"
+    ],
+    "situation": "A Claude writing assistant takes up to forty seconds to generate drafts, leaving users staring at a spinner and assuming it has frozen.",
+    "solution": "Use response streaming to send output increments to users as Claude generates the response content, appending content_block_delta events to the visible draft and handling completion and errors, including an error event after an initial success.",
+    "recommendations": [
+      "Use response streaming to send output increments to users as Claude generates the response content.",
+      "Handle completion and errors that can occur after the stream has started, because an error event can follow an initial success."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Streaming messages – Streaming with SDKs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#streaming-with-sdks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Event types",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#event-types",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Error events",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-events",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q12_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-sent events",
+      "quotation": "Streaming delivers output as server-sent events while generation is in progress.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies server-sent events as the transport for streaming output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "content_block_delta events",
+      "quotation": "Text arrives in content_block_delta events, so the interface can append each increment to the visible draft immediately.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies content_block_delta events as carrying text increments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "error event",
+      "quotation": "The client still needs to handle completion and errors that can occur after the stream has started, because an error event can follow an initial success.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies an error event as a possible occurrence after streaming begins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude writing assistant takes up to forty seconds to generate drafts",
+      "quotation": "A Claude writing assistant generates long article drafts that take up to forty seconds to complete.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the Claude writing assistant generates drafts that take up to forty seconds.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "leaving users staring at a spinner and assuming it has frozen",
+      "quotation": "Users stare at a spinner, and many assume the tool has frozen.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The spinner and perceived freeze are supported, but the source specifies that many users assume a freeze.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use response streaming to send output increments to users as Claude generates the response content",
+      "quotation": "Use response streaming to send output increments to users as Claude generates the response content",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends response streaming to deliver output increments while Claude generates the response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "appending content_block_delta events to the visible draft",
+      "quotation": "Text arrives in content_block_delta events, so the interface can append each increment to the visible draft immediately.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that text arrives in content_block_delta events and each increment can be appended to the visible draft.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "handling completion and errors, including an error event after an initial success",
+      "quotation": "The client still needs to handle completion and errors that can occur after the stream has started, because an error event can follow an initial success.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says clients must handle completion and errors, including an error event after an initial success.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use response streaming to send output increments to users as Claude generates the response content.",
+      "quotation": "Use response streaming to send output increments to users as Claude generates the response content",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends response streaming to deliver output increments while Claude generates the response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Handle completion and errors that can occur after the stream has started, because an error event can follow an initial success.",
+      "quotation": "The client still needs to handle completion and errors that can occur after the stream has started, because an error event can follow an initial success.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says clients must handle completion and errors after streaming starts, including an error event following initial success.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "Omitted “response streaming”: the source describes delivering model-generated output increments to users while generation is in progress."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the team's goal of displaying the draft word by word while Claude is still generating it. The field implies all users assume the tool has frozen; the source says many do.",
+        "issues": [
+          "The field omits the team's goal of displaying the draft word by word while Claude is still generating it.",
+          "The field implies all users assume the tool has frozen; the source says many do."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.agentic_engineering_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Claim must be a span of its sentence or equal a list item"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

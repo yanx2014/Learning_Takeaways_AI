@@ -1,0 +1,386 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 27,
+    "question_start": 53371,
+    "question_end": 55401,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#define-your-success-criteria",
+        "start": 54755,
+        "end": 54979,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#common-success-criteria",
+        "start": 54979,
+        "end": 55193,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#build-evaluations",
+        "start": 55193,
+        "end": 55395,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 27,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt change"
+    ],
+    "cs_concepts": [
+      "held-out test set",
+      "obligation coverage",
+      "percentile latency target",
+      "repeatable test"
+    ],
+    "situation": "The contract-summary feature has vague requirements that engineering cannot test before a release review in three weeks.",
+    "solution": "On the 400 held-out contracts, at least 95% of summaries list each obligation in the reference, stay under 250 words, and return within 8 seconds at the 95th percentile.",
+    "recommendations": [
+      "Define success criteria that are specific, measurable, achievable, and relevant.",
+      "Set explicit thresholds for obligation coverage, summary length, and percentile latency.",
+      "Use the 400 reference summaries for a repeatable test before the release review and after every prompt change."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Common success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#common-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/define-success#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q27_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt change",
+      "quotation": "Using the 400 reference summaries gives engineering a repeatable test it can run before the release review and after every prompt change.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly identifies prompt changes as occasions to rerun the model-summary evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "held-out test set",
+      "quotation": "a numeric target on a defined held-out test set",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a defined held-out test set as the basis for measuring performance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "obligation coverage",
+      "quotation": "obligation coverage against lawyer references for accuracy",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly uses obligation coverage against lawyer references as an accuracy measure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "percentile latency target",
+      "quotation": "a percentile latency target for speed",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a percentile latency target as the speed criterion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "repeatable test",
+      "quotation": "a repeatable test it can run before the release review and after every prompt change",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly calls for a repeatable test using the reference summaries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "The contract-summary feature has vague requirements that engineering cannot test",
+      "quotation": "A legal team's requirement for a contract-summary feature says summaries must be \"accurate, concise, and fast.\" Engineering cannot write a test for any of these words",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the requirements use vague adjectives and engineering cannot write tests for them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a release review in three weeks",
+      "quotation": "the release review is in three weeks",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the release review is in three weeks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "On the 400 held-out contracts, at least 95% of summaries list each obligation in the reference",
+      "quotation": "On the 400 held-out contracts, at least 95% of summaries list each obligation in the reference, stay under 250 words, and return within 8 seconds at the 95th percentile",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires at least 95% of summaries to list each reference obligation on 400 held-out contracts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "stay under 250 words",
+      "quotation": "stay under 250 words",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires summaries to stay under 250 words.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "return within 8 seconds at the 95th percentile",
+      "quotation": "return within 8 seconds at the 95th percentile",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly sets a response time of 8 seconds at the 95th percentile.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define success criteria that are specific, measurable, achievable, and relevant.",
+      "quotation": "Anthropic's guidance says good success criteria are specific, measurable, achievable, and relevant.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes these four qualities of good success criteria to Anthropic's guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set explicit thresholds for obligation coverage, summary length, and percentile latency.",
+      "quotation": "This criterion does the same for each vague word: obligation coverage against lawyer references for accuracy, a word limit for concision, and a percentile latency target for speed.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends explicit measures for obligation coverage, summary length, and percentile latency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the 400 reference summaries for a repeatable test before the release review and after every prompt change.",
+      "quotation": "Using the 400 reference summaries gives engineering a repeatable test it can run before the release review and after every prompt change.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly proposes using the 400 reference summaries for repeatable testing before release review and after each prompt change.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "0/1 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The source's word limit is a distinct, omitted validation criterion for concision.",
+        "issues": [
+          "The source's word limit is a distinct, omitted validation criterion for concision."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the 400 contracts with lawyer-written reference summaries, a key resource available to the team.",
+        "issues": [
+          "The situation omits the 400 contracts with lawyer-written reference summaries, a key resource available to the team."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

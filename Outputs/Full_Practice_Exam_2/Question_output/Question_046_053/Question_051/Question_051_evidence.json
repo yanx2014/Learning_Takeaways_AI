@@ -1,0 +1,360 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 51,
+    "question_start": 99759,
+    "question_end": 101486,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#async-usage",
+        "start": 100983,
+        "end": 101136,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#using-aiohttp-for-better-concurrency",
+        "start": 101136,
+        "end": 101339,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#usage",
+        "start": 101339,
+        "end": 101480,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 51,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "async framework",
+      "async request handlers",
+      "synchronous call",
+      "event loop",
+      "asynchronous code",
+      "Awaiting",
+      "concurrently"
+    ],
+    "situation": "Synchronous Claude calls inside async request handlers block the event loop, causing unrelated requests to time out under load.",
+    "solution": "Use AsyncAnthropic in the async handlers and await each Messages call, so the event loop serves other requests while responses are pending.",
+    "recommendations": [
+      "Use AsyncAnthropic in the async handlers and await each Messages call, so the event loop serves other requests while responses are pending"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Python SDK – Async usage",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#async-usage",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Using aiohttp for better concurrency",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#using-aiohttp-for-better-concurrency",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Usage",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#usage",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q51_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "async framework",
+      "quotation": "A Python web service built on an async framework calls Claude through the synchronous Anthropic client inside its async request handlers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The async framework provides the concurrency context for the web service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "async request handlers",
+      "quotation": "A Python web service built on an async framework calls Claude through the synchronous Anthropic client inside its async request handlers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The async request handlers are where the blocking client call occurs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "synchronous call",
+      "quotation": "A synchronous call inside an async handler blocks the whole event loop until it returns, which is why unrelated requests time out under load.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The synchronous call blocks the event loop and causes the described responsiveness problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "event loop",
+      "quotation": "Under load, each model call blocks the event loop, and unrelated requests such as health checks start timing out while Claude responses are pending.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The event loop coordinates other work while asynchronous calls are pending.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "asynchronous code",
+      "quotation": "The Python SDK provides AsyncAnthropic for asynchronous code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Asynchronous code is the context in which the SDK's async client is used.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Awaiting",
+      "quotation": "Awaiting its calls lets the event loop run other work, such as health checks, while a Claude response is pending.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Awaiting calls allows the event loop to run other work while responses are pending.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "concurrently",
+      "quotation": "Under load, the service then handles many pending model calls concurrently while staying responsive.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Handling pending calls concurrently is the stated result of switching to the async client.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Synchronous Claude calls inside async request handlers block the event loop",
+      "quotation": "A Python web service built on an async framework calls Claude through the synchronous Anthropic client inside its async request handlers. Under load, each model call blocks the event loop",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that synchronous Claude calls inside async handlers block the event loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing unrelated requests to time out under load",
+      "quotation": "A synchronous call inside an async handler blocks the whole event loop until it returns, which is why unrelated requests time out under load.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly attributes unrelated request timeouts under load to the blocked event loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use AsyncAnthropic in the async handlers and await each Messages call",
+      "quotation": "Use AsyncAnthropic in the async handlers and await each Messages call, so the event loop serves other requests while responses are pending",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends AsyncAnthropic in async handlers and awaiting each Messages call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the event loop serves other requests while responses are pending",
+      "quotation": "Awaiting its calls lets the event loop run other work, such as health checks, while a Claude response is pending.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that awaiting calls lets the event loop run other work while a Claude response is pending.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use AsyncAnthropic in the async handlers and await each Messages call, so the event loop serves other requests while responses are pending",
+      "quotation": "Use AsyncAnthropic in the async handlers and await each Messages call, so the event loop serves other requests while responses are pending",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends AsyncAnthropic and awaiting each Messages call to keep the event loop responsive while responses are pending.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "7/7 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

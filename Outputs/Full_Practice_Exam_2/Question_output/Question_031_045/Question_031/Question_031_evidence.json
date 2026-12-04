@@ -1,0 +1,363 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 31,
+    "question_start": 59898,
+    "question_end": 62146,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#phi-handling-guidelines",
+        "start": 61608,
+        "end": 61803,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "start": 61803,
+        "end": 61971,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 61971,
+        "end": 62140,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 31,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "relying on the model to discard data it should never have received"
+    ],
+    "cs_concepts": [
+      "Data minimization",
+      "Authorization"
+    ],
+    "situation": "A healthcare assistant summarizing patient records for authorized clinicians across three clinics faces privacy exposure because source files contain unnecessary identifiers and the retrieval layer returns records from any clinic.",
+    "solution": "Strip fields the summaries do not need, such as insurance numbers and home addresses, before adding any record to the request sent to Claude for summarization, and check the clinician's clinic and authorization before retrieval so that only records the clinician may see are fetched for the request.",
+    "recommendations": [
+      "Strip fields the summaries do not need before adding records to the request sent to Claude.",
+      "Check the clinician's clinic and authorization before retrieval so that only records the clinician may see are fetched.",
+      "Enforce and audit the authorization boundary in application code."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: API and data retention – PHI handling guidelines",
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#phi-handling-guidelines",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Least privilege",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q31_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "relying on the model to discard data it should never have received",
+      "quotation": "This puts the boundary in application code, where it can be enforced and audited, rather than relying on the model to discard data it should never have received.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly contrasts enforcing the privacy boundary in application code with relying on the model to discard data it should never have received.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Data minimization",
+      "quotation": "Data minimization means sending only what the task needs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names data minimization and applies it to removing unnecessary identifiers before constructing the request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Authorization",
+      "quotation": "Authorization belongs at retrieval, before records are fetched.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires authorization before retrieval so clinicians receive only records they may access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A healthcare assistant summarizing patient records for authorized clinicians across three clinics",
+      "quotation": "A healthcare assistant summarizes patient records for authorized clinicians across three clinics.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a healthcare assistant summarizing patient records for authorized clinicians across three clinics.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "source files contain unnecessary identifiers",
+      "quotation": "Source files contain identifiers that the summaries do not need",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that source files contain identifiers the summaries do not need.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the retrieval layer returns records from any clinic",
+      "quotation": "the retrieval layer currently returns records from any clinic",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the retrieval layer currently returns records from any clinic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "faces privacy exposure because source files contain unnecessary identifiers and the retrieval layer returns records from any clinic",
+      "quotation": "The team must reduce privacy exposure before any content reaches Claude.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The privacy exposure follows from unnecessary identifiers and unrestricted cross-clinic retrieval, consistent with the question and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Strip fields the summaries do not need, such as insurance numbers and home addresses, before adding any record to the request sent to Claude for summarization",
+      "quotation": "Strip the fields that the summaries do not need, such as insurance numbers and home addresses, before any record is added to the request sent to Claude for summarization",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately states the first correct action, including the examples and timing before the request is built.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check the clinician's clinic and authorization before retrieval so that only records the clinician may see are fetched for the request",
+      "quotation": "Check the clinician's clinic and authorization before retrieval, so that only records the clinician may see are fetched for the request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately states the second correct action: checking clinic and authorization before retrieving records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Strip fields the summaries do not need before adding records to the request sent to Claude.",
+      "quotation": "Strip the fields that the summaries do not need, such as insurance numbers and home addresses, before any record is added to the request sent to Claude for summarization",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends stripping unneeded fields before adding records to the request sent to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check the clinician's clinic and authorization before retrieval so that only records the clinician may see are fetched.",
+      "quotation": "Check the clinician's clinic and authorization before retrieval, so that only records the clinician may see are fetched for the request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking clinic and authorization before retrieval to fetch only records the clinician may see.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enforce and audit the authorization boundary in application code.",
+      "quotation": "This puts the boundary in application code, where it can be enforced and audited, rather than relying on the model to discard data it should never have received.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation places the authorization boundary in application code where it can be enforced and audited.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the model-request data minimization concept: stripping unnecessary fields before a record is added to the request sent to Claude.",
+        "issues": [
+          "The field omits the model-request data minimization concept: stripping unnecessary fields before a record is added to the request sent to Claude."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 52,
+    "question_start": 103679,
+    "question_end": 105453,
+    "occurrences": [
+      {
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server",
+        "start": 104907,
+        "end": 105113,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers#how-approval-works",
+        "start": 105113,
+        "end": 105291,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#limitations",
+        "start": 105291,
+        "end": 105447,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 52,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "filesystem MCP server",
+      "approve each action"
+    ],
+    "cs_concepts": [
+      "JSON file"
+    ],
+    "situation": "Finance analysts who do not write code need Claude to read, compare, and summarize files in a shared folder on their laptops, using their existing app without a budget to build or host an application.",
+    "solution": "Configure the filesystem MCP server in Claude Desktop's config file, limit it to the shared folder, and have analysts work in the existing app and approve each action, with no application to build or host.",
+    "recommendations": [
+      "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action.",
+      "Limit the server to the specific shared folder, keeping other files out of reach."
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Connect to local MCP servers – Installing the Filesystem Server",
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers#installing-the-filesystem-server",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Connect to local MCP servers – How Approval Works",
+        "url": "https://modelcontextprotocol.io/docs/develop/connect-local-servers#how-approval-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: MCP connector – Limitations",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector#limitations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q52_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "filesystem MCP server",
+      "quotation": "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The filesystem MCP server gives Claude tool access to files in configured folders.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "approve each action",
+      "quotation": "Claude Desktop asks the user to approve each action before it runs, which keeps the analysts in control.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "User approval before each action is an explicit human control over Claude's tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON file",
+      "quotation": "Claude Desktop can start local MCP servers that it configures through a JSON file, edited from the Developer settings.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly identifies a JSON file as the format used to configure local MCP servers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Finance analysts who do not write code need Claude to read, compare, and summarize files in a shared folder on their laptops",
+      "quotation": "Finance analysts who do not write code want Claude to read, compare, and summarize spreadsheets and reports stored in a shared folder on their own laptops.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The question states this need for noncoding finance analysts and specifies spreadsheets and reports in a shared laptop folder.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "using their existing app",
+      "quotation": "Each analyst already uses the Claude Desktop app.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says each analyst already uses the Claude Desktop app.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without a budget to build or host an application",
+      "quotation": "The team has no budget to build or host an application for this.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the team has no budget to build or host an application for this.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Configure the filesystem MCP server in Claude Desktop's config file",
+      "quotation": "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for configuring the filesystem MCP server in Claude Desktop's config file.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "limit it to the shared folder",
+      "quotation": "Analysts can also limit the server to the specific shared folder, keeping other files out of reach.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says analysts can limit the server to the specific shared folder.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have analysts work in the existing app and approve each action",
+      "quotation": "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies working in the app and approving each action.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with no application to build or host",
+      "quotation": "This uses the app they already have, with no application to build or host, and the files never leave the laptop except as part of the conversation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that no application needs to be built or hosted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action.",
+      "quotation": "Configure the filesystem MCP server in Claude Desktop's config file, pointed at the folder, so analysts work in the app and approve each action",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends configuring the filesystem MCP server for the folder and having analysts approve each action in Claude Desktop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Limit the server to the specific shared folder, keeping other files out of reach.",
+      "quotation": "Analysts can also limit the server to the specific shared folder, keeping other files out of reach.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends limiting the server to the specific shared folder to keep other files out of reach.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the source-supported permission boundary: limiting the server to the specific shared folder.",
+        "issues": [
+          "The field omits the source-supported permission boundary: limiting the server to the specific shared folder."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: Verifier claim_id coverage mismatch; missing=['q52_cs_concepts_1'], extra=['q52_cs_con concepts_1']."
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

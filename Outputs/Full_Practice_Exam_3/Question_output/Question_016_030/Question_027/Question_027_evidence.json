@@ -1,0 +1,397 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 27,
+  "takeaway": {
+    "situation": "A production API key bundled in a mobile application can be extracted and used to send requests from anywhere.",
+    "solution": "Revoke the exposed key, move Claude calls to a backend that authenticates users and holds a new key in managed secrets, and have the app call that backend.",
+    "cs_concepts": [
+      "API key",
+      "backend",
+      "authenticates users",
+      "managed secrets",
+      "rate limits"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Do not distribute an API key to user devices.",
+      "Revoke the exposed key right away.",
+      "Move Claude calls to a backend that authenticates users and holds a new key in managed secrets, and have the app call that backend."
+    ],
+    "links": [
+      {
+        "title": "Claude Help Center: API Key Best Practices – Never share your API key",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_0a553c3465",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Help Center: API Key Best Practices – Securely Handling API Keys with environment Variables and Secrets",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_83ebfce234",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Help Center: What should I do if I suspect my API key has been compromised?",
+        "url": "https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q27_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A production API key bundled in a mobile application can be extracted and used to send requests from anywhere",
+      "quotation": "A mobile application calls the Claude API directly from the device, with the production API key bundled inside the distributed app. A security researcher shows that the key can be extracted from the app package and used to send requests from anywhere.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the bundled production API key was extracted and used to send requests from anywhere.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Revoke the exposed key",
+      "quotation": "Revoke the exposed key, move Claude calls to a backend that authenticates users and holds a new key in managed secrets, and have the app call that backend",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly instructs the team to revoke the exposed key immediately.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "move Claude calls to a backend that authenticates users and holds a new key in managed secrets",
+      "quotation": "move Claude calls to a backend that authenticates users and holds a new key in managed secrets",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an authenticated backend that calls Claude and stores the new key in managed secrets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "have the app call that backend",
+      "quotation": "have the app call that backend",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the app should call the team's backend.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "the production API key bundled inside the distributed app",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies the exposed production API key as the central security concern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "backend",
+      "quotation": "move Claude calls to a backend",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer directs the team to move Claude calls to a backend.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authenticates users",
+      "quotation": "a backend that authenticates users",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies that the backend authenticates users.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "managed secrets",
+      "quotation": "holds a new key in managed secrets",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies holding the new key in managed secrets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate limits",
+      "quotation": "applies its own rate limits and checks",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the backend applies its own rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Do not distribute an API key to user devices.",
+      "quotation": "an API key should not be distributed to user devices",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says API keys should not be distributed to user devices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Revoke the exposed key right away.",
+      "quotation": "The exposed key must also be revoked right away",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for revoking the exposed key right away.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move Claude calls to a backend that authenticates users and holds a new key in managed secrets, and have the app call that backend.",
+      "quotation": "move Claude calls to a backend that authenticates users and holds a new key in managed secrets, and have the app call that backend",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends the same authenticated backend, managed secret storage, new key, and app-to-backend architecture.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_0a553c3465",
+      "quotation": "Claude Help Center: API Key Best Practices – Never share your API key",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced section on never sharing API keys directly relates to preventing exposure of the production key in a distributed app.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_83ebfce234",
+      "quotation": "Claude Help Center: API Key Best Practices – Securely Handling API Keys with environment Variables and Secrets",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced section on environment variables and secrets is directly relevant to storing the replacement key securely on the backend.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://support.claude.com/en/articles/8384961-what-should-i-do-if-i-suspect-my-api-key-has-been-compromised",
+      "quotation": "Claude Help Center: What should I do if I suspect my API key has been compromised?",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced article on suspected key compromise directly relates to responding to the extracted production key.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The solution omits the explanation's backend rate limits and checks that restrict forwarded requests.",
+        "issues": [
+          "The solution omits the explanation's backend rate limits and checks that restrict forwarded requests."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The concepts omit revocation of the exposed key and the extractability of secrets bundled in client applications.",
+        "issues": [
+          "The concepts omit revocation of the exposed key and the extractability of secrets bundled in client applications."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit the explanation’s guidance that the backend apply its own rate limits and checks and forward only permitted requests.",
+        "issues": [
+          "The recommendations omit the explanation’s guidance that the backend apply its own rate limits and checks and forward only permitted requests."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

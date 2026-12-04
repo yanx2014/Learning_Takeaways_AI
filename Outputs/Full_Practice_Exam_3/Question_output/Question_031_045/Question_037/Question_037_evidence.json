@@ -1,0 +1,337 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 37,
+  "takeaway": {
+    "situation": "Despite a valid schema and clear descriptions, Claude often nests packages wrongly or formats dates inconsistently for the create_shipment tool.",
+    "solution": "Add an input_examples array to the tool definition with complete examples showing correct nesting, optional fields, and date formats, each valid against the tool's input_schema to avoid a 400 error.",
+    "cs_concepts": [
+      "nested objects",
+      "optional parameters",
+      "format-sensitive inputs"
+    ],
+    "agentic_engineering_concepts": [
+      "input_examples",
+      "input_schema"
+    ],
+    "recommendations": [
+      "Use two or three varied examples to cover common shapes.",
+      "Validate examples against the schema before deploying them."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define tools – Providing tool use examples",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#providing-tool-use-examples",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define tools – Requirements and limitations",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#requirements-and-limitations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q37_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Despite a valid schema and clear descriptions, Claude often nests packages wrongly or formats dates inconsistently for the create_shipment tool.",
+      "quotation": "The schema is valid and the descriptions are clear, yet Claude often nests packages wrongly or formats dates inconsistently.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude often misnests packages or formats dates inconsistently despite a valid schema and clear descriptions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add an input_examples array to the tool definition with complete examples showing correct nesting, optional fields, and date formats",
+      "quotation": "Add an input_examples array to the tool definition with complete example inputs that show correct nesting, optional fields, and date formats",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the first correct answer’s recommendation and the example features it specifies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "each valid against the tool's input_schema to avoid a 400 error",
+      "quotation": "Each example must be valid against the tool's input_schema, as an invalid example makes the API reject the request with a 400 error",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly reflects the second correct answer’s schema validity requirement and stated 400-error consequence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "nested objects",
+      "quotation": "The documentation says this is particularly useful for complex tools with nested objects, optional parameters, or format-sensitive inputs, which matches create_shipment.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies nested objects as a characteristic of complex tool inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "optional parameters",
+      "quotation": "The documentation says this is particularly useful for complex tools with nested objects, optional parameters, or format-sensitive inputs, which matches create_shipment.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies optional parameters as a characteristic of complex tool inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "format-sensitive inputs",
+      "quotation": "The documentation says this is particularly useful for complex tools with nested objects, optional parameters, or format-sensitive inputs, which matches create_shipment.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies format-sensitive inputs as a characteristic of complex tool inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "input_examples",
+      "quotation": "Tool definitions accept an optional input_examples field: an array of concrete example inputs that help Claude understand how to use a tool.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies input_examples as the tool definition field for showing concrete valid inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "input_schema",
+      "quotation": "The requirements state that each example must be valid according to the tool's input_schema, and invalid examples return a 400 error.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that examples must conform to input_schema and invalid examples cause a 400 error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use two or three varied examples to cover common shapes.",
+      "quotation": "Two or three varied examples usually cover the common shapes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation supports two or three varied examples, while qualifying that they usually cover common shapes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate examples against the schema before deploying them.",
+      "quotation": "The team should validate its examples against the schema before deploying them, in the same way it validates the schema itself.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating examples against the schema before deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define tools – Providing tool use examples: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#providing-tool-use-examples",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#providing-tool-use-examples",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited reference and points to the section on providing tool use examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define tools – Requirements and limitations: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#requirements-and-limitations",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#requirements-and-limitations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited reference and points to the section on requirements and limitations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The first recommendation omits the qualifier that two or three examples usually cover common shapes; its documentation-based classification is not explicitly attributed in the explanation.",
+        "issues": [
+          "The first recommendation omits the qualifier that two or three examples usually cover common shapes; its documentation-based classification is not explicitly attributed in the explanation."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the Best practices for tool definitions link listed in the question extraction.",
+        "issues": [
+          "The field omits the Best practices for tool definitions link listed in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 37,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'schema validation' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

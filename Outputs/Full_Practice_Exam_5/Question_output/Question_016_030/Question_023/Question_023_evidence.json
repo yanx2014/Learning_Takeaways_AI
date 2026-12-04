@@ -1,0 +1,415 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 23,
+  "takeaway": {
+    "situation": "A SaaS company's Claude assistant has high input costs and must prevent one client's documents from appearing in another client's answers.",
+    "solution": "Place shared instructions and tool definitions first with a cache breakpoint, add each client's retrieved documents after it, and retrieve documents using the client ID from the authenticated session on the server rather than text in the user's message.",
+    "cs_concepts": [
+      "authentication",
+      "client ID"
+    ],
+    "agentic_engineering_concepts": [
+      "Prompt caching",
+      "cache breakpoint",
+      "tool definitions",
+      "retrieval"
+    ],
+    "recommendations": [
+      "Scope retrieval by the client identity established by authentication on the server, not by anything a user types.",
+      "Log which client's documents were retrieved for each request.",
+      "Place shared instructions and tools first, with a breakpoint after them, and client documents afterward.",
+      "Use cache_read_input_tokens to confirm cache savings."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – Cache storage and sharing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-storage-and-sharing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Structuring your prompt",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q23_situation_cost",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "has high input costs",
+      "quotation": "Input costs are high",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that input costs are high.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_situation_isolation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "must prevent one client's documents from appearing in another client's answers",
+      "quotation": "auditors want assurance that one client's documents can never appear in another client's answers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that auditors require assurance that one client's documents never appear in another client's answers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_prefix",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Place shared instructions and tool definitions first with a cache breakpoint, add each client's retrieved documents after it",
+      "quotation": "Put the shared instructions and tool definitions first with a cache breakpoint, and add each client's retrieved documents after it, so the common prefix is reused",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the correct answer's shared-prefix caching arrangement and placement of client documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_retrieval",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "retrieve documents using the client ID from the authenticated session on the server rather than text in the user's message",
+      "quotation": "Retrieve documents using the client ID from the authenticated session on the server, not from text in the user's message, so only that client's documents enter the request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the correct answer's server-side retrieval scoped to the authenticated session's client ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_authentication",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authentication",
+      "quotation": "the client identity established by authentication on the server",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies server-side authentication as the source of the client identity used to scope retrieval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_client_id",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "client ID",
+      "quotation": "using the client ID from the authenticated session on the server",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies using the client ID from the authenticated server session to retrieve the client's documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agent_caching",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Prompt caching",
+      "quotation": "Prompt caching matches identical prefixes up to a cache breakpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies prompt caching as the mechanism for reusing an identical shared prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agent_breakpoint",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache breakpoint",
+      "quotation": "Prompt caching matches identical prefixes up to a cache breakpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes a cache breakpoint separating the shared prefix from client documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agent_tools",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "the same long system instructions and tool definitions",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies shared tool definitions, which the correct answer places in the cached prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agent_retrieval",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "retrieval",
+      "quotation": "Retrieval must be scoped by the client identity established by authentication on the server",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires retrieval to be scoped by the client identity established through server-side authentication.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_rec_scope",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Scope retrieval by the client identity established by authentication on the server, not by anything a user types.",
+      "quotation": "Retrieval must be scoped by the client identity established by authentication on the server, not by anything a user types, so that a request can only ever contain that client's documents.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends scoping retrieval using the server-authenticated client identity rather than user-provided text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_rec_log",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log which client's documents were retrieved for each request.",
+      "quotation": "Logging which client's documents were retrieved for each request also gives auditors concrete evidence that the boundary holds in practice.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends logging which client's documents were retrieved for each request as audit evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_rec_prefix",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place shared instructions and tools first, with a breakpoint after them, and client documents afterward.",
+      "quotation": "Placing the shared instructions and tools first, with a breakpoint after them, lets every client's requests reuse that prefix, while client documents follow it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places shared instructions and tools before the cache breakpoint and client documents afterward.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_rec_usage",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use cache_read_input_tokens to confirm cache savings.",
+      "quotation": "Usage fields such as cache_read_input_tokens then show how much of each request was served from the cache, so the team can confirm the savings.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies cache_read_input_tokens as a usage field that helps confirm cache savings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_storage",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Cache storage and sharing: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-storage-and-sharing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#cache-storage-and-sharing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The URL exactly matches the supplied reference and its title identifies cache storage and sharing, relevant to the shared workspace.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_structure",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Structuring your prompt: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#structuring-your-prompt",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the supplied reference and its title identifies prompt structure, directly relevant to reusing the shared prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that clients share one API workspace and the same long system instructions and tool definitions, which are relevant to the cost problem.",
+        "issues": [
+          "The situation omits that clients share one API workspace and the same long system instructions and tool definitions, which are relevant to the cost problem."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits prompt caching, shared-prefix reuse, and tenant-scoped document retrieval, which are central concepts in the question.",
+        "issues": [
+          "The field omits prompt caching, shared-prefix reuse, and tenant-scoped document retrieval, which are central concepts in the question."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits server-side authenticated client identity and tenant-scoped retrieval, which are central to document isolation.",
+        "issues": [
+          "The field omits server-side authenticated client identity and tenant-scoped retrieval, which are central to document isolation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference on indirect prompt injection, which is relevant to handling retrieved client documents.",
+        "issues": [
+          "The field omits the supplied reference on indirect prompt injection, which is relevant to handling retrieved client documents."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

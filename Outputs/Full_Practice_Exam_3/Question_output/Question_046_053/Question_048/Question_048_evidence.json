@@ -1,0 +1,349 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 48,
+  "takeaway": {
+    "situation": "Worker subagents produce contradictory sections and missing citations because each decides independently when its work is done.",
+    "solution": "The manager agent should define each subtask's explicit scope, expected output format, and completion criteria in its prompt, then check returned sections against each other and the citation rules before synthesis and send failing sections back with specific feedback.",
+    "cs_concepts": [],
+    "agentic_engineering_concepts": [
+      "manager agent",
+      "worker subagents",
+      "subtasks",
+      "evaluator-optimizer pattern"
+    ],
+    "recommendations": [
+      "Include scope, output format, and completion criteria in each delegation.",
+      "Check returned sections for consistency and compliance with citation rules before synthesis.",
+      "Send a failing section back with specific feedback."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – What subagents inherit",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#what-subagents-inherit",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – Workflow: Evaluator-optimizer",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Worker subagents produce contradictory sections and missing citations because each decides independently when its work is done.",
+      "quotation": "Recent reports have contradictory sections and missing citations, because each worker decides on its own when its part is done.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly attributes contradictory report sections and missing citations to workers independently deciding when their parts are complete.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "define each subtask's explicit scope, expected output format, and completion criteria in its prompt",
+      "quotation": "Defining each subtask with explicit scope, expected output format, and completion criteria in the prompt it sends, as workers see only what that prompt contains",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly assigns the manager responsibility for specifying scope, output format, and completion criteria in each subtask prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check returned sections against each other and the citation rules before synthesis",
+      "quotation": "Checking the returned sections against each other and the citation rules before synthesis, and sending a section back with specific feedback when it fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly directs the manager to check returned sections against each other and citation rules before synthesis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "send failing sections back with specific feedback",
+      "quotation": "Checking the returned sections against each other and the citation rules before synthesis, and sending a section back with specific feedback when it fails",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly directs the manager to return a failing section with specific feedback.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "manager agent",
+      "quotation": "A research platform uses a manager agent that breaks each client request into subtasks and hands them to worker subagents, which search sources and draft sections.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies a manager agent that delegates client requests and coordinates the work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "worker subagents",
+      "quotation": "A research platform uses a manager agent that breaks each client request into subtasks and hands them to worker subagents, which search sources and draft sections.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies worker subagents that search sources and draft sections.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subtasks",
+      "quotation": "A research platform uses a manager agent that breaks each client request into subtasks and hands them to worker subagents, which search sources and draft sections.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the manager breaks client requests into subtasks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluator-optimizer pattern",
+      "quotation": "Sending a failing section back with specific feedback is the evaluator-optimizer pattern applied inside the hierarchy, and it fixes problems before they reach the client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies feedback on failing sections as the evaluator-optimizer pattern within the hierarchy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include scope, output format, and completion criteria in each delegation.",
+      "quotation": "Stating scope, output format, and completion criteria in each delegation gives every worker the same definition of finished, which reduces gaps and inconsistent sections.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends including scope, output format, and completion criteria in each delegation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check returned sections for consistency and compliance with citation rules before synthesis.",
+      "quotation": "The manager is the only agent that sees all sections together, so it is the natural place to check consistency and citation rules before synthesis.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly assigns the manager consistency and citation checks before synthesis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send a failing section back with specific feedback.",
+      "quotation": "Sending a failing section back with specific feedback is the evaluator-optimizer pattern applied inside the hierarchy, and it fixes problems before they reach the client.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends returning a failing section with specific feedback.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Subagents in the SDK – What subagents inherit: https://code.claude.com/docs/en/agent-sdk/subagents#what-subagents-inherit",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/subagents#what-subagents-inherit",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced section directly relates to the subagent context and delegation requirements described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building Effective AI Agents – Workflow: Evaluator-optimizer: https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#workflow-evaluator-optimizer",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced evaluator-optimizer workflow relates directly to checking returned sections and providing feedback for revision.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits explicit delegation criteria, subagent context isolation, and manager-led consistency and citation checks before synthesis.",
+        "issues": [
+          "The field omits explicit delegation criteria, subagent context isolation, and manager-led consistency and citation checks before synthesis."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference on capping subagent depth, concurrency, and spend.",
+        "issues": [
+          "The field omits the supplied reference on capping subagent depth, concurrency, and spend."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

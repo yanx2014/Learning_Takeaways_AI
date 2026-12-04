@@ -1,0 +1,421 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 22,
+    "question_start": 43233,
+    "question_end": 46108,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#multisession-software-development-pattern",
+        "start": 45551,
+        "end": 45772,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#how-it-works",
+        "start": 45772,
+        "end": 45935,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "start": 45935,
+        "end": 46102,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 22,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "memory tool",
+      "multisession pattern",
+      "initializer session",
+      "progress log",
+      "feature checklist"
+    ],
+    "cs_concepts": [
+      "end-to-end verification"
+    ],
+    "situation": "A coding agent implementing a forty-feature backlog across many sessions repeatedly re-reads code, while features marked done later fail end-to-end testing.",
+    "solution": "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work; have each later session read them first, mark a feature complete only after end-to-end verification passes, and update the progress log with completed and remaining work before a session ends.",
+    "recommendations": [
+      "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work, and have each later session read them first.",
+      "Work on one feature at a time and mark it complete only after end-to-end verification confirms it works.",
+      "Before a session ends, update the progress log with what was completed and what remains."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Memory tool – Multisession software development pattern",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#multisession-software-development-pattern",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Memory tool – How it works",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective harnesses for long-running agents",
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q22_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "memory tool",
+      "quotation": "Anthropic's multisession pattern for the memory tool sets up memory files deliberately instead of writing them ad hoc.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The memory tool provides persistent project context across the coding agent’s sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multisession pattern",
+      "quotation": "Anthropic's multisession pattern for the memory tool sets up memory files deliberately instead of writing them ad hoc.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The multisession pattern structures how the agent retains and restores context across sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "initializer session",
+      "quotation": "An initializer session creates a progress log, a feature checklist that defines the scope, and a reference to any startup script.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The initializer session prepares the files later agent sessions use to recover project state and scope.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "progress log",
+      "quotation": "Before a session ends, it updates the progress log with what was completed and what remains, so the next session starts from an accurate point.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The progress log carries completed and remaining work into subsequent agent sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "feature checklist",
+      "quotation": "An initializer session creates a progress log, a feature checklist that defines the scope, and a reference to any startup script.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The feature checklist defines scope and tracks verified completion across agent sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "end-to-end verification",
+      "quotation": "mark it complete only after end-to-end verification confirms it works",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires end-to-end verification before marking a feature complete, addressing failures discovered in later testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A coding agent implementing a forty-feature backlog across many sessions repeatedly re-reads code",
+      "quotation": "A coding agent on the Messages API implements a forty-feature backlog across many sessions, using the memory tool with a handler that maps /memories to per-project storage. Each new session spends its first hour re-reading code",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the coding agent implements a forty-feature backlog across many sessions and repeatedly re-reads code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "features marked done later fail end-to-end testing",
+      "quotation": "features marked done have failed later when tested end to end",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says features marked done later failed when tested end to end.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work",
+      "quotation": "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work, and have each later session read them first",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for the initializer to create these three resources before feature work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have each later session read them first",
+      "quotation": "have each later session read them first",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says each later session should read the resources first.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "mark a feature complete only after end-to-end verification passes",
+      "quotation": "Mark a feature complete in the checklist only after end-to-end verification passes",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires end-to-end verification to pass before marking a feature complete.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "update the progress log with completed and remaining work before a session ends",
+      "quotation": "update the progress log with completed and remaining work before a session ends",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires logging completed and remaining work before a session ends.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work, and have each later session read them first.",
+      "quotation": "Have an initializer session create a progress log, a feature checklist, and a pointer to the startup script before feature work, and have each later session read them first",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends creating these project-state files during initialization and reading them at the start of later sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Work on one feature at a time and mark it complete only after end-to-end verification confirms it works.",
+      "quotation": "The pattern's key principle is to work on one feature at a time and to mark it complete only after end-to-end verification confirms it works, not when the code is written.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends working on one feature at a time and marking it complete only after successful end-to-end verification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Before a session ends, update the progress log with what was completed and what remains.",
+      "quotation": "Before a session ends, it updates the progress log with what was completed and what remains, so the next session starts from an accurate point.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends updating the progress log with completed and remaining work before each session ends.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

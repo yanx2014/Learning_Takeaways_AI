@@ -1,0 +1,407 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 44,
+  "takeaway": {
+    "situation": "A team needs a long-running research agent whose users can disconnect and return later, with reviewer preferences carrying over between sessions.",
+    "solution": "Anthropic runs the agent loop and keeps each session's event history server-side, while the team chooses a cloud or self-hosted sandbox and attaches the memory store.",
+    "cs_concepts": [
+      "event history",
+      "cloud sandbox",
+      "self-hosted sandbox",
+      "memory store",
+      "storage layer"
+    ],
+    "agentic_engineering_concepts": [
+      "agent loop",
+      "agent harness",
+      "file tools"
+    ],
+    "recommendations": [],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Claude Managed Agents overview – How it works",
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude Managed Agents overview – When to use Claude Managed Agents",
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#when-to-use-claude-managed-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using agent memory – Overview",
+        "url": "https://platform.claude.com/docs/en/managed-agents/memory#overview",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q44_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team needs a long-running research agent whose users can disconnect and return later",
+      "quotation": "A team builds a long-running research agent on Claude Managed Agents. Users start a session, close the browser, and return hours later to read results",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that users can close the browser and return hours later to read the long-running agent’s results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "with reviewer preferences carrying over between sessions",
+      "quotation": "a memory store attached to each session keeps reviewer preferences between sessions",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the session-attached memory store retains reviewer preferences between sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Anthropic runs the agent loop",
+      "quotation": "Anthropic runs the agent loop",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly state that Anthropic runs the agent loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keeps each session's event history server-side",
+      "quotation": "keeps each session's event history server-side",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that Anthropic keeps each session's event history server-side.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the team chooses a cloud or self-hosted sandbox and attaches the memory store",
+      "quotation": "the team chooses a cloud or self-hosted sandbox and attaches the memory store",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer directly states that the team chooses a cloud or self-hosted sandbox and attaches the memory store.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "event history",
+      "quotation": "persists each session's event history server-side",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that each session's event history is persisted server-side.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cloud sandbox",
+      "quotation": "An environment can be a cloud sandbox or a self-hosted sandbox on infrastructure the team controls.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a cloud sandbox as one environment option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "self-hosted sandbox",
+      "quotation": "An environment can be a cloud sandbox or a self-hosted sandbox on infrastructure the team controls.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a self-hosted sandbox as the alternative environment option.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "memory store",
+      "quotation": "A memory store is a workspace-scoped collection of documents that the team attaches to a session",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly defines a memory store and describes its attachment to a session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "storage layer",
+      "quotation": "without the team building its own storage layer",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says this avoids the team building its own storage layer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent loop",
+      "quotation": "Anthropic runs the agent loop",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that Anthropic runs the agent loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent harness",
+      "quotation": "Claude Managed Agents provides the agent harness and infrastructure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes Claude Managed Agents as providing the agent harness and infrastructure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "file tools",
+      "quotation": "the agent reads and writes with its file tools",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the agent reads and writes memory documents using file tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Claude Managed Agents overview – How it works — https://platform.claude.com/docs/en/managed-agents/overview#how-it-works",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/overview#how-it-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the first link and its How it works section attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Claude Managed Agents overview – When to use Claude Managed Agents — https://platform.claude.com/docs/en/managed-agents/overview#when-to-use-claude-managed-agents",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/overview#when-to-use-claude-managed-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the second link and its When to use Claude Managed Agents section attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using agent memory – Overview — https://platform.claude.com/docs/en/managed-agents/memory#overview",
+      "quotation": "https://platform.claude.com/docs/en/managed-agents/memory#overview",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the third link and its agent memory Overview section attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

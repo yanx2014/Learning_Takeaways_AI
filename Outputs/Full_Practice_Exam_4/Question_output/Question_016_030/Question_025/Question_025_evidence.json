@@ -1,0 +1,325 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 25,
+  "takeaway": {
+    "situation": "A hardcoded table of model token limits and supported server tools becomes outdated when new models are released, causing rejected requests.",
+    "solution": "Query the Models API at run time and read each model's max_input_tokens, max_tokens, and capabilities object, including server_tools support, to determine which features to enable.",
+    "cs_concepts": [
+      "token limits",
+      "model IDs"
+    ],
+    "agentic_engineering_concepts": [
+      "Models API",
+      "capabilities object",
+      "server_tools",
+      "web search",
+      "code execution"
+    ],
+    "recommendations": [
+      "Query the Models API and read each model's max_input_tokens, max_tokens, and capabilities object to decide which features to enable.",
+      "Read fields like line from the API rather than inferring them from model IDs."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Models overview – Using the Models API",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/overview#using-the-models-api",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q25_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A hardcoded table of model token limits and supported server tools becomes outdated when new models are released, causing rejected requests.",
+      "quotation": "The team hardcodes a table of each model's token limits and supported server tools, and the table falls out of date whenever new models are released, causing rejected requests.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the hardcoded model limits and server-tool table becomes outdated with new releases, causing rejected requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Query the Models API at run time and read each model's max_input_tokens, max_tokens, and capabilities object, including server_tools support, to determine which features to enable.",
+      "quotation": "Query the Models API and read each model's max_input_tokens, max_tokens, and capabilities object, such as server_tools support, to decide which features the tool enables for that model",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports querying the Models API at runtime and using token limits and capabilities, including server tools, to select features.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token limits",
+      "quotation": "The Models API reports model capabilities and token limits programmatically.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Token limits are explicitly reported by the Models API and are central to the correct approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model IDs",
+      "quotation": "Anthropic also advises reading fields like line from the API rather than inferring them from model IDs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "Model IDs are explicitly mentioned as an unreliable basis for inferring fields, though they are secondary to the main solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Models API",
+      "quotation": "The Models API reports model capabilities and token limits programmatically.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the Models API as the programmatic source of model capabilities and token limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "capabilities object",
+      "quotation": "Each model in the response includes max_input_tokens, max_tokens, and a capabilities object.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the capabilities object as part of each model response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server_tools",
+      "quotation": "Query the Models API and read each model's max_input_tokens, max_tokens, and capabilities object, such as server_tools support, to decide which features the tool enables for that model",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly cites server_tools support as a capability used to enable model features.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "web search",
+      "quotation": "The capabilities object reports, for example, whether a model accepts the web search and code execution tools, and whether it accepts thinking turned off.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies web search as a tool whose support is reported in the capabilities object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "code execution",
+      "quotation": "The capabilities object reports, for example, whether a model accepts the web search and code execution tools, and whether it accepts thinking turned off.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies code execution as a tool whose support is reported in the capabilities object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Query the Models API and read each model's max_input_tokens, max_tokens, and capabilities object to decide which features to enable.",
+      "quotation": "Query the Models API and read each model's max_input_tokens, max_tokens, and capabilities object, such as server_tools support, to decide which features the tool enables for that model",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends querying these fields to determine which features to enable for each model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Read fields like line from the API rather than inferring them from model IDs.",
+      "quotation": "Anthropic also advises reading fields like line from the API rather than inferring them from model IDs.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this recommendation to Anthropic and advises reading line from the API instead of inferring it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Models overview – Using the Models API: https://platform.claude.com/docs/en/about-claude/models/overview#using-the-models-api",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/overview#using-the-models-api",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference matches the extracted Models API documentation link and directly relates to querying model capabilities and limits.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits model capabilities and server tool support, which are central to the question and correct answer.",
+        "issues": [
+          "The field omits model capabilities and server tool support, which are central to the question and correct answer."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits two links listed in the question extraction: Compare models and Choosing the right model – Establish key criteria.",
+        "issues": [
+          "The field omits two links listed in the question extraction: Compare models and Choosing the right model – Establish key criteria."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

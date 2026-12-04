@@ -1,0 +1,387 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 37,
+    "question_start": 73691,
+    "question_end": 75548,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json",
+        "start": 74987,
+        "end": 75194,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/mcp#project-scope",
+        "start": 75194,
+        "end": 75342,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/mcp#credential-variables-that-read-as-empty",
+        "start": 75342,
+        "end": 75542,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 37,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "MCP server"
+    ],
+    "cs_concepts": [
+      "environment variables",
+      "Authorization header",
+      "bearer token",
+      "secret scanner",
+      "${VAR}",
+      "${VAR:-default}"
+    ],
+    "situation": "A shared ticketing MCP server configuration needs per-developer bearer tokens and different staging and production URLs, while pasted tokens were blocked by the repository's secret scanner.",
+    "solution": "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url in the committed .mcp.json, with each developer setting both variables locally for their credentials and staging or production URL.",
+    "recommendations": [
+      "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url, with each developer setting both variables."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP – Environment variable expansion in .mcp.json",
+        "url": "https://code.claude.com/docs/en/mcp#environment-variable-expansion-in-mcp-json",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP – Project scope",
+        "url": "https://code.claude.com/docs/en/mcp#project-scope",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP – Credential variables that read as empty",
+        "url": "https://code.claude.com/docs/en/mcp#credential-variables-that-read-as-empty",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q37_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "A team wants every developer to get the same internal ticketing MCP server through a committed .mcp.json file.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly concerns configuring an MCP server that connects Claude Code to an internal ticketing tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "environment variables",
+      "quotation": "Claude Code expands environment variables in .mcp.json",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Environment variables supply developer-specific credentials and server URLs to the shared configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Authorization header",
+      "quotation": "Use ${TICKETS_TOKEN} in the Authorization header",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Authorization header carries the credential referenced by the shared configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "bearer token",
+      "quotation": "The server requires a per-developer bearer token",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The per-developer bearer token is the credential that must remain outside the committed configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "secret scanner",
+      "quotation": "the repository's secret scanner",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The repository's secret scanner detects pasted tokens and motivates keeping credentials out of the committed file.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "${VAR}",
+      "quotation": "The ${VAR} syntax inserts a variable's value",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The ${VAR} syntax inserts an environment variable's value into the configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "${VAR:-default}",
+      "quotation": "${VAR:-default} falls back to a default",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The ${VAR:-default} syntax supplies a fallback URL when the environment variable is unset.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A shared ticketing MCP server configuration needs per-developer bearer tokens and different staging and production URLs",
+      "quotation": "A team wants every developer to get the same internal ticketing MCP server through a committed .mcp.json file. The server requires a per-developer bearer token, and the staging URL differs from production.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a shared ticketing MCP server requiring per-developer bearer tokens and different staging and production URLs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "pasted tokens were blocked by the repository's secret scanner",
+      "quotation": "A draft config with tokens pasted in was blocked by the repository's secret scanner.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the repository's secret scanner blocked a draft configuration containing pasted tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url",
+      "quotation": "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url, with each developer setting both variables",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies these exact expressions for the Authorization header and URL.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "in the committed .mcp.json",
+      "quotation": "A team wants every developer to get the same internal ticketing MCP server through a committed .mcp.json file.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the shared server configuration in a committed .mcp.json file.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with each developer setting both variables locally for their credentials and staging or production URL",
+      "quotation": "The committed file contains no token, so the secret scanner passes, and each developer supplies their own credentials locally. Developers point the URL variable at staging or production without editing the shared file.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that developers supply credentials locally and set the URL variable for staging or production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url, with each developer setting both variables.",
+      "quotation": "Use ${TICKETS_TOKEN} in the Authorization header and ${TICKETS_URL:-https://tickets.example.com}/mcp as the url, with each developer setting both variables",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these environment variable substitutions and having each developer set both variables.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

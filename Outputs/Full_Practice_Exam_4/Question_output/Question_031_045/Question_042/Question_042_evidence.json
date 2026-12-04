@@ -1,0 +1,381 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 42,
+  "takeaway": {
+    "situation": "An analyst wants Claude to explore an alternative root-cause hypothesis from the current point while keeping the original line of investigation available to resume later.",
+    "solution": "Resume the saved session with fork_session enabled, capture the fork's new session ID from the result message, store it alongside the original, and resume either ID later as needed.",
+    "cs_concepts": [
+      "session ID",
+      "file checkpointing"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Agent SDK",
+      "fork_session",
+      "Forking"
+    ],
+    "recommendations": [
+      "Use file checkpointing if file edits also need to be reverted."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Work with sessions – Fork to explore alternatives",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions#fork-to-explore-alternatives",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Work with sessions – Resume by ID",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions#resume-by-id",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Work with sessions – Continue, resume, and fork",
+        "url": "https://code.claude.com/docs/en/agent-sdk/sessions#continue-resume-and-fork",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q42_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An analyst wants Claude to explore an alternative root-cause hypothesis from the current point while keeping the original line of investigation available to resume later.",
+      "quotation": "An analyst now wants Claude to explore an alternative root-cause hypothesis from the current point, while keeping the original line of investigation available to resume later.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the analyst’s stated goal in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Resume the saved session with fork_session enabled",
+      "quotation": "Resume the saved session with fork_session enabled, store the fork's new session ID next to the original, and resume either ID later as needed",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for resuming the saved session with fork_session enabled.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "capture the fork's new session ID from the result message",
+      "quotation": "The developer resumes with fork_session enabled, captures the fork's ID from the result message, and stores it alongside the original.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to capture the fork's ID from the result message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "store it alongside the original",
+      "quotation": "The developer resumes with fork_session enabled, captures the fork's ID from the result message, and stores it alongside the original.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to store the fork's ID alongside the original.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "resume either ID later as needed",
+      "quotation": "Resume the saved session with fork_session enabled, store the fork's new session ID next to the original, and resume either ID later as needed",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says either session ID can be resumed later as needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "session ID",
+      "quotation": "An investigation service built on the Claude Agent SDK saves each analyst's session ID keyed by user ID.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Session IDs identify the original and forked sessions so either investigation can be resumed later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file checkpointing",
+      "quotation": "Forking branches the conversation, not the filesystem, so any file edits should use file checkpointing if they also need to be reverted.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "File checkpointing is relevant because session forking does not revert filesystem edits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Agent SDK",
+      "quotation": "An investigation service built on the Claude Agent SDK saves each analyst's session ID keyed by user ID.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Claude Agent SDK as the investigation service's platform.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fork_session",
+      "quotation": "Resume the saved session with fork_session enabled, store the fork's new session ID next to the original, and resume either ID later as needed",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires enabling fork_session when resuming the saved session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Forking",
+      "quotation": "Forking creates a new session that starts with a copy of the original session's history and then diverges.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies forking as creating a new session from the original history that can diverge.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use file checkpointing if file edits also need to be reverted.",
+      "quotation": "Forking branches the conversation, not the filesystem, so any file edits should use file checkpointing if they also need to be reverted.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends file checkpointing when file edits must also be reverted, because forking branches the conversation rather than the filesystem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Work with sessions – Fork to explore alternatives: https://code.claude.com/docs/en/agent-sdk/sessions#fork-to-explore-alternatives",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/sessions#fork-to-explore-alternatives",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the supplied link and its fork-related anchor is highly relevant to exploring an alternative hypothesis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Work with sessions – Resume by ID: https://code.claude.com/docs/en/agent-sdk/sessions#resume-by-id",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/sessions#resume-by-id",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the supplied link and its resume-by-ID anchor is highly relevant to returning to either session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Work with sessions – Continue, resume, and fork: https://code.claude.com/docs/en/agent-sdk/sessions#continue-resume-and-fork",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/sessions#continue-resume-and-fork",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly matches the supplied link and its anchor addresses the session operations central to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits session forking and resuming, which are central to the question and its correct answer.",
+        "issues": [
+          "The field omits session forking and resuming, which are central to the question and its correct answer."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits session resumption by ID, independent session IDs, and file checkpointing for reverting filesystem edits. “fork_session” and “Forking” overlap but identify the implementation option and its broader concept respectively.",
+        "issues": [
+          "The field omits session resumption by ID, independent session IDs, and file checkpointing for reverting filesystem edits.",
+          "“fork_session” and “Forking” overlap but identify the implementation option and its broader concept respectively."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 42,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 13,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'session history' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

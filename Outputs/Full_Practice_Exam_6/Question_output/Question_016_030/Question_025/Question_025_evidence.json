@@ -1,0 +1,385 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 25,
+    "question_start": 49704,
+    "question_end": 51581,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "start": 50985,
+        "end": 51180,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#api-parameter-deprecations",
+        "start": 51180,
+        "end": 51372,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "start": 51372,
+        "end": 51575,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 25,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context window",
+      "temperature",
+      "summarization",
+      "chunking",
+      "Token counting"
+    ],
+    "cs_concepts": [],
+    "situation": "A Claude transcription-analysis service fails on long workshop recordings because each transcript exceeds the model's context window.",
+    "solution": "Explain that temperature affects sampling randomness rather than context capacity and that a non-default temperature returns a 400 error on Claude 4.7 and later models; split long transcripts into chunks or summarize earlier segments while preserving the links between segments that the analysis needs, and use token counting to confirm each request fits before sending it.",
+    "recommendations": [
+      "Explain that temperature affects sampling randomness rather than context capacity.",
+      "Split long transcripts into chunks or summarize earlier segments, preserving the links between segments that the analysis needs.",
+      "Use token counting to confirm each request fits before it is sent."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model deprecations – API parameter deprecations",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#api-parameter-deprecations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – Context window overflow behavior",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q25_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "The context window is the total text a model can consider at once, covering input and output",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The context window directly limits how much transcript and output the model can process in one request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "temperature",
+      "quotation": "Temperature controls sampling randomness, not how much input fits.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Temperature is the proposed model setting, and the explanation distinguishes sampling randomness from context capacity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "summarization",
+      "quotation": "manage long transcripts through appropriate summarization or chunking instead",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Summarization is a recommended way to manage transcript content within the model's context limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "chunking",
+      "quotation": "manage long transcripts through appropriate summarization or chunking instead",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Chunking is recommended here to manage transcript input for the model's limited context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Token counting",
+      "quotation": "Token counting can confirm each request fits before it is sent.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Token counting checks whether a model request fits within its context window before submission.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude transcription-analysis service fails on long workshop recordings because each transcript exceeds the model's context window.",
+      "quotation": "A Claude transcription-analysis service fails on long workshop recordings because each transcript exceeds the model's context window.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The statement exactly matches the question's description of the service failure and its cause.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "temperature affects sampling randomness rather than context capacity",
+      "quotation": "Explain that temperature affects sampling randomness rather than context capacity",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly distinguishes sampling randomness from context capacity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a non-default temperature returns a 400 error on Claude 4.7 and later models",
+      "quotation": "On Claude 4.7 and later models, a non-default temperature now returns a 400 error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that non-default temperature returns a 400 error on Claude 4.7 and later models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "split long transcripts into chunks or summarize earlier segments while preserving the links between segments that the analysis needs",
+      "quotation": "The service should split long transcripts into chunks or summarize earlier segments, preserving the links between segments that the analysis needs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends chunking or summarizing transcripts while preserving links needed for analysis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use token counting to confirm each request fits before sending it",
+      "quotation": "Token counting can confirm each request fits before it is sent.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says token counting can confirm each request fits before it is sent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Explain that temperature affects sampling randomness rather than context capacity.",
+      "quotation": "Explain that temperature affects sampling randomness rather than context capacity",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends clarifying that temperature affects sampling randomness, not context capacity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Split long transcripts into chunks or summarize earlier segments, preserving the links between segments that the analysis needs.",
+      "quotation": "The service should split long transcripts into chunks or summarize earlier segments, preserving the links between segments that the analysis needs.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends chunking or summarizing transcripts while preserving links needed for analysis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q25_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use token counting to confirm each request fits before it is sent.",
+      "quotation": "Token counting can confirm each request fits before it is sent.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that token counting can confirm each request fits before sending.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The source's requirement to preserve links between transcript segments needed for analysis is omitted.",
+        "issues": [
+          "The source's requirement to preserve links between transcript segments needed for analysis is omitted."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits the junior engineer's proposal to raise temperature and the fact that the service runs on a current model.",
+        "issues": [
+          "The situation omits the junior engineer's proposal to raise temperature and the fact that the service runs on a current model."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 49,
+    "question_start": 95446,
+    "question_end": 97423,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-events",
+        "start": 96887,
+        "end": 97047,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#claude-4-6-and-later",
+        "start": 97047,
+        "end": 97223,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-recovery-best-practices",
+        "start": 97223,
+        "end": 97417,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 49,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "continuation request"
+    ],
+    "cs_concepts": [
+      "HTTP status codes",
+      "error events",
+      "stream",
+      "overloaded_error",
+      "HTTP 529",
+      "non-streaming request"
+    ],
+    "situation": "A TypeScript service stores incomplete Claude reports as complete because it checks only HTTP status codes and misses overloaded_error events after streaming begins.",
+    "solution": "Handle error events inside the stream as failures, keep the text received so far, and resume with a continuation request containing the partial response and an instruction to continue for Claude 4.6 and later models before storing a complete report.",
+    "recommendations": [
+      "Handle error events inside the stream as failures, keep the text received so far, and resume with a continuation request before storing a complete report.",
+      "For Claude 4.6 and later models, capture the partial response and send a new request with a user message containing it and an instruction to continue."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Streaming messages – Error events",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-events",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Claude 4.6 and later",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#claude-4-6-and-later",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Error recovery best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#error-recovery-best-practices",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q49_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "continuation request",
+      "quotation": "resume with a continuation request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly recommends a continuation request to resume model generation after a stream error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTP status codes",
+      "quotation": "The service's error handling inspects only HTTP status codes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "HTTP status codes are central to why the service misses errors after streaming begins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "error events",
+      "quotation": "Errors that occur afterward arrive as error events in the stream",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Error events signal failures that occur after the stream has started.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stream",
+      "quotation": "Once a stream has started, the HTTP status is already 200.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The stream carries report text and subsequent error events after HTTP status 200.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "overloaded_error",
+      "quotation": "an overloaded_error there corresponds to what would be an HTTP 529 in a non-streaming request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies overloaded_error as the error event type emitted during overload.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTP 529",
+      "quotation": "an overloaded_error there corresponds to what would be an HTTP 529 in a non-streaming request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "HTTP 529 is the corresponding overload status in a non-streaming request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "non-streaming request",
+      "quotation": "an overloaded_error there corresponds to what would be an HTTP 529 in a non-streaming request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The source contrasts error reporting in a non-streaming request with errors emitted inside a stream.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A TypeScript service stores incomplete Claude reports as complete",
+      "quotation": "A TypeScript service streams long Claude reports. During a usage peak, some streams return HTTP 200, deliver several paragraphs, then emit an error event of type overloaded_error and stop. The service's error handling inspects only HTTP status codes, so those reports are stored as if they had completed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the TypeScript service stores interrupted Claude reports as though they had completed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "because it checks only HTTP status codes and misses overloaded_error events after streaming begins",
+      "quotation": "During a usage peak, some streams return HTTP 200, deliver several paragraphs, then emit an error event of type overloaded_error and stop. The service's error handling inspects only HTTP status codes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question attributes the failure to checking only HTTP status codes while overloaded_error events occur after streaming starts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Handle error events inside the stream as failures",
+      "quotation": "Handle error events inside the stream as failures",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for treating error events inside the stream as failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep the text received so far",
+      "quotation": "keep the text received so far",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to keep the text received so far.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "resume with a continuation request containing the partial response and an instruction to continue for Claude 4.6 and later models",
+      "quotation": "For Claude 4.6 and later models, Anthropic's recovery approach is to capture the partial response and send a new request with a user message containing it and an instruction to continue.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies sending the partial response and an instruction to continue in a new request for Claude 4.6 and later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "before storing a complete report",
+      "quotation": "before storing a complete report",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer places recovery before storing the complete report.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Handle error events inside the stream as failures, keep the text received so far, and resume with a continuation request before storing a complete report.",
+      "quotation": "Handle error events inside the stream as failures, keep the text received so far, and resume with a continuation request, as recommended for Claude 4.6 and later models, before storing a complete report",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation supports handling stream errors, preserving partial text, and continuing before storage, with recovery guidance qualified for Claude 4.6 and later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For Claude 4.6 and later models, capture the partial response and send a new request with a user message containing it and an instruction to continue.",
+      "quotation": "For Claude 4.6 and later models, Anthropic's recovery approach is to capture the partial response and send a new request with a user message containing it and an instruction to continue.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this partial-response continuation method to Anthropic for Claude 4.6 and later models.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The first recommendation omits the Claude 4.6 and later qualification attached to continuation recovery, though the second recommendation supplies it.",
+        "issues": [
+          "The first recommendation omits the Claude 4.6 and later qualification attached to continuation recovery, though the second recommendation supplies it."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

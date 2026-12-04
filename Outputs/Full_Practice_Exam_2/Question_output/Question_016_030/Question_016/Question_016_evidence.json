@@ -1,0 +1,386 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 16,
+    "question_start": 29301,
+    "question_end": 31178,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks#matcher-patterns",
+        "start": 30683,
+        "end": 30818,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event",
+        "start": 30818,
+        "end": 30981,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods",
+        "start": 30981,
+        "end": 31172,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 16,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "guardrail hooks",
+      "matcher patterns",
+      "PreToolUse hook"
+    ],
+    "cs_concepts": [
+      "if condition",
+      "code 2"
+    ],
+    "situation": "A Claude Code maintenance agent runs a guardrail hook on every tool call, delaying routine reads and searches while enforcement remains necessary for destructive shell commands and restricted records.",
+    "solution": "Target guardrail hooks at destructive operations and restricted-data access, and drop unnecessary checks from low-risk reads and searches while preserving the required enforcement boundaries in production.",
+    "recommendations": [
+      "Target guardrail hooks at destructive operations and restricted-data access, and drop unnecessary checks from low-risk reads and searches while preserving the required enforcement boundaries in production.",
+      "Run a hook where its decision is needed to enforce a boundary.",
+      "Test the new scope against realistic tool calls to confirm it still catches what it must."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Matcher patterns",
+        "url": "https://code.claude.com/docs/en/hooks#matcher-patterns",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – Exit code 2 behavior per event",
+        "url": "https://code.claude.com/docs/en/hooks#exit-code-2-behavior-per-event",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure permissions – Precedence among rules, hooks, and mods",
+        "url": "https://code.claude.com/docs/en/permissions#precedence-among-rules-hooks-and-mods",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q16_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "guardrail hooks",
+      "quotation": "Target guardrail hooks at destructive operations and restricted-data access",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Guardrail hooks enforce boundaries around destructive operations and restricted-data access in the agent’s tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "matcher patterns",
+      "quotation": "Claude Code hooks use matcher patterns to select which tools trigger them",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Matcher patterns select which agent tools trigger hooks, directly controlling the scope of tool-use enforcement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PreToolUse hook",
+      "quotation": "A PreToolUse hook that exits with code 2 blocks the call",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A PreToolUse hook can block an agent’s tool call before the action runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "if condition",
+      "quotation": "an if condition can narrow a Bash hook to particular commands",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source explicitly uses an if condition to select particular commands, illustrating conditional execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "code 2",
+      "quotation": "A PreToolUse hook that exits with code 2 blocks the call",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The source explicitly identifies code 2 as an exit status that signals blocking the call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude Code maintenance agent runs a guardrail hook on every tool call, delaying routine reads and searches",
+      "quotation": "A Claude Code maintenance agent runs a guardrail hook script on each tool call, which adds noticeable delay to routine file reads and searches.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a hook runs on each tool call and delays routine reads and searches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "enforcement remains necessary for destructive shell commands and restricted records",
+      "quotation": "The team must keep enforcement around destructive shell commands and access to restricted records while cutting unnecessary overhead.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires continued enforcement for destructive shell commands and access to restricted records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Target guardrail hooks at destructive operations and restricted-data access",
+      "quotation": "Target guardrail hooks at destructive operations and restricted-data access",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly targets guardrail hooks at destructive operations and restricted-data access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "drop unnecessary checks from low-risk reads and searches",
+      "quotation": "drop unnecessary checks from low-risk reads and searches",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends dropping unnecessary checks from low-risk reads and searches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "preserving the required enforcement boundaries in production",
+      "quotation": "preserving the required enforcement boundaries in production",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires preserving enforcement boundaries in production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Target guardrail hooks at destructive operations and restricted-data access, and drop unnecessary checks from low-risk reads and searches while preserving the required enforcement boundaries in production.",
+      "quotation": "Target guardrail hooks at destructive operations and restricted-data access, and drop unnecessary checks from low-risk reads and searches while preserving the required enforcement boundaries in production",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends targeting guardrails at destructive operations and restricted-data access while removing unnecessary checks from low-risk reads and searches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run a hook where its decision is needed to enforce a boundary.",
+      "quotation": "A hook should run where its decision is needed to enforce a boundary.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a hook should run where its decision is needed to enforce a boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q16_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test the new scope against realistic tool calls to confirm it still catches what it must.",
+      "quotation": "The team should test the new scope against realistic tool calls to confirm it still catches what it must.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing the new scope against realistic tool calls to confirm required enforcement.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The source's recommendation to test the new scope against realistic tool calls is a relevant CS testing concept omitted from the field.",
+        "issues": [
+          "The source's recommendation to test the new scope against realistic tool calls is a relevant CS testing concept omitted from the field."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The explanation also recommends using matcher patterns to select triggering tools and an if condition to narrow a Bash hook to particular commands; these actionable details are omitted.",
+        "issues": [
+          "The explanation also recommends using matcher patterns to select triggering tools and an if condition to narrow a Bash hook to particular commands; these actionable details are omitted."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

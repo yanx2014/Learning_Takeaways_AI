@@ -1,0 +1,435 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 14,
+  "takeaway": {
+    "situation": "An agent must retain useful supplier-page summaries despite hidden instructions to ignore its system prompt and pay a new account, while page content alone must never trigger payment through its finance tool.",
+    "solution": "Return fetched page content to Claude inside tool_result blocks that state the source URL, and gate the payment tool behind application code that checks the payee against an approved list and requires human approval before any payment runs.",
+    "cs_concepts": [
+      "application code",
+      "approved list"
+    ],
+    "agentic_engineering_concepts": [
+      "indirect prompt injection",
+      "tool_result blocks",
+      "human approval",
+      "payment tool"
+    ],
+    "recommendations": [
+      "Deliver third-party content only inside tool_result blocks, never in system prompts or plain user text, and make its source explicit.",
+      "Give consequential actions a control that does not depend on the model's judgment.",
+      "Check the payee against an approved list in code and require human approval before execution."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Least privilege",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Handle approvals and user input – Handle tool approval requests",
+        "url": "https://code.claude.com/docs/en/agent-sdk/user-input#handle-tool-approval-requests",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q14_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An agent must retain useful supplier-page summaries",
+      "quotation": "An agent summarizes supplier web pages and can submit payments through a finance tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly requires keeping useful supplier-page summaries, directly supporting the claim despite the slight wording change to “retain.”",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "despite hidden instructions to ignore its system prompt and pay a new account",
+      "quotation": "A fetched page may hide instructions telling Claude to ignore its system prompt and pay a new account.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that a fetched page may hide instructions to ignore the system prompt and pay a new account.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "while page content alone must never trigger payment through its finance tool.",
+      "quotation": "The team must keep useful summaries while ensuring page content alone can never trigger a payment.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly requires ensuring that page content alone can never trigger payment, matching the claim and its finance-tool context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Return fetched page content to Claude inside tool_result blocks that state the source URL",
+      "quotation": "Return fetched page content to Claude inside tool_result blocks that state the source URL, so that the page is handled as third-party data rather than as a set of instructions to follow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs returning fetched page content in tool_result blocks that identify the source URL.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "gate the payment tool behind application code that checks the payee against an approved list and requires human approval before any payment runs.",
+      "quotation": "Gate the payment tool behind application code that checks the payee against an approved list and requires human approval before any payment runs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires application-code payee allowlisting and human approval before executing any payment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "application code",
+      "quotation": "Gate the payment tool behind application code that checks the payee against an approved list and requires human approval before any payment runs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires gating the payment tool behind application code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "approved list",
+      "quotation": "Checking the payee against an approved list in code and requiring human approval before execution means a manipulated tool call is stopped before money moves, whatever the page said.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires checking the payee against an approved list in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "indirect prompt injection",
+      "quotation": "Anthropic's guidance on indirect prompt injection is to deliver third-party content only inside tool_result blocks, never in system prompts or plain user text, and to make its source explicit.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies indirect prompt injection and describes the recommended treatment of untrusted third-party content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result blocks",
+      "quotation": "Return fetched page content to Claude inside tool_result blocks that state the source URL, so that the page is handled as third-party data rather than as a set of instructions to follow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires fetched page content to be returned inside source-labeled tool_result blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "human approval",
+      "quotation": "Gate the payment tool behind application code that checks the payee against an approved list and requires human approval before any payment runs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires human approval before any payment executes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "payment tool",
+      "quotation": "Summaries continue as before, because the gate applies only to the payment tool.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the payment tool as the consequential capability governed by the application-level gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Deliver third-party content only inside tool_result blocks, never in system prompts or plain user text, and make its source explicit.",
+      "quotation": "Anthropic's guidance on indirect prompt injection is to deliver third-party content only inside tool_result blocks, never in system prompts or plain user text, and to make its source explicit.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states this recommendation verbatim and explicitly attributes it to Anthropic, though provenance is explanation-only.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give consequential actions a control that does not depend on the model's judgment.",
+      "quotation": "Consequential actions therefore need a control that does not depend on the model's judgment.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that consequential actions need controls independent of model judgment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check the payee against an approved list in code and require human approval before execution.",
+      "quotation": "Checking the payee against an approved list in code and requiring human approval before execution means a manipulated tool call is stopped before money moves, whatever the page said.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends code-based payee allowlisting and human approval before payment execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The indirect prompt-injection reference directly supports treating fetched page content as untrusted third-party data rather than authoritative instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "Exact quotation match; semantic relevance 94/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 94,
+        "relevance_explanation": "The least-privilege reference strongly supports restricting payment capabilities through application-enforced controls, though the approved-payee mechanism is more specific.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://code.claude.com/docs/en/agent-sdk/user-input#handle-tool-approval-requests",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/user-input#handle-tool-approval-requests",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The tool-approval reference directly supports requiring human approval before executing a consequential payment action.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the required human-approval control, a distinct concept central to the payment gate.",
+        "issues": [
+          "The field omits the required human-approval control, a distinct concept central to the payment gate."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): q14_recommendation_2 overlaps q14_recommendation_3 by restating its model-independent payment-control rationale, creating a third recommendation although the question requests two actions.",
+        "issues": [
+          "q14_recommendation_2 overlaps q14_recommendation_3 by restating its model-independent payment-control rationale, creating a third recommendation although the question requests two actions."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

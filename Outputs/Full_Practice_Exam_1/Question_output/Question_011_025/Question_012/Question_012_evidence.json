@@ -1,0 +1,446 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 12,
+  "takeaway": {
+    "situation": "A maintenance agent proposes server actions, but every executed action must target an approved host, occur inside the scheduling system's change window, and comply without relying on Claude's judgment.",
+    "solution": "Register a PreToolUse hook on the execution tool to check every call's target against the approved host list and the scheduling system's current window, returning a deny decision with a reason on failure.",
+    "cs_concepts": [
+      "approved host list",
+      "scheduling system's current window",
+      "deterministic gate",
+      "deny permission decision"
+    ],
+    "agentic_engineering_concepts": [
+      "PreToolUse hook",
+      "permissionDecisionReason",
+      "SDK's permission order"
+    ],
+    "recommendations": [
+      "Register a PreToolUse hook on the execution tool as a deterministic compliance gate.",
+      "Read the change window from the scheduling system at call time to use the current schedule."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Intercept and control agent behavior with hooks – Add context and block a tool",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks#add-context-and-block-a-tool",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure permissions – How permissions are evaluated",
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q12_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A maintenance agent proposes server actions",
+      "quotation": "A maintenance agent built on the Claude Agent SDK reads incident evidence and proposes server actions such as restarts and configuration rollbacks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that a maintenance agent proposes server actions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "every executed action must target an approved host",
+      "quotation": "Every executed action must target a host on an approved list and fall inside the change window held by the scheduling system.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly requires every executed action to target a host on an approved list.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "occur inside the scheduling system's change window",
+      "quotation": "Every executed action must target a host on an approved list and fall inside the change window held by the scheduling system.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly requires executed actions to fall inside the change window held by the scheduling system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "comply without relying on Claude's judgment",
+      "quotation": "Compliance must not depend on Claude's judgment.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that compliance must not depend on Claude's judgment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Register a PreToolUse hook on the execution tool",
+      "quotation": "Register a PreToolUse hook on the execution tool that checks each call's target against the approved host list and the scheduling system's current window, returning a deny decision with a reason on failure",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source answer explicitly instructs registering a PreToolUse hook on the execution tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check every call's target against the approved host list and the scheduling system's current window",
+      "quotation": "Register a PreToolUse hook on the execution tool that checks each call's target against the approved host list and the scheduling system's current window, returning a deny decision with a reason on failure",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source answer explicitly requires checking each call’s target against both the approved hosts and the scheduling system’s current window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "returning a deny decision with a reason on failure",
+      "quotation": "Register a PreToolUse hook on the execution tool that checks each call's target against the approved host list and the scheduling system's current window, returning a deny decision with a reason on failure",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source answer explicitly states that a failed check returns a deny decision with a reason.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "approved host list",
+      "quotation": "approved host list",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires checking each execution target against the approved host list.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "scheduling system's current window",
+      "quotation": "scheduling system's current window",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires checking the scheduling system’s current window before execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic gate",
+      "quotation": "deterministic gate",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly characterizes application-enforced compliance checks as a deterministic gate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deny permission decision",
+      "quotation": "deny permission decision",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a PreToolUse hook can stop a call by returning a deny permission decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PreToolUse hook",
+      "quotation": "PreToolUse hook",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a PreToolUse hook as the deterministic application-code gate that validates and can block execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permissionDecisionReason",
+      "quotation": "permissionDecisionReason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that permissionDecisionReason tells the model why a hook denied the call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "SDK's permission order",
+      "quotation": "SDK's permission order",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the SDK's permission order, stating hooks are evaluated first and their denial blocks the call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Register a PreToolUse hook on the execution tool as a deterministic compliance gate.",
+      "quotation": "Register a PreToolUse hook on the execution tool that checks each call's target against the approved host list and the scheduling system's current window, returning a deny decision with a reason on failure",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 82,
+        "explanation": "Exact quotation match; semantic relevance 82/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 82,
+        "relevance_explanation": "The explanation supports a PreToolUse compliance gate, but the claim omits the required checks and deny-with-reason behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Read the change window from the scheduling system at call time to use the current schedule.",
+      "quotation": "Reading the window from the scheduling system at call time also means the check uses the current schedule, not a copy that went stale earlier in the session.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends reading the scheduling system at call time so the gate uses the current, non-stale change window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Intercept and control agent behavior with hooks – Add context and block a tool — https://code.claude.com/docs/en/agent-sdk/hooks#add-context-and-block-a-tool",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/hooks#add-context-and-block-a-tool",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL path and anchor exactly correspond to the titled Claude Code hooks section about adding context and blocking a tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Configure permissions – How permissions are evaluated — https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/permissions#how-permissions-are-evaluated",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL path and anchor exactly correspond to the titled Claude Code permissions section explaining how permissions are evaluated.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 82,
+        "explanation": "2 claim(s) assessed; material field issue(s): Recommendation 1 omits the gate’s required checks against the approved host list and current change window, plus denial with a reason on failure.",
+        "issues": [
+          "Recommendation 1 omits the gate’s required checks against the approved host list and current change window, plus denial with a reason on failure."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The Anthropic Engineering “Building Effective AI Agents – Agents” link present in the question extraction is omitted from this field.",
+        "issues": [
+          "The Anthropic Engineering “Building Effective AI Agents – Agents” link present in the question extraction is omitted from this field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 82,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

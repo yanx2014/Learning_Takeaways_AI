@@ -1,0 +1,344 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 17,
+    "question_start": 31178,
+    "question_end": 33106,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response",
+        "start": 32456,
+        "end": 32660,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role",
+        "start": 32660,
+        "end": 32879,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+        "start": 32879,
+        "end": 33100,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 17,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "project instructions",
+      "system prompt",
+      "persistent, operator-level instructions"
+    ],
+    "cs_concepts": [
+      "test the API output against the same set of contract review cases used before",
+      "Versioning the system prompt with the code"
+    ],
+    "situation": "After a contract-review workflow moved from a claude.ai project to a backend Messages API call, the API output no longer followed the project's tone, required sections, and refusal rules.",
+    "solution": "Send the project's instructions in the request's system field, then test the API output against the same set of contract review cases used before.",
+    "recommendations": [
+      "Send the project's instructions in the request's system field, then test the API output against the same set of contract review cases used before",
+      "Version the system prompt with the code to keep the two environments from drifting apart."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Basic request and response",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Give Claude a role",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Be clear and direct",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q17_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "project instructions",
+      "quotation": "project instructions define tone, required sections, and refusal rules",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Project instructions provide the workflow's tone, required sections, and refusal rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "The system prompt is the documented place for persistent, operator-level instructions such as tone and required sections.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The system prompt supplies operator guidance to the model in the API workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "persistent, operator-level instructions",
+      "quotation": "The system prompt is the documented place for persistent, operator-level instructions such as tone and required sections.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "These instructions specify ongoing operator guidance for the model's behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test the API output against the same set of contract review cases used before",
+      "quotation": "test the API output against the same set of contract review cases used before",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for testing API output against the same contract review cases, a general software testing technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Versioning the system prompt with the code",
+      "quotation": "Versioning the system prompt with the code also keeps the two environments from drifting apart again.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly recommends versioning the system prompt with the code to prevent the two environments from drifting apart.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After a contract-review workflow moved from a claude.ai project to a backend Messages API call",
+      "quotation": "A team built a contract-review workflow in a claude.ai project, where project instructions define tone, required sections, and refusal rules. It then moved the same user prompt into a backend Messages API call",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes moving the contract-review workflow's user prompt from a claude.ai project into a backend Messages API call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the API output no longer followed the project's tone, required sections, and refusal rules",
+      "quotation": "project instructions define tone, required sections, and refusal rules. It then moved the same user prompt into a backend Messages API call, and the API output no longer follows those rules.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the API output no longer follows the project instructions governing tone, required sections, and refusal rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send the project's instructions in the request's system field",
+      "quotation": "Send the project's instructions in the request's system field",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs the developer to send the project's instructions in the request's system field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "test the API output against the same set of contract review cases used before",
+      "quotation": "test the API output against the same set of contract review cases used before",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for testing API output against the same contract review cases used before.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send the project's instructions in the request's system field, then test the API output against the same set of contract review cases used before",
+      "quotation": "Send the project's instructions in the request's system field, then test the API output against the same set of contract review cases used before",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends sending the project instructions in the system field and testing against the same contract review cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q17_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Version the system prompt with the code to keep the two environments from drifting apart.",
+      "quotation": "Versioning the system prompt with the code also keeps the two environments from drifting apart again.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends versioning the system prompt with the code to prevent the two environments from drifting apart.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The request's system field is omitted; it is the explicit mechanism for providing project instructions to the API.",
+        "issues": [
+          "The request's system field is omitted; it is the explicit mechanism for providing project instructions to the API."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

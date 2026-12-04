@@ -1,0 +1,467 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 9,
+  "takeaway": {
+    "situation": "Some findings comparing a supplier contract with its proposed amendment, both provided as PDFs, were attributed to the wrong contract.",
+    "solution": "Send each PDF as its own document block with a title that names that document, enable citations on both documents, and place the comparison question after the two documents; ask Claude to attribute each finding to a document by its title, and check in code that each cited passage comes from the document the finding names.",
+    "cs_concepts": [
+      "document blocks",
+      "citations",
+      "attribution by title"
+    ],
+    "agentic_engineering_concepts": [
+      "long-context guidance",
+      "checking in code",
+      "application guarantee"
+    ],
+    "recommendations": [
+      "Send each PDF as its own document block with a title that names that document, enable citations on both documents, and place the comparison question after the two documents",
+      "Ask Claude to attribute each finding to a document by its title, and check in code that each cited passage comes from the document the finding names"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Citations – How citations work",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: PDF support – How PDF support works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#how-pdf-support-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Long context prompting",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q9_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Some findings comparing a supplier contract with its proposed amendment",
+      "quotation": "A legal application compares a supplier contract with its proposed amendment",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes comparing a supplier contract with its proposed amendment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "both provided as PDFs",
+      "quotation": "both provided as PDFs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that both documents were provided as PDFs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "were attributed to the wrong contract",
+      "quotation": "some findings were attributed to the wrong contract",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly reports that some findings were attributed to the wrong contract.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send each PDF as its own document block with a title that names that document",
+      "quotation": "Send each PDF as its own document block with a title that names that document",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly matches the claim and the first correct message-design choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enable citations on both documents",
+      "quotation": "enable citations on both documents",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports enabling citations on both document blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "place the comparison question after the two documents",
+      "quotation": "place the comparison question after the two documents",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports placing the comparison question after both documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "ask Claude to attribute each finding to a document by its title",
+      "quotation": "Ask Claude to attribute each finding to a document by its title",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports requiring Claude to identify each finding's source by document title.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check in code that each cited passage comes from the document the finding names",
+      "quotation": "check in code that each cited passage comes from the document the finding names",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports programmatically checking that each cited passage belongs to the document named in the finding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "document blocks",
+      "quotation": "Separate document blocks with clear titles keep the two contracts distinct",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies separate document blocks as the mechanism for keeping the two contracts distinct.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "citations",
+      "quotation": "enabling citations makes Claude return the specific passages that support each claim",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that citations return passages supporting each claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "attribution by title",
+      "quotation": "Requiring attribution by title makes the source part of every finding",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports attributing every finding by document title.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "long-context guidance",
+      "quotation": "Putting the question after the documents follows Anthropic's long-context guidance",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies placing the question after documents as long-context guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "checking in code",
+      "quotation": "checking in code that each cited passage really comes from the named document turns attribution into something the application can verify",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly describes checking cited passages in application code to verify attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "application guarantee",
+      "quotation": "That check turns a model behavior into an application guarantee.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly characterizes the attribution check as an application guarantee.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send each PDF as its own document block with a title that names that document, enable citations on both documents, and place the comparison question after the two documents",
+      "quotation": "Send each PDF as its own document block with a title that names that document, enable citations on both documents, and place the comparison question after the two documents",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation appears verbatim in the explanation and correct answers, preserving document separation, titles, citations, and question placement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ask Claude to attribute each finding to a document by its title, and check in code that each cited passage comes from the document the finding names",
+      "quotation": "Ask Claude to attribute each finding to a document by its title, and check in code that each cited passage comes from the document the finding names",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation appears verbatim in the explanation and correct answers, preserving title-based attribution and programmatic validation of cited passages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Citations – How citations work — https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the Citations documentation link in the field and appropriately supports the explanation’s citation-related claims.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: PDF support – How PDF support works — https://platform.claude.com/docs/en/build-with-claude/pdf-support#how-pdf-support-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#how-pdf-support-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the PDF support documentation link in the field and is relevant to handling separate PDF documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Long context prompting — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the long-context prompting documentation link and directly supports placing the comparison question after the documents.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

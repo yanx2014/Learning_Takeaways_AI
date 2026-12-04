@@ -1,0 +1,582 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 51,
+    "question_start": 101831,
+    "question_end": 103679,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#the-subprocess-model",
+        "start": 103147,
+        "end": 103308,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#session-and-state-persistence",
+        "start": 103308,
+        "end": 103487,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/session-storage#resume-from-the-store",
+        "start": 103487,
+        "end": 103673,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 51,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Claude Agent SDK",
+      "transcripts",
+      "SessionStore adapter",
+      "resumed by session ID"
+    ],
+    "cs_concepts": [
+      "Kubernetes cluster",
+      "private package mirrors",
+      "custom observability sidecars",
+      "internal identity controls",
+      "subprocess",
+      "container",
+      "local disk",
+      "durable storage",
+      "restart or rescheduling"
+    ],
+    "situation": "An engineering company must run its code-migration agent in its existing Kubernetes cluster with operations owning the runtime, while users need to resume interrupted migrations the next day.",
+    "solution": "Host the Claude Agent SDK in the company's Kubernetes cluster, with operations owning the runtime and one subprocess per session in its own container, and mirror transcripts to durable storage with a SessionStore adapter so migrations can be resumed by session ID the next day, even on a different pod.",
+    "recommendations": [
+      "Host the Claude Agent SDK in the company's cluster, one subprocess per session in its own container.",
+      "Mirror transcripts to durable storage with a SessionStore adapter for resume."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hosting the Agent SDK – The subprocess model",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#the-subprocess-model",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hosting the Agent SDK – Session and state persistence",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#session-and-state-persistence",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Persist sessions to external storage – Resume from the store",
+        "url": "https://code.claude.com/docs/en/agent-sdk/session-storage#resume-from-the-store",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q51_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Agent SDK",
+      "quotation": "The Agent SDK runs inside a process the company operates",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Claude Agent SDK is the agent runtime hosted in the company's cluster.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "transcripts",
+      "quotation": "mirror transcripts to durable storage with a SessionStore adapter",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Transcripts preserve session context for interrupted migrations to resume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "SessionStore adapter",
+      "quotation": "mirror transcripts to durable storage with a SessionStore adapter",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The SessionStore adapter mirrors agent session transcripts to durable storage for later resumption.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "resumed by session ID",
+      "quotation": "a migration can be resumed by session ID the next day, even on a different pod",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Resuming by session ID restores an interrupted migration across time and potentially across pods.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Kubernetes cluster",
+      "quotation": "an existing Kubernetes cluster",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The existing Kubernetes cluster provides the deployment environment for the agent runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "private package mirrors",
+      "quotation": "private package mirrors",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Private package mirrors are cluster infrastructure available to the hosted runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom observability sidecars",
+      "quotation": "custom observability sidecars",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Custom observability sidecars are general container infrastructure provided by the cluster.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "internal identity controls",
+      "quotation": "internal identity controls",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Internal identity controls are general access-control infrastructure provided by the cluster.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "subprocess",
+      "quotation": "Each session runs as a subprocess",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A subprocess is the general operating-system mechanism used to run each session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "container",
+      "quotation": "one subprocess per session in its own container",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A container isolates the subprocess for each session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "local disk",
+      "quotation": "its transcript on local disk",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Local disk stores each session transcript but may be lost when its container restarts or is rescheduled.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_8",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "durable storage",
+      "quotation": "mirror transcripts to durable storage",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Durable storage preserves mirrored transcripts beyond the lifetime of a container.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_9",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "restart or rescheduling",
+      "quotation": "that disk is lost on restart or rescheduling",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Restart or rescheduling describes lifecycle events that can cause loss of container-local disk.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An engineering company must run its code-migration agent in its existing Kubernetes cluster",
+      "quotation": "An engineering company must run its code-migration agent inside an existing Kubernetes cluster",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires running the company's code-migration agent inside its existing Kubernetes cluster.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "operations owning the runtime",
+      "quotation": "Operations staff must own the runtime",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that operations staff must own the runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "users need to resume interrupted migrations the next day",
+      "quotation": "users expect to resume interrupted migrations the next day",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that users expect to resume interrupted migrations the next day.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Host the Claude Agent SDK in the company's Kubernetes cluster",
+      "quotation": "Host the Claude Agent SDK in the company's cluster",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies hosting the Claude Agent SDK in the company's cluster, identified as Kubernetes in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "operations owning the runtime",
+      "quotation": "operations owns the runtime",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that operations owns the runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "one subprocess per session in its own container",
+      "quotation": "one subprocess per session in its own container",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies one subprocess per session in its own container.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "mirror transcripts to durable storage with a SessionStore adapter",
+      "quotation": "mirror transcripts to durable storage with a SessionStore adapter",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for mirroring transcripts to durable storage with a SessionStore adapter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "migrations can be resumed by session ID the next day, even on a different pod",
+      "quotation": "a migration can be resumed by session ID the next day, even on a different pod.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that a migration can resume by session ID the next day, even on a different pod.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Host the Claude Agent SDK in the company's cluster, one subprocess per session in its own container.",
+      "quotation": "Host the Claude Agent SDK in the company's cluster, one subprocess per session in its own container, and mirror transcripts to durable storage with a SessionStore adapter for resume",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends hosting the SDK in the company's cluster with one subprocess per session in its own container.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Mirror transcripts to durable storage with a SessionStore adapter for resume.",
+      "quotation": "the hosting guidance is to mirror transcripts to durable storage with a SessionStore adapter.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends mirroring transcripts to durable storage with a SessionStore adapter so interrupted migrations can resume.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the agent-hosting model: one subprocess per session in its own container, with operations staff owning the runtime.",
+        "issues": [
+          "The field omits the agent-hosting model: one subprocess per session in its own container, with operations staff owning the runtime."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "9/9 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the existing cluster provides private package mirrors, custom observability sidecars, and internal identity controls, which motivate hosting the agent there.",
+        "issues": [
+          "The situation omits that the existing cluster provides private package mirrors, custom observability sidecars, and internal identity controls, which motivate hosting the agent there."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

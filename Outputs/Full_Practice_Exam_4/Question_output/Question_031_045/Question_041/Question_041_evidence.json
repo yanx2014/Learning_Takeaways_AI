@@ -1,0 +1,413 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 41,
+  "takeaway": {
+    "situation": "A support assistant returns accurate answers from plain-text knowledge-base articles, but reviewers cannot trace each claim to its source URL.",
+    "solution": "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for each result.",
+    "cs_concepts": [
+      "plain text",
+      "URL",
+      "array of text content"
+    ],
+    "agentic_engineering_concepts": [
+      "search_kb",
+      "tool results",
+      "search_result",
+      "retrieval-augmented applications",
+      "citations",
+      "search_result_location"
+    ],
+    "recommendations": [
+      "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for those results."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Search results – Method 1: Search results from tool calls",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#method-1-search-results-from-tool-calls",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Search results – Citation control",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#citation-control",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Search results – Claude's response with citations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/search-results#claudes-response-with-citations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q41_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support assistant returns accurate answers from plain-text knowledge-base articles",
+      "quotation": "A support assistant has a search_kb tool that returns knowledge-base articles to Claude as plain text inside tool results. Answers are accurate",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the assistant receives plain-text knowledge-base articles and produces accurate answers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "reviewers cannot trace each claim to its source URL",
+      "quotation": "the support team cannot see which article supports each statement, and auditors want every claim linked to the article URL it came from.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The question says the support team cannot identify the supporting article for each statement and auditors want claims linked to article URLs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for each result",
+      "quotation": "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for those results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer and explanation, including article URLs, titles, text content, and enabled citations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "plain text",
+      "quotation": "as plain text inside tool results",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly describes articles returned as plain text, establishing the existing format that lacks visible attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "URL",
+      "quotation": "the article URL",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The article URL is the requested attribution target and serves as the search result source.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "array of text content",
+      "quotation": "a title, and an array of text content.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies an array of text content as a component of each search result block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "search_kb",
+      "quotation": "a search_kb tool",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies search_kb as the custom tool returning knowledge-base articles.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool results",
+      "quotation": "inside tool results",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says the articles currently appear as plain text inside tool results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "search_result",
+      "quotation": "a search_result block",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies a search_result block for each article.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "retrieval-augmented applications",
+      "quotation": "retrieval-augmented applications",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies retrieval-augmented applications as beneficiaries of citations from search_result blocks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "citations",
+      "quotation": "with citations enabled for those results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer requires citations to be enabled for the results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "search_result_location",
+      "quotation": "search_result_location citations",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation names search_result_location citations as the references attached to text drawn from articles.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for those results.",
+      "quotation": "Return each article from search_kb as a search_result block with its URL as source, a title, and text content, with citations enabled for those results",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends returning each article as a search_result block with its URL, title, text content, and citations enabled.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/search-results#method-1-search-results-from-tool-calls",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/search-results#method-1-search-results-from-tool-calls",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to the section on returning search results from tool calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/search-results#citation-control",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/search-results#citation-control",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the citation control link, relevant to enabling citations for search results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/search-results#claudes-response-with-citations",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/search-results#claudes-response-with-citations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to the section about Claude's response with citations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits search_result blocks, source and title fields, citation enablement, and search_result_location citations, which are central to the solution.",
+        "issues": [
+          "The field omits search_result blocks, source and title fields, citation enablement, and search_result_location citations, which are central to the solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

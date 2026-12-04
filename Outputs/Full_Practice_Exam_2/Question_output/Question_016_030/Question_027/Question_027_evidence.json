@@ -1,0 +1,468 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 27,
+    "question_start": 51165,
+    "question_end": 53207,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "start": 52613,
+        "end": 52740,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents",
+        "start": 52740,
+        "end": 53009,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#api-parameter-deprecations",
+        "start": 53009,
+        "end": 53201,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 27,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "request and response traces",
+      "context",
+      "model behavior"
+    ],
+    "cs_concepts": [
+      "preprocessing",
+      "truncates attachments",
+      "Systematic debugging",
+      "request ID",
+      "controlled test"
+    ],
+    "situation": "A Claude assistant assigns inconsistent categories to similar supplier reports despite an unchanged prompt template and model selection, while preprocessing sometimes truncates attachments and complete requests have never been captured.",
+    "solution": "Record complete request and response traces, including instructions, messages, parameters, and outputs, then compare successful and inconsistent runs to locate meaningful differences before changing the integration.",
+    "recommendations": [
+      "Record complete request and response traces, including instructions, messages, parameters, and outputs, then compare successful and inconsistent runs to locate meaningful differences.",
+      "Log each response's request ID so specific requests can be referenced if support is needed.",
+      "Use the evidence to form a specific hypothesis and conduct a controlled test of the remedy."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Errors – Request ID",
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – How to think about non-determinism in evaluations for agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-to-think-about-non-determinism-in-evaluations-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model deprecations – API parameter deprecations",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#api-parameter-deprecations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q27_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "request and response traces",
+      "quotation": "Record complete request and response traces, including instructions, messages, parameters, and outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly recommends recording complete request and response traces to investigate inconsistent assistant behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "An unchanged template and model selection do not prove that each request used identical messages, context, or parameters",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies differences in request context as a possible cause of inconsistent model behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model behavior",
+      "quotation": "separating integration problems from model behavior",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly distinguishes integration problems from model behavior when comparing traces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "preprocessing",
+      "quotation": "Some reports pass through a preprocessing step that sometimes truncates attachments",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question identifies preprocessing as a computing step that can alter report attachments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "truncates attachments",
+      "quotation": "Some reports pass through a preprocessing step that sometimes truncates attachments",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Attachment truncation is a general data-processing issue explicitly identified as a possible source of inconsistent inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Systematic debugging",
+      "quotation": "Systematic debugging starts by establishing what the application actually sent and received.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies systematic debugging as the method for investigating the application's requests and responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request ID",
+      "quotation": "Logging each response's request ID also lets the team reference specific requests if it needs support.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation recommends logging each response's request ID to identify specific requests when seeking support.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "controlled test",
+      "quotation": "The evidence then supports a specific hypothesis and a controlled test of the remedy.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation describes a controlled test as the way to evaluate a proposed remedy after forming a hypothesis.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude assistant assigns inconsistent categories to similar supplier reports despite an unchanged prompt template and model selection",
+      "quotation": "A Claude assistant assigns inconsistent categories to similar supplier reports, although the prompt template and model selection have not changed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes inconsistent categories despite an unchanged prompt template and model selection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "preprocessing sometimes truncates attachments",
+      "quotation": "Some reports pass through a preprocessing step that sometimes truncates attachments",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that preprocessing sometimes truncates attachments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "complete requests have never been captured",
+      "quotation": "the team has never captured complete requests",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the team has never captured complete requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Record complete request and response traces, including instructions, messages, parameters, and outputs",
+      "quotation": "Record complete request and response traces, including instructions, messages, parameters, and outputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for recording complete request and response traces with these details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then compare successful and inconsistent runs to locate meaningful differences",
+      "quotation": "then compare successful and inconsistent runs to locate meaningful differences",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs comparing successful and inconsistent runs to locate meaningful differences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "before changing the integration",
+      "quotation": "You need to investigate systematically before changing the integration.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires systematic investigation before changing the integration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record complete request and response traces, including instructions, messages, parameters, and outputs, then compare successful and inconsistent runs to locate meaningful differences.",
+      "quotation": "Record complete request and response traces, including instructions, messages, parameters, and outputs, then compare successful and inconsistent runs to locate meaningful differences",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends recording complete traces and comparing successful and inconsistent runs to identify meaningful differences.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log each response's request ID so specific requests can be referenced if support is needed.",
+      "quotation": "Logging each response's request ID also lets the team reference specific requests if it needs support.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends logging response request IDs so the team can reference specific requests when seeking support.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the evidence to form a specific hypothesis and conduct a controlled test of the remedy.",
+      "quotation": "The evidence then supports a specific hypothesis and a controlled test of the remedy.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the evidence supports a specific hypothesis and a controlled test of the remedy.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

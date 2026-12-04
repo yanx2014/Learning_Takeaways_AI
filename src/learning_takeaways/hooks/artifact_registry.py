@@ -112,7 +112,79 @@ class ArtifactRegistry:
             record['status'] = 'REMOVED'
             atomic_json(self.manifest, state)
 
-    def replace(self, relative: str, content: bytes) -> str:
+    def remove_all(self) -> list[str]:
+        """Remove confirmed artifacts after validating the entire owned set.
+
+        Unknown files are never adopted or deleted. A crash during removal
+        leaves a DELETING marker and requires explicit reconciliation.
+        """
+        with self._locked():
+            state = self._load()
+            pending = []
+            for relative, record in sorted(state['artifacts'].items()):
+                path = Path(relative)
+                if (not relative or path.is_absolute() or '..' in path.parts
+                        or path.as_posix() != relative or ':' in relative or '\\' in relative
+                        or any(part.startswith('.artifacts-') for part in path.parts)
+                        or not isinstance(record, dict)):
+                    raise CleanupError('Invalid registered artifact')
+                if record.get('status') == 'REMOVED':
+                    continue
+                if record.get('status') != 'CREATED':
+                    raise CleanupError('Artifact removal needs reconciliation')
+                target = self.root / path
+                _assert_lexical_within(target, self.root)
+                if not target.is_file() or target.is_symlink():
+                    raise CleanupError('Registered artifact is missing or unsafe')
+                if hashlib.sha256(target.read_bytes()).hexdigest() != record.get('sha256'):
+                    raise CleanupError('Registered artifact hash changed')
+                pending.append((relative, target, record))
+            removed = []
+            for relative, target, record in pending:
+                # Check again immediately before the recorded deletion intent.
+                _assert_lexical_within(target, self.root)
+                if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != record['sha256']:
+                    raise CleanupError('Registered artifact changed during cleanup')
+                record['status'] = 'DELETING'
+                atomic_json(self.manifest, state)
+                _assert_lexical_within(target, self.root)
+                target.unlink()
+                record['status'] = 'REMOVED'
+                atomic_json(self.manifest, state)
+                removed.append(relative)
+            return removed
+
+    def read(self, relative: str) -> bytes:
+        """Read only a confirmed, unchanged artifact belonging to this run."""
+        path = Path(relative)
+        if (not relative or path.is_absolute() or '..' in path.parts
+                or path.as_posix() != relative or ':' in relative or '\\' in relative):
+            raise CleanupError('Invalid artifact path')
+        target = self.root / path
+        with self._locked():
+            record = self._load()['artifacts'].get(relative)
+            if not isinstance(record, dict) or record.get('status') != 'CREATED':
+                raise CleanupError('Artifact is not confirmed as created by this run')
+            _assert_lexical_within(target, self.root)
+            if not target.is_file() or target.is_symlink():
+                raise CleanupError('Registered artifact is missing or unsafe')
+            content = target.read_bytes()
+            if hashlib.sha256(content).hexdigest() != record.get('sha256'):
+                raise CleanupError('Registered artifact hash changed')
+            return content
+
+    def write(self, relative: str, content: bytes) -> str:
+        """Create a new file or replace one already recorded by this run.
+
+        Both branches recheck ownership under the registry lock; an unrelated
+        file appearing between this choice and that check cannot be adopted.
+        """
+        target = self.root / relative
+        if target.exists() or target.is_symlink():
+            return self.replace(relative, content)
+        return self.create(relative, content)
+
+    def replace(self, relative: str, content: bytes, *, expected_sha256: str | None = None) -> str:
         """Atomically replace a confirmed owned file, retaining interrupted intent."""
         path = Path(relative)
         if (not relative or path.is_absolute() or '..' in path.parts
@@ -126,6 +198,8 @@ class ArtifactRegistry:
             record = state['artifacts'].get(relative)
             if not isinstance(record, dict) or record.get('status') != 'CREATED':
                 raise CleanupError('Artifact is not confirmed as created by this run')
+            if expected_sha256 is not None and record.get('sha256') != expected_sha256:
+                raise CleanupError('Registered artifact version changed')
             _assert_lexical_within(target, self.root)
             if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != record.get('sha256'):
                 raise CleanupError('Registered artifact is missing or changed')

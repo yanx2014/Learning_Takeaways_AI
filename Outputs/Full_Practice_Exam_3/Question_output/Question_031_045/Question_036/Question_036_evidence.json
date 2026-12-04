@@ -1,0 +1,333 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 36,
+  "takeaway": {
+    "situation": "A municipal permit assistant must process applicant data on US-based infrastructure with auditable evidence for each request.",
+    "solution": "Set inference_geo to us on each Messages request and record the inference_geo value reported in each response's usage object as per-request audit evidence.",
+    "cs_concepts": [
+      "infrastructure requirement",
+      "code review"
+    ],
+    "agentic_engineering_concepts": [
+      "inference_geo",
+      "usage object"
+    ],
+    "recommendations": [
+      "Require inference_geo set to us on each Messages request.",
+      "Record the inference_geo value reported in each response's usage object as audit evidence for that request.",
+      "Check the parameter in code review so a missing setting is caught before deployment."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Data residency – Inference geo",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/data-residency#inference-geo",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Data residency – Response",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/data-residency#response",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q36_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A municipal permit assistant must process applicant data on US-based infrastructure with auditable evidence for each request.",
+      "quotation": "A municipal permit assistant will extract fields from applications submitted by residents. The city's legal team adds a requirement that model inference on applicant data must run only on US-based infrastructure, and auditors must be able to confirm this for each request.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The source requires US-based model inference and per-request audit confirmation; the claim accurately captures the context but broadens inference to all data processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Set inference_geo to us on each Messages request",
+      "quotation": "Require inference_geo set to us on each Messages request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the specified per-request inference_geo setting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "record the inference_geo value reported in each response's usage object as per-request audit evidence",
+      "quotation": "record the inference_geo value that each response's usage object reports as the audit evidence for that request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the specified per-request audit evidence from the response usage object.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "infrastructure requirement",
+      "quotation": "Where inference runs is an infrastructure requirement",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies where inference runs as an infrastructure requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "code review",
+      "quotation": "The same parameter can be checked in code review",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly says the inference location parameter can be checked in code review before deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "inference_geo",
+      "quotation": "the inference_geo parameter set to \"us\" restricts a request to US-based infrastructure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies inference_geo as the request parameter controlling where inference runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "usage object",
+      "quotation": "The response's usage object includes an inference_geo field",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the response usage object as containing the per-request inference_geo audit evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Require inference_geo set to us on each Messages request.",
+      "quotation": "Require inference_geo set to us on each Messages request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires setting inference_geo to us on every Messages request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record the inference_geo value reported in each response's usage object as audit evidence for that request.",
+      "quotation": "record the inference_geo value that each response's usage object reports as the audit evidence for that request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends recording the response usage object's inference_geo value as per-request audit evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check the parameter in code review so a missing setting is caught before deployment.",
+      "quotation": "The same parameter can be checked in code review, so a missing setting is caught before deployment.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly suggests checking the parameter during code review to catch omissions before deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Data residency – Inference geo: https://platform.claude.com/docs/en/build-with-claude/data-residency#inference-geo",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/data-residency#inference-geo",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link, and its inference geo label is directly relevant to the request configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Data residency – Response: https://platform.claude.com/docs/en/build-with-claude/data-residency#response",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/data-residency#response",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link, and its response label is directly relevant to per-request audit evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field broadens the requirement from model inference on applicant data to all processing of applicant data.",
+        "issues": [
+          "The field broadens the requirement from model inference on applicant data to all processing of applicant data."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits data residency and per-request audit logging, which are central concepts in the explanation.",
+        "issues": [
+          "The field omits data residency and per-request audit logging, which are central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The Workspace geo reference included in the question extraction is omitted from the field.",
+        "issues": [
+          "The Workspace geo reference included in the question extraction is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

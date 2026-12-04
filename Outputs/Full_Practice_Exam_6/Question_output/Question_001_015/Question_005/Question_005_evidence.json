@@ -1,0 +1,506 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 5,
+    "question_start": 8328,
+    "question_end": 10947,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 10468,
+        "end": 10637,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+        "start": 10637,
+        "end": 10788,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#file-expiration",
+        "start": 10788,
+        "end": 10941,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 5,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "Files API",
+      "file_id",
+      "workspace",
+      "API key",
+      "isolation boundary",
+      "application database",
+      "ownership check",
+      "untrusted sources",
+      "multi-tenant application",
+      "hard isolation",
+      "server-side references"
+    ],
+    "situation": "A contract-review SaaS accepts client-supplied file_id values while all customers share one workspace and API key, potentially exposing another customer's files.",
+    "solution": "Create a separate workspace for each customer and access its files only with an API key scoped to that workspace, the isolation boundary for files; keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check.",
+    "recommendations": [
+      "Never accept file_id values from end users or other untrusted sources.",
+      "Keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check.",
+      "For a multi-tenant application, use a separate workspace for each tenant.",
+      "Access files that must stay separate only with keys scoped to their workspace."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – File lifecycle",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – File expiration",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#file-expiration",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q5_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "upload PDFs once through the Files API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The Files API provides the file storage interface central to the access-control question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file_id",
+      "quotation": "sends the file_id of a chosen document",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The file_id identifies a stored document and is central to the authorization problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "workspace",
+      "quotation": "all customers share one workspace and API key",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The workspace defines the file isolation boundary discussed in the solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "all customers share one workspace and API key",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The API key controls workspace access and must be scoped appropriately.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "isolation boundary",
+      "quotation": "The workspace is the isolation boundary for files.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The isolation boundary determines which files a workspace key can access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "application database",
+      "quotation": "map each customer's documents in the application database",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The application database stores the mapping between customers and their documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "ownership check",
+      "quotation": "resolve a document choice to a file_id only after an ownership check",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The ownership check verifies authorization before resolving a document to a file_id.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_8",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "untrusted sources",
+      "quotation": "never to accept file_id values from end users or other untrusted sources",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "Untrusted sources identify inputs whose supplied file IDs must not be accepted directly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_9",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-tenant application",
+      "quotation": "For a multi-tenant application, the documentation recommends a separate workspace for each tenant",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The multi-tenant application context motivates separating each customer's data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_10",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "hard isolation",
+      "quotation": "gives each tenant's data hard isolation from the others",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Hard isolation describes the separation provided by individual tenant workspaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_concepts_11",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side references",
+      "quotation": "Treating file IDs as server-side references",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Server-side references keep file identifiers under application control before authorized use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A contract-review SaaS accepts client-supplied file_id values while all customers share one workspace and API key",
+      "quotation": "The web client currently sends the file_id of a chosen document with each chat request, and all customers share one workspace and API key.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the client sends the chosen document's file_id and all customers share one workspace and API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "potentially exposing another customer's files",
+      "quotation": "a user-supplied ID could expose another user's content.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a user-supplied ID could expose another user's content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Create a separate workspace for each customer and access its files only with an API key scoped to that workspace, the isolation boundary for files",
+      "quotation": "Create a separate workspace for each customer and access its files only with an API key scoped to that workspace, as the workspace is the isolation boundary for files",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately states the source's per-customer workspace and workspace-scoped key requirements, including the file isolation boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check",
+      "quotation": "Keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately states the source's server-side file ID storage, customer-document mapping, and ownership check before resolving a file_id.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Never accept file_id values from end users or other untrusted sources.",
+      "quotation": "The documentation therefore says never to accept file_id values from end users or other untrusted sources, because a user-supplied ID could expose another user's content.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this recommendation to the documentation and explains the risk of exposing another user's content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check.",
+      "quotation": "Keep file IDs on the server, map each customer's documents in the application database, and resolve a document choice to a file_id only after an ownership check",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends server-side file IDs, customer document mapping, and an ownership check before resolving a document choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For a multi-tenant application, use a separate workspace for each tenant.",
+      "quotation": "For a multi-tenant application, the documentation recommends a separate workspace for each tenant, which gives each tenant's data hard isolation from the others.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes a separate workspace for each tenant to documentation guidance for multi-tenant applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Access files that must stay separate only with keys scoped to their workspace.",
+      "quotation": "Files that must stay separate should be accessed only with keys scoped to their workspace.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends accessing files that must remain separate only with workspace-scoped keys.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "11 claim(s) assessed; material field issue(s): Material omission: \"user-to-file mapping\" describes the application-level association used to enforce document ownership. Material omission: \"keys scoped to their workspace\" describes the access-control boundary central to the solution.",
+        "issues": [
+          "Material omission: \"user-to-file mapping\" describes the application-level association used to enforce document ownership.",
+          "Material omission: \"keys scoped to their workspace\" describes the access-control boundary central to the solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

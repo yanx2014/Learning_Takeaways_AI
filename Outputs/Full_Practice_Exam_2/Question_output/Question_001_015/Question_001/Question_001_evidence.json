@@ -1,0 +1,407 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 1,
+    "question_start": 0,
+    "question_end": 1828,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/settings#settings-precedence",
+        "start": 1336,
+        "end": 1494,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings#confirm-what-loaded",
+        "start": 1494,
+        "end": 1652,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/debug-your-config#check-resolved-settings",
+        "start": 1652,
+        "end": 1822,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 1,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Claude Code settings",
+      "model",
+      "settings merge across scopes",
+      "/status",
+      "managed settings"
+    ],
+    "cs_concepts": [],
+    "situation": "A developer's Claude Code sessions use a different model from the team's committed choice for unknown reasons, and the team needs a choice individuals cannot override.",
+    "solution": "Run /status to see which settings files loaded, look for an override in the developer's local or command-line settings, and set the model in managed settings if it must be enforced.",
+    "recommendations": [
+      "Run /status to see which settings files loaded.",
+      "Look for an override in the developer's local or command-line settings.",
+      "Set the model in managed settings if it must be enforced.",
+      "Keep the team's committed settings as defaults for everything that does not need enforcement."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Settings precedence",
+        "url": "https://code.claude.com/docs/en/settings#settings-precedence",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Confirm what loaded",
+        "url": "https://code.claude.com/docs/en/settings#confirm-what-loaded",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Debug your configuration – Check resolved settings",
+        "url": "https://code.claude.com/docs/en/debug-your-config#check-resolved-settings",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q1_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code settings",
+      "quotation": "Claude Code settings merge across scopes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Claude Code settings configure the agent environment and are central to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model",
+      "quotation": "including the model it wants everyone to use",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The model is the agent configuration choice the team wants to enforce.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "settings merge across scopes",
+      "quotation": "Claude Code settings merge across scopes, and among user, project, and local settings, the closer scope wins: local overrides project.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Settings merging across scopes explains how the developer can receive a different model configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "/status",
+      "quotation": "/status lists which settings files loaded for the session",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "/status identifies the settings files loaded for the agent session and helps diagnose the override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "managed settings",
+      "quotation": "Managed settings sit above all of these, and nothing in personal files overrides a managed key.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Managed settings enforce the model choice above personal settings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A developer's Claude Code sessions use a different model from the team's committed choice for unknown reasons",
+      "quotation": "A team commits Claude Code settings in .claude/settings.json, including the model it wants everyone to use. One developer's sessions use a different model, and nobody knows why.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that one developer's sessions use a different model from the team's committed choice, and nobody knows why.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team needs a choice individuals cannot override",
+      "quotation": "The team wants to find the cause and make the model choice one that individuals cannot override.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the team wants a model choice that individuals cannot override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run /status to see which settings files loaded",
+      "quotation": "Run /status to see which settings files loaded",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends running /status to identify loaded settings files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "look for an override in the developer's local or command-line settings",
+      "quotation": "look for an override in the developer's local or command-line settings",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends checking local and command-line settings for an override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "set the model in managed settings if it must be enforced",
+      "quotation": "set the model in managed settings if it must be enforced",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends managed settings to enforce the model choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run /status to see which settings files loaded.",
+      "quotation": "Run /status to see which settings files loaded",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends running /status to identify the settings files loaded.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Look for an override in the developer's local or command-line settings.",
+      "quotation": "look for an override in the developer's local or command-line settings",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends checking the developer's local or command-line settings for an override.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set the model in managed settings if it must be enforced.",
+      "quotation": "set the model in managed settings if it must be enforced",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends managed settings to enforce the model choice.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q1_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the team's committed settings as defaults for everything that does not need enforcement.",
+      "quotation": "The team's committed settings can stay as defaults for everything that does not need enforcement.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says committed team settings can remain defaults for settings that do not require enforcement.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the explicit override layers: local overrides project, and command-line settings act as another override layer. The field omits the enforcement distinction that nothing in personal files overrides a managed key.",
+        "issues": [
+          "The field omits the explicit override layers: local overrides project, and command-line settings act as another override layer.",
+          "The field omits the enforcement distinction that nothing in personal files overrides a managed key."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's goal of finding the cause of the different model selection.",
+        "issues": [
+          "The situation omits the team's goal of finding the cause of the different model selection."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

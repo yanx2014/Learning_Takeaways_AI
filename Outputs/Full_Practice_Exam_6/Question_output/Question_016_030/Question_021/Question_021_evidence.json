@@ -1,0 +1,401 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 21,
+    "question_start": 41428,
+    "question_end": 43233,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 42732,
+        "end": 42898,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#understand-how-features-load",
+        "start": 42898,
+        "end": 43072,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/skills#where-skills-live",
+        "start": 43072,
+        "end": 43227,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 21,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "project skill",
+      "Skills",
+      "loads on demand",
+      "short description",
+      "full content loads when a task matches"
+    ],
+    "cs_concepts": [
+      "version control"
+    ],
+    "situation": "A repository has a stable, eight-step release-review procedure that Claude Code should load only for matching tasks, with no external system access needed.",
+    "solution": "Package the eight-step release-review procedure as a project skill in .claude/skills with a description of when it applies, so Claude loads the full instructions only for release reviews without needing a server, tool code, or separate agent.",
+    "recommendations": [
+      "Package the procedure as a project skill in .claude/skills with a description of when it applies, so that Claude loads the full instructions only for release reviews"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Understand how features load",
+        "url": "https://code.claude.com/docs/en/features-overview#understand-how-features-load",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Choose where skills load",
+        "url": "https://code.claude.com/docs/en/skills#where-skills-live",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q21_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "project skill",
+      "quotation": "A project skill lives in the repository, so the whole team gets the same procedure through version control.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The project skill packages shared instructions for Claude Code and is the recommended customization.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Skills",
+      "quotation": "Skills are reusable instructions that Claude Code loads on demand.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Skills are reusable instructions that Claude Code loads as needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "loads on demand",
+      "quotation": "Skills are reusable instructions that Claude Code loads on demand.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "On-demand loading controls when skill instructions enter the agent's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "short description",
+      "quotation": "At the start of a session only each skill's short description is visible, and the full content loads when a task matches, which is exactly the behavior the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The short description is initially visible and helps Claude recognize when a skill applies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "full content loads when a task matches",
+      "quotation": "At the start of a session only each skill's short description is visible, and the full content loads when a task matches, which is exactly the behavior the team wants.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Loading full content when a task matches describes the desired task-specific context behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "version control",
+      "quotation": "A project skill lives in the repository, so the whole team gets the same procedure through version control.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly identifies version control as the mechanism for sharing the repository's procedure across the team.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A repository has a stable, eight-step release-review procedure",
+      "quotation": "A repository has a stable, eight-step release-review procedure written entirely as instructions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a repository with a stable, eight-step release-review procedure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code should load only for matching tasks",
+      "quotation": "The team wants Claude Code to recognize release-review tasks and load the full procedure only for them, keeping it out of context the rest of the time.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question says Claude Code should load the full procedure only for release-review tasks, though the claim's wording obscures what loads.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "no external system access needed",
+      "quotation": "No external system access is needed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that no external system access is needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Package the eight-step release-review procedure as a project skill in .claude/skills with a description of when it applies",
+      "quotation": "Package the procedure as a project skill in .claude/skills with a description of when it applies",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies a project skill in .claude/skills with a description of when it applies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "eight-step release-review procedure",
+      "quotation": "a stable, eight-step release-review procedure written entirely as instructions",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes a stable, eight-step release-review procedure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so Claude loads the full instructions only for release reviews",
+      "quotation": "so that Claude loads the full instructions only for release reviews",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer says Claude loads the full instructions only for release reviews.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "without needing a server, tool code, or separate agent",
+      "quotation": "a skill needs no server, tool code, or separate agent to deliver it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the instruction-only procedure needs no server, tool code, or separate agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q21_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Package the procedure as a project skill in .claude/skills with a description of when it applies, so that Claude loads the full instructions only for release reviews",
+      "quotation": "Package the procedure as a project skill in .claude/skills with a description of when it applies, so that Claude loads the full instructions only for release reviews",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a project skill in .claude/skills with an applicability description to load the procedure for release reviews.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the procedure is written entirely as instructions, a detail relevant to the choice of customization. “Claude Code should load only for matching tasks” is grammatically ambiguous: the procedure, not Claude Code itself, should load only for matching tasks.",
+        "issues": [
+          "The situation omits that the procedure is written entirely as instructions, a detail relevant to the choice of customization.",
+          "“Claude Code should load only for matching tasks” is grammatically ambiguous: the procedure, not Claude Code itself, should load only for matching tasks."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

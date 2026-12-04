@@ -1,0 +1,469 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 49,
+  "takeaway": {
+    "situation": "A recurring recoverable tool error can keep the agent loop running for hours without a predictable cost bound or clear early-stop signal while recovery from occasional failures must remain possible.",
+    "solution": "Count iterations and stop with an explicit max-turns error once a set limit is reached, while still returning tool failures to Claude as is_error results so that it can retry or adapt its approach.",
+    "cs_concepts": [
+      "maximum number of iterations",
+      "upper bound on calls and cost",
+      "explicit max-turns error"
+    ],
+    "agentic_engineering_concepts": [
+      "agent loop",
+      "max_turns",
+      "error_max_turns",
+      "tool_result blocks",
+      "is_error"
+    ],
+    "recommendations": [
+      "Count iterations and stop with an explicit max-turns error once a set limit is reached.",
+      "Return tool failures as tool_result blocks with is_error set to true to preserve recovery behavior."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How the agent loop works – Turns and budget",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Build a tool-using agent – Ring 4: Error handling",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Build a tool-using agent – Ring 2: The agentic loop",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q49_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A recurring recoverable tool error can keep the agent loop running for hours",
+      "quotation": "A tool in the agent loop below can keep returning the same recoverable error, and some runs have lasted hours.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that repeated recoverable errors can keep the loop running and that some runs lasted hours.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without a predictable cost bound or clear early-stop signal",
+      "quotation": "Operations wants every run to end within a predictable cost and to signal clearly when it stops early",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 92,
+        "explanation": "Exact quotation match; semantic relevance 92/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 92,
+        "relevance_explanation": "The quotation directly establishes predictable cost and clear early-stop signaling as unmet operational requirements, though it does not explicitly say none currently exist.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "while recovery from occasional failures must remain possible.",
+      "quotation": "while Claude keeps the ability to recover from occasional tool failures.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that Claude must retain the ability to recover from occasional tool failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Count iterations and stop with an explicit max-turns error once a set limit is reached",
+      "quotation": "Count iterations and stop with an explicit max-turns error once a set limit is reached",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states this iteration cap and explicit max-turns error verbatim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "while still returning tool failures to Claude as is_error results",
+      "quotation": "while still returning tool failures to Claude as is_error results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires returning tool failures to Claude as is_error results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so that it can retry or adapt its approach.",
+      "quotation": "so that it can retry or adapt its approach",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states that this error reporting lets Claude retry or adapt its approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "maximum number of iterations",
+      "quotation": "A maximum number of iterations gives every run an upper bound on calls and cost, and an explicit max-turns error tells operations why the run stopped.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a maximum number of iterations bounds every run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "upper bound on calls and cost",
+      "quotation": "A maximum number of iterations gives every run an upper bound on calls and cost, and an explicit max-turns error tells operations why the run stopped.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly identifies an upper bound on calls and cost as the iteration limit's benefit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "explicit max-turns error",
+      "quotation": "A maximum number of iterations gives every run an upper bound on calls and cost, and an explicit max-turns error tells operations why the run stopped.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says a max-turns error clearly tells operations why the run stopped.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent loop",
+      "quotation": "A tool in the agent loop below can keep returning the same recoverable error, and some runs have lasted hours.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the problematic code as an agent loop that may continue indefinitely.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_turns",
+      "quotation": "The Agent SDK follows the same pattern: its max_turns option ends the loop and reports an error_max_turns result subtype.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names max_turns as the Agent SDK option that bounds the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "error_max_turns",
+      "quotation": "The Agent SDK follows the same pattern: its max_turns option ends the loop and reports an error_max_turns result subtype.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies error_max_turns as the result subtype reported when the turn limit ends the loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_result blocks",
+      "quotation": "Returning tool failures as tool_result blocks with is_error set to true keeps the recovery behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says tool failures are returned as tool_result blocks to preserve recovery behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "is_error",
+      "quotation": "Returning tool failures as tool_result blocks with is_error set to true keeps the recovery behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that tool failure results set is_error to true, enabling Claude to retry or adapt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Count iterations and stop with an explicit max-turns error once a set limit is reached.",
+      "quotation": "Count iterations and stop with an explicit max-turns error once a set limit is reached, while still returning tool failures to Claude as is_error results so that it can retry or adapt its approach",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an iteration limit and an explicit max-turns error to bound calls, cost, and runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return tool failures as tool_result blocks with is_error set to true to preserve recovery behavior.",
+      "quotation": "Returning tool failures as tool_result blocks with is_error set to true keeps the recovery behavior.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that failed tools should return tool_result blocks with is_error true, preserving Claude’s ability to retry or adapt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/agent-loop#turns-and-budget",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited turns-and-budget section directly supports bounding agent execution with max turns and reporting termination when the limit is reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-4-error-handling",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited error-handling section directly supports returning tool failures as error results so Claude can retry, adapt, or explain the limitation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent#ring-2-the-agentic-loop",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The cited agentic-loop section supports the looping structure and termination context, though it is less specific than the max-turns and error-handling sections.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 92,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

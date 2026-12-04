@@ -1,0 +1,372 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 43,
+    "question_start": 83528,
+    "question_end": 85587,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "start": 85132,
+        "end": 85285,
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+        "start": 85285,
+        "end": 85430,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "start": 85430,
+        "end": 85581,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 43,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "rate limits",
+      "exponential backoff",
+      "retry-after header",
+      "acceleration limits"
+    ],
+    "situation": "A service receives rate_limit_error responses after launch traffic jumps from about 50 to 2,000 requests per minute, although valid requests succeed when replayed later.",
+    "solution": "Use the official Python SDK's built-in retries with exponential backoff that honors the retry-after header when present for individual 429s, and ramp launch traffic up gradually to avoid acceleration limits.",
+    "recommendations": [
+      "Let the SDK's built-in retries handle individual 429s with exponential backoff that honors the retry-after header when present.",
+      "Ramp launch traffic up gradually to avoid acceleration limits, for example by releasing to customer groups over several hours.",
+      "Use the request_id for support if errors persist."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Claude API errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Retries",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#retries",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Rate limits – About rate limits",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q43_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate limits",
+      "quotation": "The official SDKs already retry rate limits with exponential backoff, honoring the retry-after header when present",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Rate limits are explicitly identified as the cause of the transient errors and are a general API traffic control concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "exponential backoff",
+      "quotation": "The official SDKs already retry rate limits with exponential backoff",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exponential backoff is explicitly described as the SDK's retry strategy for rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retry-after header",
+      "quotation": "honoring the retry-after header when present",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The retry-after header is explicitly cited as guiding the timing of retries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceleration limits",
+      "quotation": "a sharp increase in usage can trigger 429 errors from acceleration limits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Acceleration limits are explicitly identified as a potential cause of 429 errors following a sharp usage increase.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A service receives rate_limit_error responses after launch traffic jumps from about 50 to 2,000 requests per minute",
+      "quotation": "A service starts receiving the response below during the first hour after a large customer launch, when its request rate jumps from about 50 to 2,000 per minute.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question reports rate_limit_error responses during a launch-related increase from about 50 to 2,000 requests per minute.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "valid requests succeed when replayed later",
+      "quotation": "The requests are valid and succeed when replayed later.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the requests are valid and succeed when replayed later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "rate_limit_error responses",
+      "quotation": "\"error\": {\"type\": \"rate_limit_error\"}",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The response body explicitly identifies the error type as rate_limit_error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use the official Python SDK's built-in retries with exponential backoff that honors the retry-after header when present for individual 429s",
+      "quotation": "The official SDKs already retry rate limits with exponential backoff, honoring the retry-after header when present, so default settings handle individual 429s well.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports SDK retries with exponential backoff and the retry-after header for individual rate-limit errors, and the question specifies the Python SDK.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "ramp launch traffic up gradually to avoid acceleration limits",
+      "quotation": "ramp the launch traffic up gradually so that the organization avoids acceleration limits",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends gradually ramping launch traffic to avoid acceleration limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Let the SDK's built-in retries handle individual 429s with exponential backoff that honors the retry-after header when present.",
+      "quotation": "Let the SDK's built-in retries handle the 429s with backoff that honors retry-after",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends SDK retries with exponential backoff and honoring retry-after when present.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ramp launch traffic up gradually to avoid acceleration limits, for example by releasing to customer groups over several hours.",
+      "quotation": "Ramping can be as simple as releasing the launch to customer groups over several hours.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends gradually ramping traffic to avoid acceleration limits and gives customer-group releases over several hours as an example.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the request_id for support if errors persist.",
+      "quotation": "the request_id remains available for support if errors persist.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that request_id remains available for support if errors persist.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the service uses the official Python SDK with default settings, which is relevant to the recovery strategy.",
+        "issues": [
+          "The situation omits that the service uses the official Python SDK with default settings, which is relevant to the recovery strategy."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Every list item requires exactly one evidence record"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

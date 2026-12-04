@@ -1,0 +1,342 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 45,
+    "question_start": 88548,
+    "question_end": 90326,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing",
+        "start": 89872,
+        "end": 90030,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+        "start": 90030,
+        "end": 90174,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching",
+        "start": 90174,
+        "end": 90320,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 45,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context window",
+      "prompt length",
+      "cache reads",
+      "cache writes"
+    ],
+    "cs_concepts": [],
+    "situation": "A Claude Haiku 5.5 support summarizer sends 80,000- to 140,000-token prompts, mostly cache reads, but many requests incur higher per-token prices despite finance expecting base pricing.",
+    "solution": "Claude Haiku 5.5 charges higher rates when a prompt exceeds 100,000 tokens, counting cache reads and cache writes, while Claude Sonnet 5.5 uses standard pricing across its context window.",
+    "recommendations": [
+      "Include both per-token prices when comparing Claude Haiku 5.5 and Claude Sonnet 5.5.",
+      "Compare the two options on real traffic."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Pricing – Long context pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#long-context-pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Pricing – Model pricing",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#model-pricing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Pricing – Prompt caching",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q45_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "Claude 4.6 and later models, except Claude Haiku 5.5, include the full context window at standard pricing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The context window determines the model's available prompt capacity and is central to the pricing comparison.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt length",
+      "quotation": "Claude Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Prompt length determines whether Haiku requests cross the higher-pricing threshold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache reads",
+      "quotation": "Prompt length counts all input tokens, including cache reads and cache writes, so cache hits do not keep a long request below the threshold.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Cache reads are model prompt reuse operations counted toward the pricing threshold.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache writes",
+      "quotation": "Prompt length counts all input tokens, including cache reads and cache writes, so cache hits do not keep a long request below the threshold.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Cache writes are model prompt caching operations included in the input token count.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude Haiku 5.5 support summarizer sends 80,000- to 140,000-token prompts, mostly cache reads",
+      "quotation": "A support summarizer runs on Claude Haiku 5.5 and sends prompts of 80,000 to 140,000 tokens, most of them cache reads.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the model, support summarizer, prompt length range, and predominance of cache reads.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "many requests incur higher per-token prices despite finance expecting base pricing",
+      "quotation": "Finance expected cache hits to keep each request at the base price, but invoices show higher per-token prices on many requests.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that finance expected base pricing from cache hits, but many invoices show higher per-token prices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude Haiku 5.5 charges higher rates when a prompt exceeds 100,000 tokens",
+      "quotation": "Claude Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that Haiku 5.5 charges higher prices for prompts over 100,000 tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "counting cache reads and cache writes",
+      "quotation": "Prompt length counts all input tokens, including cache reads and cache writes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly includes cache reads and cache writes in the input tokens counted toward prompt length.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude Sonnet 5.5 uses standard pricing across its context window",
+      "quotation": "Haiku 5.5 prices requests whose prompt exceeds 100,000 tokens at higher rates, counting cache reads, while Sonnet 5.5 uses standard pricing across its window",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that Sonnet 5.5 uses standard pricing across its context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include both per-token prices when comparing Claude Haiku 5.5 and Claude Sonnet 5.5.",
+      "quotation": "the comparison should include both per-token prices.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends including both models' per-token prices in the comparison.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Compare the two options on real traffic.",
+      "quotation": "Finance can then compare the two options on real traffic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends that Finance compare the two options on real traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the team is considering Claude Sonnet 5.5 as an alternative.",
+        "issues": [
+          "The situation omits that the team is considering Claude Sonnet 5.5 as an alternative."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

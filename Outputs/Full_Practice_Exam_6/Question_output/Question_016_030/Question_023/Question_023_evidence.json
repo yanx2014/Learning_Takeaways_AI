@@ -1,0 +1,309 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 23,
+    "question_start": 46108,
+    "question_end": 47936,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+        "start": 47375,
+        "end": 47562,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#role-inheritance",
+        "start": 47562,
+        "end": 47719,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_100b859f2a",
+        "start": 47719,
+        "end": 47930,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 23,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "API keys",
+      "least privilege"
+    ],
+    "situation": "Contractors need sandbox-only API key access without access to production keys, limits, or members, while an administrator proposes making them organization admins.",
+    "solution": "Add the contractors only to the sandbox workspace with a developer-level workspace role, allowing them to create and manage API keys and use the API there without changing workspace settings or members or accessing production.",
+    "recommendations": [
+      "Add the contractors only to the sandbox workspace with a developer-level workspace role.",
+      "Monitor usage of the contractors' keys and remove access when the engagement ends."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Workspaces – Workspace roles and permissions",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – Role inheritance",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#role-inheritance",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Help Center: API Key Best Practices – Monitor Usage and Logs Closely",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_100b859f2a",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q23_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API keys",
+      "quotation": "The Workspace Developer role can create and manage API keys and use the API",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "API keys are central to the workspace-scoped access being granted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "least privilege",
+      "quotation": "This applies least privilege.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies least privilege as the principle behind the access restriction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Contractors need sandbox-only API key access without access to production keys, limits, or members",
+      "quotation": "A contractor team must create and use API keys for prototyping in the sandbox only, without seeing or changing production keys, limits, or members.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires sandbox-only API key use without seeing or changing production keys, limits, or members.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "an administrator proposes making them organization admins",
+      "quotation": "To save setup time, an administrator proposes making the contractors organization admins.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says an administrator proposes making the contractors organization admins to save setup time.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add the contractors only to the sandbox workspace with a developer-level workspace role",
+      "quotation": "Add the contractors only to the sandbox workspace with a developer-level workspace role",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends adding contractors only to the sandbox with a developer-level workspace role.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "allowing them to create and manage API keys and use the API there without changing workspace settings or members",
+      "quotation": "The Workspace Developer role can create and manage API keys and use the API, while only Workspace Admins control workspace settings and members.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that Workspace Developers can manage API keys and use the API, while Workspace Admins control settings and members.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "or accessing production",
+      "quotation": "adding the contractors only to the sandbox keeps production out of reach.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that adding contractors only to the sandbox keeps production out of reach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add the contractors only to the sandbox workspace with a developer-level workspace role.",
+      "quotation": "Add the contractors only to the sandbox workspace with a developer-level workspace role, which lets them create and manage API keys there but not change settings or members",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends adding contractors only to the sandbox with a developer-level workspace role.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Monitor usage of the contractors' keys and remove access when the engagement ends.",
+      "quotation": "The team can also monitor usage of the contractors' keys and remove access when the engagement ends.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends monitoring the contractors' key usage and removing access when the engagement ends.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits workspace roles and permissions, which express general role-based access control in the source.",
+        "issues": [
+          "The field omits workspace roles and permissions, which express general role-based access control in the source."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.agentic_engineering_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Claim must be a span of its sentence or equal a list item"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

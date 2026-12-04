@@ -1,0 +1,413 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 23,
+  "takeaway": {
+    "situation": "A policy assistant’s user-visible summary stops mid-sentence despite the input using only a small fraction of the model’s context window.",
+    "solution": "The application should conclude that stop_reason \"max_tokens\" marks incomplete output at the request’s 80-token limit, branch on stop_reason before display or parsing, and raise max_tokens or request a continuation before showing the reply.",
+    "cs_concepts": [
+      "context window",
+      "output tokens",
+      "truncation"
+    ],
+    "agentic_engineering_concepts": [
+      "stop_reason",
+      "max_tokens",
+      "response handler"
+    ],
+    "recommendations": [
+      "The handler should branch on stop_reason before displaying or parsing anything.",
+      "The application can raise the limit for this kind of request or ask Claude to continue from where it stopped.",
+      "Decide whether the summary prompt needs to change only after the handler treats truncation correctly."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – Ensuring complete responses",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#ensuring-complete-responses",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – max_tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – Context window overflow behavior",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q23_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A policy assistant’s user-visible summary stops mid-sentence despite the input using only a small fraction of the model’s context window.",
+      "quotation": "A policy assistant returns the response below, and the summary shown to the user stops mid-sentence. The request set max_tokens to 80, and the input used only a small fraction of the model's context window.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the user-visible summary stops mid-sentence while the input used only a small fraction of the context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "The application should conclude that stop_reason \"max_tokens\" marks incomplete output at the request’s 80-token limit",
+      "quotation": "Output stopped at the 80-token limit set in the request, so the text is incomplete",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly supports that max_tokens indicates incomplete output after reaching the request’s 80-token limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "branch on stop_reason before display or parsing",
+      "quotation": "The handler should branch on stop_reason before displaying or parsing anything.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the handler should branch on stop_reason before displaying or parsing output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "raise max_tokens or request a continuation before showing the reply.",
+      "quotation": "branch on stop_reason and raise max_tokens or request a continuation before the reply is shown",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports raising max_tokens or requesting continuation before displaying the reply.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "The usage block confirms it: 80 output tokens, matching the configured limit, while the input used only a small part of the context window.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the context window and contrasts its low input usage with the output limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output tokens",
+      "quotation": "The usage block confirms it: 80 output tokens, matching the configured limit, while the input used only a small part of the context window.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states 80 output tokens and connects them to the configured output limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "truncation",
+      "quotation": "Only after the handler treats truncation correctly is it worth deciding whether the summary prompt itself needs to change.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly names truncation as the response-handling condition that must be addressed first.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "A stop_reason of max_tokens means Claude stopped because it reached the max_tokens limit specified in the request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies stop_reason as the field indicating why generation ended and says handlers should branch on it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "A stop_reason of max_tokens means Claude stopped because it reached the max_tokens limit specified in the request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly states that max_tokens is the configured output limit reached, corroborated by the 80-token usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "response handler",
+      "quotation": "The team wants the response handler to react correctly before anyone edits the prompt.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly names the response handler, while the explanation describes how it must handle truncation before display or parsing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "The handler should branch on stop_reason before displaying or parsing anything.",
+      "quotation": "The handler should branch on stop_reason before displaying or parsing anything.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly reproduces the explanation’s explicit handler recommendation, preserving its ordering and scope.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "The application can raise the limit for this kind of request or ask Claude to continue from where it stopped.",
+      "quotation": "A max_tokens result is incomplete by definition, so the application can raise the limit for this kind of request or ask Claude to continue from where it stopped.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim faithfully preserves both remedies stated in the explanation: raising the limit or requesting continuation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Decide whether the summary prompt needs to change only after the handler treats truncation correctly.",
+      "quotation": "Only after the handler treats truncation correctly is it worth deciding whether the summary prompt itself needs to change.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately preserves the explanation’s sequencing advice to address truncation handling before reconsidering the summary prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Stop reasons and fallback – Ensuring complete responses — https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#ensuring-complete-responses",
+      "quotation": "Claude Platform documentation: Stop reasons and fallback – Ensuring complete responses",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section directly supports handling max_tokens truncation before displaying an incomplete response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Stop reasons and fallback – max_tokens — https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens",
+      "quotation": "Claude Platform documentation: Stop reasons and fallback – max_tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The max_tokens section directly supports interpreting the stop reason as the configured output-token limit being reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q23_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – Context window overflow behavior — https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+      "quotation": "Claude Platform documentation: Context windows – Context window overflow behavior",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "The context-overflow section supports distinguishing output-token truncation from context-window exhaustion, though it is secondary to the conclusion.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

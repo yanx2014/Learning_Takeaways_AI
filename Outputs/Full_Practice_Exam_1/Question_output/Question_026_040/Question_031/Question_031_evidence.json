@@ -1,0 +1,440 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 31,
+  "takeaway": {
+    "situation": "A support-ticket classifier needs only issue text, but the application sends each customer's full account history and keeps raw prompts and responses indefinitely in a broadly readable analytics workspace.",
+    "solution": "Send only the ticket's issue text with identifiers redacted, and keep any stored prompts and responses in a restricted workspace under a defined retention period.",
+    "cs_concepts": [
+      "support tickets",
+      "routing categories",
+      "classification quality"
+    ],
+    "agentic_engineering_concepts": [
+      "raw prompts and responses",
+      "restricted workspace",
+      "defined retention period"
+    ],
+    "recommendations": [
+      "Send only the ticket's issue text instead of account histories.",
+      "Redact identifiers appearing in the ticket text.",
+      "Keep only what is technically necessary."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: API and data retention – How Anthropic approaches data retention",
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Least privilege",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – Workspace roles and permissions",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q31_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support-ticket classifier needs only issue text",
+      "quotation": "The classifier needs only the issue text",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the question’s statement that the classifier needs only the issue text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the application sends each customer's full account history",
+      "quotation": "the application sends each customer's full account history with every request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the question, with only the immaterial omission of “with every request.”",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "keeps raw prompts and responses indefinitely in a broadly readable analytics workspace",
+      "quotation": "keeps raw prompts and responses indefinitely in an analytics workspace that most employees can read",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately paraphrases indefinite raw prompt and response storage accessible to most employees.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send only the ticket's issue text with identifiers redacted",
+      "quotation": "Send only the ticket's issue text with identifiers redacted",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first prescribed change in the correct answer and directly addresses unnecessary data exposure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep any stored prompts and responses in a restricted workspace under a defined retention period",
+      "quotation": "keep any stored prompts and responses in a restricted workspace under a defined retention period",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s storage safeguards: restricted access and a defined retention period.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "support tickets",
+      "quotation": "support tickets",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes user-submitted support tickets as the classifier's input domain.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "routing categories",
+      "quotation": "routing categories",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that support tickets are classified into routing categories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "classification quality",
+      "quotation": "Classification quality",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states classification quality remains unchanged because the issue text contains all required input.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "raw prompts and responses",
+      "quotation": "raw prompts and responses",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies indefinitely retained raw prompts and responses as a leakage risk requiring mitigation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "restricted workspace",
+      "quotation": "restricted workspace",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly require storing remaining data in a restricted workspace.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "defined retention period",
+      "quotation": "defined retention period",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly prescribe a defined retention period instead of indefinite retention.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send only the ticket's issue text instead of account histories.",
+      "quotation": "The classifier needs only the issue text, so sending account histories adds exposure without improving the result.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends sending only issue text because account histories add exposure without improving classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Redact identifiers appearing in the ticket text.",
+      "quotation": "Redacting identifiers that appear in the ticket text reduces the risk further, while keeping everything the classifier actually uses.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends redacting identifiers in ticket text while preserving the information used by the classifier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep only what is technically necessary.",
+      "quotation": "Whatever is still stored should follow the same principle Anthropic applies to its own retention: keep only what is technically necessary.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes to Anthropic the retention principle of keeping only what is technically necessary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#how-anthropic-approaches-data-retention",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The cited retention guidance directly supports replacing indefinite storage with a defined period limited to technically necessary data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "Exact quotation match; semantic relevance 94/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 94,
+        "relevance_explanation": "Least-privilege guidance directly supports restricting employee access to stored prompts and responses, though it does not address data minimization alone.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant reference: https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 97,
+        "explanation": "Exact quotation match; semantic relevance 97/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 97,
+        "relevance_explanation": "Workspace roles and permissions directly support placing retained classifier data in a restricted workspace with narrowly assigned access.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations materially omit storing any retained prompts and responses in a restricted workspace under a defined retention period.",
+        "issues": [
+          "The recommendations materially omit storing any retained prompts and responses in a restricted workspace under a defined retention period."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 94,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 31,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 16,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 16,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'least privilege' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

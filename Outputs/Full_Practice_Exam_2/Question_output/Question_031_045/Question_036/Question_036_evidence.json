@@ -1,0 +1,509 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 36,
+    "question_start": 69927,
+    "question_end": 72343,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "start": 71727,
+        "end": 71994,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "start": 71994,
+        "end": 72169,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "start": 72169,
+        "end": 72337,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 36,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "untrusted input",
+      "trusted instructions",
+      "instructions meant to steer the model",
+      "Deterministic validation between Claude and the workflow"
+    ],
+    "cs_concepts": [
+      "structured recommendation",
+      "schema",
+      "field validation",
+      "sanitize incoming form fields",
+      "labeled tags",
+      "Schema validation",
+      "benefit-rule checks"
+    ],
+    "situation": "A benefits application sends user-entered case details to Claude for recommendations that can automatically trigger payments, exposing both the model input and the payment workflow to risk.",
+    "solution": "Validate and sanitize incoming form fields, keep user-submitted case text separate from trusted instructions using labeled tags, and validate the structured recommendation against its schema and applicable benefit rules before it triggers the payment workflow.",
+    "recommendations": [
+      "Validate and sanitize incoming form fields, and keep user-submitted case text clearly separated from trusted instructions, for example inside labeled tags",
+      "Validate the structured recommendation against its schema and the applicable benefit rules before anything triggers the payment workflow",
+      "Route cases that fail checks to a caseworker instead of triggering a payment."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Jailbreaks and direct prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Invalid outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Least privilege",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q36_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "untrusted input",
+      "quotation": "User-submitted text is untrusted input, even from authenticated users, because it can contain instructions meant to steer the model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies user-submitted text as untrusted input because it may contain instructions that steer the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "trusted instructions",
+      "quotation": "Validating fields and separating the case text from trusted instructions reduces that risk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies trusted instructions as requiring separation from user-submitted case text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "instructions meant to steer the model",
+      "quotation": "User-submitted text is untrusted input, even from authenticated users, because it can contain instructions meant to steer the model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies instructions meant to steer the model as a risk in user-submitted text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Deterministic validation between Claude and the workflow",
+      "quotation": "Deterministic validation between Claude and the workflow means a manipulated or mistaken recommendation cannot start a payment on its own.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places deterministic validation between Claude and the workflow to prevent unchecked recommendations from starting payments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured recommendation",
+      "quotation": "asks Claude for a structured recommendation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The structured recommendation is an output data structure checked before the payment workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "Validate the structured recommendation against its schema",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The schema defines the expected structure against which the recommendation is validated.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "field validation",
+      "quotation": "Basic field validation also catches malformed input before any tokens are spent.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Field validation checks form input for malformed values before processing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "sanitize incoming form fields",
+      "quotation": "Validate and sanitize incoming form fields",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Sanitizing incoming form fields is a general input-handling technique explicitly prescribed by the answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled tags",
+      "quotation": "for example inside labeled tags",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 25,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 25/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 25,
+        "relevance_explanation": "The tags specifically signal to Claude that user content is data rather than trusted instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Schema validation",
+      "quotation": "Schema validation confirms the structure",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Schema validation checks whether the recommendation has the required structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "benefit-rule checks",
+      "quotation": "benefit-rule checks confirm that the outcome is allowed",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Benefit-rule checks validate whether the proposed outcome is allowed before payment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A benefits application sends user-entered case details to Claude for recommendations that can automatically trigger payments",
+      "quotation": "A benefits application accepts case details that users type into a web form and asks Claude for a structured recommendation. Some recommendations automatically start a payment workflow.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that users enter case details for Claude recommendations, some of which automatically start a payment workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "exposing both the model input and the payment workflow to risk",
+      "quotation": "The developer must protect both the model input and the business process.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The stated need to protect the model input and business process supports the inference that both face risk.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Validate and sanitize incoming form fields",
+      "quotation": "Validate and sanitize incoming form fields, and keep user-submitted case text clearly separated from trusted instructions, for example inside labeled tags",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for validating and sanitizing incoming form fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep user-submitted case text separate from trusted instructions using labeled tags",
+      "quotation": "Validate and sanitize incoming form fields, and keep user-submitted case text clearly separated from trusted instructions, for example inside labeled tags",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The answer supports separating case text from trusted instructions and offers labeled tags as an example.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate the structured recommendation against its schema and applicable benefit rules before it triggers the payment workflow",
+      "quotation": "Validate the structured recommendation against its schema and the applicable benefit rules before anything triggers the payment workflow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires schema and benefit-rule validation before the payment workflow is triggered.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate and sanitize incoming form fields, and keep user-submitted case text clearly separated from trusted instructions, for example inside labeled tags",
+      "quotation": "Validate and sanitize incoming form fields, and keep user-submitted case text clearly separated from trusted instructions, for example inside labeled tags",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validating and sanitizing fields and separating submitted text from trusted instructions using labeled tags.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate the structured recommendation against its schema and the applicable benefit rules before anything triggers the payment workflow",
+      "quotation": "Validate the structured recommendation against its schema and the applicable benefit rules before anything triggers the payment workflow",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires schema and benefit-rule validation before a recommendation triggers the payment workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Route cases that fail checks to a caseworker instead of triggering a payment.",
+      "quotation": "Failed checks can route the case to a caseworker instead of triggering a payment.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation presents caseworker routing as a possible response to failed checks, rather than a required control.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the separation of user-submitted case text from trusted instructions using labeled tags, which tells Claude to treat the content as data. The field omits routing cases that fail checks to a caseworker instead of triggering a payment.",
+        "issues": [
+          "The field omits the separation of user-submitted case text from trusted instructions using labeled tags, which tells Claude to treat the content as data.",
+          "The field omits routing cases that fail checks to a caseworker instead of triggering a payment."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 25,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "“labeled tags” describes separating user content from trusted instructions for Claude in this question, so it belongs with agentic engineering rather than CS concepts."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3 claim(s) assessed; material field issue(s): The third recommendation presents caseworker routing as mandatory, while the explanation describes it as an optional route for failed checks.",
+        "issues": [
+          "The third recommendation presents caseworker routing as mandatory, while the explanation describes it as an optional route for failed checks."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 25,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

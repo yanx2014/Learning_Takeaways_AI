@@ -1,0 +1,386 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 53,
+    "question_start": 104230,
+    "question_end": 106038,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 105554,
+        "end": 105723,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#document-blocks",
+        "start": 105723,
+        "end": 105876,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "start": 105876,
+        "end": 106038,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 53,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "document blocks",
+      "citations"
+    ],
+    "cs_concepts": [
+      "base64",
+      "file_id"
+    ],
+    "situation": "A legal comparison service repeatedly sends twelve base64-encoded master contracts in large, slow requests and sometimes attributes findings to the wrong contract, although each finding must name its source contract.",
+    "solution": "Upload each contract once to the Files API, then reference each file_id in its own document block, with a title that names the contract it holds.",
+    "recommendations": [
+      "Upload each contract once to the Files API, then reference each file_id in its own document block, with a title that names the contract it holds.",
+      "Enable citations on the document blocks if the team needs passage-level evidence."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – Document blocks",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#document-blocks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Citations – How citations work",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q53_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "document blocks",
+      "quotation": "Placing each contract in its own document block keeps the contracts separate, and the optional title field names the contract, so Claude knows which document each passage belongs to.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Document blocks organize contract context for Claude and help it distinguish the source of each passage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "citations",
+      "quotation": "With the contracts separated and titled, findings can name their source reliably, and citations can be enabled on the document blocks if the team needs passage-level evidence.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Citations provide passage-level evidence linking model findings to their source documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "base64",
+      "quotation": "That removes the base64 payload that makes each request large and slow.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Base64 is an encoding format directly relevant to the large request payloads described.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file_id",
+      "quotation": "upload once, get a file_id, and reference it instead of resending the bytes.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The file_id is an identifier used to reference an uploaded file instead of retransmitting its bytes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A legal comparison service repeatedly sends twelve base64-encoded master contracts in large, slow requests",
+      "quotation": "A legal comparison service sends the same twelve master contracts, base64-encoded, with each request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the service sends the same twelve base64-encoded master contracts with each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "large, slow requests",
+      "quotation": "Requests are large and slow",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says requests are large and slow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "sometimes attributes findings to the wrong contract",
+      "quotation": "its findings sometimes attribute a clause to the wrong contract",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says findings sometimes attribute a clause to the wrong contract.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "each finding must name its source contract",
+      "quotation": "each finding must name the contract it came from",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question requires each finding to name the contract it came from.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Upload each contract once to the Files API",
+      "quotation": "Upload each contract once to the Files API",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for uploading each contract once to the Files API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "reference each file_id in its own document block",
+      "quotation": "reference each file_id in its own document block",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies referencing each file_id in its own document block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with a title that names the contract it holds",
+      "quotation": "with a title that names the contract it holds",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies a title naming the contract held by each document block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Upload each contract once to the Files API, then reference each file_id in its own document block, with a title that names the contract it holds.",
+      "quotation": "Upload each contract once to the Files API, then reference each file_id in its own document block, with a title that names the contract it holds",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends uploading each contract once and referencing each file_id in a separately titled document block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable citations on the document blocks if the team needs passage-level evidence.",
+      "quotation": "citations can be enabled on the document blocks if the team needs passage-level evidence",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly supports enabling citations on document blocks when passage-level evidence is needed.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

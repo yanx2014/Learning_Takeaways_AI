@@ -1,0 +1,457 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 24,
+  "takeaway": {
+    "situation": "A single Claude call with retrieved policy passages and three worked examples already meets the HR policy prototype's accuracy, latency, and cost targets.",
+    "solution": "Ship the single-call design with retrieval and examples, keep evaluating against the prototype's evaluation set, and add agentic components only if later evaluations show a need that the simple design cannot meet.",
+    "cs_concepts": [
+      "retrieval",
+      "latency",
+      "accuracy"
+    ],
+    "agentic_engineering_concepts": [
+      "multi-agent system",
+      "agentic components",
+      "in-context examples",
+      "evaluation set",
+      "baseline"
+    ],
+    "recommendations": [
+      "Find the simplest solution possible and increase complexity only when needed.",
+      "Ship the prototype, keep evaluating, and add agents only if a measured need appears.",
+      "Use the prototype's evaluation set as the baseline for judging future added complexity."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – When (and when not) to use agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building effective agents – Building block: The augmented LLM",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#building-block-the-augmented-llm",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building effective agents – Summary",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#summary",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q24_situation",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A single Claude call with retrieved policy passages and three worked examples already meets the HR policy prototype's accuracy, latency, and cost targets.",
+      "quotation": "In a two-week prototype, a single Claude call with retrieved policy passages and three worked examples already meets the accuracy target, answers in under three seconds, and costs a fraction of the proposed design.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation support that the single-call prototype meets the accuracy, latency, and cost targets using retrieval and three examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_ship",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Ship the single-call design with retrieval and examples",
+      "quotation": "Ship the single-call design with retrieval and examples, and add agentic components only if later evaluations show a need that the simple design cannot meet",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends shipping the single-call design with retrieval and examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_evaluate",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "keep evaluating against the prototype's evaluation set",
+      "quotation": "The prototype's evaluation set then becomes the baseline for judging any future added complexity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation recommends continued evaluation and identifies the prototype's evaluation set as the baseline for judging future complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_agents",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "add agentic components only if later evaluations show a need that the simple design cannot meet",
+      "quotation": "Ship the single-call design with retrieval and examples, and add agentic components only if later evaluations show a need that the simple design cannot meet",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends adding agentic components only when later evaluations reveal a need the simple design cannot meet.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_retrieval",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retrieval",
+      "quotation": "a single call with retrieval and in-context examples is enough.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies retrieval as a component of the single-call design.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_latency",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency",
+      "quotation": "Agentic systems trade latency and cost for task performance",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies latency as a trade-off in agentic systems and a prototype constraint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_cs_accuracy",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "accuracy",
+      "quotation": "The prototype already meets the accuracy target, the latency, and the budget.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the prototype meets its accuracy target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agent_multi",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-agent system",
+      "quotation": "A team plans a multi-agent system to answer employee questions about HR policies.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a planned multi-agent system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agent_components",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agentic components",
+      "quotation": "add agentic components only if later evaluations show a need that the simple design cannot meet",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends adding agentic components only if later evaluations demonstrate a need.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agent_examples",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "in-context examples",
+      "quotation": "a single call with retrieval and in-context examples is enough.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies in-context examples as part of the sufficient single-call approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agent_eval",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation set",
+      "quotation": "The prototype's evaluation set then becomes the baseline for judging any future added complexity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the prototype's evaluation set as a basis for future comparisons.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agent_baseline",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "baseline",
+      "quotation": "The prototype's evaluation set then becomes the baseline for judging any future added complexity.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the evaluation set as the baseline for judging added complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_rec_simple",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Find the simplest solution possible and increase complexity only when needed.",
+      "quotation": "Anthropic recommends finding the simplest solution possible and increasing complexity only when needed",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this simplicity-first recommendation to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_rec_ship",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ship the prototype, keep evaluating, and add agents only if a measured need appears.",
+      "quotation": "The team should ship it, keep evaluating, and add agents only if a measured need appears.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends shipping the prototype, continuing evaluation, and adding agents only when a measured need appears.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_rec_baseline",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the prototype's evaluation set as the baseline for judging future added complexity.",
+      "quotation": "The prototype's evaluation set then becomes the baseline for judging any future added complexity.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the prototype's evaluation set as the baseline for assessing future added complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_when",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building effective agents – When (and when not) to use agents — https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#when-and-when-not-to-use-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced section directly concerns deciding when agents are appropriate, which supports the question's recommendation to favor a sufficient simpler solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_augmented",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building effective agents – Building block: The augmented LLM — https://www.anthropic.com/engineering/building-effective-agents#building-block-the-augmented-llm",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#building-block-the-augmented-llm",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The augmented LLM section is relevant to the prototype's use of retrieval with a single model call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_link_summary",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building effective agents – Summary — https://www.anthropic.com/engineering/building-effective-agents#summary",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#summary",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The summary is relevant to the broader principle of choosing an appropriate level of agentic complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits cost, in-context examples, and evaluation baselines, which are material concepts in the explanation.",
+        "issues": [
+          "The field omits cost, in-context examples, and evaluation baselines, which are material concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits retrieval and the single-call design, central components of the recommended approach. The field omits the principle of adding complexity only when evaluations demonstrate a need.",
+        "issues": [
+          "The field omits retrieval and the single-call design, central components of the recommended approach.",
+          "The field omits the principle of adding complexity only when evaluations demonstrate a need."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

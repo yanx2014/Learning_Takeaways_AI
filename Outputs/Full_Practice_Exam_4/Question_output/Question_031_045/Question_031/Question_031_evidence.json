@@ -1,0 +1,375 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 31,
+  "takeaway": {
+    "situation": "A release skill must run only when explicitly commanded, while a dependency-audit skill's extensive file exploration must stay out of the main conversation context.",
+    "solution": "Set disable-model-invocation to true in the release skill's frontmatter and add context: fork to the audit skill's frontmatter so it runs in a separate subagent that neither sees nor fills the main conversation history.",
+    "cs_concepts": [],
+    "agentic_engineering_concepts": [
+      "skills",
+      "frontmatter",
+      "subagent",
+      "conversation history",
+      "main context"
+    ],
+    "recommendations": [
+      "Set disable-model-invocation to true for workflows with side effects or timing a person should control.",
+      "Ensure the audit skill's instructions stand on their own."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Control who invokes a skill",
+        "url": "https://code.claude.com/docs/en/skills#control-who-invokes-a-skill",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Run skills in a subagent",
+        "url": "https://code.claude.com/docs/en/skills#run-skills-in-a-subagent",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude with skills – Frontmatter reference",
+        "url": "https://code.claude.com/docs/en/skills#frontmatter-reference",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q31_situation_release",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A release skill must run only when explicitly commanded",
+      "quotation": "A release skill tags and publishes builds, so it must run only when a developer explicitly types its command.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that the release skill must run only when a developer types its command.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_audit",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a dependency-audit skill's extensive file exploration must stay out of the main conversation context",
+      "quotation": "A dependency-audit skill reads hundreds of files, and its exploration should stay out of the developer's main conversation context.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports keeping the dependency audit’s extensive file exploration outside the developer’s main conversation context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_release",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Set disable-model-invocation to true in the release skill's frontmatter",
+      "quotation": "Set disable-model-invocation to true in the release skill's frontmatter, so Claude cannot invoke it on its own and it runs only when typed",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the specified configuration for requiring explicit invocation of the release skill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_audit",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "add context: fork to the audit skill's frontmatter so it runs in a separate subagent that neither sees nor fills the main conversation history",
+      "quotation": "Add context: fork to the audit skill's frontmatter, so that it runs in a separate subagent that neither sees nor fills the history of the main conversation",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the specified configuration and the explanation of the audit subagent's isolation from the main conversation history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_skills",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "skills",
+      "quotation": "A team uses Claude Code skills in one repository.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Skills are the central configuration objects in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_frontmatter",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "frontmatter",
+      "quotation": "Adding context: fork to a skill's frontmatter runs it in isolation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Both configurations are specified in skill frontmatter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_subagent",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagent",
+      "quotation": "Claude Code starts a new subagent and gives it the skill content as its prompt.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a separate subagent as the execution environment for the audit skill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_history",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "conversation history",
+      "quotation": "The subagent does not see the conversation history, so its file reads stay out of the main context and only its result returns.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the subagent does not see the main conversation history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_context",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "main context",
+      "quotation": "The subagent does not see the conversation history, so its file reads stay out of the main context and only its result returns.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the subagent's file reads stay out of the main context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_invocation",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set disable-model-invocation to true for workflows with side effects or timing a person should control.",
+      "quotation": "Setting disable-model-invocation to true stops Claude from invoking it on its own, which the documentation recommends for workflows with side effects or timing a person should control, such as deploys.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this setting for workflows with side effects or timing controlled by a person.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_instructions",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ensure the audit skill's instructions stand on their own.",
+      "quotation": "The skill's instructions must therefore stand on their own.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the isolated audit skill’s instructions must stand on their own.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_invocation",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/skills#control-who-invokes-a-skill",
+      "quotation": "https://code.claude.com/docs/en/skills#control-who-invokes-a-skill",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced invocation-control section directly relates to preventing automatic invocation of the release skill.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_subagent",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/skills#run-skills-in-a-subagent",
+      "quotation": "https://code.claude.com/docs/en/skills#run-skills-in-a-subagent",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced subagent section directly relates to isolating the dependency audit from the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_frontmatter",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/skills#frontmatter-reference",
+      "quotation": "https://code.claude.com/docs/en/skills#frontmatter-reference",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The frontmatter reference is relevant to configuring both invocation control and execution context.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits the concepts of explicit invocation control for side-effecting workflows and context isolation through a separate subagent."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits skill invocation control, including disable-model-invocation, which is central to the release configuration. The field omits context: fork and isolated execution, which are central to the audit configuration.",
+        "issues": [
+          "The field omits skill invocation control, including disable-model-invocation, which is central to the release configuration.",
+          "The field omits context: fork and isolated execution, which are central to the audit configuration."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

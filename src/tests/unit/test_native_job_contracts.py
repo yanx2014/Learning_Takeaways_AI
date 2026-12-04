@@ -142,3 +142,32 @@ def test_failed_dispatch_is_not_automatically_retried():
         asyncio.run(scheduler.run_batch(batch(range(1, 4))))
     assert calls == 1
     assert set(scheduler.states.values()) == {"REVIEW_REQUIRED"}
+
+
+def test_cancel_requests_host_stop_and_keeps_claims_for_reconciliation():
+    async def scenario():
+        started = asyncio.Event()
+        cancelled = []
+
+        async def dispatch(assignment):
+            started.set()
+            await asyncio.Event().wait()
+
+        async def cancel(identity):
+            cancelled.append(identity)
+
+        caps = HostCapabilities(True, True, True, True, True, 1, 'synthetic native tool test')
+        scheduler = NativeJobScheduler(NativeHostAdapter('codex', caps, dispatch, cancel, noop))
+        jobs = batch(range(1, 7))
+        task = asyncio.create_task(scheduler.run_batch(jobs))
+        await started.wait()
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+        assert cancelled == [jobs[0].assignment_id]
+        assert scheduler.states[jobs[0].assignment_id] == 'REVIEW_REQUIRED'
+        assert scheduler.states[jobs[1].assignment_id] == 'CANCELLED_UNDISPATCHED'
+        with pytest.raises(ValueError, match='uncertain prior'):
+            await scheduler.run_batch(jobs)
+
+    asyncio.run(scenario())

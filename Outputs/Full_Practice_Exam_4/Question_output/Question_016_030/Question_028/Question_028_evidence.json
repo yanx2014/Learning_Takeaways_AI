@@ -1,0 +1,453 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 28,
+  "takeaway": {
+    "situation": "A claims service on Claude Opus 5.5 receives 400 errors before generation and needs reasoning followed by a schema-conformant approve_claim call.",
+    "solution": "Remove temperature, set tool_choice to auto, enable strict tool use on approve_claim, and prompt Claude when to call the tool after reasoning.",
+    "cs_concepts": [
+      "sampling parameters",
+      "schema-conformant"
+    ],
+    "agentic_engineering_concepts": [
+      "tool_choice",
+      "strict tool use",
+      "Forced tool use"
+    ],
+    "recommendations": [
+      "Remove the temperature setting.",
+      "Steer behavior that depended on low temperature through the prompt and validate it in code.",
+      "Use tool_choice auto with strict tool use or structured outputs.",
+      "State in the prompt when Claude should call approve_claim after reasoning."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Building with thinking – Sampling parameters",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Building with thinking – Response prefill and forced tool use",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Errors – Forced tool use not supported",
+        "url": "https://platform.claude.com/docs/en/api/errors#forced-tool-use-not-supported",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q28_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A claims service on Claude Opus 5.5 receives 400 errors before generation",
+      "quotation": "A claims service on Claude Opus 5.5 sends the configuration below. The API rejects every request with a 400 error before generation starts.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the model and says every request receives a 400 error before generation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "needs reasoning followed by a schema-conformant approve_claim call",
+      "quotation": "The service still needs Claude to reason about each claim and then call the approve_claim tool with arguments that match its schema.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires reasoning about each claim before calling approve_claim with schema-conformant arguments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Remove temperature",
+      "quotation": "Take out the temperature setting, as non-default sampling parameters return a 400 error on this model for all requests, whether or not thinking is used",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs removing the temperature setting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "set tool_choice to auto",
+      "quotation": "Set tool_choice to auto, enable strict tool use on approve_claim, and state in the prompt when Claude should call the tool after reasoning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs setting tool_choice to auto.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enable strict tool use on approve_claim",
+      "quotation": "Set tool_choice to auto, enable strict tool use on approve_claim, and state in the prompt when Claude should call the tool after reasoning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs enabling strict tool use on approve_claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "prompt Claude when to call the tool after reasoning",
+      "quotation": "Set tool_choice to auto, enable strict tool use on approve_claim, and state in the prompt when Claude should call the tool after reasoning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs stating in the prompt when Claude should call the tool after reasoning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "sampling parameters",
+      "quotation": "Behavior that depended on low temperature should be steered through the prompt and validated in code instead, because sampling parameters are no longer a tuning lever on these models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly identifies sampling parameters as a concept relevant to the request rejection and its correction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema-conformant",
+      "quotation": "Strict tool use keeps approve_claim's arguments schema-conformant, and a clear prompt tells Claude when to call it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly connects schema-conformant tool arguments to strict tool use, a core requirement of the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_choice",
+      "quotation": "The documentation's guidance is to use tool_choice auto with strict tool use or structured outputs instead.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends setting tool_choice to auto.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "strict tool use",
+      "quotation": "The documentation's guidance is to use tool_choice auto with strict tool use or structured outputs instead.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends strict tool use to keep tool arguments schema-conformant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Forced tool use",
+      "quotation": "Forced tool use, through tool_choice type any or a named tool, is rejected with a 400 error on every request on Claude Opus 5.5.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies forced tool use as a cause of the 400 error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Remove the temperature setting.",
+      "quotation": "Removing the temperature setting resolves one cause of the rejection.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends removing the temperature setting to resolve one cause of rejection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Steer behavior that depended on low temperature through the prompt and validate it in code.",
+      "quotation": "Behavior that depended on low temperature should be steered through the prompt and validated in code instead, because sampling parameters are no longer a tuning lever on these models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends steering behavior through the prompt and validating it in code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use tool_choice auto with strict tool use or structured outputs.",
+      "quotation": "The documentation's guidance is to use tool_choice auto with strict tool use or structured outputs instead.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this exact alternative to the documentation's guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "State in the prompt when Claude should call approve_claim after reasoning.",
+      "quotation": "Set tool_choice to auto, enable strict tool use on approve_claim, and state in the prompt when Claude should call the tool after reasoning",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends prompting Claude about when to call approve_claim after reasoning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Building with thinking – Sampling parameters: https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/thinking#sampling-parameters",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced sampling-parameters section directly relates to removing the unsupported temperature setting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Building with thinking – Response prefill and forced tool use: https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced forced-tool-use section directly relates to replacing the named tool choice with auto.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – Forced tool use not supported: https://platform.claude.com/docs/en/api/errors#forced-tool-use-not-supported",
+      "quotation": "https://platform.claude.com/docs/en/api/errors#forced-tool-use-not-supported",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced error section directly relates to the rejection of forced tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The specific recommendation to enable strict tool use on approve_claim is obscured by presenting structured outputs as an alternative.",
+        "issues": [
+          "The specific recommendation to enable strict tool use on approve_claim is obscured by presenting structured outputs as an alternative."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

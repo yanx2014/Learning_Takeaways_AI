@@ -1,0 +1,458 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 15,
+    "question_start": 28889,
+    "question_end": 31397,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#the-loop-at-a-glance",
+        "start": 30546,
+        "end": 30714,
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#tool-execution",
+        "start": 30714,
+        "end": 30870,
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#capabilities",
+        "start": 30870,
+        "end": 31013,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#compare-the-agent-sdk-to-other-claude-tools",
+        "start": 31013,
+        "end": 31218,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#sessions-and-continuity",
+        "start": 31218,
+        "end": 31391,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 15,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "agent loop",
+      "built-in tools",
+      "allowed-tools list",
+      "permission mode",
+      "tool execution",
+      "sessions"
+    ],
+    "cs_concepts": [
+      "scheduling",
+      "tests"
+    ],
+    "situation": "A team is building a scheduled Python repository maintenance service that needs file and command tools, permission controls, an existing agent loop, and a session that can resume the next day.",
+    "solution": "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode so its built-in loop runs the file and command tools, and resume the stored session ID on the next run.",
+    "recommendations": [
+      "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode, so its built-in loop runs the file and command tools, and resume the stored session ID on the next run."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How the agent loop works – The loop at a glance",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#the-loop-at-a-glance",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – Tool execution",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#tool-execution",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Agent SDK overview – Capabilities",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#capabilities",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Agent SDK overview – Compare the Agent SDK to other Claude tools",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#compare-the-agent-sdk-to-other-claude-tools",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How the agent loop works – Sessions and continuity",
+        "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop#sessions-and-continuity",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q15_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent loop",
+      "quotation": "The Claude Agent SDK embeds Claude Code's agent loop in a Python or TypeScript application.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly identifies the agent loop as a core SDK capability.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "built-in tools",
+      "quotation": "It provides built-in tools for reading and editing files and running commands, along with permissions, hooks, and sessions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies built-in tools for the agent to read and edit files and run commands.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "allowed-tools list",
+      "quotation": "An explicit allowed-tools list and a permission mode control which tools run without approval, which matters for an unattended scheduled job.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The allowed-tools list controls which agent tools can run without approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission mode",
+      "quotation": "An explicit allowed-tools list and a permission mode control which tools run without approval, which matters for an unattended scheduled job.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The permission mode controls approval requirements for tool use.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool execution",
+      "quotation": "The team writes the scheduling and prompt logic, while the SDK handles the loop and tool execution.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The SDK handles tool execution as part of the agent's work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "sessions",
+      "quotation": "It provides built-in tools for reading and editing files and running commands, along with permissions, hooks, and sessions.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Sessions retain context and can be resumed by ID on the next run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "scheduling",
+      "quotation": "The team writes the scheduling and prompt logic, while the SDK handles the loop and tool execution.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly assigns scheduling to the team, making it a general computing concept relevant to the recurring job.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tests",
+      "quotation": "it reads files, edits code, runs tests, and keeps a session it can resume the next day.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The question explicitly says the service runs tests, a general software development technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team is building a scheduled Python repository maintenance service",
+      "quotation": "A team is building a Python service that maintains repositories on a schedule",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a Python service that maintains repositories on a schedule.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "needs file and command tools, permission controls, an existing agent loop",
+      "quotation": "The team wants built-in file and command tools, permission controls, and an existing agent loop rather than building each piece itself.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team wants built-in file and command tools, permission controls, and an existing agent loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a session that can resume the next day",
+      "quotation": "keeps a session it can resume the next day",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the service keeps a session it can resume the next day.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode",
+      "quotation": "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends the query function, an allowed-tools list, and a permission mode.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "its built-in loop runs the file and command tools",
+      "quotation": "its built-in loop runs the file and command tools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer states that the SDK’s built-in loop runs the file and command tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "resume the stored session ID on the next run",
+      "quotation": "resume the stored session ID on the next run",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends resuming the stored session ID on the next run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode, so its built-in loop runs the file and command tools, and resume the stored session ID on the next run.",
+      "quotation": "Use the Claude Agent SDK's query function with an explicit allowed-tools list and a permission mode, so its built-in loop runs the file and command tools, and resume the stored session ID on the next run",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the SDK query function, allowed-tools list, permission mode, built-in loop, and resuming the stored session ID.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The source also identifies hooks as an agentic SDK capability, but the field omits them.",
+        "issues": [
+          "The source also identifies hooks as an agentic SDK capability, but the field omits them."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

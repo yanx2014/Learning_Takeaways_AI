@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 31,
+  "takeaway": {
+    "situation": "The application keeps resending raw records after a finding is logged, filling the context while auditors still need the full record trail.",
+    "solution": "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need.",
+    "cs_concepts": [
+      "context"
+    ],
+    "agentic_engineering_concepts": [
+      "tool outputs",
+      "Context editing",
+      "log_finding"
+    ],
+    "recommendations": [
+      "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need.",
+      "Keep the complete record trail in the application's own audit store, outside the model's context.",
+      "Test full reviews to confirm that continuity survives."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context editing – Tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context editing – Configuration options for tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#configuration-options-for-tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q31_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "The application keeps resending raw records after a finding is logged, filling the context",
+      "quotation": "Raw records stop mattering once a finding is logged, but the application keeps resending them until the context fills.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that raw records continue to be resent after a finding is logged until the context fills.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "auditors still need the full record trail",
+      "quotation": "Auditors still need the full record trail.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that auditors still need the full record trail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need",
+      "quotation": "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and addresses pruning obsolete outputs while preserving material needed for later review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "Raw records stop mattering once a finding is logged, but the application keeps resending them until the context fills.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the model context filling with repeatedly resent records, making context central to the problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool outputs",
+      "quotation": "How should the team handle these tool outputs?",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Tool outputs are the material whose accumulation the question asks the team to manage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Context editing",
+      "quotation": "Context editing can clear the oldest tool results automatically once context passes a threshold, keep a set number of recent tool uses, and exclude chosen tools, such as log_finding, from clearing.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies context editing as a way to clear older tool results while preserving selected tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "log_finding",
+      "quotation": "A Claude audit assistant retrieves supporting records at each stage of a review and records a finding through a log_finding tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question identifies log_finding as the tool used to record findings, and the explanation gives it as an exclusion example.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need.",
+      "quotation": "Prune tool outputs whose role has ended while retaining findings and evidence that later audit steps still need",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends pruning obsolete tool outputs while retaining findings and evidence needed later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep the complete record trail in the application's own audit store, outside the model's context.",
+      "quotation": "The complete record trail belongs in the application's own audit store, outside the model's context.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places the complete record trail in the application's audit store outside the model's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test full reviews to confirm that continuity survives.",
+      "quotation": "The team should test full reviews to confirm that continuity survives.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing full reviews to confirm continuity survives.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced tool-result clearing section directly relates to pruning obsolete tool outputs from the working context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q31_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/context-editing#configuration-options-for-tool-result-clearing",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-editing#configuration-options-for-tool-result-clearing",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced configuration section directly relates to controlling which tool results are retained or cleared.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The solution omits keeping the complete record trail in the application's audit store outside the model's context.",
+        "issues": [
+          "The solution omits keeping the complete record trail in the application's audit store outside the model's context."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits pruning obsolete tool outputs while retaining findings and evidence needed later, and preserving the full audit trail outside model context. The field omits testing full reviews to confirm continuity.",
+        "issues": [
+          "The field omits pruning obsolete tool outputs while retaining findings and evidence needed later, and preserving the full audit trail outside model context.",
+          "The field omits testing full reviews to confirm continuity."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The question extraction includes a third reference on context editing and prompt caching that is omitted from the field.",
+        "issues": [
+          "The question extraction includes a third reference on context editing and prompt caching that is omitted from the field."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 31,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'tool result clearing' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 31,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 12,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 1\n  },\n  \"structural_coverage_errors\": [],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    },
+    {
+      "element": "generation",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 31,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'tool result clearing' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.agentic_engineering_concepts concept 'prompt caching' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

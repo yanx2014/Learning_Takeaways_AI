@@ -1,0 +1,442 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 26,
+    "question_start": 49115,
+    "question_end": 51165,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#what-subagents-inherit",
+        "start": 50593,
+        "end": 50759,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "start": 50759,
+        "end": 50935,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system#architecture-overview-for-research",
+        "start": 50935,
+        "end": 51159,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 26,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "manager-supervisor architecture",
+      "decomposition",
+      "delegation",
+      "sequencing",
+      "synthesis",
+      "specialized subagents",
+      "context isolation",
+      "separate toolsets and conversation histories",
+      "orchestrator-worker structure"
+    ],
+    "cs_concepts": [],
+    "situation": "A facilities-planning coordinator selects and sequences four specialists for renovation requests, then combines their concise findings into a plan.",
+    "solution": "Use a manager-supervisor architecture in which the central coordinator selects and sequences specialized subagents with separate toolsets and short conversation histories, then reconciles their concise results into a final plan.",
+    "recommendations": [
+      "Use a manager-supervisor architecture in which the central coordinator delegates to specialized subagents that maintain separate toolsets and conversation histories, then reconciles their returned results into a final plan"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – What subagents inherit",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#what-subagents-inherit",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: How we built our multi-agent research system – Architecture overview for Research",
+        "url": "https://www.anthropic.com/engineering/multi-agent-research-system#architecture-overview-for-research",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q26_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "manager-supervisor architecture",
+      "quotation": "The coordinator owns decomposition, delegation, sequencing, and synthesis, which identifies a manager-supervisor architecture",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the coordinator's responsibilities as a manager-supervisor architecture.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "decomposition",
+      "quotation": "The coordinator owns decomposition, delegation, sequencing, and synthesis",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation assigns decomposition to the coordinator as part of its agent orchestration role.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "delegation",
+      "quotation": "The coordinator owns decomposition, delegation, sequencing, and synthesis",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The coordinator delegates work to specialized subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "sequencing",
+      "quotation": "The coordinator owns decomposition, delegation, sequencing, and synthesis",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The coordinator determines the order in which specialists participate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "synthesis",
+      "quotation": "The coordinator owns decomposition, delegation, sequencing, and synthesis",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The coordinator synthesizes specialist findings into a final plan.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "specialized subagents",
+      "quotation": "a lead agent directs specialized subagents and combines their results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The design explicitly uses specialized subagents directed by a central coordinator.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_7",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context isolation",
+      "quotation": "The separate toolsets and histories give the specialists context isolation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes separate specialist histories and toolsets as providing context isolation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_8",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "separate toolsets and conversation histories",
+      "quotation": "specialized subagents that maintain separate toolsets and conversation histories",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly gives each specialized subagent separate toolsets and conversation histories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_engineering_concepts_9",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "orchestrator-worker structure",
+      "quotation": "Anthropic's research system uses the same orchestrator-worker structure.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies orchestrator-worker structure as the same pattern used by Anthropic's research system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A facilities-planning coordinator selects and sequences four specialists for renovation requests",
+      "quotation": "A facilities-planning design has a coordinator that reads each renovation request, picks which of four specialists to involve and in what order",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the coordinator selects which of four specialists to involve and determines their order for each renovation request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "then combines their concise findings into a plan",
+      "quotation": "merges their findings into one plan. Each specialist has its own tools and a separate short history, and returns a concise result rather than its transcript.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says specialists return concise results and the coordinator merges their findings into one plan.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a manager-supervisor architecture",
+      "quotation": "Use a manager-supervisor architecture in which the central coordinator delegates to specialized subagents",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the design as a manager-supervisor architecture.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the central coordinator selects and sequences specialized subagents",
+      "quotation": "picks which of four specialists to involve and in what order",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the coordinator selects which specialists to involve and their order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with separate toolsets and short conversation histories",
+      "quotation": "Each specialist has its own tools and a separate short history",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question specifies that each specialist has its own tools and a separate short history.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then reconciles their concise results into a final plan",
+      "quotation": "merges their findings into one plan. Each specialist has its own tools and a separate short history, and returns a concise result rather than its transcript.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says specialists return concise results and the coordinator merges their findings into one plan.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a manager-supervisor architecture in which the central coordinator delegates to specialized subagents that maintain separate toolsets and conversation histories, then reconciles their returned results into a final plan",
+      "quotation": "Use a manager-supervisor architecture in which the central coordinator delegates to specialized subagents that maintain separate toolsets and conversation histories, then reconciles their returned results into a final plan",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and describes the coordinator's delegation, isolated specialist contexts, and synthesis of results.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "9 claim(s) assessed; material field issue(s): The field omits the subagent pattern of returning its final message to the parent while keeping intermediate work out of the coordinator's context.",
+        "issues": [
+          "The field omits the subagent pattern of returning its final message to the parent while keeping intermediate work out of the coordinator's context."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that specialists have separate tools and short histories and return concise results rather than transcripts; these details distinguish the design.",
+        "issues": [
+          "The situation omits that specialists have separate tools and short histories and return concise results rather than transcripts; these details distinguish the design."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

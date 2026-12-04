@@ -1,0 +1,361 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 51,
+    "question_start": 100761,
+    "question_end": 103475,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "start": 102948,
+        "end": 103075,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#request-ids",
+        "start": 103075,
+        "end": 103228,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#model-weights-versus-serving-infrastructure",
+        "start": 103228,
+        "end": 103469,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 51,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "model ID",
+      "prompt template version"
+    ],
+    "cs_concepts": [
+      "request ID",
+      "request-id header",
+      "logging"
+    ],
+    "situation": "A claims service cannot quickly trace misbehaving requests or identify their configurations because its logs contain only timestamps and customer IDs while two prompt versions are live.",
+    "solution": "Include the model ID, prompt template version, and request ID from the response's _request_id property in each log entry, so responses can be grouped by configuration and Anthropic support can find the exact call.",
+    "recommendations": [
+      "Log the request ID with each entry to connect the team's records to Anthropic's and correlate SDK errors with exact calls.",
+      "Log the model ID and prompt template version to group responses by configuration and help separate prompt effects from other causes."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Errors – Request ID",
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Request IDs",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#request-ids",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model IDs and versions – Model weights versus serving infrastructure",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#model-weights-versus-serving-infrastructure",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q51_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model ID",
+      "quotation": "Logging the model ID and prompt template version makes that grouping possible.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The model ID identifies the model configuration used for each call and supports investigating differences in model behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt template version",
+      "quotation": "Logging the model ID and prompt template version makes that grouping possible.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The prompt template version identifies the instructions used for a call and enables comparison of behavior across prompt versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request ID",
+      "quotation": "The request ID from the response's _request_id property",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The request ID identifies the exact API call for incident tracing and support.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request-id header",
+      "quotation": "Every API response includes a unique request-id header",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The request-id header carries the unique identifier returned with each API response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "logging",
+      "quotation": "The team is updating its logging so future incidents can be traced quickly.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Logging records request and configuration details to support incident tracing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "A claims service cannot quickly trace misbehaving requests or identify their configurations because its logs contain only timestamps and customer IDs while two prompt versions are live.",
+      "quotation": "During an incident, support asked which requests misbehaved, but the team's logs held only timestamps and customer IDs, and two prompt versions were live.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The sparse logs and concurrent prompt versions support the inference that identifying affected requests and their configurations is difficult.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Include the model ID, prompt template version, and request ID from the response's _request_id property in each log entry",
+      "quotation": "The model ID and the prompt template version used for the call, so responses can be grouped by configuration when behavior differs between versions",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The two correct answers together specify logging the model ID, prompt template version, and response's _request_id for each call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "request ID from the response's _request_id property",
+      "quotation": "The request ID from the response's _request_id property, which matches the request-id header and the request_id value that Anthropic support uses to find a call",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the response's _request_id property as the source of the request ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "responses can be grouped by configuration",
+      "quotation": "Logging the model ID and prompt template version makes that grouping possible.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that logging the model ID and prompt template version enables grouping responses by configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Anthropic support can find the exact call",
+      "quotation": "Anthropic asks for this ID when you contact support about a specific request, because it lets support find the call quickly.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says Anthropic support uses the request ID to find the specific call quickly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log the request ID with each entry to connect the team's records to Anthropic's and correlate SDK errors with exact calls.",
+      "quotation": "Logging it with each entry connects the team's own records to Anthropic's, so the next incident review can point to exact requests instead of time windows. It also lets the team correlate SDK errors with the exact calls that produced them.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends logging the request ID to connect records and correlate SDK errors with exact calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q51_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Log the model ID and prompt template version to group responses by configuration and help separate prompt effects from other causes.",
+      "quotation": "Logging the model ID and prompt template version makes that grouping possible.\n\nModel IDs map to fixed snapshots, but serving infrastructure can still change, so recording the ID alongside the prompt version helps separate prompt effects from other causes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends logging the model ID and prompt template version to group configurations and help distinguish prompt effects.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

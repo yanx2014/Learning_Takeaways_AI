@@ -87,15 +87,29 @@ def apply_reviews(draft, reviews, source):
 
 
 class StageExecution:
-    def __init__(self, path, source, execution_identity, *, max_attempts=4):
+    def __init__(self, path, source, execution_identity, *, max_attempts=4, artifact_registry=None):
         if type(max_attempts) is not int or max_attempts < 1:
             raise ValueError('max_attempts must be a positive integer')
         self.path = Path(path)
+        self.artifact_registry = artifact_registry
+        self._registered_path = None
+        self._checkpoint_created = False
+        self._checkpoint_sha256 = None
+        if artifact_registry is not None:
+            try:
+                self._registered_path = Path(os.path.abspath(self.path)).relative_to(artifact_registry.root).as_posix()
+            except ValueError as exc:
+                raise StageBlocked('Stage checkpoint is outside the artifact registry') from exc
         self.source = source
         self.max_attempts = max_attempts
         fingerprint = _fingerprint(source,execution_identity)
         if self.path.exists():
-            state = json.loads(self.path.read_text(encoding='utf-8'))
+            raw = (artifact_registry.read(self._registered_path).decode('utf-8')
+                   if artifact_registry is not None else self.path.read_text(encoding='utf-8'))
+            state = json.loads(raw)
+            self._checkpoint_created = True
+            if artifact_registry is not None:
+                self._checkpoint_sha256 = hashlib.sha256(raw.encode('utf-8')).hexdigest()
             if (state.get('checkpoint_version') != '1.0.0'
                     or state.get('question_number') != source['question_number']
                     or state.get('sequence_version') != SEQUENCE_VERSION
@@ -111,6 +125,15 @@ class StageExecution:
             self.save()
 
     def save(self):
+        if self.artifact_registry is not None:
+            content = (json.dumps(self.state, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
+            if self._checkpoint_created:
+                self._checkpoint_sha256 = self.artifact_registry.replace(
+                    self._registered_path, content, expected_sha256=self._checkpoint_sha256)
+            else:
+                self._checkpoint_sha256 = self.artifact_registry.create(self._registered_path, content)
+                self._checkpoint_created = True
+            return
         self.path.parent.mkdir(parents=True,exist_ok=True)
         fd,name = tempfile.mkstemp(prefix='.'+self.path.name,suffix='.tmp',dir=self.path.parent)
         try:

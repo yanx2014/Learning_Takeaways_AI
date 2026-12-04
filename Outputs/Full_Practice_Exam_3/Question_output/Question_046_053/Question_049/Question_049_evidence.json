@@ -1,0 +1,396 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 49,
+  "takeaway": {
+    "situation": "A benefits agency must migrate a stable Claude extraction service to Claude in Amazon Bedrock without risking regressions that could affect thousands of applications.",
+    "solution": "Before cutover, check each feature against Bedrock's supported-feature list and redesign around gaps in structured outputs, the Files API, and the Message Batches API; run the existing evaluation set against the Bedrock deployment using the platform's model ID and compare quality before moving traffic.",
+    "cs_concepts": [
+      "structured outputs",
+      "Files API",
+      "Message Batches API",
+      "model ID"
+    ],
+    "agentic_engineering_concepts": [
+      "evaluation set"
+    ],
+    "recommendations": [
+      "Check each feature the service uses against Bedrock's supported-feature list and redesign around gaps.",
+      "Validate JSON in code and send documents inline as examples of redesigning around gaps.",
+      "Run the existing evaluation set against the Bedrock deployment with the platform's model ID and compare quality before moving traffic."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Claude in Amazon Bedrock – Features not supported",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#features-not-supported",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude in Amazon Bedrock – Supported models",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q49_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A benefits agency must migrate a stable Claude extraction service to Claude in Amazon Bedrock",
+      "quotation": "A benefits agency must move its stable Claude extraction service from the Claude API to Claude in Amazon Bedrock.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports the agency, stable extraction service, and migration from the Claude API to Claude in Amazon Bedrock.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "regressions that could affect thousands of applications",
+      "quotation": "A regression could affect thousands of applications.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that a regression could affect thousands of applications.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check each feature against Bedrock's supported-feature list and redesign around gaps in structured outputs, the Files API, and the Message Batches API",
+      "quotation": "Check each feature the service uses against Bedrock's supported-feature list, and redesign around gaps such as structured outputs, the Files API, and batches",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the correct answer’s feature-by-feature check and redesign around the three identified gaps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "run the existing evaluation set against the Bedrock deployment using the platform's model ID and compare quality before moving traffic",
+      "quotation": "Run the existing evaluation set against the Bedrock deployment with the platform's model ID, and compare quality before moving traffic",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the correct answer’s evaluation, model ID, quality comparison, and pre-cutover timing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "The service uses structured outputs, the Files API for scanned forms, and the Message Batches API for overnight backlogs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies structured outputs as a feature used by the service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Files API",
+      "quotation": "The service uses structured outputs, the Files API for scanned forms, and the Message Batches API for overnight backlogs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Files API as the service's input method for scanned forms.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message Batches API",
+      "quotation": "The service uses structured outputs, the Files API for scanned forms, and the Message Batches API for overnight backlogs.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the Message Batches API as the service's method for processing overnight backlogs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model ID",
+      "quotation": "Run the existing evaluation set against the Bedrock deployment with the platform's model ID, and compare quality before moving traffic",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for using the platform's model ID when evaluating the Bedrock deployment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation set",
+      "quotation": "Running the existing evaluation set on the Bedrock deployment checks that quality survives those changes.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends running the existing evaluation set against the Bedrock deployment to assess quality before cutover.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check each feature the service uses against Bedrock's supported-feature list and redesign around gaps.",
+      "quotation": "Check each feature the service uses against Bedrock's supported-feature list, and redesign around gaps such as structured outputs, the Files API, and batches",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation directly recommends checking each feature against Bedrock support and redesigning around gaps, including three named examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Validate JSON in code and send documents inline as examples of redesigning around gaps.",
+      "quotation": "All three are in use here, so the service needs a redesign for each gap before cutover, for example validating JSON in code and sending documents inline.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly presents code-based JSON validation and inline documents as examples of redesigning around feature gaps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run the existing evaluation set against the Bedrock deployment with the platform's model ID and compare quality before moving traffic.",
+      "quotation": "Run the existing evaluation set against the Bedrock deployment with the platform's model ID, and compare quality before moving traffic",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation matches the explanation’s instruction to evaluate the Bedrock deployment using its model ID and compare quality before cutover.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Claude in Amazon Bedrock – Features not supported: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#features-not-supported",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#features-not-supported",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced features-not-supported section directly relates to checking Bedrock feature gaps before migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Claude in Amazon Bedrock – Supported models: https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock#supported-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supported-models section is relevant to selecting the Bedrock model ID for evaluation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The evaluation-building section is relevant to comparing extraction quality before cutover.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the service uses structured outputs, the Files API for scanned forms, and the Message Batches API for overnight backlogs.",
+        "issues": [
+          "The situation omits that the service uses structured outputs, the Files API for scanned forms, and the Message Batches API for overnight backlogs."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The first recommendation omits the explanation’s explicit examples of gaps: structured outputs, the Files API, and the Message Batches API.",
+        "issues": [
+          "The first recommendation omits the explanation’s explicit examples of gaps: structured outputs, the Files API, and the Message Batches API."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

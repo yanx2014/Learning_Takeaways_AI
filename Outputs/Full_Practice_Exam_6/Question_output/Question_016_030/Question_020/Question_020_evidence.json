@@ -1,0 +1,322 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 20,
+    "question_start": 39339,
+    "question_end": 41428,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/server-managed-settings#choose-between-server-managed-and-endpoint-managed-settings",
+        "start": 40799,
+        "end": 41056,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings#settings-in-cloud-sessions",
+        "start": 41056,
+        "end": 41228,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings#check-what-your-organization-enforces",
+        "start": 41228,
+        "end": 41422,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 20,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Claude Code permission rules",
+      "server-managed settings",
+      "Endpoint-managed settings"
+    ],
+    "cs_concepts": [
+      "MDM"
+    ],
+    "situation": "Claude Code permission rules deployed through MDM on developer laptops do not apply to Claude Code cloud sessions in Anthropic-hosted environments, although the policy must cover both kinds of session.",
+    "solution": "Configure the same rules as server-managed settings in the claude.ai admin console, which cloud sessions receive, and keep the MDM file for its stronger protection on laptops.",
+    "recommendations": [
+      "Configure the same rules as server-managed settings in the claude.ai admin console and keep the MDM file on laptops.",
+      "Run /status in each kind of session to confirm which managed source applies and that the rules are in force."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Configure server-managed settings – Choose between server-managed and endpoint-managed settings",
+        "url": "https://code.claude.com/docs/en/server-managed-settings#choose-between-server-managed-and-endpoint-managed-settings",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Settings in cloud sessions",
+        "url": "https://code.claude.com/docs/en/settings#settings-in-cloud-sessions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Check what your organization enforces",
+        "url": "https://code.claude.com/docs/en/settings#check-what-your-organization-enforces",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q20_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code permission rules",
+      "quotation": "An enterprise deploys a managed-settings.json file through MDM to enforce Claude Code permission rules on developer laptops.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies Claude Code permission rules as the policy governing the agent's operation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-managed settings",
+      "quotation": "Server-managed settings are fetched from Anthropic's servers and do reach cloud sessions, so the same rules apply there.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies server-managed settings as the mechanism for applying those rules to cloud sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Endpoint-managed settings",
+      "quotation": "Endpoint-managed settings, such as an MDM profile or managed-settings.json file, do not reach cloud sessions in Anthropic-hosted environments.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies endpoint-managed settings as the policy source used on laptops but unavailable to hosted cloud sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "MDM",
+      "quotation": "An enterprise deploys a managed-settings.json file through MDM to enforce Claude Code permission rules on developer laptops.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "MDM is a general device-management mechanism used to deploy and protect settings on developer laptops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code permission rules deployed through MDM on developer laptops do not apply to Claude Code cloud sessions in Anthropic-hosted environments",
+      "quotation": "An enterprise deploys a managed-settings.json file through MDM to enforce Claude Code permission rules on developer laptops. Developers have started running Claude Code cloud sessions in Anthropic-hosted environments, and security finds those sessions do not apply the rules.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that cloud sessions in Anthropic-hosted environments do not apply the permission rules deployed through MDM on developer laptops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the policy must cover both kinds of session",
+      "quotation": "The policy must cover both kinds of session.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the policy to cover both laptop and cloud sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Configure the same rules as server-managed settings in the claude.ai admin console, which cloud sessions receive",
+      "quotation": "Configure the same rules as server-managed settings in the claude.ai admin console, which cloud sessions receive",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends configuring the same rules as server-managed settings in the admin console for cloud sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep the MDM file for its stronger protection on laptops",
+      "quotation": "keep the MDM file for its stronger protection on laptops",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends keeping the MDM file for its stronger protection on laptops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Configure the same rules as server-managed settings in the claude.ai admin console and keep the MDM file on laptops.",
+      "quotation": "Configure the same rules as server-managed settings in the claude.ai admin console, which cloud sessions receive, and keep the MDM file for its stronger protection on laptops",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends configuring identical server-managed rules and retaining the MDM file on laptops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run /status in each kind of session to confirm which managed source applies and that the rules are in force.",
+      "quotation": "Running /status in a session shows which managed source applies, so security can confirm the rules are in force in both places.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends using /status to identify the managed source and confirm enforcement across both session types.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

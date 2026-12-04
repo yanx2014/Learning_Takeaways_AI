@@ -1,0 +1,438 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 18,
+  "takeaway": {
+    "situation": "After migrating a document pipeline from Claude Sonnet 4.6 to a newer Claude model while retaining old token counts and budgets, requests exceed the context window, max_tokens settings no longer fit, and costs rise faster than traffic.",
+    "solution": "Recount representative prompts with the token counting endpoint against the new model, then revise context, max_tokens, and cost budgets using the new counts rather than counts measured on the older model.",
+    "cs_concepts": [
+      "tokenizer",
+      "tokens",
+      "context window"
+    ],
+    "agentic_engineering_concepts": [
+      "token counting endpoint",
+      "system prompts",
+      "tools",
+      "max_tokens"
+    ],
+    "recommendations": [
+      "Recount representative prompts against the model you plan to use rather than reusing counts from earlier models.",
+      "Revise context, max_tokens, and cost budgets using the new counts rather than counts measured on the older model.",
+      "Monitor actual usage after the change to confirm that revised budgets match real traffic."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Token counting – Supported models",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#supported-models",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Token counting – How to count message tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q18_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After migrating a document pipeline from Claude Sonnet 4.6 to a newer Claude model while retaining old token counts and budgets",
+      "quotation": "A team migrated a document pipeline from Claude Sonnet 4.6 to a newer Claude model and kept the token counts and budgets it had measured before.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports the migration and retention of previously measured token counts and budgets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "requests exceed the context window, max_tokens settings no longer fit, and costs rise faster than traffic",
+      "quotation": "Since then, some requests exceed the context window, old max_tokens settings no longer fit, and costs rose faster than traffic.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The quotation supports all three symptoms, but specifies that only some requests exceed the context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Recount representative prompts with the token counting endpoint against the new model",
+      "quotation": "Recount representative prompts with the token counting endpoint against the new model, as newer models use a tokenizer that produces more tokens",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first prescribed action in the supplied correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "revise context, max_tokens, and cost budgets using the new counts rather than counts measured on the older model",
+      "quotation": "Revise the context, max_tokens, and cost budgets using those new counts rather than the counts that were measured on the older model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the second prescribed action in the supplied correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tokenizer",
+      "quotation": "Anthropic's token-counting documentation states that Claude 4.7 and later models use a newer tokenizer that produces about 30 percent more tokens for the same text, depending on content.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the newer tokenizer as the cause of increased token counts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "tokens",
+      "quotation": "Anthropic's token-counting documentation states that Claude 4.7 and later models use a newer tokenizer that produces about 30 percent more tokens for the same text, depending on content.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly discusses how many tokens the same text produces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "Requests that fit before can now exceed the context window, max_tokens values need room for the larger counts, and cost forecasts must use the new totals.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes requests exceeding the context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "token counting endpoint",
+      "quotation": "The token counting endpoint gives accurate numbers for the new model, including system prompts, tools, and documents.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the token counting endpoint for recounting prompts against the new model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompts",
+      "quotation": "The token counting endpoint gives accurate numbers for the new model, including system prompts, tools, and documents.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly includes system prompts among the inputs counted by the endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tools",
+      "quotation": "The token counting endpoint gives accurate numbers for the new model, including system prompts, tools, and documents.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly includes tools among the inputs counted by the endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "Requests that fit before can now exceed the context window, max_tokens values need room for the larger counts, and cost forecasts must use the new totals.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies max_tokens as a setting that needs revision using the new token counts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Recount representative prompts against the model you plan to use rather than reusing counts from earlier models.",
+      "quotation": "It advises recounting prompts against the model you plan to use rather than reusing counts from earlier models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly advises recounting representative prompts against the intended model rather than reusing earlier counts, and attributes that guidance to documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Revise context, max_tokens, and cost budgets using the new counts rather than counts measured on the older model.",
+      "quotation": "Revise the context, max_tokens, and cost budgets using those new counts rather than the counts that were measured on the older model",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends revising context, max_tokens, and cost budgets using new counts instead of older-model measurements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_rec_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Monitor actual usage after the change to confirm that revised budgets match real traffic.",
+      "quotation": "Monitoring actual usage after the change then confirms that the revised budgets match real traffic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends monitoring actual usage after the change to confirm revised budgets match real traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Token counting – Supported models https://platform.claude.com/docs/en/build-with-claude/token-counting#supported-models",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/token-counting#supported-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to the token-counting supported models section.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Token counting – How to count message tokens https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to the message token-counting section.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – How the context window works https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link to the context window explanation section.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits that only some requests exceed the context window, overstating the scope of the symptom.",
+        "issues": [
+          "The field omits that only some requests exceed the context window, overstating the scope of the symptom."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the newer tokenizer, context window, and context and cost budgets, which are central to the question and its recommended actions.",
+        "issues": [
+          "The field omits the newer tokenizer, context window, and context and cost budgets, which are central to the question and its recommended actions."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The first recommendation omits the token counting endpoint, an essential part of the specified action. The monitoring recommendation is a follow-up, not one of the two selected actions.",
+        "issues": [
+          "The first recommendation omits the token counting endpoint, an essential part of the specified action. The monitoring recommendation is a follow-up, not one of the two selected actions."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

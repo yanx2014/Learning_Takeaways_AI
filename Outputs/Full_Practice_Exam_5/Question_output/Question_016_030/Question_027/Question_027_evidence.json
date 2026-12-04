@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 27,
+  "takeaway": {
+    "situation": "After a new Opus release, 300 developers using Claude Code through Amazon Bedrock received inconsistent model versions.",
+    "solution": "Pin the approved Bedrock model IDs with the ANTHROPIC_DEFAULT model environment variables in managed settings, and update the pins deliberately.",
+    "cs_concepts": [
+      "environment variables",
+      "model IDs"
+    ],
+    "agentic_engineering_concepts": [
+      "pin model versions",
+      "aliases",
+      "fallback",
+      "managed settings"
+    ],
+    "recommendations": [
+      "Pin model versions before rolling out to users.",
+      "Update the pins deliberately after evaluation."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Model configuration – Pin models for third-party deployments",
+        "url": "https://code.claude.com/docs/en/model-config#pin-models-for-third-party-deployments",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Model configuration – Environment variables",
+        "url": "https://code.claude.com/docs/en/model-config#environment-variables",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Organization settings override everything",
+        "url": "https://code.claude.com/docs/en/settings#organization-settings-override-everything",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q27_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "After a new Opus release, 300 developers using Claude Code through Amazon Bedrock received inconsistent model versions.",
+      "quotation": "A company rolls out Claude Code to 300 developers through Amazon Bedrock. After a new Opus release, some developers' sessions fell back to an earlier model while others got the new one, giving inconsistent results.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that some developers fell back to an earlier model while others received the new Opus model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pin the approved Bedrock model IDs with the ANTHROPIC_DEFAULT model environment variables in managed settings",
+      "quotation": "Pin the approved Bedrock model IDs with the ANTHROPIC_DEFAULT model environment variables in managed settings, and update the pins deliberately",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends pinning approved Bedrock model IDs using ANTHROPIC_DEFAULT model environment variables in managed settings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "update the pins deliberately",
+      "quotation": "Pin the approved Bedrock model IDs with the ANTHROPIC_DEFAULT model environment variables in managed settings, and update the pins deliberately",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends deliberate updates to the model pins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "environment variables",
+      "quotation": "Environment variables such as ANTHROPIC_DEFAULT_OPUS_MODEL set the exact model each alias maps to.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies environment variables as the mechanism for mapping aliases to exact models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model IDs",
+      "quotation": "Pin the approved Bedrock model IDs with the ANTHROPIC_DEFAULT model environment variables in managed settings, and update the pins deliberately",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for pinning approved Bedrock model IDs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "pin model versions",
+      "quotation": "When Claude Code runs through Amazon Bedrock, Google Cloud, or Microsoft Foundry, Anthropic's guidance is to pin model versions before rolling out to users.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends pinning model versions before third-party deployments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "aliases",
+      "quotation": "Without pinning, aliases such as opus resolve to a provider default that can lag the newest release or point to a model not yet enabled in the account, which triggers the fallback the developers saw.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies aliases as names that resolve to provider defaults and can map to unintended models.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fallback",
+      "quotation": "Without pinning, aliases such as opus resolve to a provider default that can lag the newest release or point to a model not yet enabled in the account, which triggers the fallback the developers saw.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly connects unintended alias resolution to the fallback observed by developers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "managed settings",
+      "quotation": "Delivering them through managed settings applies the same pins to all 300 developers, and the team updates them on purpose after evaluation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says managed settings distribute the same model pins to all developers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pin model versions before rolling out to users.",
+      "quotation": "When Claude Code runs through Amazon Bedrock, Google Cloud, or Microsoft Foundry, Anthropic's guidance is to pin model versions before rolling out to users.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly attributes pre-rollout model version pinning to Anthropic for third-party deployments, though the claim omits that scope.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Update the pins deliberately after evaluation.",
+      "quotation": "Delivering them through managed settings applies the same pins to all 300 developers, and the team updates them on purpose after evaluation.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the team deliberately updates the pins after evaluation, supporting the documentation-based practice classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Model configuration – Pin models for third-party deployments — https://code.claude.com/docs/en/model-config#pin-models-for-third-party-deployments",
+      "quotation": "https://code.claude.com/docs/en/model-config#pin-models-for-third-party-deployments",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL exactly matches the link and targets model pinning for third-party deployments, directly relevant to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Model configuration – Environment variables — https://code.claude.com/docs/en/model-config#environment-variables",
+      "quotation": "https://code.claude.com/docs/en/model-config#environment-variables",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL exactly matches the link and targets model configuration environment variables, directly relevant to the proposed pins.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Settings files and precedence – Organization settings override everything — https://code.claude.com/docs/en/settings#organization-settings-override-everything",
+      "quotation": "https://code.claude.com/docs/en/settings#organization-settings-override-everything",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced URL exactly matches the link and targets organization settings precedence, relevant to applying consistent configuration across developers.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the ANTHROPIC_DEFAULT model environment variables used to map aliases to approved model IDs, and deliberate updates after evaluation.",
+        "issues": [
+          "The field omits the ANTHROPIC_DEFAULT model environment variables used to map aliases to approved model IDs, and deliberate updates after evaluation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The first recommendation omits its stated scope: Claude Code deployments through Amazon Bedrock, Google Cloud, or Microsoft Foundry. The recommendations omit the specific configuration: pin approved Bedrock model IDs using ANTHROPIC_DEFAULT model environment variables in managed settings.",
+        "issues": [
+          "The first recommendation omits its stated scope: Claude Code deployments through Amazon Bedrock, Google Cloud, or Microsoft Foundry.",
+          "The recommendations omit the specific configuration: pin approved Bedrock model IDs using ANTHROPIC_DEFAULT model environment variables in managed settings."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 27,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 15,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 15,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'model configuration' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.agentic_engineering_concepts concept 'model aliases' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

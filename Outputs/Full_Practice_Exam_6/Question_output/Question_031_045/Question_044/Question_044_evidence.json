@@ -1,0 +1,394 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 44,
+    "question_start": 86927,
+    "question_end": 88548,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/headless#stop-a-run-with-sigterm",
+        "start": 88053,
+        "end": 88222,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/headless#basic-usage",
+        "start": 88222,
+        "end": 88367,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#run-non-interactive-mode",
+        "start": 88367,
+        "end": 88542,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 44,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "non-interactive mode",
+      "Agent SDK's interrupt()",
+      "SessionEnd hooks"
+    ],
+    "cs_concepts": [
+      "SIGTERM",
+      "SIGINT",
+      "code 143",
+      "Bash process tree"
+    ],
+    "situation": "A CI pipeline stops an overrunning non-interactive Claude Code run with SIGTERM, leaving the last turn unfinished and without a recorded result.",
+    "solution": "Send SIGINT or call the Agent SDK's interrupt() before stopping the process so Claude Code ends the turn in progress instead of abandoning it.",
+    "recommendations": [
+      "Send SIGINT, or call the Agent SDK's interrupt(), before stopping the process, so Claude Code ends the turn in progress instead of abandoning it"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Stop a run with SIGTERM",
+        "url": "https://code.claude.com/docs/en/headless#stop-a-run-with-sigterm",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Run Claude Code programmatically – Basic usage",
+        "url": "https://code.claude.com/docs/en/headless#basic-usage",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Run non-interactive mode",
+        "url": "https://code.claude.com/docs/en/best-practices#run-non-interactive-mode",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q44_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "non-interactive mode",
+      "quotation": "A CI pipeline runs Claude Code in non-interactive mode each night",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Non-interactive mode describes how Claude Code operates without direct user interaction in the pipeline.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Agent SDK's interrupt()",
+      "quotation": "call the Agent SDK's interrupt(), before stopping the process, so Claude Code ends the turn in progress instead of abandoning it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Agent SDK's interrupt() ends the active agent turn cleanly before the process stops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "SessionEnd hooks",
+      "quotation": "runs only SessionEnd hooks as it exits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "SessionEnd hooks define agent session lifecycle behavior when Claude Code exits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "SIGTERM",
+      "quotation": "stops the job with SIGTERM",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "SIGTERM is the process termination signal that triggers the unfinished run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "SIGINT",
+      "quotation": "send SIGINT, or call the Agent SDK's interrupt(), before stopping the process",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "SIGINT is the process signal recommended to end the current turn cleanly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "code 143",
+      "quotation": "Claude Code exits with code 143",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Code 143 is the reported process exit code after SIGTERM.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Bash process tree",
+      "quotation": "Claude Code also kills any running Bash process tree",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Bash process tree describes the subprocess hierarchy that Claude Code kills on SIGTERM.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A CI pipeline stops an overrunning non-interactive Claude Code run with SIGTERM",
+      "quotation": "A CI pipeline runs Claude Code in non-interactive mode each night and stops the job with SIGTERM when it overruns its slot.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a CI pipeline sending SIGTERM to an overrunning non-interactive Claude Code job.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "leaving the last turn unfinished and without a recorded result",
+      "quotation": "When a non-interactive run is stopped with SIGTERM, Claude Code exits with code 143 and leaves the turn in progress unfinished, recording no result for it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that SIGTERM leaves the current turn unfinished and records no result for it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send SIGINT or call the Agent SDK's interrupt() before stopping the process",
+      "quotation": "Send SIGINT, or call the Agent SDK's interrupt(), before stopping the process",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends sending SIGINT or calling the Agent SDK's interrupt() before stopping the process.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude Code ends the turn in progress instead of abandoning it",
+      "quotation": "Claude Code ends the turn in progress instead of abandoning it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that this allows Claude Code to end the turn in progress instead of abandoning it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q44_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send SIGINT, or call the Agent SDK's interrupt(), before stopping the process, so Claude Code ends the turn in progress instead of abandoning it",
+      "quotation": "The documentation says that to end the turn instead, you send SIGINT, or call the Agent SDK's interrupt(), before stopping the process.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends either interrupt method before stopping the process to finish the current turn.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the engineers' goal of ending cancelled runs' turns cleanly.",
+        "issues": [
+          "The situation omits the engineers' goal of ending cancelled runs' turns cleanly."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-58e2-7151-97a6-bcd3dccdeb8c ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-8f79-7b61-a1d9-04484805465d ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-a06f-79e0-accd-267ea5aa8381 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "generation: Turn 01a23c3b-b1e5-7d81-a2bd-3abd386a5133 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

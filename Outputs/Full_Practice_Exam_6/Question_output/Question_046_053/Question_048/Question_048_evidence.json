@@ -1,0 +1,458 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 48,
+    "question_start": 94249,
+    "question_end": 97010,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking",
+        "start": 96416,
+        "end": 96633,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking#how-claude-decides-when-to-think",
+        "start": 96633,
+        "end": 96843,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking",
+        "start": 96843,
+        "end": 97004,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 48,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "adaptive thinking",
+      "reasoning depth",
+      "thinking block",
+      "thinking tokens"
+    ],
+    "cs_concepts": [
+      "400 error"
+    ],
+    "situation": "A service migrating from Claude Sonnet 4.5 to Claude Sonnet 5.5 receives a 400 error on every request while product owners expect identical reasoning behavior, including thinking on each request.",
+    "solution": "Send thinking with type adaptive, drop budget_tokens, and control reasoning depth through output_config effort instead of a token budget; behavior can differ after migration because adaptive thinking lets Claude decide whether and how much to think, and at lower effort it may not think on easy inputs.",
+    "recommendations": [
+      "Drop budget_tokens, set thinking to type adaptive, and control depth with output_config effort.",
+      "Set effort explicitly if a different level is needed after testing the workload.",
+      "Remove the interleaved-thinking beta header as part of the migration cleanup.",
+      "Product owners should expect reasoning behavior to differ after migration.",
+      "Applications should not assume every assistant turn starts with a thinking block.",
+      "Evaluate real traffic to confirm whether quality holds.",
+      "Review the usage of thinking tokens after the switch to see how often Claude reasons on the traffic."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Building with extended thinking – Migrating to adaptive thinking",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking#migrating-to-adaptive-thinking",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Adaptive thinking – How Claude determines when to think",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking#how-claude-decides-when-to-think",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Effort – Effort with thinking",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "adaptive thinking",
+      "quotation": "With adaptive thinking, Claude decides on each request whether and how much to think, and at lower effort settings it may skip thinking on easy inputs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Adaptive thinking determines whether and how much Claude reasons on each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "reasoning depth",
+      "quotation": "The fix is to send thinking with type adaptive, drop budget_tokens, and control reasoning depth through output_config effort instead of a token budget",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Reasoning depth is the model behavior controlled through effort in adaptive mode.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thinking block",
+      "quotation": "Product owners should expect this, and applications should not assume every assistant turn starts with a thinking block.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "A thinking block represents model reasoning output that applications must not assume appears on every turn.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thinking tokens",
+      "quotation": "Reviewing the usage of thinking tokens after the switch shows how often Claude reasons on this traffic.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Thinking tokens measure reasoning usage and help assess behavior after migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "400 error",
+      "quotation": "thinking with type enabled returns a 400 error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source identifies a 400 error as the request failure caused by the unsupported configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A service migrating from Claude Sonnet 4.5 to Claude Sonnet 5.5 receives a 400 error on every request",
+      "quotation": "A service moving from Claude Sonnet 4.5 to Claude Sonnet 5.5 still sends thinking with type enabled and budget_tokens 12000, and every request now fails with a 400 error.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that every request fails with a 400 error during the specified model migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "product owners expect identical reasoning behavior, including thinking on each request",
+      "quotation": "Product owners also expect identical reasoning behavior after the migration, including thinking on each request.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that product owners expect identical reasoning behavior, including thinking on each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send thinking with type adaptive, drop budget_tokens, and control reasoning depth through output_config effort instead of a token budget",
+      "quotation": "The fix is to send thinking with type adaptive, drop budget_tokens, and control reasoning depth through output_config effort instead of a token budget",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly identifies these configuration changes as the migration fix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "behavior can differ after migration because adaptive thinking lets Claude decide whether and how much to think, and at lower effort it may not think on easy inputs",
+      "quotation": "Behavior can differ after migration, as adaptive thinking lets Claude decide whether and how much to think, and at lower effort it may not think on easy inputs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly states that adaptive thinking can skip thinking on easy inputs at lower effort settings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Drop budget_tokens, set thinking to type adaptive, and control depth with output_config effort.",
+      "quotation": "The documented migration is small: drop budget_tokens, set thinking to type adaptive, and control depth with output_config effort.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these three configuration changes for migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set effort explicitly if a different level is needed after testing the workload.",
+      "quotation": "the team can set it explicitly if it wants a different level after testing the workload.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends setting effort explicitly when testing indicates a different level is wanted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Remove the interleaved-thinking beta header as part of the migration cleanup.",
+      "quotation": "Removing the interleaved-thinking beta header is also part of the cleanup.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies removing the interleaved-thinking beta header as migration cleanup.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Product owners should expect reasoning behavior to differ after migration.",
+      "quotation": "Product owners should expect this",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation tells product owners to expect adaptive thinking behavior to differ after migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_5",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Applications should not assume every assistant turn starts with a thinking block.",
+      "quotation": "applications should not assume every assistant turn starts with a thinking block.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly cautions applications against assuming every assistant turn starts with a thinking block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_6",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Evaluate real traffic to confirm whether quality holds.",
+      "quotation": "Evaluations on real traffic confirm whether quality holds.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends evaluations on real traffic to check whether quality holds.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_7",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review the usage of thinking tokens after the switch to see how often Claude reasons on the traffic.",
+      "quotation": "Reviewing the usage of thinking tokens after the switch shows how often Claude reasons on this traffic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends reviewing thinking token usage after the switch to see how often Claude reasons on the traffic.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the source term \"effort parameter\", which controls reasoning depth in adaptive mode. The field omits the source term \"fixed budget\", which governs thinking on every request in the described prior behavior.",
+        "issues": [
+          "The field omits the source term \"effort parameter\", which controls reasoning depth in adaptive mode.",
+          "The field omits the source term \"fixed budget\", which governs thinking on every request in the described prior behavior."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the source term \"beta header\", a protocol mechanism mentioned in the migration cleanup. The field omits the source term \"syntax\", which describes the request format changed during migration. The field omits the source term \"testing the workload\", a validation technique used to assess the migrated configuration.",
+        "issues": [
+          "The field omits the source term \"beta header\", a protocol mechanism mentioned in the migration cleanup.",
+          "The field omits the source term \"syntax\", which describes the request format changed during migration.",
+          "The field omits the source term \"testing the workload\", a validation technique used to assess the migrated configuration."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that requests still send thinking with type enabled and budget_tokens 12000, the configuration associated with the errors.",
+        "issues": [
+          "The situation omits that requests still send thinking with type enabled and budget_tokens 12000, the configuration associated with the errors."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The solution omits removing the interleaved-thinking beta header as part of the migration cleanup.",
+        "issues": [
+          "The solution omits removing the interleaved-thinking beta header as part of the migration cleanup."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "7/7 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 1 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

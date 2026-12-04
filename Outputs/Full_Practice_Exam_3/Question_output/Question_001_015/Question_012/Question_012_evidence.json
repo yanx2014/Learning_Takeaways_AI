@@ -1,0 +1,330 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 12,
+  "takeaway": {
+    "situation": "Some reports end abruptly while the response handler treats every non-error response as finished.",
+    "solution": "Check stop_reason for model_context_window_exceeded and max_tokens, treat both as incomplete, and reduce or split the document when input plus output approaches the context window.",
+    "cs_concepts": [
+      "context window",
+      "max_tokens",
+      "stop_reason",
+      "truncation"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Check stop_reason for model_context_window_exceeded and max_tokens and treat both as incomplete.",
+      "Reduce or split the document when input approaches the window."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Stop reasons and fallback – model_context_window_exceeded",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – Context window overflow behavior",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q12_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Some reports end abruptly",
+      "quotation": "some reports end abruptly",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that some reports end abruptly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the response handler treats every non-error response as finished",
+      "quotation": "the response handler treats every non-error response as a finished report",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the response handler treats every non-error response as a finished report.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Check stop_reason for model_context_window_exceeded and max_tokens, treat both as incomplete",
+      "quotation": "Check stop_reason for model_context_window_exceeded and max_tokens and treat both as incomplete",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends checking both stop reasons and treating both responses as incomplete.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "reduce or split the document when input plus output approaches the context window",
+      "quotation": "reduce or split the document when input plus output approaches the window",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends reducing or splitting the document when input plus output approaches the context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "context window",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The context window is central to why long inputs can cause reports to end before completion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "max_tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies max_tokens as both an output limit and a possible reason for an incomplete report.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "stop_reason",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Checking stop_reason is the recommended way to detect the specified incomplete responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "truncation",
+      "quotation": "truncation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Truncation describes the incomplete output that the response handler needs to detect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check stop_reason for model_context_window_exceeded and max_tokens and treat both as incomplete.",
+      "quotation": "Check stop_reason for model_context_window_exceeded and max_tokens and treat both as incomplete",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking both stop reasons and treating either result as incomplete.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Reduce or split the document when input approaches the window.",
+      "quotation": "Reducing or splitting the document when the input approaches the window leaves room for full reports in the first place.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation recommends reducing or splitting the document, but also identifies input plus output approaching the window as the relevant condition.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Stop reasons and fallback – model_context_window_exceeded: https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#model-context-window-exceeded",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and targets the stop reason central to detecting context-window truncation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q12_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – Context window overflow behavior: https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and targets context-window overflow behavior relevant to the question.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits response completeness checks using stop_reason and context-window management through document reduction or splitting."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The second recommendation omits that input plus output approaching the context window should trigger document reduction or splitting.",
+        "issues": [
+          "The second recommendation omits that input plus output approaching the context window should trigger document reduction or splitting."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the token-counting documentation link supplied in the question extraction, which is relevant to assessing input size against the context window.",
+        "issues": [
+          "The field omits the token-counting documentation link supplied in the question extraction, which is relevant to assessing input size against the context window."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

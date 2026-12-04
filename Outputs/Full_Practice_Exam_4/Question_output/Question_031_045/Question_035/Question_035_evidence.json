@@ -1,0 +1,338 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 35,
+  "takeaway": {
+    "situation": "A coding agent migrating a large application across fresh context windows repeats work and can leave broken code for later sessions.",
+    "solution": "Have the agent work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first.",
+    "cs_concepts": [
+      "git",
+      "context window"
+    ],
+    "agentic_engineering_concepts": [
+      "long-running agents",
+      "progress file"
+    ],
+    "recommendations": [
+      "Work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first.",
+      "Review progress notes, tests, and git logs at the start of each fresh context window.",
+      "Commit after each feature."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Effective harnesses for long-running agents – Incremental progress",
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents#incremental-progress",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective harnesses for long-running agents – Getting up to speed",
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents#getting-up-to-speed",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Workflows across multiple context windows",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#workflows-across-multiple-context-windows",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q35_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A coding agent migrating a large application across fresh context windows repeats work and can leave broken code for later sessions.",
+      "quotation": "A coding agent migrates a large application across many sessions, each starting with a fresh context window. Each new session wastes time working out what was already done, sometimes redoes finished work, and occasionally leaves the code in a broken state that the next session must repair.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes repeated work and broken code across fresh-context sessions during a large application migration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have the agent work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first",
+      "quotation": "Have the agent work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and directly addresses continuity and recovery across sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "git",
+      "quotation": "commit to git with descriptive messages",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends committing work to git with descriptive messages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "each starting with a fresh context window",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies fresh context windows as the source of continuity problems across sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "long-running agents",
+      "quotation": "Anthropic's work on long-running agents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies long-running agents as the context for managing work across fresh sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "progress file",
+      "quotation": "update a progress file that the next session reads first",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for updating a progress file that the next session reads first.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first.",
+      "quotation": "Have the agent work on one feature at a time, commit to git with descriptive messages, and update a progress file that the next session reads first",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states this recommendation verbatim and attributes the approach to Anthropic's work on long-running agents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review progress notes, tests, and git logs at the start of each fresh context window.",
+      "quotation": "Anthropic's prompting guidance similarly suggests reviewing progress notes, tests, and git logs at the start of each fresh context window.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this fresh-context review guidance to Anthropic's prompting guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Commit after each feature.",
+      "quotation": "Committing after each feature also keeps the code in a clean, working state.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends committing after each feature to maintain a clean, working state.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents#incremental-progress",
+      "quotation": "Anthropic Engineering: Effective harnesses for long-running agents – Incremental progress",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced incremental progress section directly matches the question's emphasis on completing work in manageable steps across sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents#getting-up-to-speed",
+      "quotation": "Anthropic Engineering: Effective harnesses for long-running agents – Getting up to speed",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced getting up to speed section directly relates to restoring a fresh session's understanding of prior work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q35_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#workflows-across-multiple-context-windows",
+      "quotation": "Claude Platform documentation: Prompting best practices – Workflows across multiple context windows",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced guidance on workflows across context windows is directly relevant to preserving progress between agent sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits incremental feature-by-feature work, descriptive Git commits, and reviewing tests and Git logs when a new session starts.",
+        "issues": [
+          "The field omits incremental feature-by-feature work, descriptive Git commits, and reviewing tests and Git logs when a new session starts."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendation to commit after each feature overlaps with the first recommendation's guidance to work on one feature at a time and commit changes.",
+        "issues": [
+          "The recommendation to commit after each feature overlaps with the first recommendation's guidance to work on one feature at a time and commit changes."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

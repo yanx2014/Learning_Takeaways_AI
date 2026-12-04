@@ -3,7 +3,7 @@
 An evolving knowledge base for agentic engineering, AI engineering and computer
 science, with evidence-based learning workflows.
 
-This project runs the `extract_qa_and_create_lessons` workflow through Codex app-server threads. Deterministic Python code owns parsing, validation, source matching, scoring, rendering, checkpointing, aggregation, and CSV construction; the configured model is used only for semantic generation and review.
+This project is migrating the `extract_qa_and_create_lessons` workflow to native subagents. Deterministic Python code owns parsing, validation, source matching, scoring, rendering, checkpointing, aggregation, and CSV construction; the configured model is used only for semantic generation and review.
 
 Production `run` and `run-job` commands are paused while native-worker and
 artifact-ownership integration is incomplete. Status and fixture tests remain available.
@@ -15,7 +15,7 @@ artifact-ownership integration is incomplete. Status and fixture tests remain av
 - Jobs are scheduled concurrently, but a legacy global lock currently serializes semantic calls. Questions within each job run sequentially.
 - Every semantic prompt states both the job's question range and the current question.
 - Atomic checkpoints are stored under `State/Job_checkpoints` for exact resumption.
-- Temporary source slices, drafts, field reviews, audits, validation logs, retry reports, and JSON matrices stay under `Runtime/Temporary`.
+- Temporary source slices, drafts, field reviews, audits, validation logs, and retry reports stay under `Runtime/Temporary`.
 - Cleanup stops when workspace artifacts lack an ownership registry; automatic deletion of legacy worker chats is disabled pending verified ownership and inactivity checks.
 
 Each question directory under `Outputs` contains exactly:
@@ -24,13 +24,30 @@ Each question directory under `Outputs` contains exactly:
 - `Question_NNN_evidence.md`
 - `Question_NNN_takeaways.md`
 
-The single matrix for an exam is stored at:
+The field-evidence report for a completed exam is stored at:
 
 ```text
-Outputs/{normalized_exam_name}/execution_matrix.csv
+Outputs/{normalized_exam_name}/takeaway_field_evidence.csv
 ```
 
-It is rebuilt deterministically from finalized evidence JSON after each batch and must contain ordered unique Questions 1–53 when the exam is complete.
+It is built from validated finalized evidence once all 53 questions are present.
+Each question may have multiple rows, one per claim or field status. Historical
+scores retain their provenance; links are not scored. The six old exam-level
+matrices have been retired using recorded recovery receipts.
+
+The legacy standalone orchestrator no longer creates execution matrices. Its
+`aggregate` command now uses the same complete-exam preview and hash-reviewed
+apply operation as the field-evidence migration. This changes the old aggregate
+arguments: inspect `aggregate --help` before use. Its generator and reviewer
+are sequential provider calls, not native agents, so their results cannot claim
+independent-agent verification. Different generator and reviewer models are
+blocked because the current evidence schema cannot describe that provenance.
+The standalone workflow still lacks the native-subagent and owned-cleanup
+protections required for production; use it only for isolated development.
+Its resume check requires the recorded source and all three completed-question
+artifact hashes to match. Older standalone manifests without those hashes, or
+unowned existing question outputs, stop for reconciliation instead of being
+silently reused or overwritten.
 
 ## Commands
 

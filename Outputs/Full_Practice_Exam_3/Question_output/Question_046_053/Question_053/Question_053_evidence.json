@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 53,
+  "takeaway": {
+    "situation": "A financial assistant invents figures in filing summaries used for client recommendations, and advisors need to verify every figure against the source.",
+    "solution": "Have Claude extract direct quotes from the filing before summarizing, enable citations so each figure links to its passage, and let Claude say when data is missing.",
+    "cs_concepts": [
+      "hallucinations",
+      "citations"
+    ],
+    "agentic_engineering_concepts": [
+      "extract direct quotes"
+    ],
+    "recommendations": [
+      "Ask Claude to extract word-for-word quotes first for long documents.",
+      "Explicitly permit Claude to admit when information is missing.",
+      "Enable citations so each figure links to its passage."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations – Basic hallucination minimization strategies",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#basic-hallucination-minimization-strategies",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Citations – How citations work",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Long context prompting",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q53_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "A financial assistant invents figures in filing summaries used for client recommendations",
+      "quotation": "Spot checks found a few figures that do not appear anywhere in the source filings. The summaries feed client recommendations",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question reports figures absent from the source filings and says the summaries feed client recommendations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "advisors need to verify every figure against the source",
+      "quotation": "advisors must be able to check every figure against the source",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The question requires advisors to be able to check every figure, but does not state that they must verify each one.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have Claude extract direct quotes from the filing before summarizing",
+      "quotation": "Have Claude extract direct quotes from the filing before summarizing",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends extracting direct quotes from the filing before summarizing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enable citations so each figure links to its passage",
+      "quotation": "enable citations so each figure links to its passage",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends enabling citations so each figure links to its supporting passage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "let Claude say when data is missing",
+      "quotation": "let Claude say when data is missing",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends allowing Claude to say when data is missing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "hallucinations",
+      "quotation": "reduces hallucinations",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Hallucinations are directly relevant because the explanation identifies invented figures and recommends methods to reduce them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "citations",
+      "quotation": "enable citations so each figure links to its passage",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Citations directly support the requirement that advisors verify each figure against its source passage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "extract direct quotes",
+      "quotation": "Have Claude extract direct quotes from the filing before summarizing",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends extracting direct quotes from the filing before summarizing to ground the response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ask Claude to extract word-for-word quotes first for long documents.",
+      "quotation": "For long documents, Anthropic recommends asking Claude to extract word-for-word quotes first",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation expressly recommends extracting word-for-word quotes first for long documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Explicitly permit Claude to admit when information is missing.",
+      "quotation": "Explicit permission to admit when information is missing also reduces made-up figures.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends explicitly permitting Claude to admit when information is missing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable citations so each figure links to its passage.",
+      "quotation": "enable citations so each figure links to its passage",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation expressly recommends enabling citations so each figure links to its supporting passage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Reduce hallucinations – Basic hallucination minimization strategies: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#basic-hallucination-minimization-strategies",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#basic-hallucination-minimization-strategies",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies hallucination reduction strategies relevant to invented figures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Citations – How citations work: https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies citation functionality relevant to checking figures against source passages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Long context prompting: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies long-context prompting relevant to grounding summaries in lengthy filings.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field changes the requirement that advisors be able to check every figure into a requirement that they verify every figure.",
+        "issues": [
+          "The field changes the requirement that advisors be able to check every figure into a requirement that they verify every figure."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits grounding through direct quote extraction and explicitly acknowledging missing information, both central to the recommended approach.",
+        "issues": [
+          "The field omits grounding through direct quote extraction and explicitly acknowledging missing information, both central to the recommended approach."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits citations linking figures to source passages and permission to state when data is missing.",
+        "issues": [
+          "The field omits citations linking figures to source passages and permission to state when data is missing."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 53,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 13,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 13,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'Long context prompting' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

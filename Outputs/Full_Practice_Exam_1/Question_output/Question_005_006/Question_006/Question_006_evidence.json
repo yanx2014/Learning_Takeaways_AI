@@ -1,0 +1,414 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 6,
+  "takeaway": {
+    "situation": "An internal MCP server must expose a versioned policy catalog that client applications can list and read by URI as context, and a risk-scoring operation that takes case details and returns a computed score.",
+    "solution": "Expose each catalog version as a resource with its own URI that clients can list and read as context, and expose risk scoring as a tool with an inputSchema that describes the required case details.",
+    "cs_concepts": [
+      "versioned policy catalog",
+      "URI",
+      "read-only access",
+      "deterministic"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP resources",
+      "Tools",
+      "inputSchema"
+    ],
+    "recommendations": [
+      "Expose each catalog version as a resource with its own URI that clients can list and read as context",
+      "expose risk scoring as a tool with an inputSchema that describes the required case details"
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Understanding MCP servers – Core server features",
+        "url": "https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Resources – User interaction model",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources#user-interaction-model",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Tools – Tool",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools#tool",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q6_situation_catalog",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An internal MCP server must expose a versioned policy catalog that client applications can list and read by URI as context",
+      "quotation": "An internal MCP server must expose a versioned policy catalog that client applications can list and read by URI as context, and a risk-scoring operation that takes case details and returns a computed score.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states the requirement to expose a versioned policy catalog that clients can list and read by URI as context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_scoring",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a risk-scoring operation that takes case details and returns a computed score.",
+      "quotation": "An internal MCP server must expose a versioned policy catalog that client applications can list and read by URI as context, and a risk-scoring operation that takes case details and returns a computed score.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states the requirement for a risk-scoring operation that accepts case details and returns a computed score.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_resource",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Expose each catalog version as a resource with its own URI that clients can list and read as context",
+      "quotation": "Expose each catalog version as a resource with its own URI that clients can list and read as context, and expose risk scoring as a tool with an inputSchema that describes the required case details",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly supports exposing each catalog version as a URI-addressable resource clients can list and read as context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_tool",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "expose risk scoring as a tool with an inputSchema that describes the required case details.",
+      "quotation": "Expose each catalog version as a resource with its own URI that clients can list and read as context, and expose risk scoring as a tool with an inputSchema that describes the required case details",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly supports exposing risk scoring as a tool whose inputSchema describes the required case details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_versioned_catalog",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "versioned policy catalog",
+      "quotation": "An internal MCP server must expose a versioned policy catalog that client applications can list and read by URI as context, and a risk-scoring operation that takes case details and returns a computed score.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a versioned policy catalog exposed for clients to list and read.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_uri",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "URI",
+      "quotation": "A versioned catalog that clients list and read by URI is exactly that role.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that clients list and read each catalog version by URI.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_read_only",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "read-only access",
+      "quotation": "MCP resources are passive data sources that give read-only access to information for context, and the host application decides how to include them.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly characterizes MCP resources as passive data sources providing read-only access for context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_deterministic",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic",
+      "quotation": "Clients can list catalog versions and read the one a case requires, while the scoring logic stays deterministic on the server.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation explicitly says scoring logic remains deterministic on the server, though this is secondary to primitive selection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agentic_resources",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP resources",
+      "quotation": "MCP resources are passive data sources that give read-only access to information for context, and the host application decides how to include them.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies MCP resources as the primitive for passive, URI-readable contextual data.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agentic_tools",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Tools",
+      "quotation": "Tools are functions the model calls to perform an action, with an inputSchema defining the expected parameters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies tools as callable functions that perform operations such as risk scoring.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_agentic_input_schema",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "inputSchema",
+      "quotation": "Tools are functions the model calls to perform an action, with an inputSchema defining the expected parameters.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a tool’s inputSchema defines its expected parameters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommend_resource",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Expose each catalog version as a resource with its own URI that clients can list and read as context",
+      "quotation": "Expose each catalog version as a resource with its own URI that clients can list and read as context",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s resource design for versioned catalogs that clients list and read by URI as context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommend_tool",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "expose risk scoring as a tool with an inputSchema that describes the required case details",
+      "quotation": "expose risk scoring as a tool with an inputSchema that describes the required case details",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s tool design for risk scoring with an inputSchema describing required case details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_core_features",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Understanding MCP servers – Core server features — https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features",
+      "quotation": "https://modelcontextprotocol.io/docs/learn/server-concepts#core-server-features",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited title and URL exactly match the corresponding core server features link in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_resources",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Resources – User interaction model — https://modelcontextprotocol.io/specification/2025-11-25/server/resources#user-interaction-model",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/server/resources#user-interaction-model",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited title and URL exactly match the corresponding resources user interaction model link in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_link_tools",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Tools – Tool — https://modelcontextprotocol.io/specification/2025-11-25/server/tools#tool",
+      "quotation": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools#tool",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited title and URL exactly match the corresponding tools specification link in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field materially omits the central MCP concepts: resources, tools, inputSchema, and risk-scoring operation. “deterministic” is supported by the explanation but is less central than the omitted resource-versus-tool design distinction.",
+        "issues": [
+          "The field materially omits the central MCP concepts: resources, tools, inputSchema, and risk-scoring operation.",
+          "“deterministic” is supported by the explanation but is less central than the omitted resource-versus-tool design distinction."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

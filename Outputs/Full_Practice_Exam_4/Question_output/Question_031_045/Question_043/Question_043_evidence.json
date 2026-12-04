@@ -1,0 +1,356 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 43,
+  "takeaway": {
+    "situation": "A fraud-review service experiences slow first-request response starts after deployments and quiet periods despite caching its 40,000-token system prompt and tool definitions.",
+    "solution": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the last block shared with later requests in the system prompt and tool definitions.",
+    "cs_concepts": [
+      "cache TTL",
+      "cache-miss penalty"
+    ],
+    "agentic_engineering_concepts": [
+      "Cache pre-warming",
+      "prompt cache",
+      "explicit cache breakpoint"
+    ],
+    "recommendations": [
+      "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the shared system prompt and tool definitions.",
+      "Place the breakpoint on the last block shared with later requests, rather than on the placeholder user message."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompt caching – How it works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#limitations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – Typical usage pattern",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#typical-usage-pattern",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q43_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A fraud-review service experiences slow first-request response starts after deployments and quiet periods despite caching its 40,000-token system prompt and tool definitions.",
+      "quotation": "A fraud-review service sends a 40,000-token system prompt and tool definitions marked for caching. After each deployment and after quiet periods, the first analyst request is noticeably slower to start responding than the requests that follow, and analysts complain about the delay.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question supports the service, prompt size, timing, and slow response starts, but says the prompt and tools are marked for caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint",
+      "quotation": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the shared system prompt and tool definitions",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends startup and recurring pre-warm requests within the TTL, using zero max_tokens and an explicit cache breakpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "on the last block shared with later requests in the system prompt and tool definitions",
+      "quotation": "The breakpoint must be on the last block shared with later requests, not on the placeholder user message, which means an explicit breakpoint rather than automatic caching.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies placing the breakpoint on the last block shared with later requests, rather than the placeholder user message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache TTL",
+      "quotation": "Because the cache TTL still applies, the pre-warm is repeated at intervals within the TTL.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that cache TTL governs the interval for repeating pre-warming.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache-miss penalty",
+      "quotation": "Cache pre-warming loads a system prompt or tool definitions into the prompt cache before a real request arrives, removing the cache-miss penalty on the first user interaction.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the cache-miss penalty as the first-interaction delay that pre-warming removes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Cache pre-warming",
+      "quotation": "Cache pre-warming loads a system prompt or tool definitions into the prompt cache before a real request arrives, removing the cache-miss penalty on the first user interaction.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies cache pre-warming as the approach for reducing first-request latency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt cache",
+      "quotation": "Cache pre-warming loads a system prompt or tool definitions into the prompt cache before a real request arrives, removing the cache-miss penalty on the first user interaction.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes loading shared content into the prompt cache before a real request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "explicit cache breakpoint",
+      "quotation": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the shared system prompt and tool definitions",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The proposed request explicitly requires a cache breakpoint on the shared system prompt and tool definitions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the shared system prompt and tool definitions.",
+      "quotation": "At startup and at intervals within the cache TTL, send a request with max_tokens set to 0 and an explicit cache breakpoint on the shared system prompt and tool definitions",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends this pre-warming request at startup and intervals within the cache TTL.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place the breakpoint on the last block shared with later requests, rather than on the placeholder user message.",
+      "quotation": "The breakpoint must be on the last block shared with later requests, not on the placeholder user message, which means an explicit breakpoint rather than automatic caching.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires placing the breakpoint on the last shared block rather than the placeholder user message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – How it works: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-it-works",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-it-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference URL points to the prompt-caching how-it-works section, relevant to cache behavior and first-request latency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Limitations: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#limitations",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#limitations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "The supplied reference URL points to prompt-caching limitations, relevant to constraints on the proposed caching approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompt caching – Typical usage pattern: https://platform.claude.com/docs/en/build-with-claude/prompt-caching#typical-usage-pattern",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#typical-usage-pattern",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The supplied reference URL points to a typical prompt-caching usage pattern, relevant to preparing and reusing a shared prompt prefix.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The source says the prompt and tool definitions are marked for caching; it does not establish that they are already cached.",
+        "issues": [
+          "The source says the prompt and tool definitions are marked for caching; it does not establish that they are already cached."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits prompt caching and cache pre-warming, which are central concepts in the explanation.",
+        "issues": [
+          "The field omits prompt caching and cache pre-warming, which are central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

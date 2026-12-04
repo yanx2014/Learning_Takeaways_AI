@@ -1,0 +1,504 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 40,
+    "question_start": 77718,
+    "question_end": 79633,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "start": 79090,
+        "end": 79265,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "start": 79265,
+        "end": 79462,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+        "start": 79462,
+        "end": 79627,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 40,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Structured outputs",
+      "refusal",
+      "max_tokens",
+      "stop_reason"
+    ],
+    "cs_concepts": [
+      "JSON",
+      "schema",
+      "Local validation",
+      "business-rule checks",
+      "error path"
+    ],
+    "situation": "A Claude expense-coding service has caused two failed nightly imports with malformed JSON records, while some well-formed records have also broken accounting rules.",
+    "solution": "Define the required schema, constrain Claude's output to that structure, and use local validation including a stop_reason check and business-rule checks on each record before forwarding valid records to the accounting connector, routing invalid records through an explicit error path inside the service.",
+    "recommendations": [
+      "Define the required schema, constrain Claude's output to that structure, and validate each record against the schema before forwarding it to the accounting connector.",
+      "Include a stop_reason check in local validation and apply business-rule checks to catch well-formed records with wrong values.",
+      "Route invalid records through an explicit error path inside the service."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – Invalid outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Why use structured outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#why-use-structured-outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – refusal",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q40_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Structured outputs",
+      "quotation": "Structured outputs constrain the generated shape",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Structured outputs constrain Claude's generated response to the requested shape.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "refusal",
+      "quotation": "a response is a refusal or stops at max_tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "A refusal is a model response that can prevent the output from matching the requested schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_tokens",
+      "quotation": "a response is a refusal or stops at max_tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "A response stopping at max_tokens can prevent Claude's output from matching the requested schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "Local validation, including a stop_reason check, catches those cases",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Checking stop_reason helps identify model responses that may not match the requested schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON",
+      "quotation": "A Claude expense-coding service sends JSON records to an accounting connector",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "JSON is the data format used for records sent to the accounting connector.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "validate each record against the schema before forwarding it to the accounting connector",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The schema defines the required record structure used for validation before forwarding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Local validation",
+      "quotation": "Local validation, including a stop_reason check, catches those cases",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Local validation checks returned records within the service before another system consumes them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "business-rule checks",
+      "quotation": "business-rule checks catch well-formed records with wrong values",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Business-rule checks identify incorrect values even when records are well formed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "error path",
+      "quotation": "Invalid records then take an explicit error path inside the service instead of failing at the connector.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The error path handles invalid records inside the service before they reach the connector.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude expense-coding service has caused two failed nightly imports with malformed JSON records",
+      "quotation": "A Claude expense-coding service sends JSON records to an accounting connector, which rejects malformed records and has failed two nightly imports because of them.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that malformed records from the Claude service caused the connector to fail two nightly imports.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "some well-formed records have also broken accounting rules",
+      "quotation": "some well-formed records have also broken accounting rules.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that some well-formed records broke accounting rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define the required schema, constrain Claude's output to that structure",
+      "quotation": "Define the required schema, constrain Claude's output to that structure, and validate each record against the schema before forwarding it to the accounting connector",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for defining the schema and constraining Claude's output to that structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use local validation including a stop_reason check",
+      "quotation": "Local validation, including a stop_reason check, catches those cases",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends local validation including a stop_reason check.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "business-rule checks on each record before forwarding valid records to the accounting connector",
+      "quotation": "validate each record against the schema before forwarding it to the accounting connector",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation supports business-rule checks, while the correct answer places record validation before forwarding to the connector.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "business-rule checks",
+      "quotation": "business-rule checks catch well-formed records with wrong values",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says business-rule checks catch well-formed records with wrong values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "routing invalid records through an explicit error path inside the service",
+      "quotation": "Invalid records then take an explicit error path inside the service instead of failing at the connector.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly routes invalid records through an error path inside the service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define the required schema, constrain Claude's output to that structure, and validate each record against the schema before forwarding it to the accounting connector.",
+      "quotation": "Define the required schema, constrain Claude's output to that structure, and validate each record against the schema before forwarding it to the accounting connector",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends defining the schema, constraining Claude's output, and validating each record before forwarding.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include a stop_reason check in local validation and apply business-rule checks to catch well-formed records with wrong values.",
+      "quotation": "Local validation, including a stop_reason check, catches those cases, and business-rule checks catch well-formed records with wrong values.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a stop_reason check and business-rule checks for well-formed records with wrong values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q40_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Route invalid records through an explicit error path inside the service.",
+      "quotation": "Invalid records then take an explicit error path inside the service instead of failing at the connector.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly routes invalid records through an error path inside the service.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the requirement to enforce the agreed schema before forwarding records to the accounting connector.",
+        "issues": [
+          "The situation omits the requirement to enforce the agreed schema before forwarding records to the accounting connector."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The solution omits the explicit requirement to validate each record against the schema before forwarding it; local validation alone does not specify schema validation.",
+        "issues": [
+          "The solution omits the explicit requirement to validate each record against the schema before forwarding it; local validation alone does not specify schema validation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

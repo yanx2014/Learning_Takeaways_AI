@@ -1,0 +1,482 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 52,
+  "takeaway": {
+    "situation": "A case-management service sends only the latest user message and loses earlier case facts after server restarts, although cases can run for weeks.",
+    "solution": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories.",
+    "cs_concepts": [
+      "durable storage",
+      "server restart"
+    ],
+    "agentic_engineering_concepts": [
+      "Messages API",
+      "stateless",
+      "conversation",
+      "context window",
+      "compaction"
+    ],
+    "recommendations": [
+      "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories.",
+      "For cases that run for weeks, the application can later add compaction to keep long histories within the context window."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Basic request and response",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Using the Messages API – Multiple conversational turns",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Compaction – Choose how to compact",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q52_s1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A case-management service sends only the latest user message",
+      "quotation": "A case-management service sends only the latest user message",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the service sends only the latest user message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_s2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "loses earlier case facts after server restarts",
+      "quotation": "After a deploy restarts its servers, follow-up answers ignore facts that caseworkers confirmed earlier.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "The question says answers ignore earlier confirmed facts after a restart, but does not establish that those facts were lost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_s3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "cases can run for weeks",
+      "quotation": "Each case can run for weeks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that each case can run for weeks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_sol1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Persist each case's turns in durable storage",
+      "quotation": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends durable storage of each case's turns so they survive server restarts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_sol2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "rebuild the ordered user and assistant messages for each request",
+      "quotation": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends rebuilding ordered user and assistant messages for every request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_sol3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "keep separate cases in separate histories",
+      "quotation": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends separate histories to prevent facts leaking between cases.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_c1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "durable storage",
+      "quotation": "Persist each case's turns in durable storage",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends durable storage to preserve each case's conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_c2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server restart",
+      "quotation": "a server restart does not lose them",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation directly identifies surviving server restarts as a reason to store case histories durably.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_a1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Messages API",
+      "quotation": "The Messages API is stateless",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the Messages API as the interface involved.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_a2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stateless",
+      "quotation": "The Messages API is stateless",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the Messages API is stateless.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_a3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "conversation",
+      "quotation": "each request contains the whole conversation Claude sees",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly discusses including the conversation in each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_a4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "within the context window",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the context window as a limit on long histories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_a5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "compaction",
+      "quotation": "the application can later add compaction",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly suggests compaction for long-running case histories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_r1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories.",
+      "quotation": "Persist each case's turns in durable storage, rebuild the ordered user and assistant messages for each request, and keep separate cases in separate histories",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states this recommendation exactly and attributes the underlying practice to Claude Platform documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_r2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For cases that run for weeks, the application can later add compaction to keep long histories within the context window.",
+      "quotation": "For cases that run for weeks, the application can later add compaction to keep long histories within the context window.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly presents later compaction as an optional measure for cases lasting weeks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_l1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using the Messages API – Basic request and response: https://platform.claude.com/docs/en/build-with-claude/working-with-messages#basic-request-and-response",
+      "quotation": "Claude Platform documentation: Using the Messages API – Basic request and response",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The basic request and response documentation is relevant to the request structure and attribution in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_l2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Using the Messages API – Multiple conversational turns: https://platform.claude.com/docs/en/build-with-claude/working-with-messages#multiple-conversational-turns",
+      "quotation": "Claude Platform documentation: Using the Messages API – Multiple conversational turns",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Multiple conversational turns directly relates to rebuilding ordered conversation history for each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_l3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Context windows – How the context window works: https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+      "quotation": "Claude Platform documentation: Context windows – How the context window works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Context-window mechanics are relevant to managing histories that grow over weeks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_l4",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Compaction – Choose how to compact: https://platform.claude.com/docs/en/build-with-claude/compaction#choose-how-to-compact",
+      "quotation": "Claude Platform documentation: Compaction – Choose how to compact",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Compaction is relevant to the explanation's proposed handling of long case histories.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "3 claim(s) assessed; material field issue(s): The question says follow-up answers ignore earlier confirmed facts after a restart; it does not establish that the facts themselves are lost. The situation omits that the service expects the Messages API to remember earlier turns.",
+        "issues": [
+          "The question says follow-up answers ignore earlier confirmed facts after a restart; it does not establish that the facts themselves are lost.",
+          "The situation omits that the service expects the Messages API to remember earlier turns."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits stateless APIs, ordered conversation history, isolation between cases, and context-window management, all material concepts in the explanation.",
+        "issues": [
+          "The field omits stateless APIs, ordered conversation history, isolation between cases, and context-window management, all material concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits durable storage, reconstruction of ordered user and assistant messages, and separate histories for each case.",
+        "issues": [
+          "The field omits durable storage, reconstruction of ordered user and assistant messages, and separate histories for each case."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "3/4 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,369 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 53,
+    "question_start": 105236,
+    "question_end": 107392,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks-guide#hooks-and-permission-modes",
+        "start": 106874,
+        "end": 107047,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files",
+        "start": 107047,
+        "end": 107228,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks-guide#structured-json-output",
+        "start": 107228,
+        "end": 107392,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 53,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "PreToolUse hook",
+      "permission-mode checks",
+      "bypassPermissions mode",
+      "deny decision with a reason"
+    ],
+    "cs_concepts": [
+      "shell commands",
+      "matching destructive patterns"
+    ],
+    "situation": "A Claude Code workflow can run destructive production commands despite broad permission modes or mistaken user approval, and Claude needs to know why a command was stopped.",
+    "solution": "Add a PreToolUse hook on the Bash tool to inspect each command and its target environment before execution, match destructive patterns against production, and return a deny decision with a reason naming the blocked pattern so Claude can choose a safer action.",
+    "recommendations": [
+      "Add a PreToolUse hook on the Bash tool that inspects each command and its target environment before it runs, matching destructive patterns against production",
+      "Have the hook return a deny decision with a reason that names the blocked pattern, so Claude can choose a safer action instead"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Automate actions with hooks – Hooks and permission modes",
+        "url": "https://code.claude.com/docs/en/hooks-guide#hooks-and-permission-modes",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Automate actions with hooks – Block edits to protected files",
+        "url": "https://code.claude.com/docs/en/hooks-guide#block-edits-to-protected-files",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Automate actions with hooks – Structured JSON output",
+        "url": "https://code.claude.com/docs/en/hooks-guide#structured-json-output",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q53_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PreToolUse hook",
+      "quotation": "A PreToolUse hook runs before the tool executes, so it can inspect the full command and its target before anything happens.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The PreToolUse hook inspects commands and targets before tool execution, enabling the requested protection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission-mode checks",
+      "quotation": "PreToolUse hooks fire before permission-mode checks in every mode.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source explicitly places permission-mode checks after PreToolUse hooks, explaining why the protection applies across modes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "bypassPermissions mode",
+      "quotation": "A deny from the hook blocks the tool even in bypassPermissions mode, so the policy holds when users change modes or approve something by mistake.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source identifies bypassPermissions mode as a permission setting in which hook denials still block tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "deny decision with a reason",
+      "quotation": "Returning a deny decision with a reason is what stops the command and tells Claude why.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A deny decision with a reason blocks the command and gives Claude feedback to adjust its approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "shell commands",
+      "quotation": "A Claude Code workflow can run shell commands against several environments.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The question explicitly identifies shell commands as the operations subject to the production safeguard.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "matching destructive patterns",
+      "quotation": "Add a PreToolUse hook on the Bash tool that inspects each command and its target environment before it runs, matching destructive patterns against production",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The correct answer explicitly calls for matching destructive patterns against production commands.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "A Claude Code workflow can run destructive production commands despite broad permission modes or mistaken user approval",
+      "quotation": "A Claude Code workflow can run shell commands against several environments. The organization wants to stop destructive production commands, such as dropping a database, even if a user switches to a broad permission mode or approves one by mistake.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question describes destructive production commands that must be stopped despite broad permission modes or mistaken user approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude needs to know why a command was stopped",
+      "quotation": "Claude should learn why a command was stopped.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says Claude should learn why a command was stopped.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add a PreToolUse hook on the Bash tool to inspect each command and its target environment before execution, match destructive patterns against production",
+      "quotation": "Add a PreToolUse hook on the Bash tool that inspects each command and its target environment before it runs, matching destructive patterns against production",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a PreToolUse hook that inspects Bash commands and target environments for destructive production patterns.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "return a deny decision with a reason naming the blocked pattern so Claude can choose a safer action",
+      "quotation": "Have the hook return a deny decision with a reason that names the blocked pattern, so Claude can choose a safer action instead",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires a deny decision naming the blocked pattern so Claude can choose a safer action.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add a PreToolUse hook on the Bash tool that inspects each command and its target environment before it runs, matching destructive patterns against production",
+      "quotation": "Add a PreToolUse hook on the Bash tool that inspects each command and its target environment before it runs, matching destructive patterns against production",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends inspecting Bash commands and their target environments before execution to match destructive patterns against production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Have the hook return a deny decision with a reason that names the blocked pattern, so Claude can choose a safer action instead",
+      "quotation": "Have the hook return a deny decision with a reason that names the blocked pattern, so Claude can choose a safer action instead",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends denying the command with a reason naming the blocked pattern so Claude can choose a safer action.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

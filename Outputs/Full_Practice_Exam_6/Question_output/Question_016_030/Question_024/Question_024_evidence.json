@@ -1,0 +1,320 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 24,
+    "question_start": 47936,
+    "question_end": 49704,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents#run-parallel-research",
+        "start": 49198,
+        "end": 49356,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/sub-agents#isolate-high-volume-operations",
+        "start": 49356,
+        "end": 49532,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 49532,
+        "end": 49698,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 24,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "subagents",
+      "own context",
+      "synthesize the findings"
+    ],
+    "cs_concepts": [],
+    "situation": "A developer needs a consolidated risk summary from three independent, file-heavy reviews without filling the main conversation with their file contents.",
+    "solution": "Ask Claude to research the three folders in parallel using separate subagents, each in its own context, then synthesize their condensed findings into one consolidated risk summary while only the results return to the main conversation.",
+    "recommendations": [
+      "Ask Claude to research the three folders in parallel using separate subagents, then to synthesize their condensed findings into one consolidated risk summary"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Create custom subagents – Run parallel research",
+        "url": "https://code.claude.com/docs/en/sub-agents#run-parallel-research",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Create custom subagents – Isolate high-volume operations",
+        "url": "https://code.claude.com/docs/en/sub-agents#isolate-high-volume-operations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q24_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "spawn multiple subagents to research in parallel",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Separate subagents perform the independent folder reviews.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "own context",
+      "quotation": "Each subagent reads its folder in its own context",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Each subagent uses its own context, keeping reviewed file contents out of the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "synthesize the findings",
+      "quotation": "spawn multiple subagents to research in parallel, then synthesize the findings.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The findings are synthesized into one consolidated risk summary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A developer needs a consolidated risk summary from three independent, file-heavy reviews",
+      "quotation": "Each review is independent and reads dozens of files, and the developer wants one consolidated risk summary",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes three independent reviews reading dozens of files and a desired consolidated risk summary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without filling the main conversation with their file contents",
+      "quotation": "without the three reviews' file contents filling the main conversation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the developer wants to keep the reviews' file contents from filling the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Ask Claude to research the three folders in parallel using separate subagents",
+      "quotation": "Ask Claude to research the three folders in parallel using separate subagents",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for separate subagents to research the three folders in parallel.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "each in its own context",
+      "quotation": "Each subagent reads its folder in its own context",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that each subagent reads its folder in its own context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then synthesize their condensed findings into one consolidated risk summary",
+      "quotation": "then to synthesize their condensed findings into one consolidated risk summary",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for synthesizing condensed findings into one consolidated risk summary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "only the results return to the main conversation",
+      "quotation": "the dozens of files per review stay out of the main conversation, and only the results return",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that file contents stay out of the main conversation and only results return.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q24_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Ask Claude to research the three folders in parallel using separate subagents, then to synthesize their condensed findings into one consolidated risk summary",
+      "quotation": "Ask Claude to research the three folders in parallel using separate subagents, then to synthesize their condensed findings into one consolidated risk summary",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends parallel subagent research followed by synthesis into one consolidated risk summary.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits the agent coordination concept “research in parallel” and the context-management concept “only the results return.”",
+        "issues": [
+          "The field omits the agent coordination concept “research in parallel” and the context-management concept “only the results return.”"
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

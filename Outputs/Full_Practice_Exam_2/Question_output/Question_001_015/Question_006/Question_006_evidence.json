@@ -1,0 +1,382 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 6,
+    "question_start": 9530,
+    "question_end": 11408,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#event-types",
+        "start": 10845,
+        "end": 11003,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events",
+        "start": 11003,
+        "end": 11229,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#streaming-helpers",
+        "start": 11229,
+        "end": 11402,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 6,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "streamed response",
+      "message_start",
+      "message_delta",
+      "cumulative usage",
+      "incremental counts",
+      "Message object"
+    ],
+    "situation": "TypeScript code reads stop_reason as null and output_tokens near zero from message_start, although the billing dashboard and truncation alert depend on correct values.",
+    "solution": "Read stop_reason and cumulative usage from the last message_delta event near the end of the stream, or read both values from the final Message accumulated by the SDK helper.",
+    "recommendations": [
+      "Read stop_reason and cumulative usage from the last message_delta event near the end of the stream, or read both values from the final Message accumulated by the SDK helper.",
+      "Use the SDK's final-message helper to read both values and avoid errors from summing incremental counts by hand."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Streaming messages – Event types",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#event-types",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming messages – Get the final message without handling events",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/streaming#get-the-final-message-without-handling-events",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Streaming helpers",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#streaming-helpers",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q6_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "streamed response",
+      "quotation": "the message_start event of a streamed response",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The streamed response provides the event sequence whose timing determines when final values are available.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "message_start",
+      "quotation": "A stream starts with message_start",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The message_start event initializes the stream before the final stop reason and usage are available.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "message_delta",
+      "quotation": "Top-level changes to the Message, including stop_reason and usage, arrive later in message_delta events.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The message_delta events carry later message changes, including the values needed by the application.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cumulative usage",
+      "quotation": "the message_delta event near the end of the stream, which carries the stop_reason and cumulative usage",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Cumulative usage explains why the last usage value supplies totals without summing events.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "incremental counts",
+      "quotation": "Using the helper also avoids subtle errors from summing incremental counts by hand.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 65/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 65,
+        "relevance_explanation": "Incremental counts appear as a potential source of manual summation errors, although the reported message_delta counts are cumulative.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Message object",
+      "quotation": "The SDK's final-message helper collects all of this into one complete Message object",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The completed Message object is an alternative source for both final values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "TypeScript code reads stop_reason as null and output_tokens near zero from message_start",
+      "quotation": "A developer's TypeScript code reads stop_reason and usage from the message_start event of a streamed response and finds stop_reason null and output_tokens near zero on every call.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the code reads these values from message_start and observes null stop_reason and near-zero output_tokens.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the billing dashboard and truncation alert depend on correct values",
+      "quotation": "The billing dashboard and the truncation alert both depend on these two values being correct.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the billing dashboard and truncation alert depend on both values being correct.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Read stop_reason and cumulative usage from the last message_delta event near the end of the stream",
+      "quotation": "From the message_delta event near the end of the stream, which carries the stop_reason and cumulative usage",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies message_delta near the stream's end as carrying stop_reason and cumulative usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the last message_delta event near the end of the stream",
+      "quotation": "Anthropic notes that the token counts in message_delta are cumulative, so the last one gives the totals the billing dashboard needs, and its stop_reason drives the truncation alert.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the last message_delta as providing cumulative token totals and the stop_reason.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "read both values from the final Message accumulated by the SDK helper",
+      "quotation": "The SDK's final-message helper collects all of this into one complete Message object, which is the simplest place to read both values.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the SDK helper accumulates a complete Message object containing both values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Read stop_reason and cumulative usage from the last message_delta event near the end of the stream, or read both values from the final Message accumulated by the SDK helper.",
+      "quotation": "From the message_delta event near the end of the stream, which carries the stop_reason and cumulative usage, or from the final Message that the SDK helper accumulates",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the last message_delta and the SDK's accumulated final Message as sources for stop_reason and cumulative usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q6_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the SDK's final-message helper to read both values and avoid errors from summing incremental counts by hand.",
+      "quotation": "The SDK's final-message helper collects all of this into one complete Message object, which is the simplest place to read both values. Using the helper also avoids subtle errors from summing incremental counts by hand.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends the final-message helper as the simplest way to read both values and avoid errors from manual summation.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 65,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The field omits the source terms \"stop_reason\" and \"usage\", the two message fields central to the question."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 65,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 0 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

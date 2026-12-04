@@ -1,0 +1,416 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 15,
+  "takeaway": {
+    "situation": "The invoice extractor invents plausible po_number strings when purchase orders are absent, leaving downstream code unable to identify genuinely missing values.",
+    "solution": "Allow null for po_number using anyOf of string and null, keep it required, instruct Claude to return null when no purchase order appears, and check each returned po_number against the purchasing system before use, routing mismatches to a reviewer.",
+    "cs_concepts": [
+      "structured outputs",
+      "schema",
+      "null",
+      "anyOf",
+      "string",
+      "validation",
+      "source of truth"
+    ],
+    "agentic_engineering_concepts": [
+      "reviewer"
+    ],
+    "recommendations": [
+      "Allow null for po_number with anyOf of string and null, keep it required, and instruct Claude to return null when no purchase order appears.",
+      "Check each returned po_number against the purchasing system before using it, and route any mismatches to a reviewer."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – JSON Schema limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Invalid outputs",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q15_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "The invoice extractor invents plausible po_number strings when purchase orders are absent",
+      "quotation": "About a third of invoices have no purchase order, yet every response contains a po_number, and audits show many are invented strings that look plausible.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says invoices often lack purchase orders while responses contain plausible invented po_number strings.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "leaving downstream code unable to identify genuinely missing values",
+      "quotation": "Downstream code must know when a purchase order is genuinely absent.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation supports that plausible inventions prevent downstream code from distinguishing missing purchase orders from present ones.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Allow null for po_number using anyOf of string and null, keep it required, instruct Claude to return null when no purchase order appears",
+      "quotation": "Allow null for po_number with anyOf of string and null, keep it required, and instruct Claude to return null when no purchase order appears",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the first correct answer's schema and instruction changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check each returned po_number against the purchasing system before use, routing mismatches to a reviewer",
+      "quotation": "Check each returned po_number against the purchasing system before using it, and route any mismatches to a reviewer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the second correct answer's validation and reviewer-routing requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured outputs",
+      "quotation": "An invoice extractor uses structured outputs with the schema below.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies structured outputs as the invoice extractor's output mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "The schema forces a string, so Claude must produce something even when the invoice has none.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the schema as the constraint forcing a string value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "null",
+      "quotation": "Structured outputs support the null type and anyOf, so the field can be declared as string or null while staying required.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly proposes null as a permitted type for an absent purchase order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "anyOf",
+      "quotation": "Structured outputs support the null type and anyOf, so the field can be declared as string or null while staying required.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies anyOf as the way to allow string or null.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "string",
+      "quotation": "The schema forces a string, so Claude must produce something even when the invoice has none.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies string as the currently required field type and an alternative to null.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "validation",
+      "quotation": "Validation against a source of truth is the standard defense against confident but wrong values, and it complements the schema rather than replacing it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends validation against a source of truth to catch wrong values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "source of truth",
+      "quotation": "Validation against a source of truth is the standard defense against confident but wrong values, and it complements the schema rather than replacing it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a source of truth for checking returned values.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "reviewer",
+      "quotation": "Check each returned po_number against the purchasing system before using it, and route any mismatches to a reviewer",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The explanation explicitly routes purchase order mismatches to a reviewer, making human review relevant to the proposed workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Allow null for po_number with anyOf of string and null, keep it required, and instruct Claude to return null when no purchase order appears.",
+      "quotation": "Allow null for po_number with anyOf of string and null, keep it required, and instruct Claude to return null when no purchase order appears",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a required string-or-null field and instructing Claude to return null when no purchase order appears.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check each returned po_number against the purchasing system before using it, and route any mismatches to a reviewer.",
+      "quotation": "Check each returned po_number against the purchasing system before using it, and route any mismatches to a reviewer",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking returned purchase order numbers against the purchasing system and routing mismatches to a reviewer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Structured outputs – JSON Schema limitations: https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited reference and its title identifies schema limitations relevant to nullable structured output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Structured outputs – Invalid outputs: https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited reference and its title identifies invalid outputs, relevant to structured-output limitations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "7/7 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits validation against the purchasing system and routing mismatches for human review, reducing the concept to the vague label 'reviewer'.",
+        "issues": [
+          "The field omits validation against the purchasing system and routing mismatches for human review, reducing the concept to the vague label 'reviewer'."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The supplied field omits the Schema complexity limits link present in the question extraction.",
+        "issues": [
+          "The supplied field omits the Schema complexity limits link present in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 15,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 16,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 16,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'JSON Schema' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

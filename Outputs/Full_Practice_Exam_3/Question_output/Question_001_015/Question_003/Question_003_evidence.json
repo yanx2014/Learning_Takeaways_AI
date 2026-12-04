@@ -1,0 +1,376 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 3,
+  "takeaway": {
+    "situation": "A support agent on Claude Sonnet handles routine tickets but some escalations require multi-step reasoning about conflicting policies.",
+    "solution": "Add the advisor tool with a higher-tier model so the Sonnet executor can consult it during hard escalations, then compare cost and escalation quality on the team's own evaluation set.",
+    "cs_concepts": [
+      "multi-step reasoning"
+    ],
+    "agentic_engineering_concepts": [
+      "advisor tool",
+      "executor model",
+      "higher-tier advisor",
+      "tool calls"
+    ],
+    "recommendations": [
+      "Add a higher-tier advisor for a team already using Sonnet on complex work.",
+      "Measure cost and escalation quality on the team's own evaluation set before rollout."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Advisor tool – When to use it",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#when-to-use-it",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Advisor tool – How it works",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Combine models",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q3_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support agent on Claude Sonnet handles routine tickets",
+      "quotation": "A support agent runs on Claude Sonnet with tools for order lookup, refunds, and policy search. Most tickets resolve in a few tool calls",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the support agent runs on Claude Sonnet and resolves most tickets in a few tool calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "some escalations require multi-step reasoning about conflicting policies",
+      "quotation": "some escalations need careful multi-step reasoning about conflicting policies",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that some escalations require careful multi-step reasoning about conflicting policies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Add the advisor tool with a higher-tier model so the Sonnet executor can consult it during hard escalations",
+      "quotation": "Add the advisor tool with a higher-tier model so the Sonnet executor can consult it during hard escalations",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a higher-tier advisor for Sonnet to consult during difficult escalations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then compare cost and escalation quality on the team's own evaluation set",
+      "quotation": "then compare cost and escalation quality on the team's own evaluation set",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends comparing cost and escalation quality using the team's own evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "multi-step reasoning",
+      "quotation": "multi-step reasoning",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies multi-step reasoning as necessary for escalations involving conflicting policies.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "advisor tool",
+      "quotation": "advisor tool",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the advisor tool as the mechanism for consulting a higher-tier model during difficult escalations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "executor model",
+      "quotation": "executor model",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation describes the executor model as deciding when to consult the advisor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "higher-tier advisor",
+      "quotation": "higher-tier advisor",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies a higher-tier advisor for stronger reasoning on difficult escalations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool calls",
+      "quotation": "tool calls",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The question describes routine tickets resolving through tool calls, providing context for the agent's workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add a higher-tier advisor for a team already using Sonnet on complex work.",
+      "quotation": "For a team already using Sonnet on complex work, Anthropic suggests adding a higher-tier advisor.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly attributes this recommendation to Anthropic for teams already using Sonnet on complex work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Measure cost and escalation quality on the team's own evaluation set before rollout.",
+      "quotation": "Results depend on the workload, so measuring cost and escalation quality on the team's own evaluation set confirms the trade-off before rollout.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends measuring cost and escalation quality on the team's own evaluation set before rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#when-to-use-it",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#when-to-use-it",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The exact reference URL points to the advisor tool's usage guidance, directly relevant to choosing an escalation strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#how-it-works",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#how-it-works",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The exact reference URL identifies the advisor tool's operational explanation, relevant to how Sonnet consults a stronger model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#combine-models",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The exact reference URL identifies guidance on combining models, relevant to using stronger reasoning selectively.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits executor-directed consultation, server-side transcript context, and evaluation of cost and escalation quality.",
+        "issues": [
+          "The field omits executor-directed consultation, server-side transcript context, and evaluation of cost and escalation quality."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The first recommendation omits that Sonnet should consult the higher-tier advisor during hard escalations, leaving routine tickets on Sonnet. The first recommendation omits its attribution to Anthropic.",
+        "issues": [
+          "The first recommendation omits that Sonnet should consult the higher-tier advisor during hard escalations, leaving routine tickets on Sonnet.",
+          "The first recommendation omits its attribution to Anthropic."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

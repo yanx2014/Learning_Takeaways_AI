@@ -1,0 +1,434 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 49,
+    "question_start": 97010,
+    "question_end": 99003,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+        "start": 98375,
+        "end": 98585,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "start": 98585,
+        "end": 98786,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "start": 98786,
+        "end": 98997,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 49,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt change",
+      "regression evals"
+    ],
+    "cs_concepts": [
+      "schema",
+      "downstream contract",
+      "output structure",
+      "field meaning",
+      "permitted values",
+      "compatibility work"
+    ],
+    "situation": "A new prompt version for a Claude metadata service must roll out across three downstream systems, but staging checked only the service's schema, leaving consumer assumptions about field meaning untested.",
+    "solution": "Assess each downstream contract for changes in output structure and meaning, then coordinate any necessary compatibility work with the system owners before scheduling the shared rollout.",
+    "recommendations": [
+      "Identify each downstream contract and assess how the new prompt affects structure, field meaning, permitted values, and behavior each system relies on.",
+      "Use regression evals that should pass at nearly 100 percent before changes ship.",
+      "Coordinate with system owners on compatibility work and the release sequence before the shared rollout."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Capability vs. regression evals",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#capability-vs-regression-evals",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Eval design principles",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#eval-design-principles",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q49_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt change",
+      "quotation": "A prompt change can shift output without changing any field names",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The prompt change can alter model output and its meaning for downstream consumers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "regression evals",
+      "quotation": "Anthropic recommends regression evals that should pass at nearly 100 percent before changes ship",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Regression evals assess whether model behavior remains acceptable after the prompt changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "Staging covered only the service's schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The service's schema defines a general data structure checked during staging.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "downstream contract",
+      "quotation": "identify each downstream contract",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A downstream contract describes the expectations between a service and its consumers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output structure",
+      "quotation": "changes in output structure and meaning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Output structure is a general data format concern that downstream systems depend on.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "field meaning",
+      "quotation": "structure, field meaning, permitted values, and behavior each system relies on",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Field meaning describes data semantics that consumers rely on.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "permitted values",
+      "quotation": "structure, field meaning, permitted values, and behavior each system relies on",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Permitted values are data constraints that form part of consumer expectations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "compatibility work",
+      "quotation": "coordinate any necessary compatibility work with the system owners",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Compatibility work addresses whether interconnected systems continue to work with changed outputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A new prompt version for a Claude metadata service must roll out across three downstream systems",
+      "quotation": "A media company is releasing a new prompt version for its Claude metadata service, which feeds a catalog, a search index, and a publishing pipeline.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the new prompt version feeds three downstream systems that must update together.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "staging checked only the service's schema, leaving consumer assumptions about field meaning untested",
+      "quotation": "Staging tests checked only the service's own schema, not each consumer's assumptions about field meaning.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says staging tested only the service's schema, leaving consumers' assumptions about field meaning unchecked.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Assess each downstream contract for changes in output structure and meaning",
+      "quotation": "Assess each downstream contract for changes in output structure and meaning",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for assessing each downstream contract for changes in output structure and meaning.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then coordinate any necessary compatibility work with the system owners before scheduling the shared rollout",
+      "quotation": "then coordinate any necessary compatibility work with the system owners before scheduling the shared rollout",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for coordinating necessary compatibility work with system owners before scheduling the shared rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Identify each downstream contract and assess how the new prompt affects structure, field meaning, permitted values, and behavior each system relies on.",
+      "quotation": "It should identify each downstream contract and assess how the new prompt affects structure, field meaning, permitted values, and behavior each system relies on.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends assessing each downstream contract for these effects of the new prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use regression evals that should pass at nearly 100 percent before changes ship.",
+      "quotation": "Anthropic recommends regression evals that should pass at nearly 100 percent before changes ship.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation attributes this nearly 100 percent regression-evaluation recommendation to Anthropic; the field omits that attribution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Coordinate with system owners on compatibility work and the release sequence before the shared rollout.",
+      "quotation": "Assess each downstream contract for changes in output structure and meaning, then coordinate any necessary compatibility work with the system owners before scheduling the shared rollout",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says owner coordination settles compatibility work and release sequence before the shared rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that all three systems must update in one coordinated rollout.",
+        "issues": [
+          "The situation omits that all three systems must update in one coordinated rollout."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The second recommendation omits attribution to Anthropic, which the explanation explicitly provides.",
+        "issues": [
+          "The second recommendation omits attribution to Anthropic, which the explanation explicitly provides."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Every list item requires exactly one evidence record"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

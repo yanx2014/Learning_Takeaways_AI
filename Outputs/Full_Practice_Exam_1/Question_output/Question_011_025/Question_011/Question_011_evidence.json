@@ -1,0 +1,428 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 11,
+  "takeaway": {
+    "situation": "A support tool must classify customer screenshots by layout-dependent visual cues, but its pipeline sends Claude only OCR-extracted text.",
+    "solution": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible.",
+    "cs_concepts": [
+      "OCR-extracted text",
+      "panel layout",
+      "button states",
+      "resolution"
+    ],
+    "agentic_engineering_concepts": [
+      "image content block",
+      "user message",
+      "labeling instructions",
+      "vision support"
+    ],
+    "recommendations": [
+      "Send each screenshot as an image content block in the same user message as its ticket text and labeling instructions.",
+      "Send screenshots at a size where badges and greyed-out controls remain clearly visible."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Vision – Send images to Claude",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision#send-images-to-claude",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Vision – Limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/vision#limitations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q11_situation_01",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support tool must classify customer screenshots by layout-dependent visual cues",
+      "quotation": "A support tool classifies customer screenshots of a billing page into issue types. The correct label often depends on layout, such as which panel shows an error badge and whether a button is greyed out.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The quotation directly supports screenshot classification whose correct labels depend on layout-based visual cues, including badge position and button state.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_situation_02",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its pipeline sends Claude only OCR-extracted text.",
+      "quotation": "The pipeline currently sends Claude only OCR-extracted text.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states that the current pipeline sends Claude only OCR-extracted text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_01",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send each screenshot as an image content block",
+      "quotation": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs sending every screenshot as an image content block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_02",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "in the same user message as the ticket text and labeling instructions",
+      "quotation": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly places the screenshot, ticket text, and labeling instructions in the same user message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_03",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "at a resolution where the badges and buttons stay legible.",
+      "quotation": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires sufficient resolution to keep badges and buttons legible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_01",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "OCR-extracted text",
+      "quotation": "The pipeline currently sends Claude only OCR-extracted text.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the current pipeline sends Claude only OCR-extracted text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_02",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "panel layout",
+      "quotation": "The evidence the classifier needs is visual: badge positions, panel layout, and button states.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies panel layout as visual evidence needed by the classifier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_03",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "button states",
+      "quotation": "The evidence the classifier needs is visual: badge positions, panel layout, and button states.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies button states as visual evidence needed by the classifier.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_04",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "resolution",
+      "quotation": "Resolution matters too.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that resolution matters and connects adequate resolution to preserving legible visual cues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_01",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "image content block",
+      "quotation": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly recommends sending each screenshot as an image content block.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_02",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "user message",
+      "quotation": "Claude's vision support accepts images as content blocks in a user message, so the model can read that evidence directly instead of a lossy text version.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The quotation explicitly places image content blocks in a user message, though the extracted concept lacks the crucial co-location detail.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_03",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeling instructions",
+      "quotation": "The labeling instructions can then point Claude at the visual cues that decide each issue type.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that labeling instructions direct Claude toward decisive visual cues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_04",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "vision support",
+      "quotation": "Claude's vision support accepts images as content blocks in a user message, so the model can read that evidence directly instead of a lossy text version.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly attributes direct image interpretation to Claude's vision support.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_01",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send each screenshot as an image content block in the same user message as its ticket text and labeling instructions.",
+      "quotation": "Send each screenshot as an image content block in the same user message as the ticket text and labeling instructions, at a resolution where the badges and buttons stay legible",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends placing each screenshot in the same user message as its ticket text and labeling instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_02",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send screenshots at a size where badges and greyed-out controls remain clearly visible.",
+      "quotation": "Claude can make mistakes on very small or low-quality images, so screenshots should be sent at a size where badges and greyed-out controls remain clearly visible.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends sizing screenshots so badges and greyed-out controls remain clearly visible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_01",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Vision – Send images to Claude — https://platform.claude.com/docs/en/build-with-claude/vision#send-images-to-claude",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/vision#send-images-to-claude",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The title and URL exactly match the question extraction’s reference for sending images to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_02",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Vision – Limitations — https://platform.claude.com/docs/en/build-with-claude/vision#limitations",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/vision#limitations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The title and URL exactly match the question extraction’s reference covering vision limitations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): “user message” is overly broad and omits the important co-location relationship among the image, ticket text, and labeling instructions.",
+        "issues": [
+          "“user message” is overly broad and omits the important co-location relationship among the image, ticket text, and labeling instructions."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the question extraction's third reference link: Claude Platform documentation: Vision – Files API image example.",
+        "issues": [
+          "The field omits the question extraction's third reference link: Claude Platform documentation: Vision – Files API image example."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

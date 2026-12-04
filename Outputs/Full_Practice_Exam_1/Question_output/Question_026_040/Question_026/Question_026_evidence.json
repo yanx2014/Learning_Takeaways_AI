@@ -1,0 +1,383 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 26,
+  "takeaway": {
+    "situation": "Early zero-shot drafts vary in section order despite four reviewed input-output examples that define the required structure.",
+    "solution": "Include the reviewed input-output pairs in the prompt as multishot examples so Claude can follow the required inspection-summary structure when processing new notes.",
+    "cs_concepts": [
+      "fixed headings",
+      "section order"
+    ],
+    "agentic_engineering_concepts": [
+      "zero-shot",
+      "multishot prompting",
+      "example tags",
+      "evaluate summaries"
+    ],
+    "recommendations": [
+      "Include the reviewed input-output pairs in the prompt as multishot examples.",
+      "Use three to five relevant, diverse examples wrapped in example tags.",
+      "Evaluate summaries on additional notes."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Structure prompts with XML tags",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q26_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Early zero-shot drafts vary in section order despite four reviewed input-output examples that define the required structure.",
+      "quotation": "Your team has four reviewed input-output examples that show exactly the required structure, and early zero-shot drafts vary in section order.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim precisely restates the question’s facts: four reviewed examples define the structure, while early zero-shot drafts vary in section order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Include the reviewed input-output pairs in the prompt as multishot examples so Claude can follow the required inspection-summary structure when processing new notes.",
+      "quotation": "Include the reviewed input-output pairs in the prompt as multishot examples so Claude can follow the required inspection-summary structure when processing new notes",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer and directly addresses using reviewed examples to enforce the required inspection-summary structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "fixed headings",
+      "quotation": "fixed headings",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies fixed headings as part of the required standardized inspection-summary structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "section order",
+      "quotation": "section order",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a consistent section order and notes that zero-shot drafts vary in this respect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "zero-shot",
+      "quotation": "zero-shot",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies early zero-shot drafts as inconsistent in section order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "multishot prompting",
+      "quotation": "Multishot prompting",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends multishot prompting with reviewed input-output demonstrations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "example tags",
+      "quotation": "example tags",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends wrapping examples in example tags to distinguish them from instructions and the current note.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluate summaries",
+      "quotation": "evaluate summaries",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the team should evaluate summaries on additional notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include the reviewed input-output pairs in the prompt as multishot examples.",
+      "quotation": "Include the reviewed input-output pairs in the prompt as multishot examples so Claude can follow the required inspection-summary structure when processing new notes",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Exactly preserves the correct answer’s recommendation to place the four reviewed input-output pairs in the prompt as multishot examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use three to five relevant, diverse examples wrapped in example tags.",
+      "quotation": "recommends three to five relevant, diverse examples wrapped in example tags",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Faithfully states the explanation’s attributed Anthropic recommendation on example quantity, relevance, diversity, and example-tag wrapping.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Evaluate summaries on additional notes.",
+      "quotation": "The team should still evaluate summaries on additional notes",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Directly preserves the explanation’s practical guidance to test generated summaries on additional maintenance notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Use examples effectively — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+      "quotation": "Claude Platform documentation: Prompting best practices – Use examples effectively",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited examples guidance directly supports using reviewed input-output pairs as multishot demonstrations to steer the required format and structure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Prompting best practices – Structure prompts with XML tags — https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+      "quotation": "Claude Platform documentation: Prompting best practices – Structure prompts with XML tags",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The XML-tag guidance supports clearly separating multishot examples from instructions and the current maintenance note.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations — https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The evaluation guidance supports testing generated summaries on additional notes despite improved consistency from demonstrations.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): Both entries are output-format requirements, not computer science concepts; the field omits the relevant concept of multishot prompting.",
+        "issues": [
+          "Both entries are output-format requirements, not computer science concepts; the field omits the relevant concept of multishot prompting."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 26,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 14,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 14,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.agentic_engineering_concepts concept 'evaluations' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

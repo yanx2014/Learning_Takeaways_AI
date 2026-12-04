@@ -1,0 +1,320 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 33,
+    "question_start": 65197,
+    "question_end": 67014,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#tool-restrictions",
+        "start": 66511,
+        "end": 66667,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "start": 66667,
+        "end": 66843,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#allow-and-deny-rules",
+        "start": 66843,
+        "end": 67008,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 33,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "subagents",
+      "tools field",
+      "read-only",
+      "context",
+      "coordinator"
+    ],
+    "cs_concepts": [],
+    "situation": "A localization service requires read-only subagent reviews, but one review subagent edited a release string file.",
+    "solution": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all.",
+    "recommendations": [
+      "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Tool restrictions",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#tool-restrictions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Configure permissions – Allow and deny rules",
+        "url": "https://code.claude.com/docs/en/agent-sdk/permissions#allow-and-deny-rules",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q33_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "delegates language, accessibility, and regional-policy reviews of each release to three subagents",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly delegates distinct reviews to three subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tools field",
+      "quotation": "A subagent's tools field controls which tools exist in its session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The tools field determines which tools are available to each subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "read-only",
+      "quotation": "This turns read-only from a request into a property of the subagent's configuration",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Read-only is the required restriction enforced through each subagent's tool configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "Each review still runs in its own context",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Each review runs in its own context, separating the subagents' working information.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "coordinator",
+      "quotation": "the coordinator keeps receiving concise findings rather than three full transcripts",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The coordinator receives concise findings and can perform edits after the reviews.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A localization service requires read-only subagent reviews",
+      "quotation": "A localization service built on the Claude Agent SDK delegates language, accessibility, and regional-policy reviews of each release to three subagents. The reviews must only read the release files",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the localization service delegates reviews to subagents and requires those reviews to only read release files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "one review subagent edited a release string file",
+      "quotation": "a recent run showed one review subagent editing a string file while trying to fix the problem it found",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly reports that one review subagent edited a string file during a recent run.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob",
+      "quotation": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes limiting each review subagent's tools list to read and search tools, including Read, Grep, and Glob.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "edit and shell tools are not in its session at all",
+      "quotation": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that edit and shell tools are absent from the review subagent's session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q33_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all",
+      "quotation": "Define each review subagent with a tools list limited to read and search tools such as Read, Grep, and Glob, so that edit and shell tools are not in its session at all",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends limiting each review subagent to read and search tools so edit and shell tools are unavailable.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

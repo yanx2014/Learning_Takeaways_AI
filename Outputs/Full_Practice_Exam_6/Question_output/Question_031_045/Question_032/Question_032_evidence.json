@@ -1,0 +1,387 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 32,
+    "question_start": 62986,
+    "question_end": 65197,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/settings#compare-the-scope-of-each-settings-file",
+        "start": 64598,
+        "end": 64809,
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings#keep-personal-settings-out-of-a-repository",
+        "start": 64809,
+        "end": 65013,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/settings#share-settings-with-your-team",
+        "start": 65013,
+        "end": 65191,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 32,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "permission rules",
+      "Settings precedence"
+    ],
+    "cs_concepts": [
+      "version control",
+      "git excludes"
+    ],
+    "situation": "A repository needs shared Claude Code permission rules for every teammate and a developer-specific override that must never be committed.",
+    "solution": "Commit shared permission rules in .claude/settings.json and put the developer's personal override that loosens a rule in .claude/settings.local.json, which Claude Code keeps out of version control and applies over the project file for that developer only.",
+    "recommendations": [
+      "Commit the shared rules in .claude/settings.json, and put the personal override in .claude/settings.local.json."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Compare the scope of each settings file",
+        "url": "https://code.claude.com/docs/en/settings#compare-the-scope-of-each-settings-file",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Keep personal settings out of a repository",
+        "url": "https://code.claude.com/docs/en/settings#keep-personal-settings-out-of-a-repository",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Settings files and precedence – Share settings with your team",
+        "url": "https://code.claude.com/docs/en/settings#share-settings-with-your-team",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q32_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission rules",
+      "quotation": "shared Claude Code permission rules that every teammate receives, such as which test commands may run without prompting",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes Claude Code permission rules controlling which test commands can run without prompting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Settings precedence",
+      "quotation": "Settings precedence then resolves the two files automatically each time the developer starts a session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies settings precedence as the mechanism resolving shared and personal permissions for each developer's session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "version control",
+      "quotation": "which Claude Code keeps out of version control",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Version control is directly relevant to committing shared settings and keeping the personal override out of the repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "git excludes",
+      "quotation": "Claude Code adds that file to git excludes when it creates it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Git excludes are the source's mechanism for keeping the local settings file out of version control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A repository needs shared Claude Code permission rules for every teammate",
+      "quotation": "A repository needs shared Claude Code permission rules that every teammate receives",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires shared Claude Code permission rules that every teammate receives.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a developer-specific override that must never be committed",
+      "quotation": "One developer also wants a personal override that loosens a rule for their own sessions and must never be committed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that one developer wants a personal override that must never be committed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Commit shared permission rules in .claude/settings.json",
+      "quotation": "The project file .claude/settings.json is meant to be committed, so every teammate's sessions in the repository receive the shared permission rules.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to commit the project file so teammates receive shared permission rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "put the developer's personal override that loosens a rule in .claude/settings.local.json",
+      "quotation": "One developer also wants a personal override that loosens a rule for their own sessions and must never be committed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The question establishes that the developer wants a personal override that loosens a rule for their own sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "put the developer's personal override that loosens a rule in .claude/settings.local.json",
+      "quotation": "A personal, project-specific override belongs in .claude/settings.local.json.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places a personal project-specific override in .claude/settings.local.json.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Claude Code keeps out of version control",
+      "quotation": "which Claude Code keeps out of version control for that one developer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that Claude Code keeps the local settings file out of version control.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_solution_5",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "applies over the project file for that developer only",
+      "quotation": "Claude Code adds that file to git excludes when it creates it, and applies it over the committed project file for that developer only.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the local file applies over the committed project file for that developer only.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q32_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Commit the shared rules in .claude/settings.json, and put the personal override in .claude/settings.local.json.",
+      "quotation": "Commit the shared rules in .claude/settings.json, and put the personal override in .claude/settings.local.json, which Claude Code keeps out of version control for that one developer",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends committing shared rules in .claude/settings.json and placing the personal override in .claude/settings.local.json.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the personal override loosens a rule for the developer's own sessions.",
+        "issues": [
+          "The situation omits that the personal override loosens a rule for the developer's own sessions."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-691c-7473-834d-0d5df1bf8faf ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-8a5b-7853-86d4-77377f1b1a50 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-9b02-75b2-8872-266e5ff10b66 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.cs_concepts",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-a4ae-7ab1-a855-e38031ed5161 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 19,
+  "takeaway": {
+    "situation": "A shared Claude API key prevents the team from attributing a usage spike or revoking access without stopping all three systems.",
+    "solution": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key.",
+    "cs_concepts": [
+      "API keys",
+      "spend and rate limits"
+    ],
+    "agentic_engineering_concepts": [
+      "workspaces",
+      "usage per workspace and per key"
+    ],
+    "recommendations": [
+      "Use separate API keys for different purposes and environments.",
+      "Place the keys in workspaces with their own spend and rate limits.",
+      "Track usage per workspace and per key."
+    ],
+    "links": [
+      {
+        "title": "Claude Help Center: API Key Best Practices – Use separate keys for different purposes",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – Set workspace limits",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#set-workspace-limits",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – Usage and cost tracking",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#usage-and-cost-tracking",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q19_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A shared Claude API key prevents the team from attributing a usage spike or revoking access without stopping all three systems",
+      "quotation": "When usage spiked unexpectedly last week, the team could not tell which system caused it, and revoking the key would have stopped all three at once.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question directly states that the shared key obscured the spike’s source and that revoking it would stop all three systems.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Issue a separate key for each system and environment",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a separate key for each system and environment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "place the keys in workspaces with their own spend and rate limits",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly places keys in workspaces with their own spend and rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "track usage per workspace and per key",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for tracking usage per workspace and per key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API keys",
+      "quotation": "Anthropic recommends separate API keys for different purposes and environments.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends separate API keys for different purposes and environments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "spend and rate limits",
+      "quotation": "Workspaces add their own spend and rate limits, so a runaway analytics job or a test loop is capped at its workspace instead of consuming the whole organization's budget or rate limits.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies workspace spend and rate limits as controls for containing excessive usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "workspaces",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for placing keys in workspaces with their own limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "usage per workspace and per key",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for tracking usage per workspace and per key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use separate API keys for different purposes and environments.",
+      "quotation": "Anthropic recommends separate API keys for different purposes and environments.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes separate keys for different purposes and environments to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place the keys in workspaces with their own spend and rate limits.",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends placing keys in workspaces with their own spend and rate limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Track usage per workspace and per key.",
+      "quotation": "Issue a separate key for each system and environment, place the keys in workspaces with their own spend and rate limits, and track usage per workspace and per key",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends tracking usage per workspace and per key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Help Center: API Key Best Practices – Use separate keys for different purposes: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+      "quotation": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link, and its title directly addresses separating keys by purpose.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Workspaces – Set workspace limits: https://platform.claude.com/docs/en/manage-claude/workspaces#set-workspace-limits",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/workspaces#set-workspace-limits",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link, and its title directly addresses workspace limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Workspaces – Usage and cost tracking: https://platform.claude.com/docs/en/manage-claude/workspaces#usage-and-cost-tracking",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/workspaces#usage-and-cost-tracking",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link, and its title directly addresses usage and cost tracking.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits workspaces and usage tracking by workspace and API key, which are central to the control design.",
+        "issues": [
+          "The field omits workspaces and usage tracking by workspace and API key, which are central to the control design."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits separate keys for each system and environment and workspace-specific spending and rate limits.",
+        "issues": [
+          "The field omits separate keys for each system and environment and workspace-specific spending and rate limits."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The supplied evidence contains URLs only, so the linked pages' contents and section titles cannot be checked against the question.",
+        "issues": [
+          "The supplied evidence contains URLs only, so the linked pages' contents and section titles cannot be checked against the question."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

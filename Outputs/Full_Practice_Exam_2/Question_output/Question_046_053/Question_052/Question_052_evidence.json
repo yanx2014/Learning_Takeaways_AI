@@ -1,0 +1,429 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 52,
+    "question_start": 101486,
+    "question_end": 104230,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "start": 103580,
+        "end": 103816,
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "start": 103816,
+        "end": 104029,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+        "start": 104029,
+        "end": 104224,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 52,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "retrieval"
+    ],
+    "cs_concepts": [
+      "latency target",
+      "percentile",
+      "peak request volume",
+      "output format",
+      "labeled evaluation set",
+      "load testing",
+      "acceptance tests"
+    ],
+    "situation": "A retail product assistant's vague suitability and responsiveness requirements prevent infrastructure sizing and acceptance test design.",
+    "solution": "Define the available customer inputs and catalog data and the format and number of recommendations per response, and quantify responsiveness with a latency target at a stated percentile and expected peak request volume during the seasonal period.",
+    "recommendations": [
+      "Define the customer inputs available, the catalog data the assistant can use, and the format and number of recommendations expected in each response.",
+      "Quantify responsiveness with a latency target at a stated percentile and the expected peak request volume during the seasonal period.",
+      "Make operational and task success metrics specific and measurable."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Common success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Choosing the right model – Establish key criteria",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model#establish-key-criteria",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q52_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "retrieval",
+      "quotation": "These answers also drive architecture choices, such as whether retrieval is needed and how results are structured for the client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 25,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 25/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 25,
+        "relevance_explanation": "The explanation explicitly mentions retrieval, but describes it only as a possible architecture choice without establishing an agent-specific role.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency target",
+      "quotation": "A latency target at a stated percentile, plus expected peak volume, is what infrastructure sizing and load testing require.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies a latency target as a requirement for infrastructure sizing and load testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "percentile",
+      "quotation": "A latency target at a stated percentile, plus expected peak volume, is what infrastructure sizing and load testing require.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source specifies a percentile for the latency target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "peak request volume",
+      "quotation": "Quantify responsiveness as a latency target at a stated percentile, together with the expected peak request volume during the seasonal period",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires the expected peak request volume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "output format",
+      "quotation": "Knowing the inputs, the catalog data available, and the expected output format turns it into something the team can build and evaluate against a labeled set.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies the expected output format as necessary for building and evaluating the system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled evaluation set",
+      "quotation": "Clear inputs and outputs are also what a labeled evaluation set is built from.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly connects defined inputs and outputs to a labeled evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "load testing",
+      "quotation": "A latency target at a stated percentile, plus expected peak volume, is what infrastructure sizing and load testing require.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly names load testing as a use for latency and volume requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_cs_concepts_7",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceptance tests",
+      "quotation": "Together with the functional definition, these numbers give the team everything it needs for sizing and acceptance tests.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly names acceptance tests as an outcome enabled by the clarified requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A retail product assistant's vague suitability and responsiveness requirements",
+      "quotation": "A retail team's brief says its product assistant should \"recommend suitable items and stay responsive during seasonal traffic.\"",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The brief asks the assistant to recommend suitable items and remain responsive during seasonal traffic without defining either requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "prevent infrastructure sizing and acceptance test design",
+      "quotation": "The architect cannot size infrastructure or write acceptance tests from that sentence",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the architect cannot size infrastructure or write acceptance tests from the brief.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define the available customer inputs and catalog data and the format and number of recommendations per response",
+      "quotation": "Define what the assistant receives and returns: the customer inputs available, the catalog data it can use, and the format and number of recommendations expected in each response",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly calls for defining available customer inputs, catalog data, and the format and number of recommendations per response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "quantify responsiveness with a latency target at a stated percentile and expected peak request volume during the seasonal period",
+      "quotation": "Quantify responsiveness as a latency target at a stated percentile, together with the expected peak request volume during the seasonal period",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly calls for a percentile-based latency target and expected peak request volume during the seasonal period.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define the customer inputs available, the catalog data the assistant can use, and the format and number of recommendations expected in each response.",
+      "quotation": "Define what the assistant receives and returns: the customer inputs available, the catalog data it can use, and the format and number of recommendations expected in each response",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends defining the available inputs, catalog data, output format, and number of recommendations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Quantify responsiveness with a latency target at a stated percentile and the expected peak request volume during the seasonal period.",
+      "quotation": "Quantify responsiveness as a latency target at a stated percentile, together with the expected peak request volume during the seasonal period",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends a percentile-based latency target and expected peak seasonal request volume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q52_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Make operational and task success metrics specific and measurable.",
+      "quotation": "Anthropic's success-criteria guidance lists operational metrics such as response time alongside task metrics, and both need to be specific and measurable.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes to Anthropic guidance that operational and task metrics should be specific and measurable.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 25,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "Retrieval is mentioned as an architecture choice, but the source does not establish an agent-specific meaning; it is a general computing mechanism in this context."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): Omitted \"retrieval\", which the source identifies as an architecture choice and which is a general computing mechanism in this context.",
+        "issues": [
+          "Omitted \"retrieval\", which the source identifies as an architecture choice and which is a general computing mechanism in this context."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 25,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 1 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

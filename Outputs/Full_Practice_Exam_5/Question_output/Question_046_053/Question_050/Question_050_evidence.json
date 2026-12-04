@@ -1,0 +1,471 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 50,
+    "question_start": 99972,
+    "question_end": 101831,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "start": 101354,
+        "end": 101549,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#summary",
+        "start": 101549,
+        "end": 101698,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "start": 101698,
+        "end": 101825,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 50,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompting",
+      "tool parsing",
+      "memory",
+      "prompts",
+      "tool definitions",
+      "history",
+      "tool results"
+    ],
+    "cs_concepts": [
+      "debug logs",
+      "abstraction layer",
+      "API"
+    ],
+    "situation": "A research agent ignores a key instruction in about one run in five, and the team cannot tell exactly what text Claude receives on each request.",
+    "solution": "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs, and simplify any abstraction layer that hides them.",
+    "recommendations": [
+      "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs, and simplify any abstraction layer that hides them.",
+      "Understand the underlying code and start with the API directly where possible.",
+      "Once the real requests are visible, test a fix and confirm the instruction arrives intact."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – When and how to use frameworks",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#when-and-how-to-use-frameworks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building effective agents – Summary",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#summary",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Errors – Request ID",
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q50_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompting",
+      "quotation": "wraps prompting, tool parsing, and memory behind high-level classes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The framework wraps prompting, directly relating to how the agent instructs the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool parsing",
+      "quotation": "wraps prompting, tool parsing, and memory behind high-level classes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The framework wraps tool parsing as part of the agent's tool interaction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "memory",
+      "quotation": "wraps prompting, tool parsing, and memory behind high-level classes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The framework wraps memory, which concerns the agent's retained context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompts",
+      "quotation": "the underlying prompts and responses",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The underlying prompts are model inputs that the team needs to inspect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool definitions",
+      "quotation": "the exact prompts, tool definitions, and history the framework sends to Claude",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for inspecting tool definitions sent to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "history",
+      "quotation": "the exact prompts, tool definitions, and history the framework sends to Claude",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The history sent to Claude represents context retained for model requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_engineering_concepts_7",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool results",
+      "quotation": "placed where it competes with large tool results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Large tool results may compete with the instruction in the model's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "debug logs",
+      "quotation": "Tracing or debug logs reveal that",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Debug logs are a general debugging mechanism used here to inspect the requests sent to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "abstraction layer",
+      "quotation": "simplify any abstraction layer that hides them",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source recommends simplifying an abstraction layer that obscures the underlying requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API",
+      "quotation": "start with the API directly where possible",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation recommends starting with the API directly to understand the underlying implementation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research agent ignores a key instruction in about one run in five",
+      "quotation": "The agent now ignores a key instruction in about one run in five",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the research agent ignores a key instruction in about one run in five.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team cannot tell exactly what text Claude receives on each request",
+      "quotation": "nobody on the team can say exactly what text Claude receives on each request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that nobody on the team can say exactly what text Claude receives on each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs",
+      "quotation": "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly states the source's recommended first step for inspecting requests sent to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "simplify any abstraction layer that hides them",
+      "quotation": "simplify any abstraction layer that hides them",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the source's recommendation to simplify the abstraction layer that obscures requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs, and simplify any abstraction layer that hides them.",
+      "quotation": "Inspect the exact prompts, tool definitions, and history the framework sends to Claude through tracing or debug logs, and simplify any abstraction layer that hides them",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends inspecting the requests through tracing or debug logs and simplifying the obscuring abstraction layer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Understand the underlying code and start with the API directly where possible.",
+      "quotation": "Its guidance is to understand the underlying code and to start with the API directly where possible.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this guidance to Anthropic and states both recommendations directly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Once the real requests are visible, test a fix and confirm the instruction arrives intact.",
+      "quotation": "Once the real requests are visible, the team can test a fix and confirm the instruction now arrives intact.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends testing a fix and confirming the instruction arrives intact once requests are visible.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "7 claim(s) assessed; material field issue(s): The field omits tracing or debug logs, which the source identifies as the first step for inspecting what the agent framework sends to Claude. The field omits abstraction layer, whose simplification is a central part of the recommended approach.",
+        "issues": [
+          "The field omits tracing or debug logs, which the source identifies as the first step for inspecting what the agent framework sends to Claude.",
+          "The field omits abstraction layer, whose simplification is a central part of the recommended approach."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The prior agentic review flagged debug logs and abstraction layer as omissions; their classification here as general computing concepts avoids duplication. The field omits testing, expressed in the source as \"test a fix\" and \"confirm the instruction now arrives intact\".",
+        "issues": [
+          "The prior agentic review flagged debug logs and abstraction layer as omissions; their classification here as general computing concepts avoids duplication.",
+          "The field omits testing, expressed in the source as \"test a fix\" and \"confirm the instruction now arrives intact\"."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that a framework wraps prompting, tool parsing, and memory behind high-level classes, providing context for why requests are hard to inspect.",
+        "issues": [
+          "The situation omits that a framework wraps prompting, tool parsing, and memory behind high-level classes, providing context for why requests are hard to inspect."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

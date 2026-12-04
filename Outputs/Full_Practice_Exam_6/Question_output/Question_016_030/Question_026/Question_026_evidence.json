@@ -1,0 +1,385 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 26,
+    "question_start": 51581,
+    "question_end": 53371,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#why-strict-tool-use-matters-for-agents",
+        "start": 52756,
+        "end": 52979,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "start": 52979,
+        "end": 53156,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+        "start": 53156,
+        "end": 53365,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 26,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "strict tool use"
+    ],
+    "cs_concepts": [
+      "schema conformance",
+      "broken object-level authorization",
+      "authorization check"
+    ],
+    "situation": "A signed-in customer convinced Claude to request a refund for another customer's order despite strict tool use.",
+    "solution": "Check in application code that the signed-in customer owns the order and is eligible for a refund under business rules before executing the refund, perform an authorization check on every object access, and return a clear error result when the check fails so Claude can explain the refusal to the customer.",
+    "recommendations": [
+      "Check in application code that the signed-in customer owns the order and is eligible for a refund under business rules before executing the refund.",
+      "Perform an authorization check on every object access.",
+      "Return a clear error result when the check fails so Claude can explain the refusal to the customer."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Strict tool use – Why strict tool use matters for agents",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#why-strict-tool-use-matters-for-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "OWASP API Security Top 10: API1:2023 Broken Object Level Authorization",
+        "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Handle tool calls – Handling errors with is_error",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls#handling-errors-with-is-error",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q26_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "strict tool use",
+      "quotation": "A refund tool uses strict tool use, so its arguments always match the schema",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies strict tool use as the mechanism enforcing schema conformance for refund tool arguments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema conformance",
+      "quotation": "Strict tool use guarantees schema conformance: correctly typed arguments with required fields present.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies schema conformance as ensuring correctly typed arguments and required fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "broken object-level authorization",
+      "quotation": "This is a broken object-level authorization risk, which needs an authorization check on every object access.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the cross-customer refund as a broken object-level authorization risk.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "authorization check",
+      "quotation": "This is a broken object-level authorization risk, which needs an authorization check on every object access.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation requires an authorization check on every object access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A signed-in customer convinced Claude to request a refund for another customer's order",
+      "quotation": "In testing, a signed-in customer convinced Claude to request a refund for another customer's order.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a signed-in customer convinced Claude to request a refund for another customer's order.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "despite strict tool use",
+      "quotation": "A refund tool uses strict tool use, so its arguments always match the schema: an order ID and an amount.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the refund tool uses strict tool use, establishing that the incident occurred despite schema-conforming arguments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Check in application code that the signed-in customer owns the order and is eligible for a refund under business rules before executing the refund",
+      "quotation": "Ownership and eligibility depend on who is signed in and on business rules, so the application must check them before executing the refund",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation requires application code to verify ownership and business-rule eligibility before executing the refund.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "perform an authorization check on every object access",
+      "quotation": "an authorization check on every object access",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires an authorization check on every object access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "return a clear error result when the check fails",
+      "quotation": "return a clear error result when the check fails",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for a clear error result when the check fails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "so Claude can explain the refusal to the customer",
+      "quotation": "Returning a clear denial also lets Claude explain the refusal to the customer.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that a clear denial lets Claude explain the refusal to the customer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check in application code that the signed-in customer owns the order and is eligible for a refund under business rules before executing the refund.",
+      "quotation": "Ownership and eligibility depend on who is signed in and on business rules, so the application must check them before executing the refund, and return a clear error result when the check fails.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires application checks for the signed-in customer's ownership and business-rule eligibility before executing the refund.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Perform an authorization check on every object access.",
+      "quotation": "This is a broken object-level authorization risk, which needs an authorization check on every object access.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly calls for an authorization check on every object access to address broken object-level authorization.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q26_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Return a clear error result when the check fails so Claude can explain the refusal to the customer.",
+      "quotation": "Ownership and eligibility depend on who is signed in and on business rules, so the application must check them before executing the refund, and return a clear error result when the check fails.\n\nThis is a broken object-level authorization risk, which needs an authorization check on every object access. Returning a clear denial also lets Claude explain the refusal to the customer.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directs the application to return a clear error on failure so Claude can explain the refusal to the customer.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits the agent-facing error flow: return a clear error result when authorization fails so Claude can explain the refusal to the customer.",
+        "issues": [
+          "The field omits the agent-facing error flow: return a clear error result when authorization fails so Claude can explain the refusal to the customer."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits business rules, which determine refund eligibility alongside order ownership.",
+        "issues": [
+          "The field omits business rules, which determine refund eligibility alongside order ownership."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,471 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 18,
+  "takeaway": {
+    "situation": "A regulated extraction service must show auditors which model produced each result, may change models only after validation, currently uses an alias resolving to the latest snapshot of an older model family, and plans an upgrade to a 4.6-generation model ID.",
+    "solution": "Pin the production configuration to a specific model ID, switch to a new ID only after it passes the team's evaluation set and a release approval, and record the exact model ID returned in each response alongside every evaluation result or production record it produced so auditors can trace each output to its model.",
+    "cs_concepts": [
+      "alias",
+      "model ID",
+      "fixed snapshot"
+    ],
+    "agentic_engineering_concepts": [
+      "evaluation set",
+      "release approval",
+      "validated model"
+    ],
+    "recommendations": [
+      "Record the exact model ID returned in each response alongside the evaluation result or production record it produced, so that auditors can trace each output to its model.",
+      "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval.",
+      "Test replacements well before a model retires."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Model IDs and versioning – Dateless IDs are pinned snapshots",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#dateless-ids-are-pinned-snapshots",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model IDs and versioning – Model ID format",
+        "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#model-id-format",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model deprecations – Best practices",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#best-practices",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q18_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A regulated extraction service must show auditors which model produced each result",
+      "quotation": "A regulated extraction service must show auditors which model produced each result and may change models only after validation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation states verbatim that the regulated service must show auditors which model produced each result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "may change models only after validation",
+      "quotation": "A regulated extraction service must show auditors which model produced each result and may change models only after validation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation states verbatim that the service may change models only after validation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "currently uses an alias resolving to the latest snapshot of an older model family",
+      "quotation": "Its configuration uses an alias that resolves to the latest snapshot of an older model family, and a planned upgrade moves it to a 4.6-generation model ID.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the configuration uses an alias resolving to the latest snapshot of an older model family.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "plans an upgrade to a 4.6-generation model ID",
+      "quotation": "Its configuration uses an alias that resolves to the latest snapshot of an older model family, and a planned upgrade moves it to a 4.6-generation model ID.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the planned upgrade moves the service to a 4.6-generation model ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pin the production configuration to a specific model ID",
+      "quotation": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs pinning production configuration to a specific model ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires evaluation-set passage and release approval before switching to a new model ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "record the exact model ID returned in each response alongside every evaluation result or production record it produced so auditors can trace each output to its model",
+      "quotation": "Record the exact model ID returned in each response alongside the evaluation result or production record it produced, so that auditors can trace each output to its model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires storing each response’s exact model ID with its evaluation or production record for audit traceability.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "alias",
+      "quotation": "Its configuration uses an alias that resolves to the latest snapshot of an older model family",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies an alias that resolves to the latest model snapshot.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "model ID",
+      "quotation": "Each response reports the model that served it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that every response reports the serving model, directly supporting model ID as a concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "fixed snapshot",
+      "quotation": "A specific model ID refers to one fixed snapshot: Anthropic does not update the weights or configuration of an existing model ID, and new versions ship under new IDs.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly defines a specific model ID as a fixed snapshot whose weights and configuration remain unchanged.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation set",
+      "quotation": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly requires a model to pass the team's evaluation set before switching production IDs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "release approval",
+      "quotation": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly names release approval as a prerequisite for switching to a new model ID.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "validated model",
+      "quotation": "It also lets the team prove which results came from the validated model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that recorded results can be proven to originate from the validated model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Record the exact model ID returned in each response alongside the evaluation result or production record it produced, so that auditors can trace each output to its model.",
+      "quotation": "Record the exact model ID returned in each response alongside the evaluation result or production record it produced, so that auditors can trace each output to its model",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and is one of the two correct answers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval.",
+      "quotation": "Pin the production configuration to a specific model ID, and switch to a new ID only after it passes the team's evaluation set and a release approval",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and is one of the two correct answers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Test replacements well before a model retires.",
+      "quotation": "Anthropic's deprecation guidance also recommends testing replacements well before a model retires.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The advice is directly supported, but the field omits its explicit attribution to Anthropic’s deprecation guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#dateless-ids-are-pinned-snapshots",
+      "quotation": "Claude Platform documentation: Model IDs and versioning – Dateless IDs are pinned snapshots",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section directly supports pinning a dateless model ID to a fixed snapshot for controlled production changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions#model-id-format",
+      "quotation": "Claude Platform documentation: Model IDs and versioning – Model ID format",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The linked model ID format section supports identifying and recording the exact model snapshot associated with each result.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q18_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/about-claude/model-deprecations#best-practices",
+      "quotation": "Claude Platform documentation: Model deprecations – Best practices",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked deprecation best-practices section directly supports evaluating replacement models before approved production migration.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The third recommendation omits the explanation’s attribution to Anthropic, converting attributed deprecation guidance into unqualified general advice.",
+        "issues": [
+          "The third recommendation omits the explanation’s attribution to Anthropic, converting attributed deprecation guidance into unqualified general advice."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

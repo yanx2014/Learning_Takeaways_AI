@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+import re
 import threading
 import uuid
 import sys
@@ -22,7 +24,6 @@ from learning_takeaways.generation.semantic_contract import STAGE_ORDER, stage_s
 from learning_takeaways.generation.stage_execution import StageExecution, apply_reviews, SEQUENCE_VERSION
 from .config import OrchestratorConfig
 from .contracts import FIELDS, GENERATOR_SCHEMA, VERIFIER_SCHEMA, normalize_generated_draft
-from .matrix import write_csv
 from .prompts import VERIFIER_SYSTEM_PROMPT
 from .providers import ModelProvider, provider_from_config
 
@@ -45,6 +46,20 @@ def _read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _output_hashes(output_root: Path, number: int) -> dict[str, str]:
+    from learning_takeaways.hooks.cleanup import _assert_lexical_within
+    output_dir = output_root / f'question_{number}'
+    result = {}
+    for suffix in ('evidence.json', 'evidence.md', 'takeaways.md'):
+        name = f'question_{number}_{suffix}'
+        path = output_dir / name
+        _assert_lexical_within(path, output_root)
+        if not path.is_file() or path.is_symlink():
+            raise ValueError(f'Completed question artifact missing or unsafe: {path}')
+        result[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return result
+
+
 def load_source(path: str | Path, question_numbers: list[int]) -> list[dict[str, Any]]:
     source = Path(path)
     suffix = source.suffix.casefold()
@@ -57,7 +72,16 @@ def load_source(path: str | Path, question_numbers: list[int]) -> list[dict[str,
         records = data if isinstance(data, list) else [data]
     else:
         raise ValueError(f"Unsupported source type: {source.suffix or '<none>'}")
-    by_number = {item.get("question_number"): item for item in records if isinstance(item, dict)}
+    by_number = {}
+    for item in records:
+        if not isinstance(item, dict):
+            raise ValueError("Every source question must be an object")
+        number = item.get("question_number")
+        if type(number) is not int or number < 1:
+            raise ValueError("Every source question must have a positive integer identity")
+        if number in by_number:
+            raise ValueError(f"Duplicate question identity in source: {number}")
+        by_number[number] = item
     missing = [number for number in question_numbers if number not in by_number]
     if missing:
         raise ValueError(f"Requested question(s) not found in source: {missing}")
@@ -69,8 +93,43 @@ def load_source(path: str | Path, question_numbers: list[int]) -> list[dict[str,
 
 
 def _chunks(values: list[int], size: int) -> Iterable[list[int]]:
-    for index in range(0, len(values), size):
-        yield values[index:index + size]
+    group: list[int] = []
+    for number in values:
+        if group and (len(group) == size or number != group[-1] + 1):
+            yield group
+            group = []
+        group.append(number)
+    if group:
+        yield group
+
+
+def plan_groups(question_numbers: list[int], group_size: int,
+                resume_completed: list[int] | None = None) -> tuple[set[int], list[list[int]]]:
+    """Validate the same bounded assignments for previews and real runs."""
+    if (type(group_size) is not int or not 1 <= group_size <= 3
+            or not question_numbers or len(question_numbers) > 15
+            or any(type(number) is not int or number < 1 for number in question_numbers)
+            or question_numbers != sorted(set(question_numbers))):
+        raise ValueError("A standalone batch requires 1-15 unique positive question numbers in order and groups of 1-3.")
+    completed = set(resume_completed or [])
+    if any(type(number) is not int for number in completed) or not completed.issubset(question_numbers):
+        raise ValueError("Resume questions must belong to the batch")
+    groups = list(_chunks([number for number in question_numbers if number not in completed], group_size))
+    if len(groups) > 5:
+        raise ValueError("The batch requires more than five consecutive jobs; split it into smaller batches")
+    return completed, groups
+
+
+def require_representable_provenance(config: OrchestratorConfig) -> None:
+    generator = (config.generator.kind, config.generator.model, config.generator.base_url)
+    verifier = (config.verifier.kind, config.verifier.model, config.verifier.base_url)
+    if generator != verifier:
+        raise ValueError("Standalone review provenance cannot represent different models safely; a verified native-agent workflow is required")
+
+
+def validate_run_id(run_id: str) -> None:
+    if not isinstance(run_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', run_id):
+        raise ValueError('Invalid run identifier')
 
 
 class Orchestrator:
@@ -149,12 +208,19 @@ class Orchestrator:
         number = source["question_number"]
         state_dir = run_dir / f"question_{number}"
         output_dir = self.config.output_root / f"question_{number}"
+        from learning_takeaways.hooks.cleanup import _assert_lexical_within
+        _assert_lexical_within(output_dir, self.config.output_root)
+        # A previous or foreign output cannot be adopted or overwritten merely
+        # because its directory name matches this question.
+        if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
+            raise ValueError(f'Question {number} output already exists; reconciliation is required')
         state_dir.mkdir(parents=True, exist_ok=True)
         _write_json(state_dir / "source.json", [source])
         draft = self._generate_and_review(source, state_dir, job_range)
         _write_json(state_dir / "generated_draft.json", draft)
         _write_json(state_dir / "source.json", [source])
-        execution_mode = "INDEPENDENT_AGENT"  # Every immediate review completed; otherwise sequence raises.
+        # Separate provider calls alone do not establish an independent agent.
+        execution_mode = "SEQUENTIAL_SAME_MODEL"
         _write_json(state_dir / "verified_draft.json", draft)
         final = finalizer.finalize_document(draft, source, execution_mode)
         finalizer.validate_final_document(final, Path(finalizer.__file__).with_name("takeaway_output_schema.json"))
@@ -174,22 +240,46 @@ class Orchestrator:
         }
 
     def _write_manifest(self, path: Path, manifest: dict[str, Any]) -> None:
+        from learning_takeaways.hooks.cleanup import atomic_json
         with self._manifest_lock:
-            _write_json(path, manifest)
+            atomic_json(path, manifest)
 
     def run(self, source_path: str | Path, question_numbers: list[int], *, run_id: str | None = None,
             resume_completed: list[int] | None = None) -> RunResult:
-        if not question_numbers or len(set(question_numbers)) != len(question_numbers):
-            raise ValueError("question_numbers must be a non-empty list of unique integers.")
+        require_representable_provenance(self.config)
+        completed, groups = plan_groups(question_numbers, self.config.group_size, resume_completed)
         run_id = run_id or datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
+        validate_run_id(run_id)
         run_dir = self.config.state_root / run_id
         manifest_path = run_dir / "manifest.json"
+        from learning_takeaways.hooks.cleanup import _assert_lexical_within
+        _assert_lexical_within(manifest_path, self.config.state_root)
+        source_digest = hashlib.sha256(Path(source_path).read_bytes()).hexdigest()
         records = load_source(source_path, question_numbers)
+        if hashlib.sha256(Path(source_path).read_bytes()).hexdigest() != source_digest:
+            raise ValueError('Source changed during extraction')
+        artifact_hashes: dict[str, dict[str, str]] = {}
+        if manifest_path.exists():
+            previous = _read_json(manifest_path)
+            expected_identity = (str(Path(source_path).resolve()), source_digest, question_numbers,
+                                 self.config.generator.public_dict(), self.config.verifier.public_dict(),
+                                 str(self.config.output_root), str(self.config.state_root))
+            previous_identity = (previous.get('source'), previous.get('source_sha256'), previous.get('questions'),
+                                 previous.get('generator'), previous.get('verifier'),
+                                 previous.get('output_root'), previous.get('state_root'))
+            if expected_identity != previous_identity or completed != set(previous.get('completed', [])):
+                raise ValueError('Resume manifest identity does not match the requested run')
+            artifact_hashes = previous.get('artifact_hashes', {})
+            for number in completed:
+                if artifact_hashes.get(str(number)) != _output_hashes(self.config.output_root, number):
+                    raise ValueError(f'Completed question {number} artifacts changed or lack recorded hashes')
+        elif completed:
+            raise ValueError('Cannot resume completed questions without a run manifest')
         by_number = {item["question_number"]: item for item in records}
-        completed = set(resume_completed or [])
         failed: dict[int, str] = {}
         manifest = {
             "run_id": run_id, "source": str(Path(source_path).resolve()), "questions": question_numbers,
+            "source_sha256": source_digest, "artifact_hashes": artifact_hashes,
             "completed": sorted(completed), "failed": {},
             "generator": self.config.generator.public_dict(), "verifier": self.config.verifier.public_dict(),
             "output_root": str(self.config.output_root), "state_root": str(self.config.state_root),
@@ -209,13 +299,12 @@ class Orchestrator:
                     results.append((number, str(exc)))
             return results
 
-        pending = [number for number in question_numbers if number not in completed]
-        groups = list(_chunks(pending, self.config.group_size))
         with ThreadPoolExecutor(max_workers=min(self.config.max_workers, max(1, len(groups)))) as pool:
             futures = [pool.submit(process_group, group) for group in groups]
             for future in as_completed(futures):
                 for number, error in future.result():
                     if error is None:
+                        manifest['artifact_hashes'][str(number)] = _output_hashes(self.config.output_root, number)
                         completed.add(number)
                         failed.pop(number, None)
                     else:
@@ -223,21 +312,7 @@ class Orchestrator:
                     manifest["completed"] = sorted(completed)
                     manifest["failed"] = {str(k): v for k, v in sorted(failed.items())}
                     self._write_manifest(manifest_path, manifest)
-        self.write_matrices(sorted(completed), run_dir)
+        # A partial run has no authority to publish or replace an exam report.
+        # Report publication is a separate, hash-reviewed operation.
         return RunResult(run_id, tuple(sorted(completed)), failed, self.config.output_root, run_dir)
-
-    def write_matrices(self, question_numbers: list[int], run_dir: Path) -> Path | None:
-        documents = []
-        evidence_paths = []
-        for number in question_numbers:
-            path = self.config.output_root / f"question_{number}" / f"question_{number}_evidence.json"
-            if path.exists():
-                evidence_paths.append(path)
-                documents.append(_read_json(path))
-        if not documents:
-            return None
-        finalizer.write_execution_matrix(documents, run_dir / "execution_matrix.json")
-        matrix_path = self.config.output_root / "execution_matrix.csv"
-        write_csv(evidence_paths, matrix_path, expected_count=53 if question_numbers == list(range(1, 54)) else None)
-        return matrix_path
 

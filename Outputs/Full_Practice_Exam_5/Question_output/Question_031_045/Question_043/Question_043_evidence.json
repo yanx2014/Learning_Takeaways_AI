@@ -1,0 +1,323 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 43,
+    "question_start": 85518,
+    "question_end": 88058,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "start": 87431,
+        "end": 87634,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#3-leverage-streaming",
+        "start": 87634,
+        "end": 87829,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "start": 87829,
+        "end": 88052,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 43,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "streaming responses"
+    ],
+    "cs_concepts": [
+      "total completion time",
+      "percentile"
+    ],
+    "situation": "A report-writing assistant has a vague speed requirement, while reports take about thirty seconds to generate and users abandon the page if nothing appears within two seconds.",
+    "solution": "Set a time-to-first-token target of under two seconds using streaming responses so that text appears while the rest of the report is still generating, and a separate target for total completion time at a stated percentile, measuring both in production.",
+    "recommendations": [
+      "Set a time-to-first-token target of under two seconds, met by streaming responses so that text appears while the rest of the report is still generating.",
+      "Set a separate target for total completion time at a stated percentile, measured in production alongside the time-to-first-token target."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Reduce latency – How to measure latency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#how-to-measure-latency",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reduce latency – Stream responses",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency#3-leverage-streaming",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q43_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "streaming responses",
+      "quotation": "streaming responses so that text appears while the rest of the report is still generating",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Streaming responses lets the assistant display generated text progressively, addressing the user's need for a prompt visible response.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "total completion time",
+      "quotation": "A separate target for total completion time at a stated percentile, measured in production alongside the time-to-first-token target",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source specifies total completion time as a measurable performance target for completing the report.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "percentile",
+      "quotation": "A separate total-completion target at a stated percentile, such as the 95th, keeps long reports from becoming unacceptably slow.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source uses a stated percentile, such as the 95th, to define the completion-time target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A report-writing assistant has a vague speed requirement",
+      "quotation": "A product brief for a report-writing assistant says only that \"answers must feel fast.\"",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The brief's requirement that answers must feel fast is vague.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "reports take about thirty seconds to generate",
+      "quotation": "Typical reports take about thirty seconds to generate in full",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that typical reports take about thirty seconds to generate in full.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "users abandon the page if nothing appears within two seconds",
+      "quotation": "user research shows people abandon the page if nothing appears within two seconds",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question attributes abandonment after two seconds without visible output to user research.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a time-to-first-token target of under two seconds using streaming responses so that text appears while the rest of the report is still generating",
+      "quotation": "A time-to-first-token target of under two seconds, met by streaming responses so that text appears while the rest of the report is still generating",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies the under-two-second target and streaming text while the report continues generating.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a separate target for total completion time at a stated percentile, measuring both in production",
+      "quotation": "A separate target for total completion time at a stated percentile, measured in production alongside the time-to-first-token target",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a separate percentile-based completion target and production measurement of both targets.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set a time-to-first-token target of under two seconds, met by streaming responses so that text appears while the rest of the report is still generating.",
+      "quotation": "A time-to-first-token target of under two seconds, met by streaming responses so that text appears while the rest of the report is still generating",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an under-two-second time-to-first-token target achieved through streaming responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q43_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set a separate target for total completion time at a stated percentile, measured in production alongside the time-to-first-token target.",
+      "quotation": "A separate target for total completion time at a stated percentile, measured in production alongside the time-to-first-token target",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a separate total completion time target at a stated percentile and production measurement of both targets.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): Omitted the source term \"time-to-first-token target\", which specifies when the model-driven assistant first displays output to the user.",
+        "issues": [
+          "Omitted the source term \"time-to-first-token target\", which specifies when the model-driven assistant first displays output to the user."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

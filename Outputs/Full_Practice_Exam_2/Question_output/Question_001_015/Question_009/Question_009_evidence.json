@@ -1,0 +1,360 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 9,
+    "question_start": 14973,
+    "question_end": 17106,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#how-it-works",
+        "start": 16527,
+        "end": 16698,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "start": 16698,
+        "end": 16889,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions",
+        "start": 16889,
+        "end": 17100,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 9,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "strict: true",
+      "tool_use"
+    ],
+    "cs_concepts": [
+      "input_schema",
+      "integer",
+      "numerical constraints",
+      "validation failures"
+    ],
+    "situation": "A tool schema declares quantity as a string although the inventory executor needs a positive whole number, allowing malformed values that can cause reservation failures.",
+    "solution": "Declare quantity as an integer, set strict: true on the tool so inputs follow the schema, and check in the executor that quantity is at least 1 before any stock is reserved.",
+    "recommendations": [
+      "Declare quantity as an integer, set strict: true on the tool so inputs follow the schema, and check in the executor that quantity is at least 1 before any stock is reserved"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Strict tool use – How it works",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – JSON Schema limitations",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define tools – Best practices for tool definitions",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#best-practices-for-tool-definitions",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q9_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "strict: true",
+      "quotation": "With strict: true on the tool definition, the tool_use input strictly follows the input_schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies strict: true as the tool setting that makes model-generated inputs follow the schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool_use",
+      "quotation": "With strict: true on the tool definition, the tool_use input strictly follows the input_schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly identifies tool_use as the model's tool-call input governed by the schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input_schema",
+      "quotation": "the tool_use input strictly follows the input_schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The input_schema defines the input contract whose incorrect quantity type causes the defect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "integer",
+      "quotation": "Declaring quantity as an integer states the real requirement.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The integer type expresses the required whole-number input.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "numerical constraints",
+      "quotation": "Strict schemas do not support numerical constraints such as minimum",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Numerical constraints explain why the positive-value rule requires a separate executor check.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "validation failures",
+      "quotation": "Errors then surface as clear validation failures rather than half-completed reservations.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Validation failures describe how malformed inputs are rejected before reservations begin.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A tool schema declares quantity as a string although the inventory executor needs a positive whole number",
+      "quotation": "A TypeScript tool schema, shown below, declares quantity as a string, but the inventory executor needs a positive whole number.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that quantity is declared as a string while the executor requires a positive whole number.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "allowing malformed values that can cause reservation failures",
+      "quotation": "Claude sometimes sends values such as \"many\" or \"2.5\", and the executor fails partway through a reservation.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says malformed values such as \"many\" and \"2.5\" cause the executor to fail partway through a reservation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Declare quantity as an integer",
+      "quotation": "Declaring quantity as an integer states the real requirement.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to declare quantity as an integer to express the requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "set strict: true on the tool so inputs follow the schema",
+      "quotation": "With strict: true on the tool definition, the tool_use input strictly follows the input_schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that strict: true makes tool_use input follow the input_schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check in the executor that quantity is at least 1 before any stock is reserved",
+      "quotation": "check in the executor that quantity is at least 1 before any stock is reserved",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires checking that quantity is at least 1 before reserving stock.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q9_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Declare quantity as an integer, set strict: true on the tool so inputs follow the schema, and check in the executor that quantity is at least 1 before any stock is reserved",
+      "quotation": "Declare quantity as an integer, set strict: true on the tool so inputs follow the schema, and check in the executor that quantity is at least 1 before any stock is reserved",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s guidance on integer typing, strict tool use, and checking positivity before reserving stock.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

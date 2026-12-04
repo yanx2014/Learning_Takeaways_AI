@@ -4,6 +4,7 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -22,9 +23,15 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - name: Install package and test dependencies
-        run: python -m pip install . 'pytest>=8,<9' 'ruff==0.14.4'
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip install --no-build-isolation --no-deps .
       - name: Check Python syntax and undefined names
         run: python -m ruff check --select E9,F63,F7,F82 src/learning_takeaways --exclude src/learning_takeaways/historical
+      - name: Check tracked Python placement
+        run: python -m learning_takeaways.tooling.check_python_layout
+      - name: Check release-tool formatting
+        run: python -m ruff format --check src/learning_takeaways/tooling/release_check.py src/learning_takeaways/tooling/release_artifacts.py src/tests/unit/test_release_check.py src/tests/unit/test_release_artifacts.py
       - name: Check Bash syntax
         shell: bash
         run: for script in scripts/bash/*.sh; do bash -n "$script"; done
@@ -32,3 +39,41 @@ jobs:
         run: python -m pytest src/tests -q
       - name: Build skill source bundles
         run: python -m learning_takeaways.tooling.build_skills --project . --output dist/skills
+      - name: Build package distributions
+        run: python -m build --no-isolation
+      - name: Inspect distributable contents
+        run: python -m learning_takeaways.tooling.release_artifacts dist
+      - name: Verify installed CLI
+        run: learning-takeaways --help
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: tests
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11'
+      - name: Install fixed direct build dependencies
+        run: |
+          python -m pip install -r requirements-ci.txt
+          python -m pip install --no-build-isolation --no-deps .
+      - name: Verify version tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: python -m learning_takeaways.tooling.release_check
+      - name: Build distributions and skill bundles
+        run: |
+          python -m build --no-isolation
+          python -m learning_takeaways.tooling.build_skills --project . --output dist/skills
+      - name: Inspect distributable contents
+        run: python -m learning_takeaways.tooling.release_artifacts dist
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" dist/*.whl dist/*.tar.gz dist/skills/*.zip --verify-tag --generate-notes

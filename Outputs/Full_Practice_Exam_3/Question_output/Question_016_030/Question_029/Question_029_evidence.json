@@ -1,0 +1,351 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 29,
+  "takeaway": {
+    "situation": "A developer needs to fix an urgent production bug in parallel with a Claude Code refactor without colliding file edits and return to the refactor by name.",
+    "solution": "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix on its own separate branch.",
+    "cs_concepts": [
+      "Git worktrees",
+      "branch",
+      "checkout"
+    ],
+    "agentic_engineering_concepts": [
+      "isolated parallel session",
+      "context",
+      "Naming the refactor session"
+    ],
+    "recommendations": [
+      "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix, working on its own separate branch"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Common workflows – Run parallel sessions with worktrees",
+        "url": "https://code.claude.com/docs/en/common-workflows#run-parallel-sessions-with-worktrees",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Manage sessions – Name your sessions",
+        "url": "https://code.claude.com/docs/en/sessions#name-your-sessions",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Manage sessions – Resume by session ID or name",
+        "url": "https://code.claude.com/docs/en/sessions#resume-by-session-id-or-name",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q29_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A developer needs to fix an urgent production bug in parallel with a Claude Code refactor without colliding file edits and return to the refactor by name.",
+      "quotation": "A developer is halfway through a Claude Code refactor on one branch when an urgent production bug arrives in the same repository. They want to fix the bug in parallel without the two sessions' file edits colliding, and to return to the refactor later by name.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes an urgent production bug, a concurrent Claude Code refactor, avoiding colliding edits, and returning to the refactor by name.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Name the refactor session",
+      "quotation": "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix, working on its own separate branch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to name the refactor session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then start a second, isolated session with claude --worktree for the bug fix on its own separate branch",
+      "quotation": "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix, working on its own separate branch",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for a second isolated session using claude --worktree for the bug fix on a separate branch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Git worktrees",
+      "quotation": "Git worktrees give each Claude Code session its own checkout on its own branch, so edits in one session cannot collide with edits in the other.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies Git worktrees as the mechanism providing separate checkouts for parallel sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "branch",
+      "quotation": "Git worktrees give each Claude Code session its own checkout on its own branch, so edits in one session cannot collide with edits in the other.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly says each checkout uses its own branch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "checkout",
+      "quotation": "Git worktrees give each Claude Code session its own checkout on its own branch, so edits in one session cannot collide with edits in the other.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes each session having its own checkout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "isolated parallel session",
+      "quotation": "Running claude --worktree starts an isolated parallel session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies an isolated parallel session as the result of running claude --worktree.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "Each session also keeps its own context, so neither task's history influences the other.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation identifies separate session contexts as preventing one task’s history from influencing the other.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Naming the refactor session",
+      "quotation": "Naming the refactor session, for example with /rename, makes it easy to find and resume by name later, which matters most when several tasks are in progress.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends naming the refactor session so it can be found and resumed later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix, working on its own separate branch",
+      "quotation": "Name the refactor session, then start a second, isolated session with claude --worktree for the bug fix, working on its own separate branch",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends naming the refactor session and starting an isolated worktree session on a separate branch for the bug fix.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Common workflows – Run parallel sessions with worktrees: https://code.claude.com/docs/en/common-workflows#run-parallel-sessions-with-worktrees",
+      "quotation": "https://code.claude.com/docs/en/common-workflows#run-parallel-sessions-with-worktrees",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the supplied reference and its worktree topic directly addresses isolated parallel sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Manage sessions – Name your sessions: https://code.claude.com/docs/en/sessions#name-your-sessions",
+      "quotation": "https://code.claude.com/docs/en/sessions#name-your-sessions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the supplied reference and its session-naming topic directly addresses identifying the refactor for later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Manage sessions – Resume by session ID or name: https://code.claude.com/docs/en/sessions#resume-by-session-id-or-name",
+      "quotation": "https://code.claude.com/docs/en/sessions#resume-by-session-id-or-name",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The cited URL exactly matches the supplied reference and its resume-by-name topic directly addresses returning to the refactor.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

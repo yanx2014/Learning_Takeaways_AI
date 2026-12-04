@@ -7,7 +7,7 @@ name = "learning-takeaways"
 version = "0.1.0"
 description = "Deterministic support for learning takeaways"
 requires-python = ">=3.10"
-dependencies = ["beautifulsoup4>=4.12", "markdown-it-py>=3", "jsonschema>=4.21,<5"]
+dependencies = ["beautifulsoup4>=4.12", "markdown-it-py>=3", "jsonschema>=4.21,<5", "tomli>=2,<3; python_version < '3.11'"]
 
 [project.scripts]
 learning-takeaways = "learning_takeaways.orchestration.codex_pipeline:main"
@@ -26,3 +26,4 @@ exclude = ["learning_takeaways.historical*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["src/tests"]

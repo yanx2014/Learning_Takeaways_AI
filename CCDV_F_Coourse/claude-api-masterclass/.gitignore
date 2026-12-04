@@ -1,0 +1,7 @@
+# Credentials and local logs may contain sensitive information.
+.env
+.env.*
+*.env
+.env.local
+*.log
+logs/

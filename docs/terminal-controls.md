@@ -19,7 +19,14 @@ The same commands are valid Bash argument forms. Codex emitted denied temporary-
 
 Local help confirms Codex's `--model`, `--sandbox`, `-C`, `-c`, `exec --json`, `--output-schema`, `--ephemeral` and explicit-ID resume syntax. Claude help confirms `--model`, `--effort`, `--permission-mode`, `--tools`, `--print`, `--output-format`, `--json-schema` and `--resume`. Claude's installed effort values are `low`, `medium`, `high`, `xhigh`, `max`; these are not a guarantee that every selected model accepts all values.
 
-**Model invocation, authentication, installed skill discovery, native-subagent production execution, and Linux shell execution have not been verified by these help checks.** No inference was consumed. Do not report the examples below as successful semantic runs. A source bundle is incomplete until release checks establish imports, schemas and adapters.
+Fixture integration tests build and extract both actual source bundles into a
+temporary path containing spaces, then import the packaged generation and
+extraction modules and validate the packaged output schema in an isolated
+Python process. That check uses the test environment's installed dependencies;
+it does not install dependencies or establish provider discovery. Both skill
+frontmatter files also passed the skill-creator validator.
+
+**Model invocation, authentication, installed skill discovery, native-subagent production execution, and Linux shell execution have not been verified by these checks.** No inference was consumed. Do not report the examples below as successful semantic runs. A source bundle is incomplete until release checks establish adapters and the other runtime capabilities.
 
 Provider documentation checked at implementation time describes Codex skill discovery and explicit skill selection in [Build skills](https://learn.chatgpt.com/docs/build-skills), and Claude's `.claude/skills/<name>/SKILL.md` discovery and `/name` invocation in [Extend Claude with skills](https://code.claude.com/docs/en/skills). Provider option semantics are documented in the [Claude CLI reference](https://code.claude.com/docs/en/cli-reference). Recheck installed help when versions change.
 

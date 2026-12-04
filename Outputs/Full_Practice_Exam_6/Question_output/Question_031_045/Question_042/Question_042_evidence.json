@@ -1,0 +1,300 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 42,
+    "question_start": 83201,
+    "question_end": 85097,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/discover-plugins#keep-plugins-updated",
+        "start": 84552,
+        "end": 84717,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/discover-plugins#turn-auto-update-on-or-off-for-a-marketplace",
+        "start": 84717,
+        "end": 84930,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/discover-plugins#update-plugins-now",
+        "start": 84930,
+        "end": 85091,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 42,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "Auto-update",
+      "false-negative bug"
+    ],
+    "situation": "Most developers still run an old security-review plugin with a false-negative bug despite a published fix, while official marketplace plugins update automatically on the same machines.",
+    "solution": "Auto-update is off by default for third-party marketplaces, so enable it for this marketplace in the /plugin Marketplaces tab to receive future fixes, or update the plugin immediately with claude plugin update <plugin>@<marketplace> or Update now in /plugin.",
+    "recommendations": [
+      "Enable auto-update for the marketplace from the Marketplaces tab in /plugin to receive future fixes without manual steps.",
+      "To get the fix immediately, run claude plugin update <plugin>@<marketplace> or select Update now in /plugin."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Install and manage plugins – Keep plugins updated",
+        "url": "https://code.claude.com/docs/en/discover-plugins#keep-plugins-updated",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Install and manage plugins – Turn auto-update on or off for a marketplace",
+        "url": "https://code.claude.com/docs/en/discover-plugins#turn-auto-update-on-or-off-for-a-marketplace",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Install and manage plugins – Update plugins now",
+        "url": "https://code.claude.com/docs/en/discover-plugins#update-plugins-now",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q42_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Auto-update",
+      "quotation": "Auto-update is off by default for third-party marketplaces",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Auto-update is the software maintenance mechanism that explains why marketplace plugins receive fixes automatically or remain outdated.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "false-negative bug",
+      "quotation": "ships a fix for a false-negative bug",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "The false-negative bug is a general software accuracy issue motivating the update, though it does not determine the update behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Most developers still run an old security-review plugin with a false-negative bug despite a published fix",
+      "quotation": "A platform team publishes a security-review plugin through its own Git-hosted marketplace and ships a fix for a false-negative bug. Weeks later, most developers still run the old version",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that a fix was shipped, yet most developers still run the old plugin version weeks later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "official marketplace plugins update automatically on the same machines",
+      "quotation": "plugins from the official Anthropic marketplace on the same machines update without anyone acting",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that official Anthropic marketplace plugins update without anyone acting on the same machines.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Auto-update is off by default for third-party marketplaces",
+      "quotation": "Auto-update is off by default for third-party marketplaces",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that auto-update is off by default for third-party marketplaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enable it for this marketplace in the /plugin Marketplaces tab to receive future fixes",
+      "quotation": "Developers can enable auto-update for the marketplace from the Marketplaces tab in /plugin.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the Marketplaces tab in /plugin and says enabling auto-update delivers future fixes without manual steps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "update the plugin immediately with claude plugin update <plugin>@<marketplace> or Update now in /plugin",
+      "quotation": "To get the fix immediately, claude plugin update <plugin>@<marketplace> or Update now in /plugin updates the plugin.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation gives both the specified command and Update now in /plugin as ways to obtain the fix immediately.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable auto-update for the marketplace from the Marketplaces tab in /plugin to receive future fixes without manual steps.",
+      "quotation": "Developers can enable auto-update for the marketplace from the Marketplaces tab in /plugin.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends enabling marketplace auto-update in /plugin and says it delivers future fixes without manual steps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "To get the fix immediately, run claude plugin update <plugin>@<marketplace> or select Update now in /plugin.",
+      "quotation": "To get the fix immediately, claude plugin update <plugin>@<marketplace> or Update now in /plugin updates the plugin.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly gives both the plugin update command and Update now in /plugin for an immediate update.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "1/2 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

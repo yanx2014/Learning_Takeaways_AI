@@ -1,0 +1,346 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 5,
+    "question_start": 7319,
+    "question_end": 9530,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+        "start": 8803,
+        "end": 9094,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term",
+        "start": 9094,
+        "end": 9313,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#grade-your-evaluations",
+        "start": 9313,
+        "end": 9524,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 5,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "system prompt",
+      "offline evaluation set",
+      "production monitoring"
+    ],
+    "cs_concepts": [],
+    "situation": "A revised system prompt passed offline evaluation, but production traffic includes lightly covered question types, creating a risk of undetected quality regressions.",
+    "solution": "Grade a daily sample of production conversations with the offline rubric, compare scores with the previous version's baseline, and roll back through the prompt version if quality drops.",
+    "recommendations": [
+      "Grade a daily sample of production conversations with the offline rubric, compare scores with the previous version's baseline, and roll back through the prompt version if quality drops.",
+      "Monitor real production traffic alongside offline evaluations."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – How evals fit with other methods for a holistic understanding of agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – Maintain and use the eval long-term",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#maintain-and-use-the-eval-long-term",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Grade your evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#grade-your-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q5_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "A support application has just released a revised system prompt that passed the team's offline evaluation set.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The revised system prompt is the model instruction whose release and quality are being monitored.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "offline evaluation set",
+      "quotation": "A support application has just released a revised system prompt that passed the team's offline evaluation set.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The offline evaluation set assesses the revised prompt before release but only lightly covers some production question types.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "production monitoring",
+      "quotation": "Anthropic describes production monitoring as part of a complete picture alongside offline evals.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Production monitoring detects quality regressions in real conversations after the revised prompt is released.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A revised system prompt passed offline evaluation",
+      "quotation": "A support application has just released a revised system prompt that passed the team's offline evaluation set.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the released revised system prompt passed the team's offline evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "production traffic includes lightly covered question types",
+      "quotation": "Production traffic includes question types the set covers only lightly",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says production traffic includes question types covered only lightly by the evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "creating a risk of undetected quality regressions",
+      "quotation": "the team wants to detect any regression within a day",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Light evaluation coverage supports the inference that production quality regressions could go undetected, consistent with the team's detection goal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Grade a daily sample of production conversations with the offline rubric",
+      "quotation": "Grade a daily sample of production conversations with the offline rubric",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for grading a daily sample of production conversations with the offline rubric.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compare scores with the previous version's baseline",
+      "quotation": "compare scores with the previous version's baseline",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for comparing scores with the previous version's baseline.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "roll back through the prompt version if quality drops",
+      "quotation": "roll back through the prompt version if quality drops",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for rolling back the prompt version if quality drops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Grade a daily sample of production conversations with the offline rubric, compare scores with the previous version's baseline, and roll back through the prompt version if quality drops.",
+      "quotation": "Grade a daily sample of production conversations with the offline rubric, compare scores with the previous version's baseline, and roll back through the prompt version if quality drops",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends daily grading, comparison with the previous baseline, and prompt rollback if quality drops.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Monitor real production traffic alongside offline evaluations.",
+      "quotation": "Offline evaluations cannot cover everything production sends, so a release needs monitoring on real traffic.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends monitoring real production traffic alongside offline evaluations because offline sets cannot cover everything production sends.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits the offline rubric used to grade production conversations and the previous version's baseline used to detect quality regressions. The field omits prompt versioning and rollback, which enable recovery from a detected regression.",
+        "issues": [
+          "The field omits the offline rubric used to grade production conversations and the previous version's baseline used to detect quality regressions.",
+          "The field omits prompt versioning and rollback, which enable recovery from a detected regression."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The field omits versioning and rollback, general software release techniques expressed in the source as \"prompt versioned\" and \"rollback\"; the prior review also flags them as agentic, so their classification requires reconciliation."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits the team's goal of detecting regressions within a day and maintaining a fast path back to the previous version.",
+        "issues": [
+          "The situation omits the team's goal of detecting regressions within a day and maintaining a fast path back to the previous version."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

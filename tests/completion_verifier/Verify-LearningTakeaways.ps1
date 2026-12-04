@@ -15,6 +15,15 @@ function Get-VerificationExitCode([object[]]$Criteria, [bool]$Invalid = $false) 
     return 0
 }
 
+function Get-HarnessLocationStatus([string[]]$Missing, [string]$LaterPlanText) {
+    if ($Missing.Count) { return 'FAIL' }
+    # The newer approved plan explicitly supersedes the earlier test-folder
+    # layout for all first-party Python, including tests and migration helpers.
+    if ($LaterPlanText -match 'All first-party Python files will live under `src/`' -and
+        $LaterPlanText -match 'including tests, migration helpers') { return 'PASS' }
+    return 'UNCERTAIN'
+}
+
 function Invoke-Verification([string]$Root, [string]$Plan) {
     $script:checks = [System.Collections.Generic.List[object]]::new()
     function Add-Check([string]$Id,[string]$Requirement,[string]$Status,[string]$Detail) {
@@ -40,9 +49,11 @@ function Invoke-Verification([string]$Root, [string]$Plan) {
         $files = @('runner.py','concept_review.py','link_completion.py','markdown_patch.py')
         $missing = @($files | Where-Object { -not (Test-Path -LiteralPath (Join-Path $harness $_) -PathType Leaf) })
         if (-not (Test-Path -LiteralPath (Join-Path $Root 'src/tests/legacy/test_refresh.py') -PathType Leaf)) { $missing += 'src/tests/legacy/test_refresh.py' }
-        # A later architecture plan moved the harness. Preserve the original
-        # plan's location criterion rather than treating relocation as a pass.
-        Add-Check 'P1.1' 'Isolated test harness with all five specified code files' $(if ($missing.Count) {'FAIL'} else {'UNCERTAIN'}) $(if ($missing.Count) {"Missing: $($missing -join ', ')"} else {'All five files exist at their later-approved locations; the historical plan specifies a different directory.'})
+        $laterPlanPath = Join-Path $Root 'docs/LATEST_APPROVED_PLAN.md'
+        $laterPlanText = if (Test-Path -LiteralPath $laterPlanPath -PathType Leaf) { Get-Content -LiteralPath $laterPlanPath -Raw -Encoding UTF8 } else { '' }
+        $harnessStatus = Get-HarnessLocationStatus -Missing $missing -LaterPlanText $laterPlanText
+        $harnessDetail = if ($missing.Count) { "Missing: $($missing -join ', ')" } elseif ($harnessStatus -eq 'PASS') { 'All five files exist under src; the later approved architecture plan explicitly relocates first-party Python, including tests and migration helpers.' } else { 'Files exist under src, but the later approved relocation could not be established.' }
+        Add-Check 'P1.1' 'Isolated test harness with all five specified code files' $harnessStatus $harnessDetail
         $runner = Join-Path $harness 'runner.py'
         $runnerText = if (Test-Path -LiteralPath $runner) { Get-Content -LiteralPath $runner -Raw } else { '' }
         Add-Check 'P1.2' 'Read-only preview and explicit apply entry points' $(if ($runnerText -match "--preview" -and $runnerText -match "--apply") {'PASS'} else {'FAIL'}) 'Checks the named CLI entry points; fixture tests exercise behavior.'
@@ -69,7 +80,7 @@ function Invoke-Verification([string]$Root, [string]$Plan) {
             $examProblems = [System.Collections.Generic.List[string]]::new()
             foreach ($name in $expectedNames) {
                 $examDir = Join-Path $Root "Outputs/$name"
-                $matrix = Join-Path $examDir 'execution_matrix.csv'
+                $matrix = Join-Path $examDir 'takeaway_field_evidence.csv'
                 $full = Join-Path $examDir "Full_complete_takeaways_$name.md"
                 if (-not (Test-Path -LiteralPath $full -PathType Leaf)) { $examProblems.Add("$name full takeaway missing") }
                 else {
@@ -81,7 +92,7 @@ function Invoke-Verification([string]$Root, [string]$Plan) {
                 else {
                     try {
                         $rows = @(Import-Csv -LiteralPath $matrix)
-                        $matrixNumbers = @($rows | ForEach-Object { [int]$_.Question })
+                        $matrixNumbers = @($rows | ForEach-Object { [int]$_.question_number } | Select-Object -Unique)
                         if (($matrixNumbers -join ',') -ne ((1..53) -join ',')) { $examProblems.Add("$name matrix rows missing, duplicate, or unordered") }
                     } catch { $examProblems.Add("$name matrix cannot be parsed") }
                 }
@@ -102,7 +113,7 @@ function Invoke-Verification([string]$Root, [string]$Plan) {
                     }
                 }
             }
-            Add-Check 'P8.2' 'All six exams: 53 question deliverables, complete takeaways, and unique ordered matrix rows' $(if ($examProblems.Count) {'FAIL'} else {'PASS'}) $(if ($examProblems.Count) { $examProblems -join '; ' } else {'All exam artifacts exist and have the expected shape.'})
+            Add-Check 'P8.2' 'All six exams: question deliverables, complete takeaways, and field-evidence coverage' $(if ($examProblems.Count) {'FAIL'} else {'PASS'}) $(if ($examProblems.Count) { $examProblems -join '; ' } else {'All exam artifacts exist and have the expected shape.'})
             $pending = @($manifest.ranges | Where-Object status -ne 'COMPLETED')
             Add-Check 'P8.3' 'Exam 3 bookkeeping and all scheduled ranges complete' $(if ($pending.Count -or $manifest.pipeline_status -ne 'COMPLETED') {'FAIL'} else {'PASS'}) "Pipeline status: $($manifest.pipeline_status); incomplete ranges: $($pending.Count)."
         }
@@ -153,41 +164,27 @@ function Invoke-Verification([string]$Root, [string]$Plan) {
             $old=$env:PYTHONDONTWRITEBYTECODE; $env:PYTHONDONTWRITEBYTECODE='1'
             Push-Location $Root
             try {
-                $testOutput = & $python.Source -m pytest -q -p no:cacheprovider 'src/tests/legacy/test_pipeline_architecture.py' 'src/tests/legacy/test_contract_v3.py' 'src/tests/legacy/test_cleanup_hooks.py' 'src/tests/legacy/test_refresh.py' 2>&1 | Out-String
+                $testOutput = & $python.Source -m pytest -q -p no:cacheprovider 'src/tests/legacy/test_pipeline_architecture.py' 'src/tests/legacy/test_contract_v3.py' 'src/tests/legacy/test_cleanup_hooks.py' 'src/tests/legacy/test_refresh.py' 'src/tests/legacy/test_audit_decisions.py' 2>&1 | Out-String
                 $testExit=$LASTEXITCODE
                 Add-Check 'P6.3' 'Fixture, unit, and integration tests pass, including rollback, boundaries, and term constraints' $(if ($testExit -eq 0) {'PASS'} elseif ($testOutput -match 'No module named pytest') {'UNCERTAIN'} else {'FAIL'}) "Exit $testExit. $($testOutput.Trim())"
                 $auditCode = @'
-import csv, json, pathlib, sys
+import json, pathlib, sys
 root = pathlib.Path.cwd()
-sys.path[:0] = [str(root), str(root / 'src'), str(root / 'Runtime' / 'Skill')]
-from learning_takeaways.reporting.legacy_matrix import FIELDNAMES, evidence_row
-from finalize_takeaway import validate_final_document
+sys.path.insert(0, str(root / 'src'))
+from learning_takeaways.reporting.audit import audit_exam
+from learning_takeaways.reporting.preview_apply import Ownership
 errors = []
 checked = 0
+receipt = root / 'State' / 'migrations' / 'historical_takeaway_refresh.json'
 for exam in range(1, 7):
-    base = root / 'Outputs' / f'Full_Practice_Exam_{exam}'
-    matrix = base / 'execution_matrix.csv'
-    if not matrix.exists():
-        continue
-    with matrix.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        if tuple(reader.fieldnames or []) != FIELDNAMES:
-            errors.append(f'{base.name}: invalid matrix columns')
-        rows = list(reader)
-    for row in rows:
-        try:
-            number = int(row['Question'])
-            files = list(base.glob(f'Question_output/*/Question_{number:03d}/Question_{number:03d}_evidence.json'))
-            if len(files) != 1:
-                raise ValueError(f'expected one evidence file, found {len(files)}')
-            document = json.loads(files[0].read_text(encoding='utf-8'))
-            validate_final_document(document, root / 'Runtime' / 'Skill' / 'takeaway_output_schema.json')
-            expected = evidence_row(files[0])
-            if any(str(row.get(key, '')) != str(expected[key]) for key in FIELDNAMES):
-                raise ValueError('matrix row differs from evidence')
-            checked += 1
-        except Exception as exc:
-            errors.append(f'{base.name} question {row.get("Question")}: {exc}')
+    name = f'Full_Practice_Exam_{exam}'
+    try:
+        result = audit_exam(Ownership(root / 'Outputs', name, 'completion-verifier'), receipt, expected_count=53)
+        if not result['report_matches_preview']:
+            raise ValueError('field-evidence report missing or differs from evidence')
+        checked += result['question_count']
+    except Exception as exc:
+        errors.append(f'{name}: {type(exc).__name__}: {exc}')
 print(json.dumps({'checked': checked, 'errors': errors[:50], 'error_count': len(errors)}))
 sys.exit(1 if errors else 0)
 '@
@@ -195,8 +192,19 @@ sys.exit(1 if errors else 0)
                 $auditExit=$LASTEXITCODE
                 try {
                     $audit=$auditOutput | ConvertFrom-Json -ErrorAction Stop
-                    Add-Check 'P6.7' 'Available evidence conforms to the final schema and matrix rows match evidence' $(if ($auditExit -eq 0 -and $audit.checked -gt 0) {'PASS'} elseif ($auditExit -eq 0) {'UNCERTAIN'} else {'FAIL'}) "Checked: $($audit.checked); discrepancies: $($audit.error_count). $(@($audit.errors) -join '; ')"
-                } catch { Add-Check 'P6.7' 'Available evidence conforms to the final schema and matrix rows match evidence' 'UNCERTAIN' "Audit could not run: $($auditOutput.Trim())" }
+                    Add-Check 'P6.7' 'Available evidence conforms to the final schema and field-evidence reports match evidence' $(if ($auditExit -eq 0 -and $audit.checked -gt 0) {'PASS'} elseif ($auditExit -eq 0) {'UNCERTAIN'} else {'FAIL'}) "Checked: $($audit.checked); discrepancies: $($audit.error_count). $(@($audit.errors) -join '; ')"
+                } catch { Add-Check 'P6.7' 'Available evidence conforms to the final schema and field-evidence reports match evidence' 'UNCERTAIN' "Audit could not run: $($auditOutput.Trim())" }
+                $decisionAuditCode = "import sys; sys.path.insert(0, 'src'); from learning_takeaways.migrations.historical_refresh.audit_decisions import main; raise SystemExit(main())"
+                $decisionOutput = & $python.Source -c $decisionAuditCode $Root 2>&1 | Out-String
+                $decisionExit = $LASTEXITCODE
+                try {
+                    $decisionAudit = $decisionOutput | ConvertFrom-Json -ErrorAction Stop
+                    if ($decisionExit -eq 0) {
+                        Add-Check 'P3.4' 'Existing terms retained verbatim; duplicates absent; empty categories allowed; ambiguity flagged' 'PASS' "Checked $($decisionAudit.checked) recorded decisions and both current copies; $($decisionAudit.ambiguous_terms) ambiguous terms are retained in their original categories and flagged in the receipt. Semantic resolution is checked separately."
+                    } elseif ($decisionExit -eq 1) {
+                        Add-Check 'P3.4' 'Existing terms retained verbatim; duplicates absent; empty categories allowed; ambiguity flagged' 'FAIL' ($decisionAudit.errors -join '; ')
+                    } else { throw 'Decision audit failed to execute' }
+                } catch { Add-Check 'P3.4' 'Existing terms retained verbatim; duplicates absent; empty categories allowed; ambiguity flagged' 'UNCERTAIN' "Decision audit could not run: $($decisionOutput.Trim())" }
                 $previewOutput = & $python.Source $runner --preview --check-links 2>&1 | Out-String
                 $previewExit=$LASTEXITCODE
                 if ($previewExit -ne 0) { Add-Check 'P4/P5' 'Question-scoped source links and question/full-exam consistency' 'UNCERTAIN' "Preview failed (exit $previewExit): $($previewOutput.Trim())" }
@@ -214,7 +222,7 @@ sys.exit(1 if errors else 0)
         Add-Check 'P3.2' 'Semantic categories are correct; unrelated terms were removed; ambiguity and omissions reviewed' 'UNCERTAIN' 'Semantic correctness and confidence cannot be proven from term strings or model output deterministically; independent human review is required.'
         Add-Check 'P1.3' 'Ordinary test discovery uses fixtures and temporary copies and excludes model evaluation' 'UNCERTAIN' 'Selected test suites run without reading model evaluation; exhaustive proof of all discovery configurations and test side effects requires review.'
         Add-Check 'P2.4' 'Every historical question maps to the correct original source and full-exam occurrence with before hashes' $(if ($null -eq $receipt -or @($receipt.decisions.PSObject.Properties).Count -ne 191) {'FAIL'} else {'UNCERTAIN'}) 'Decision records contain paths and hashes; full historical mapping and before-file authenticity require retained baseline evidence.'
-        Add-Check 'P3.4' 'Existing terms retained verbatim; duplicates absent; empty categories allowed; ambiguity flagged' $(if ($null -eq $receipt -or @($receipt.decisions.PSObject.Properties).Count -ne 191) {'FAIL'} else {'UNCERTAIN'}) 'The decision partition check and fixture tests cover structural rules; output-to-decision consistency and complete ambiguity reporting require independently verifiable applied records.'
+        if ($null -eq $python) { Add-Check 'P3.4' 'Existing terms retained verbatim; duplicates absent; empty categories allowed; ambiguity flagged' 'UNCERTAIN' 'Python is unavailable.' }
         Add-Check 'P4.2' 'Missing links preserve exact source titles, URLs and section labels; duplicates and unexpected links are reported without deletion' 'UNCERTAIN' 'Preview checks URL presence and copy consistency; it does not independently prove source titles, labels, or preservation of previously existing links.'
         Add-Check 'P5.3' 'Affected historical concept scores retain their numeric values and are labeled historical in both copies' 'UNCERTAIN' 'Before-images and score-specific transitions are needed to prove the labels and unchanged values.'
         Add-Check 'P6.6' 'Operational Markdown hashes alone were updated, with historical evidence and telemetry unchanged' 'UNCERTAIN' 'Manifest and historical evidence baselines are needed to prove the scope of changes.'

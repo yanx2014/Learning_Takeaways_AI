@@ -1,0 +1,372 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 22,
+    "question_start": 41650,
+    "question_end": 43478,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "start": 42951,
+        "end": 43120,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#use-prompt-caching",
+        "start": 43120,
+        "end": 43287,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+        "start": 43287,
+        "end": 43472,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 22,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "caching"
+    ],
+    "cs_concepts": [
+      "base64",
+      "file_id"
+    ],
+    "situation": "A compliance service analyzes the same 180-page policy PDF against different customer cases about 3,000 times a day, but base64-encoding the full PDF in every request makes requests slow and expensive; the policy changes once a quarter.",
+    "solution": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, mark the block for caching, place the customer case after the cached document, and upload the new policy version and update the file_id when the policy changes.",
+    "recommendations": [
+      "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, and mark the block for caching.",
+      "Place the customer case after the cached document.",
+      "When the policy changes, upload the new version and update the file_id."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Files API – How the Files API works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#how-the-files-api-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: PDF support – Use prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#use-prompt-caching",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompt caching – How prompt caching works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#how-prompt-caching-works",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q22_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "caching",
+      "quotation": "Placing the policy document first and marking it for caching lets later requests read that prefix from cache at a fraction of the normal input cost.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Caching reuses the policy document as a model-request prefix, reducing repeated input processing and cost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "base64",
+      "quotation": "The Files API is designed for content used many times: upload once and reference the file_id instead of resending the bytes, which removes the large base64 payload.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Base64 is a data encoding used to transmit the PDF, and its payload size is central to the problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file_id",
+      "quotation": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, and mark the block for caching",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The file_id is an identifier used to reference an uploaded file instead of retransmitting its contents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A compliance service analyzes the same 180-page policy PDF against different customer cases about 3,000 times a day",
+      "quotation": "A compliance service asks Claude to analyze the same 180-page policy PDF against a different customer case in each request, about 3,000 times a day.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly describes the repeated analysis, document length, varying customer cases, and approximate daily volume.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "base64-encoding the full PDF in every request makes requests slow and expensive",
+      "quotation": "Today the service base64-encodes the full PDF into every request, which makes requests slow and expensive.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly attributes slow and expensive requests to base64-encoding the full PDF in every request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the policy changes once a quarter",
+      "quotation": "The policy changes once a quarter.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly states that the policy changes once a quarter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, mark the block for caching",
+      "quotation": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, and mark the block for caching",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies uploading once, referencing the file_id, placing the document block first, and marking it for caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "place the customer case after the cached document",
+      "quotation": "The customer case goes after the cached document",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places the customer case after the cached document.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "upload the new policy version and update the file_id when the policy changes",
+      "quotation": "When the policy changes each quarter, uploading the new version and updating the file_id refreshes every request.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies uploading the new policy version and updating the file_id when the policy changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, and mark the block for caching.",
+      "quotation": "Upload the PDF once through the Files API, reference its file_id in a document block placed first in each request, and mark the block for caching",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends uploading once, referencing the file_id, placing the document first, and marking it for caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place the customer case after the cached document.",
+      "quotation": "The customer case goes after the cached document, so each request processes only what is new.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places the customer case after the cached document.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "When the policy changes, upload the new version and update the file_id.",
+      "quotation": "When the policy changes each quarter, uploading the new version and updating the file_id refreshes every request.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends uploading the new policy version and updating the file_id when the policy changes.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The source's PDF document format is a relevant CS concept omitted from the field.",
+        "issues": [
+          "The source's PDF document format is a relevant CS concept omitted from the field."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits that the service asks Claude to perform the analysis.",
+        "issues": [
+          "The situation omits that the service asks Claude to perform the analysis."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

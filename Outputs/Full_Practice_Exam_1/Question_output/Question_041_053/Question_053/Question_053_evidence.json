@@ -1,0 +1,433 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 53,
+  "takeaway": {
+    "situation": "Requests containing six strict tools and a JSON output schema fail with a complexity error after adding a new tool with eight optional parameters.",
+    "solution": "Optional parameters across all strict schemas share a limit of 24, so make defaultable parameters required and keep strict only on critical tools.",
+    "cs_concepts": [
+      "JSON output schemas",
+      "optional parameters",
+      "Union types",
+      "grammar's state space"
+    ],
+    "agentic_engineering_concepts": [
+      "strict tools",
+      "strict tool counts"
+    ],
+    "recommendations": [
+      "Mark only critical tools as strict.",
+      "Make parameters required where a sensible default exists.",
+      "Flatten nested structures.",
+      "Split tools across requests."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Structured outputs – Explicit limits",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#explicit-limits",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Tips for reducing schema complexity",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#tips-for-reducing-schema-complexity",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Structured outputs – Strict tool use",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#strict-tool-use",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q53_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Requests containing six strict tools and a JSON output schema fail with a complexity error after adding a new tool with eight optional parameters.",
+      "quotation": "An order agent sends six strict tools and a JSON output schema in each request. Each schema is valid on its own, but requests now fail with a complexity error since a new tool with eight optional parameters was added.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the question’s scenario, including six strict tools, a JSON schema, the new tool, and resulting complexity error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_limit",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Optional parameters across all strict schemas share a limit of 24",
+      "quotation": "Optional parameters across all strict schemas share a limit of 24, so make defaultable parameters required and keep strict only on critical tools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly state a combined limit of 24 optional parameters across all strict schemas in a request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_required",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "make defaultable parameters required",
+      "quotation": "Optional parameters across all strict schemas share a limit of 24, so make defaultable parameters required and keep strict only on critical tools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends making defaultable parameters required, and the explanation clarifies this applies where sensible defaults exist.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_solution_strict",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "keep strict only on critical tools",
+      "quotation": "Optional parameters across all strict schemas share a limit of 24, so make defaultable parameters required and keep strict only on critical tools",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends keeping strict mode only on critical tools, matching the documentation tips summarized in the explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_json_schemas",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "JSON output schemas",
+      "quotation": "Structured outputs have explicit limits that apply to the combined total across all strict schemas in a request, including JSON output schemas.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies JSON output schemas as part of the combined strict-schema limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_optional_parameters",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "optional parameters",
+      "quotation": "One of them caps optional parameters at 24.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that optional parameters are subject to a cap of 24.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_union_types",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Union types",
+      "quotation": "Union types and strict tool counts have their own limits too.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies union types as having their own limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_cs_grammar_state",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "grammar's state space",
+      "quotation": "Each optional parameter roughly doubles part of the grammar's state space, which is why the limit exists.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly discusses how optional parameters expand the grammar's state space.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_strict_tools",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "strict tools",
+      "quotation": "Six strict tools plus the new tool's eight optional parameters can cross that total even though no single schema looks complex.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "Exact quotation match; semantic relevance 96/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 96,
+        "relevance_explanation": "The explanation directly identifies strict tools as contributors to the combined schema-complexity limit and recommends limiting strictness to critical tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_agentic_strict_counts",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "strict tool counts",
+      "quotation": "Union types and strict tool counts have their own limits too.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The quotation explicitly states that strict tool counts have their own limits, directly supporting the extracted concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_rec_critical_strict",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Mark only critical tools as strict.",
+      "quotation": "mark only critical tools as strict",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends marking only critical tools as strict, exactly matching the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_rec_required_defaults",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Make parameters required where a sensible default exists.",
+      "quotation": "make parameters required where a sensible default exists",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends making parameters required when sensible defaults exist, exactly matching the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_rec_flatten",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Flatten nested structures.",
+      "quotation": "flatten nested structures",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends flattening nested structures, exactly matching the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_rec_split",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Split tools across requests.",
+      "quotation": "split tools across requests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends splitting tools across requests, exactly matching the claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_explicit_limits",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#explicit-limits",
+      "quotation": "Claude Platform documentation: Structured outputs – Explicit limits",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the extracted reference covering structured-output limits central to the stated complexity failure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_complexity_tips",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#tips-for-reducing-schema-complexity",
+      "quotation": "Claude Platform documentation: Structured outputs – Tips for reducing schema complexity",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the extracted reference covering recommended methods for reducing strict-schema complexity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q53_link_strict_tool_use",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs#strict-tool-use",
+      "quotation": "Claude Platform documentation: Structured outputs – Strict tool use",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL and title exactly match the extracted reference covering strict tool use, directly relevant to limiting strictness to critical tools.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 96,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 96,
+    "human_review_required": true,
+    "summary": "Fields: 6 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

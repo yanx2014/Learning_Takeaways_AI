@@ -1,0 +1,487 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 22,
+  "takeaway": {
+    "situation": "Paused claims disappear after service restarts, and customers receive duplicate notices when the approval node emails them before interrupt.",
+    "solution": "Use a durable checkpointer such as PostgresSaver with a stable thread_id per claim and resume the graph with a Command carrying the decision; move the customer email after interrupt or into a separate node because a resumed node runs again from its start.",
+    "cs_concepts": [
+      "checkpoints",
+      "side effects",
+      "idempotent",
+      "upsert"
+    ],
+    "agentic_engineering_concepts": [
+      "LangGraph",
+      "interrupt",
+      "checkpointer",
+      "thread_id",
+      "Command"
+    ],
+    "recommendations": [
+      "Use a durable checkpointer such as PostgresSaver in production.",
+      "Place side effects after the interrupt, separate them into their own node, or make them idempotent.",
+      "Where a side effect must stay before the pause, make it idempotent, for example with an upsert."
+    ],
+    "links": [
+      {
+        "title": "LangChain documentation: LangGraph Interrupts – Pause using interrupt",
+        "url": "https://docs.langchain.com/oss/python/langgraph/interrupts#pause-using-interrupt",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "LangChain documentation: LangGraph Interrupts – Side effects called before interrupt must be idempotent",
+        "url": "https://docs.langchain.com/oss/python/langgraph/interrupts#side-effects-called-before-interrupt-must-be-idempotent",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "LangChain documentation: LangGraph Persistence – MemorySaver does not persist between restarts",
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence#memorysaver-does-not-persist-between-restarts",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q22_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Paused claims disappear after service restarts",
+      "quotation": "Paused claims disappear whenever the service restarts",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that paused claims disappear whenever the service restarts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "customers receive duplicate notices when the approval node emails them before interrupt",
+      "quotation": "some customers received duplicate notices because the approval node emails the customer before it calls interrupt",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question links duplicate notices to emailing before interrupt, though it specifies that only some customers received them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use a durable checkpointer such as PostgresSaver with a stable thread_id per claim and resume the graph with a Command carrying the decision",
+      "quotation": "Use a durable checkpointer such as PostgresSaver with a stable thread_id per claim, and resume each claim by invoking the graph with a Command carrying the decision",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the first correct answer’s durable checkpointing, per-claim thread ID, and Command-based resumption.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "move the customer email after interrupt or into a separate node because a resumed node runs again from its start",
+      "quotation": "Move the customer email after the interrupt call or into a separate node, as a resumed node runs again from its start and repeats earlier side effects",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim directly matches the second correct answer’s email placement and explanation of node re-execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "checkpoints",
+      "quotation": "In-memory savers keep checkpoints in RAM",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies checkpoints as saved graph state that in-memory savers lose on restart.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "side effects",
+      "quotation": "repeats earlier side effects",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies repeated side effects before an interrupt as the cause of duplicate notices.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "idempotent",
+      "quotation": "make them idempotent",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends making side effects idempotent when they must occur before an interrupt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "upsert",
+      "quotation": "for example with an upsert",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly gives an upsert as an example of an idempotent side effect.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "LangGraph",
+      "quotation": "A claims workflow built with LangGraph",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies LangGraph as the workflow framework.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "interrupt",
+      "quotation": "pauses at an approval node with interrupt",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly uses interrupt to pause the approval node.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "checkpointer",
+      "quotation": "requires a checkpointer and a thread ID",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a checkpointer as necessary to save and resume graph state.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "thread_id",
+      "quotation": "a stable thread_id per claim",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer calls for a stable thread_id per claim to identify its persisted state.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Command",
+      "quotation": "a Command carrying the decision",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies a Command carrying the decision to resume the graph.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a durable checkpointer such as PostgresSaver in production.",
+      "quotation": "the documentation recommends a durable checkpointer such as PostgresSaver in production",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a durable checkpointer such as PostgresSaver in production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Place side effects after the interrupt, separate them into their own node, or make them idempotent.",
+      "quotation": "LangGraph's rules say to place side effects after the interrupt, separate them into their own node, or make them idempotent.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly gives these three options for handling side effects around interrupts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Where a side effect must stay before the pause, make it idempotent, for example with an upsert.",
+      "quotation": "Where a side effect must stay before the pause, LangGraph recommends making it idempotent, for example with an upsert, so repeated runs have no extra effect.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends idempotency, such as an upsert, when a side effect must precede the pause.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "LangChain documentation: LangGraph Interrupts – Pause using interrupt: https://docs.langchain.com/oss/python/langgraph/interrupts#pause-using-interrupt",
+      "quotation": "https://docs.langchain.com/oss/python/langgraph/interrupts#pause-using-interrupt",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced interrupt section is directly relevant to pausing and resuming a claim with a manager’s decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "LangChain documentation: LangGraph Interrupts – Side effects called before interrupt must be idempotent: https://docs.langchain.com/oss/python/langgraph/interrupts#side-effects-called-before-interrupt-must-be-idempotent",
+      "quotation": "https://docs.langchain.com/oss/python/langgraph/interrupts#side-effects-called-before-interrupt-must-be-idempotent",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced side-effects section directly addresses duplicate notices caused by rerunning code before an interrupt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q22_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "LangChain documentation: LangGraph Persistence – MemorySaver does not persist between restarts: https://docs.langchain.com/oss/python/langgraph/persistence#memorysaver-does-not-persist-between-restarts",
+      "quotation": "https://docs.langchain.com/oss/python/langgraph/persistence#memorysaver-does-not-persist-between-restarts",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced persistence section directly addresses why in-memory checkpoints disappear after service restarts.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits that only some customers received duplicate notices. The field omits that the workflow pauses for manager approval and may resume days later.",
+        "issues": [
+          "The field omits that only some customers received duplicate notices.",
+          "The field omits that the workflow pauses for manager approval and may resume days later."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits durable persistence, node re-execution on resume, and idempotent side effects, which are central concepts in the explanation.",
+        "issues": [
+          "The field omits durable persistence, node re-execution on resume, and idempotent side effects, which are central concepts in the explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The recommendations omit using a stable thread_id per claim and resuming with a Command carrying the decision. The third recommendation partially duplicates the second, while adding the conditional upsert example.",
+        "issues": [
+          "The recommendations omit using a stable thread_id per claim and resuming with a Command carrying the decision.",
+          "The third recommendation partially duplicates the second, while adding the conditional upsert example."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 22,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 21,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 21,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'Persistence' does not appear verbatim in question/answer/explanation source text.\",\n    \"takeaway.cs_concepts concept 'Idempotence' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

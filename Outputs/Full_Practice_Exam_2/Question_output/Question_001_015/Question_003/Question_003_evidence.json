@@ -1,0 +1,410 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 3,
+    "question_start": 3667,
+    "question_end": 5462,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/memory#path-specific-rules",
+        "start": 4939,
+        "end": 5099,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/",
+        "start": 5099,
+        "end": 5288,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#import-additional-files",
+        "start": 5288,
+        "end": 5456,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 3,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "CLAUDE.md",
+      ".claude/rules",
+      "path-scoped rule"
+    ],
+    "cs_concepts": [
+      "monorepo",
+      "YAML frontmatter"
+    ],
+    "situation": "A monorepo's 600-line CLAUDE.md loads all frontend, backend, and database conventions in every Claude Code session, and backend rules get applied to React files.",
+    "solution": "Move each area's conventions into .claude/rules files with paths fields in YAML frontmatter so frontend, backend, and database rules load only when Claude reads or edits matching files, leave shared conventions without paths fields so they load unconditionally, and keep CLAUDE.md short.",
+    "recommendations": [
+      "Move each area's conventions into .claude/rules files with paths frontmatter so frontend, backend, and database rules load only for matching files.",
+      "Leave shared conventions in rules without a paths field so they load unconditionally.",
+      "Keep CLAUDE.md short."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Path-specific rules",
+        "url": "https://code.claude.com/docs/en/memory#path-specific-rules",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Organize rules with .claude/rules/",
+        "url": "https://code.claude.com/docs/en/memory#organize-rules-with-claude/rules/",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Import additional files",
+        "url": "https://code.claude.com/docs/en/memory#import-additional-files",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q3_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "Keeping CLAUDE.md short follows Anthropic's guidance, since its full content loads at the start of every session.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "CLAUDE.md supplies project instructions loaded at the start of each Claude Code session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": ".claude/rules",
+      "quotation": "Rules in .claude/rules can be scoped with a paths field in YAML frontmatter.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": ".claude/rules holds project instructions that can be scoped to relevant files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "path-scoped rule",
+      "quotation": "A path-scoped rule loads only when Claude reads or edits a matching file, so backend rules stay out of frontend work.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A path-scoped rule controls which instructions Claude loads when working with matching files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "monorepo",
+      "quotation": "A monorepo has a 600-line CLAUDE.md mixing frontend, backend, and database conventions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly describes a monorepo as the repository structure in which the conventions are organized.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "YAML frontmatter",
+      "quotation": "Rules in .claude/rules can be scoped with a paths field in YAML frontmatter.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies YAML frontmatter as the format containing the paths field used to scope rules.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A monorepo's 600-line CLAUDE.md loads all frontend, backend, and database conventions in every Claude Code session",
+      "quotation": "A monorepo has a 600-line CLAUDE.md mixing frontend, backend, and database conventions. Claude Code sessions load all of it even for small frontend changes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the 600-line monorepo file mixes all three areas and is loaded in Claude Code sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "backend rules get applied to React files",
+      "quotation": "contributors complain that backend rules get applied to React files",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that contributors complain about backend rules being applied to React files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Move each area's conventions into .claude/rules files with paths fields in YAML frontmatter",
+      "quotation": "Rules in .claude/rules can be scoped with a paths field in YAML frontmatter.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports moving area-specific conventions into rules files scoped by paths in YAML frontmatter.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "frontend, backend, and database rules load only when Claude reads or edits matching files",
+      "quotation": "A path-scoped rule loads only when Claude reads or edits a matching file, so backend rules stay out of frontend work.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that path-scoped rules load when Claude reads or edits matching files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "leave shared conventions without paths fields so they load unconditionally",
+      "quotation": "Rules without a paths field load unconditionally, so shared conventions can stay global while area-specific ones are scoped.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says rules without paths load unconditionally, allowing shared conventions to remain global.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep CLAUDE.md short",
+      "quotation": "Move each area's conventions into .claude/rules files with paths frontmatter, so frontend, backend, and database rules load only for matching files, and keep CLAUDE.md short",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends keeping CLAUDE.md short.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move each area's conventions into .claude/rules files with paths frontmatter so frontend, backend, and database rules load only for matching files.",
+      "quotation": "Move each area's conventions into .claude/rules files with paths frontmatter, so frontend, backend, and database rules load only for matching files, and keep CLAUDE.md short",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends area-specific rules with paths frontmatter so they load for matching files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Leave shared conventions in rules without a paths field so they load unconditionally.",
+      "quotation": "Rules without a paths field load unconditionally, so shared conventions can stay global while area-specific ones are scoped.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says rules without a paths field load unconditionally, allowing shared conventions to remain global.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep CLAUDE.md short.",
+      "quotation": "Keeping CLAUDE.md short follows Anthropic's guidance, since its full content loads at the start of every session.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends keeping CLAUDE.md short and attributes that guidance to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits the distinction that rules without a paths field load unconditionally, allowing shared conventions to remain global.",
+        "issues": [
+          "The field omits the distinction that rules without a paths field load unconditionally, allowing shared conventions to remain global."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "1/2 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Every list item requires exactly one evidence record"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

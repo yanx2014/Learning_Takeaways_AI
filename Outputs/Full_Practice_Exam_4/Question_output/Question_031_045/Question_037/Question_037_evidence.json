@@ -1,0 +1,335 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 37,
+  "takeaway": {
+    "situation": "A medical application under Zero Data Retention repeatedly analyzes the same small PDF during short clinician sessions.",
+    "solution": "Send the PDF inline as a base64 document block in each Messages request, which is ZDR-eligible, and keep the Files API out of this workflow.",
+    "cs_concepts": [
+      "Zero Data Retention",
+      "base64",
+      "data retention",
+      "Prompt caching"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Send the PDF inline as a base64 document block in each Messages request and keep the Files API out of this workflow.",
+      "Use prompt caching to reduce repeated processing cost if it becomes significant."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: API and data retention – Feature eligibility",
+        "url": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Files API – File lifecycle",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: PDF support – Option 2: Base64-encoded PDF document",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#option-2-base64-encoded-pdf-document",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q37_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A medical application under Zero Data Retention repeatedly analyzes the same small PDF during short clinician sessions.",
+      "quotation": "A medical application operates under a Zero Data Retention arrangement and repeatedly analyzes the same small PDF during short clinician sessions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a medical application under Zero Data Retention repeatedly analyzing the same small PDF during short clinician sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Send the PDF inline as a base64 document block in each Messages request, which is ZDR-eligible",
+      "quotation": "Send the PDF inline as a base64 document block in each Messages request, which is ZDR-eligible, and keep the Files API out of this workflow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer and explanation explicitly recommend inline base64 PDF document blocks in ZDR-eligible Messages requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep the Files API out of this workflow",
+      "quotation": "Send the PDF inline as a base64 document block in each Messages request, which is ZDR-eligible, and keep the Files API out of this workflow",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly excludes the Files API because it is not ZDR-eligible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Zero Data Retention",
+      "quotation": "Zero Data Retention eligibility is set per feature.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Zero Data Retention is the central requirement, and the explanation explicitly discusses feature eligibility.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "base64",
+      "quotation": "Sending the small PDF inline as a base64 document block keeps it within the ZDR-eligible Messages API.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Base64 encoding is explicitly identified as the way to send the PDF inline in each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "data retention",
+      "quotation": "Claude Platform documentation: API and data retention – Feature eligibility",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Data retention is central to the question and explicitly named in the cited documentation title.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Prompt caching",
+      "quotation": "Prompt caching, which is ZDR-eligible, can reduce repeated processing cost if it becomes significant.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Prompt caching is explicitly presented as an eligible way to reduce repeated processing costs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Send the PDF inline as a base64 document block in each Messages request and keep the Files API out of this workflow.",
+      "quotation": "Send the PDF inline as a base64 document block in each Messages request, which is ZDR-eligible, and keep the Files API out of this workflow",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends sending the PDF inline in each Messages request and excluding the Files API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use prompt caching to reduce repeated processing cost if it becomes significant.",
+      "quotation": "Prompt caching, which is ZDR-eligible, can reduce repeated processing cost if it becomes significant.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends prompt caching to reduce repeated processing cost if that cost becomes significant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced feature eligibility documentation directly addresses whether the Messages and Files APIs qualify for Zero Data Retention.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/files#data-retention",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Files API retention section directly relates to the proposed upload and its implications for the retention requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q37_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#option-2-base64-encoded-pdf-document",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/pdf-support#option-2-base64-encoded-pdf-document",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The PDF support section describes the inline base64 document approach identified as the correct design.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits the developer’s proposal to upload the PDF once via the Files API and reuse its file_id.",
+        "issues": [
+          "The situation omits the developer’s proposal to upload the PDF once via the Files API and reuse its file_id."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the Files API and its retention behavior, which are central to the design decision.",
+        "issues": [
+          "The field omits the Files API and its retention behavior, which are central to the design decision."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

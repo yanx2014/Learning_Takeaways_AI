@@ -1,0 +1,548 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 38,
+    "question_start": 74202,
+    "question_end": 76076,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#when-to-use-claude-managed-agents",
+        "start": 75487,
+        "end": 75697,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#how-it-works",
+        "start": 75697,
+        "end": 75865,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#compare-the-agent-sdk-to-other-claude-tools",
+        "start": 75865,
+        "end": 76070,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 38,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Claude Managed Agents",
+      "agent harness",
+      "agent loop",
+      "tool execution",
+      "isolated sandboxes",
+      "session per task",
+      "persisted event history",
+      "asynchronous work"
+    ],
+    "cs_concepts": [
+      "container scheduling",
+      "session storage",
+      "API"
+    ],
+    "situation": "A product team without platform engineers needs agents that run for up to an hour per task in isolated sandboxes and let users check back later, without the team running container scheduling, session storage, or an agent loop.",
+    "solution": "Use Claude Managed Agents, defining the agent and its environment once and starting a session per task, then fetch results from the persisted event history later.",
+    "recommendations": [
+      "Use Claude Managed Agents, defining the agent and its environment once and starting a session per task, then fetch results from the persisted event history later"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Claude Managed Agents overview – When to use Claude Managed Agents",
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#when-to-use-claude-managed-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude Managed Agents overview – How it works",
+        "url": "https://platform.claude.com/docs/en/managed-agents/overview#how-it-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Agent SDK overview – Compare the Agent SDK to other Claude tools",
+        "url": "https://code.claude.com/docs/en/agent-sdk/overview#compare-the-agent-sdk-to-other-claude-tools",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q38_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Managed Agents",
+      "quotation": "Claude Managed Agents provides a pre-built agent harness and the infrastructure to run it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Claude Managed Agents is the recommended managed service for the team's agents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent harness",
+      "quotation": "Claude Managed Agents provides a pre-built agent harness and the infrastructure to run it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The service provides a pre-built agent harness, central to the proposed construction approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent loop",
+      "quotation": "The team has no platform engineers and does not want to run container scheduling, session storage, or an agent loop.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The team wants to avoid running an agent loop, which the managed service handles.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool execution",
+      "quotation": "so the team does not build its own loop, tool execution, or runtime.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The managed service handles tool execution so the team need not build it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "isolated sandboxes",
+      "quotation": "A product team needs long-running agents that work for up to an hour per task in isolated sandboxes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Isolated sandboxes are an explicit requirement for running the agents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "session per task",
+      "quotation": "The team defines an agent and an environment once, then starts a session per task.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Starting a session per task is part of the recommended agent workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_7",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "persisted event history",
+      "quotation": "then fetch results from the persisted event history later",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Persisted event history lets users retrieve agent results after returning later.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_agentic_engineering_concepts_8",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "asynchronous work",
+      "quotation": "Long-running and asynchronous work is what the service is designed for",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Asynchronous work describes the agent workflow in which users check back later for results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "container scheduling",
+      "quotation": "The team has no platform engineers and does not want to run container scheduling, session storage, or an agent loop.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly identifies container scheduling as infrastructure the team does not want to manage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "session storage",
+      "quotation": "The team has no platform engineers and does not want to run container scheduling, session storage, or an agent loop.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The question explicitly identifies session storage as infrastructure the team does not want to manage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API",
+      "quotation": "The application only drives sessions through the API, which matches a team without platform engineers.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation identifies the API as the application's interface for driving sessions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A product team without platform engineers",
+      "quotation": "The team has no platform engineers",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the product team has no platform engineers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "needs agents that run for up to an hour per task in isolated sandboxes",
+      "quotation": "A product team needs long-running agents that work for up to an hour per task in isolated sandboxes",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question specifies agents running for up to an hour per task in isolated sandboxes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "and let users check back later",
+      "quotation": "with users checking back later for results",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says users will check back later for results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without the team running container scheduling, session storage, or an agent loop",
+      "quotation": "does not want to run container scheduling, session storage, or an agent loop",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the team does not want to run container scheduling, session storage, or an agent loop.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use Claude Managed Agents",
+      "quotation": "Use Claude Managed Agents, defining the agent and its environment once and starting a session per task, then fetch results from the persisted event history later",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends Claude Managed Agents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "defining the agent and its environment once",
+      "quotation": "The team defines an agent and an environment once, then starts a session per task.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the team defines an agent and environment once.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "starting a session per task",
+      "quotation": "The team defines an agent and an environment once, then starts a session per task.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says to start a session per task.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "fetch results from the persisted event history later",
+      "quotation": "event history is persisted server-side, so users can return later for results.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that server-side event history persists so users can return later for results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q38_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use Claude Managed Agents, defining the agent and its environment once and starting a session per task, then fetch results from the persisted event history later",
+      "quotation": "Use Claude Managed Agents, defining the agent and its environment once and starting a session per task, then fetch results from the persisted event history later",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this approach and describes defining the agent and environment once, starting sessions per task, and retrieving persisted results later.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "8/8 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-d0a7-70b1-b5df-b2f6162560c3 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-ee29-75e0-bba4-a0ae6e1f6a46 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-f3fb-7d72-82ab-00356c821eb4 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23d58-fb18-7ab1-8d8e-359839b49faa ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at Dec 4th, 2026 12:13 AM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

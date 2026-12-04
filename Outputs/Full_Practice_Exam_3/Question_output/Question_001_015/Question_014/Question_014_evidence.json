@@ -1,0 +1,353 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 14,
+  "takeaway": {
+    "situation": "Overnight batch jobs with unconfirmed owners still depend on an older Claude gateway that is being retired.",
+    "solution": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero.",
+    "cs_concepts": [
+      "gateway logs",
+      "dependencies",
+      "deprecation date",
+      "system life cycle"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Use the gateway logs to inventory the remaining callers and their owners.",
+      "Publish a deprecation date with a clear migration path.",
+      "Monitor traffic to the old endpoint until it reaches zero."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Model deprecations – Best practices",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#best-practices",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Model deprecations – Auditing model usage",
+        "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations#auditing-model-usage",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q14_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Overnight batch jobs with unconfirmed owners still depend on an older Claude gateway that is being retired.",
+      "quotation": "A company is retiring an older internal Claude gateway after moving most services to a new client library. Gateway logs show that several overnight batch jobs, owned by teams nobody has confirmed, still call the old endpoint.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that unconfirmed teams own overnight jobs that still call an older gateway being retired.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Use the gateway logs to inventory the remaining callers and their owners",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for using gateway logs to inventory remaining callers and their owners.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "publish a deprecation date with a migration path",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for publishing a deprecation date with a migration path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "monitor traffic to the old endpoint until it reaches zero",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for monitoring traffic to the old endpoint until it reaches zero.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "gateway logs",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Gateway logs identify remaining callers and support the inventory needed for retirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "dependencies",
+      "quotation": "rather than discovering dependencies by breaking them",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Identifying dependencies is central to retiring the gateway without interrupting dependent jobs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deprecation date",
+      "quotation": "A published deprecation date with a clear migration path gives those teams time to move without an outage.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Publishing a deprecation date gives dependent teams time to migrate.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system life cycle",
+      "quotation": "This follows the operate-and-retire stage of the system life cycle",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly relates the retirement process to the system life cycle's operate-and-retire stage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the gateway logs to inventory the remaining callers and their owners.",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends using gateway logs to inventory remaining callers and their owners.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Publish a deprecation date with a clear migration path.",
+      "quotation": "A published deprecation date with a clear migration path gives those teams time to move without an outage.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a published deprecation date with a clear migration path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Monitor traffic to the old endpoint until it reaches zero.",
+      "quotation": "Use the gateway logs to inventory the remaining callers and their owners, publish a deprecation date with a migration path, and monitor traffic to the old endpoint until it reaches zero",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends monitoring traffic to the old endpoint until it reaches zero.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Model deprecations – Best practices: https://platform.claude.com/docs/en/about-claude/model-deprecations#best-practices",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/model-deprecations#best-practices",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced best-practices section is relevant to communicating a deprecation and providing a migration path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Model deprecations – Auditing model usage: https://platform.claude.com/docs/en/about-claude/model-deprecations#auditing-model-usage",
+      "quotation": "https://platform.claude.com/docs/en/about-claude/model-deprecations#auditing-model-usage",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced auditing section is relevant to identifying remaining model usage and monitoring migration progress.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits that shutting down the gateway without warning would interrupt overnight processing.",
+        "issues": [
+          "The situation omits that shutting down the gateway without warning would interrupt overnight processing."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The concepts omit the migration path and monitoring endpoint traffic until it reaches zero, both central to the recommended retirement process.",
+        "issues": [
+          "The concepts omit the migration path and monitoring endpoint traffic until it reaches zero, both central to the recommended retirement process."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 0,
+        "explanation": "The verifier reported a field-level issue despite there being no claim records.",
+        "issues": [
+          "The empty field omits the operate-and-retire lifecycle concept: inventory dependencies and owners, communicate a deprecation plan, and monitor remaining traffic before shutdown."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The question extraction includes a third reference on capability versus regression evals that is omitted from the field; its relevance to this migration question is unclear.",
+        "issues": [
+          "The question extraction includes a third reference on capability versus regression evals that is omitted from the field; its relevance to this migration question is unclear."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 0,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

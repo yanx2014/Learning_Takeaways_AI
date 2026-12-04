@@ -1,0 +1,473 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 19,
+  "takeaway": {
+    "situation": "A logistics firm's Claude scheduling service has run in production for eighteen months, while engineers add isolated tests for feature releases without a consistent strategy for individual components, the Claude integration and its failure paths, and complete booking journeys.",
+    "solution": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service.",
+    "cs_concepts": [
+      "unit tests",
+      "integration tests",
+      "end-to-end tests",
+      "deterministic components",
+      "API failure paths",
+      "surrounding contracts"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude interactions",
+      "model evaluations",
+      "response evals"
+    ],
+    "recommendations": [
+      "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service.",
+      "Keep response evals inside the broader testing strategy rather than using them to replace other methods."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Demystifying evals for AI agents – How evals fit with other methods for a holistic understanding of agents",
+        "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Martin Fowler: The Practical Test Pyramid",
+        "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q19_situation_production",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A logistics firm's Claude scheduling service has run in production for eighteen months",
+      "quotation": "A logistics firm's Claude scheduling service has run in production for eighteen months.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the question’s firm, service, production status, and eighteen-month duration exactly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_strategy_gap",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "engineers add isolated tests for feature releases without a consistent strategy for individual components, the Claude integration and its failure paths, and complete booking journeys",
+      "quotation": "Engineers add isolated tests whenever they release a feature, but the team has no consistent strategy for checking individual components, the Claude integration and its failure paths, and complete booking journeys.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately preserves the isolated feature-release testing and missing strategy across components, Claude integration failures, and complete booking journeys.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_unit",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Establish unit tests for individual functions",
+      "quotation": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes unit tests for individual functions, exactly supporting this claim.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_integration",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "integration tests for Claude interactions and failure paths",
+      "quotation": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for integration tests covering Claude interactions and failure paths.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_e2e",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "end-to-end tests for essential booking journeys across the scheduling service",
+      "quotation": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires end-to-end tests for essential booking journeys across the scheduling service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_unit_tests",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "unit tests",
+      "quotation": "Unit tests isolate deterministic components such as request construction or schedule validation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends unit tests and describes their role in isolating deterministic components.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_integration_tests",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "integration tests",
+      "quotation": "Integration tests examine Claude interactions, API failure paths, and surrounding contracts, while end-to-end tests confirm that critical journeys work through the assembled system.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends integration tests for Claude interactions, API failure paths, and surrounding contracts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_end_to_end_tests",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "end-to-end tests",
+      "quotation": "Integration tests examine Claude interactions, API failure paths, and surrounding contracts, while end-to-end tests confirm that critical journeys work through the assembled system.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends end-to-end tests for critical journeys through the assembled scheduling system.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_deterministic_components",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic components",
+      "quotation": "Unit tests isolate deterministic components such as request construction or schedule validation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies deterministic components as targets isolated by unit tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_api_failure_paths",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API failure paths",
+      "quotation": "Integration tests examine Claude interactions, API failure paths, and surrounding contracts, while end-to-end tests confirm that critical journeys work through the assembled system.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies API failure paths as subjects examined by integration tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_surrounding_contracts",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "surrounding contracts",
+      "quotation": "Integration tests examine Claude interactions, API failure paths, and surrounding contracts, while end-to-end tests confirm that critical journeys work through the assembled system.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies surrounding contracts as subjects examined by integration tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_claude_interactions",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude interactions",
+      "quotation": "Integration tests examine Claude interactions, API failure paths, and surrounding contracts, while end-to-end tests confirm that critical journeys work through the assembled system.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies Claude interactions as the subject of integration testing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_model_evaluations",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model evaluations",
+      "quotation": "Anthropic's eval guidance places model evaluations alongside other methods rather than replacing them, so response evals belong inside this broader strategy.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly discusses model evaluations as one method within a broader testing strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_response_evals",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "response evals",
+      "quotation": "Anthropic's eval guidance places model evaluations alongside other methods rather than replacing them, so response evals belong inside this broader strategy.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that response evals belong within the broader strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_layered_tests",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service.",
+      "quotation": "Establish unit tests for individual functions, integration tests for Claude interactions and failure paths, and end-to-end tests for essential booking journeys across the scheduling service",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the correct answer and the explanation’s layered unit, integration, and end-to-end testing strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendation_response_evals",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep response evals inside the broader testing strategy rather than using them to replace other methods.",
+      "quotation": "Anthropic's eval guidance places model evaluations alongside other methods rather than replacing them, so response evals belong inside this broader strategy.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation faithfully preserves the explanation’s attributed guidance that response evals complement, rather than replace, broader testing methods.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_claude_platform",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The references quotation exactly matches the Claude Platform URL in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_anthropic_engineering",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+      "quotation": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents#how-evals-fit-with-other-methods-for-a-holistic-understanding-of-agents",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The references quotation exactly matches the Anthropic Engineering URL in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_link_test_pyramid",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "quotation": "https://martinfowler.com/articles/practical-test-pyramid.html",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The references quotation exactly matches the Martin Fowler URL in the field value.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): “model evaluations” and “response evals” substantially overlap, creating conceptual duplication. The field omits the central layered testing strategy: unit, integration, and end-to-end testing.",
+        "issues": [
+          "“model evaluations” and “response evals” substantially overlap, creating conceptual duplication.",
+          "The field omits the central layered testing strategy: unit, integration, and end-to-end testing."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

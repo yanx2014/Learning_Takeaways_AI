@@ -1,0 +1,271 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 15,
+  "takeaway": {
+    "situation": "A travel company's support assistant drifts to English when customers paste English booking confirmations or switch languages mid-chat, despite the app knowing their chosen language.",
+    "solution": "State the chosen language explicitly in the system prompt, interpolating the customer's selection instead of relying on Claude to infer it.",
+    "cs_concepts": [
+      "inference"
+    ],
+    "agentic_engineering_concepts": [
+      "system prompt",
+      "response language"
+    ],
+    "recommendations": [
+      "State the target language explicitly in production applications.",
+      "Interpolate the user's runtime language choice into the system prompt rather than relying on inference from the user's message."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Multilingual support – Set the response language",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support#set-the-response-language",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Multilingual support – Best practices",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support#best-practices",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q15_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A travel company's support assistant drifts to English when customers paste English booking confirmations or switch languages mid-chat, despite the app knowing their chosen language.",
+      "quotation": "Claude usually replies in the customer's language, but replies drift to English when customers paste English booking confirmations or switch languages mid-chat. The app already knows each customer's chosen language.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the question’s language drift triggers and the app’s knowledge of each customer’s chosen language.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "State the chosen language explicitly in the system prompt, interpolating the customer's selection instead of relying on Claude to infer it.",
+      "quotation": "State the chosen language explicitly in the system prompt, interpolating the customer's selection, instead of relying on Claude to infer it",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer and directly addresses language drift by explicitly specifying the customer's selected language in the system prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "inference",
+      "quotation": "rather than rely on inference from the user's message",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Inference is central to the explanation: the assistant infers language from conversation, while the recommended solution explicitly supplies the selected language.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "The most reliable place is the system prompt",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the system prompt as the most reliable place to specify the chosen language.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "response language",
+      "quotation": "Claude infers the response language from the conversation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation discusses response language and recommends explicitly specifying the customer's choice rather than relying on inference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "State the target language explicitly in production applications.",
+      "quotation": "Anthropic's multilingual guidance says production applications should state the target language explicitly.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes this production guidance to Anthropic’s multilingual guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Interpolate the user's runtime language choice into the system prompt rather than relying on inference from the user's message.",
+      "quotation": "When users choose a language at runtime, the guidance is to interpolate that choice into the system prompt rather than rely on inference from the user's message",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends interpolating the runtime language choice into the system prompt instead of inferring it from the message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Multilingual support – Set the response language: https://platform.claude.com/docs/en/build-with-claude/multilingual-support#set-the-response-language",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support#set-the-response-language",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced response-language section directly relates to explicitly setting the customer's selected language.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Multilingual support – Best practices: https://platform.claude.com/docs/en/build-with-claude/multilingual-support#best-practices",
+      "quotation": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support#best-practices",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced multilingual best-practices section is relevant to configuring consistent language behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits runtime interpolation of the customer's selected language into the system prompt.",
+        "issues": [
+          "The field omits runtime interpolation of the customer's selected language into the system prompt."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the multilingual support overview link included in the question extraction.",
+        "issues": [
+          "The field omits the multilingual support overview link included in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

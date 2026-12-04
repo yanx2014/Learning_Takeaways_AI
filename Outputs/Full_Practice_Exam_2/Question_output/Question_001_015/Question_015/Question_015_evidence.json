@@ -1,0 +1,396 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 15,
+    "question_start": 27098,
+    "question_end": 29301,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "start": 28842,
+        "end": 29008,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools#create-a-custom-tool",
+        "start": 29008,
+        "end": 29177,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/mcp",
+        "start": 29177,
+        "end": 29295,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 15,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "built-in file-editing tools",
+      "permission rules",
+      "custom tool",
+      "MCP server"
+    ],
+    "cs_concepts": [
+      "API",
+      "input schema"
+    ],
+    "situation": "A team using Claude Code needs safe repository file editing and a proprietary release-approval operation that calls its internal deployment API.",
+    "solution": "Use Claude Code's built-in file-editing tools for repository changes with permission rules controlling which edits run without prompting the developer, and implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the required inputs and a defined input schema.",
+    "recommendations": [
+      "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer.",
+      "Implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the inputs the operation needs."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Extend Claude Code – Compare similar features",
+        "url": "https://code.claude.com/docs/en/features-overview#compare-similar-features",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Give Claude custom tools – Create a custom tool",
+        "url": "https://code.claude.com/docs/en/agent-sdk/custom-tools#create-a-custom-tool",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP",
+        "url": "https://code.claude.com/docs/en/mcp",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q15_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "built-in file-editing tools",
+      "quotation": "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The answer explicitly recommends Claude Code's built-in file-editing tools for repository changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "permission rules",
+      "quotation": "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Permission rules control which agent-initiated edits can run without prompting the developer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "custom tool",
+      "quotation": "A narrowly scoped custom tool or MCP server exposes exactly that operation with a defined input schema, which limits what Claude can do to the action the team intends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A narrowly scoped custom tool gives Claude access to the proprietary release-approval operation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "A narrowly scoped custom tool or MCP server exposes exactly that operation with a defined input schema, which limits what Claude can do to the action the team intends.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies an MCP server as an alternative for exposing the release-approval operation to Claude.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API",
+      "quotation": "the company's internal deployment API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The internal deployment API is the general interface that the custom release-approval operation calls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input schema",
+      "quotation": "a defined input schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The defined input schema specifies the operation's inputs and is a general computing concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team using Claude Code needs safe repository file editing",
+      "quotation": "A team uses Claude Code for daily development. It needs safe file editing within the repository",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that a team uses Claude Code and needs safe file editing within its repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a proprietary release-approval operation that calls its internal deployment API",
+      "quotation": "a proprietary release-approval operation that calls the company's internal deployment API",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a proprietary release-approval operation that calls the company's internal deployment API.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use Claude Code's built-in file-editing tools for repository changes with permission rules controlling which edits run without prompting the developer",
+      "quotation": "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends built-in file-editing tools and permission rules for edits that can run without prompting.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the required inputs",
+      "quotation": "Implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the inputs the operation needs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a narrowly scoped custom tool or MCP server calling the internal API with the needed inputs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a defined input schema",
+      "quotation": "A narrowly scoped custom tool or MCP server exposes exactly that operation with a defined input schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the custom tool or MCP server exposes the operation with a defined input schema.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer.",
+      "quotation": "Use Claude Code's built-in file-editing tools for repository changes, with permission rules controlling which edits can run without prompting the developer",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends built-in file-editing tools and permission rules for repository changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q15_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the inputs the operation needs.",
+      "quotation": "Implement release approval as a narrowly scoped custom tool or MCP server that calls the internal API with the inputs the operation needs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a narrowly scoped custom tool or MCP server for the internal release-approval API.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's goal of reusing Anthropic-provided capabilities where they fit and adding only what is missing.",
+        "issues": [
+          "The situation omits the team's goal of reusing Anthropic-provided capabilities where they fit and adding only what is missing."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.agentic_engineering_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Stage quotation is not an exact source match"
+    },
+    {
+      "element": "takeaway.recommendations",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Every list item requires exactly one evidence record"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

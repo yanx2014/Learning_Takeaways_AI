@@ -1,0 +1,361 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 28,
+    "question_start": 55401,
+    "question_end": 57035,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#response-headers",
+        "start": 56589,
+        "end": 56738,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "start": 56738,
+        "end": 56889,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "start": 56889,
+        "end": 57029,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 28,
+  "takeaway": {
+    "agentic_engineering_concepts": [],
+    "cs_concepts": [
+      "raw HTTP",
+      "429 errors",
+      "response headers",
+      "anthropic-ratelimit remaining and reset response headers",
+      "retry-after header",
+      "proactive pacing"
+    ],
+    "situation": "A lightweight Go service calls the Messages API over raw HTTP and frequently hits 429 errors during its hourly bulk run.",
+    "solution": "Read the anthropic-ratelimit remaining and reset response headers to pace each request, and honor the retry-after header whenever a 429 still occurs, without adding an SDK.",
+    "recommendations": [
+      "Read the anthropic-ratelimit remaining and reset response headers to pace each request.",
+      "Honor the retry-after header whenever a 429 still occurs."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Rate limits – Response headers",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#response-headers",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Rate limits – About rate limits",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#about-rate-limits",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude API errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q28_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "raw HTTP",
+      "quotation": "A lightweight Go service calls the Messages API over raw HTTP",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies raw HTTP as the service's API communication mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "429 errors",
+      "quotation": "frequently hits 429 errors during its hourly bulk run",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies 429 errors as the recurring rate-limit failures to address.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "response headers",
+      "quotation": "API responses include headers that report the current limits, how many requests and tokens remain, and when each limit resets.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies response headers as the source of limit, remaining capacity, and reset information.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "anthropic-ratelimit remaining and reset response headers",
+      "quotation": "Read the anthropic-ratelimit remaining and reset response headers to pace each request",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the developer to read these headers to pace requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "retry-after header",
+      "quotation": "the retry-after header says how many seconds to wait; earlier retries will fail.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the retry-after header specifies the wait following a 429.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "proactive pacing",
+      "quotation": "Using the headers this way gives a raw HTTP client the same proactive pacing an SDK would help with",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes proactive pacing as the result of using the headers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A lightweight Go service calls the Messages API over raw HTTP and frequently hits 429 errors during its hourly bulk run.",
+      "quotation": "A lightweight Go service calls the Messages API over raw HTTP and frequently hits 429 errors during its hourly bulk run.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly reproduces the question’s description of the service, its HTTP calls, and recurring 429 errors during hourly bulk runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Read the anthropic-ratelimit remaining and reset response headers to pace each request",
+      "quotation": "Read the anthropic-ratelimit remaining and reset response headers to pace each request, and honor the retry-after header whenever a 429 still occurs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends reading the remaining and reset headers to pace each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "honor the retry-after header whenever a 429 still occurs",
+      "quotation": "Read the anthropic-ratelimit remaining and reset response headers to pace each request, and honor the retry-after header whenever a 429 still occurs",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends honoring retry-after when a 429 occurs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "without adding an SDK",
+      "quotation": "without adding an SDK to the service",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires a solution without adding an SDK to the service.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Read the anthropic-ratelimit remaining and reset response headers to pace each request.",
+      "quotation": "Read the anthropic-ratelimit remaining and reset response headers to pace each request",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends reading these response headers to pace requests before reaching limits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q28_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Honor the retry-after header whenever a 429 still occurs.",
+      "quotation": "honor the retry-after header whenever a 429 still occurs",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends honoring retry-after when a 429 occurs.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 100,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

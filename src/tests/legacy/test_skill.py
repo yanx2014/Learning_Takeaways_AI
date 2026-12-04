@@ -490,6 +490,20 @@ class FinalizerTests(unittest.TestCase):
             self.assertEqual(out["execution_matrix_json"], str(matrix_path))
             self.assertEqual(json.loads(matrix_path.read_text())["questions"][0]["claim_count"], 2)
 
+    def test_finalize_cli_does_not_create_matrix_by_default(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            draft, source = root / 'draft.json', root / 'source.json'
+            draft.write_text(json.dumps(self.make_draft()), encoding='utf-8')
+            source.write_text(json.dumps(self.q1), encoding='utf-8')
+            result = subprocess.run([
+                sys.executable, str(ROOT.parent.parent / 'src' / 'learning_takeaways' / 'generation' / 'finalize_takeaway.py'), 'finalize',
+                '--input', str(draft), '--source', str(source), '--output', str(root / 'evidence.json'),
+                '--execution-mode', 'INDEPENDENT_AGENT',
+            ], check=True, capture_output=True, text=True)
+            self.assertIsNone(json.loads(result.stdout)['execution_matrix_json'])
+            self.assertFalse((root / 'execution_matrix.json').exists())
+
     def test_exact_match_and_relevance_can_support(self):
         doc = finalizer.finalize_document(self.make_draft(), self.q1)
         self.assertEqual(doc["evidence"][0]["verification"]["score"], 94)

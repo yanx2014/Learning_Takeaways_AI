@@ -1,0 +1,394 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 5,
+  "takeaway": {
+    "situation": "A shared Claude API key across development, test, and production would prevent separate access and revocation boundaries.",
+    "solution": "Issue separate environment credentials and restrict workspace and secret access per environment so a leaked test credential cannot access production and its revocation leaves production workloads unaffected.",
+    "cs_concepts": [
+      "credentials",
+      "API keys",
+      "access controls",
+      "secrets manager"
+    ],
+    "agentic_engineering_concepts": [
+      "Workspaces"
+    ],
+    "recommendations": [
+      "Use separate API keys for different purposes and environments.",
+      "Restrict workspace and secret access per environment.",
+      "Let each workload read only its own credential."
+    ],
+    "links": [
+      {
+        "title": "Claude Help Center: API Key Best Practices – Use separate keys for different purposes",
+        "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – How workspaces work",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Workspaces – Workspace roles and permissions",
+        "url": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q5_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "A shared Claude API key across development, test, and production would prevent separate access and revocation boundaries.",
+      "quotation": "Engineers propose using one shared Claude API key for development, test, and production to simplify configuration. Security wants separate access boundaries, so that a leaked test credential cannot reach production and can be revoked without disrupting it.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The shared key would prevent independent credential access and revocation, directly undermining the stated environment separation goal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Issue separate environment credentials and restrict workspace and secret access per environment",
+      "quotation": "Issue separate environment credentials and restrict workspace and secret access per environment, so a leaked test credential cannot access production and its revocation leaves production workloads unaffected",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly prescribes separate environment credentials and restricted workspace and secret access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a leaked test credential cannot access production",
+      "quotation": "Issue separate environment credentials and restrict workspace and secret access per environment, so a leaked test credential cannot access production and its revocation leaves production workloads unaffected",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that a leaked test credential cannot access production.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "its revocation leaves production workloads unaffected",
+      "quotation": "Issue separate environment credentials and restrict workspace and secret access per environment, so a leaked test credential cannot access production and its revocation leaves production workloads unaffected",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that revoking the test credential leaves production workloads unaffected.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "credentials",
+      "quotation": "The goal needs credentials that can be managed independently and scoped separately.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies independently managed and separately scoped credentials as central to the goal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API keys",
+      "quotation": "Anthropic recommends separate API keys for different purposes and environments, so a compromised key can be disabled without affecting others.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends separate API keys for different purposes and environments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "access controls",
+      "quotation": "Distinct keys without access controls would not create the boundary on their own.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that access controls are necessary to establish the intended boundary.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "secrets manager",
+      "quotation": "Workspaces add an organizational boundary: each environment's key belongs to its own workspace with its own limits and access, and the secrets manager should let each workload read only its own credential.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies the secrets manager as the mechanism for limiting each workload to its own credential.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Workspaces",
+      "quotation": "Workspaces add an organizational boundary: each environment's key belongs to its own workspace with its own limits and access, and the secrets manager should let each workload read only its own credential.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies workspaces as organizational boundaries for environment-specific keys, limits, and access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_rec_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use separate API keys for different purposes and environments.",
+      "quotation": "Anthropic recommends separate API keys for different purposes and environments, so a compromised key can be disabled without affecting others.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes separate keys for different purposes and environments to Anthropic.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_rec_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Restrict workspace and secret access per environment.",
+      "quotation": "Issue separate environment credentials and restrict workspace and secret access per environment, so a leaked test credential cannot access production and its revocation leaves production workloads unaffected",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends restricting workspace and secret access per environment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_rec_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Let each workload read only its own credential.",
+      "quotation": "Workspaces add an organizational boundary: each environment's key belongs to its own workspace with its own limits and access, and the secrets manager should let each workload read only its own credential.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends allowing each workload to read only its own credential.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+      "quotation": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure#h_84bf246403",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies guidance on using separate API keys for different purposes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/workspaces#how-workspaces-work",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies workspace documentation relevant to separating environment boundaries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+      "quotation": "https://platform.claude.com/docs/en/manage-claude/workspaces#workspace-roles-and-permissions",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference exactly matches the link and identifies workspace roles and permissions relevant to restricting access.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): Workspaces are a material omitted concept: the explanation identifies them as the organizational boundary for environment-specific keys and access.",
+        "issues": [
+          "Workspaces are a material omitted concept: the explanation identifies them as the organizational boundary for environment-specific keys and access."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

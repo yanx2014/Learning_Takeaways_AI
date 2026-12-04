@@ -1,0 +1,447 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 13,
+    "question_start": 24947,
+    "question_end": 26903,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#basic-hallucination-minimization-strategies",
+        "start": 26264,
+        "end": 26523,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#advanced-techniques",
+        "start": 26523,
+        "end": 26734,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "start": 26734,
+        "end": 26897,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 13,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "hallucinations",
+      "restricting Claude to provided documents",
+      "asking it to quote sources directly",
+      "citations",
+      "Human review"
+    ],
+    "cs_concepts": [
+      "validate outputs",
+      "automated checks"
+    ],
+    "situation": "A museum's Claude heritage assistant produces catalog descriptions with incorrect dates that downstream tools publish as facts, creating an accuracy problem across thousands of descriptions.",
+    "solution": "Verify important claims against trusted sources and validate outputs before downstream systems treat generated statements as reliable factual records.",
+    "recommendations": [
+      "Verify important claims against trusted sources and validate outputs before downstream systems treat generated statements as reliable factual records.",
+      "Restrict Claude to provided documents, ask it to quote sources directly, and use citations to link each claim to its source passage for code to check.",
+      "Flag unsupported dates instead of publishing them.",
+      "Use human review as an escalation path for claims that automated checks cannot settle."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations – Basic hallucination minimization strategies",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#basic-hallucination-minimization-strategies",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Reduce hallucinations – Advanced techniques",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations#advanced-techniques",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Citations – How citations work",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/citations#how-citations-work",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q13_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hallucinations",
+      "quotation": "Anthropic's guidance on reducing hallucinations includes restricting Claude to provided documents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation identifies hallucinations as the accuracy problem addressed by grounding and verification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "restricting Claude to provided documents",
+      "quotation": "restricting Claude to provided documents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Restricting Claude to provided documents grounds its responses in supplied material.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "asking it to quote sources directly",
+      "quotation": "asking it to quote sources directly",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Asking Claude to quote sources directly supports checking generated claims against evidence.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "citations",
+      "quotation": "using citations, which link each claim to the passage it came from so code can check it",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Citations connect generated claims to source passages so the application can check them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Human review",
+      "quotation": "Human review remains an escalation path for claims that automated checks cannot settle.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Human review provides an escalation path when automated checks cannot settle claims.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "validate outputs",
+      "quotation": "Verify important claims against trusted sources and validate outputs before downstream systems treat generated statements as reliable factual records",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The correct answer explicitly calls for validating outputs before downstream systems treat generated claims as reliable records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "automated checks",
+      "quotation": "Human review remains an escalation path for claims that automated checks cannot settle.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation explicitly identifies automated checks as a means of assessing claims before escalation to human review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A museum's Claude heritage assistant produces catalog descriptions with incorrect dates",
+      "quotation": "A Claude heritage assistant writes authoritative-sounding catalog descriptions for a museum's collection database, but spot checks found several wrong dates.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that the museum's Claude assistant writes catalog descriptions and spot checks found several wrong dates.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "downstream tools publish as facts",
+      "quotation": "Automated downstream tools accept the descriptions' claims as facts and publish them to the public site.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says downstream tools accept the descriptions' claims as facts and publish them to the public site.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "creating an accuracy problem across thousands of descriptions",
+      "quotation": "The team needs an accuracy check that scales to thousands of descriptions.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 60,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 60/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 60,
+        "relevance_explanation": "The source requires checks that scale to thousands of descriptions but does not establish that inaccuracies occur throughout them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Verify important claims against trusted sources",
+      "quotation": "Verify important claims against trusted sources",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for verifying important claims against trusted sources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "validate outputs before downstream systems treat generated statements as reliable factual records",
+      "quotation": "validate outputs before downstream systems treat generated statements as reliable factual records",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for validating outputs before downstream systems treat generated statements as reliable factual records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Verify important claims against trusted sources and validate outputs before downstream systems treat generated statements as reliable factual records.",
+      "quotation": "Verify important claims against trusted sources and validate outputs before downstream systems treat generated statements as reliable factual records",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends verifying important claims against trusted sources and validating outputs before downstream use as factual records.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Restrict Claude to provided documents, ask it to quote sources directly, and use citations to link each claim to its source passage for code to check.",
+      "quotation": "Anthropic's guidance on reducing hallucinations includes restricting Claude to provided documents, asking it to quote sources directly, and using citations, which link each claim to the passage it came from so code can check it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes these document restriction, quotation, and citation practices to Anthropic's hallucination reduction guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Flag unsupported dates instead of publishing them.",
+      "quotation": "Unsupported dates can then be flagged instead of published.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends flagging unsupported dates instead of publishing them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q13_recommendations_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use human review as an escalation path for claims that automated checks cannot settle.",
+      "quotation": "Human review remains an escalation path for claims that automated checks cannot settle.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies human review as an escalation path when automated checks cannot settle claims.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits verifying important generated claims against trusted sources and validating outputs before downstream systems treat them as reliable factual records.",
+        "issues": [
+          "The field omits verifying important generated claims against trusted sources and validating outputs before downstream systems treat them as reliable factual records."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "UNSUPPORTED",
+        "score": 60,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The source reports several wrong dates and a need to scale checks to thousands of descriptions; it does not establish that inaccuracies occur across thousands of descriptions."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 60,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 1 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

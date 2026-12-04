@@ -1,0 +1,305 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 39,
+    "question_start": 77319,
+    "question_end": 79280,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-prompt-chaining",
+        "start": 78664,
+        "end": 78848,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+        "start": 78848,
+        "end": 79073,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "start": 79073,
+        "end": 79274,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 39,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt chaining"
+    ],
+    "cs_concepts": [
+      "input and output contracts",
+      "acceptance checks",
+      "latency"
+    ],
+    "situation": "A Claude learning platform categorizes learner questions and drafts tailored explanations, but teachers need to inspect the classification before drafting.",
+    "solution": "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks, with the classification inspected before drafting.",
+    "recommendations": [
+      "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – Workflow: Prompt chaining",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-prompt-chaining",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Prompting best practices – Chain complex prompts",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#build-evaluations",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q39_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt chaining",
+      "quotation": "This is prompt chaining: Anthropic describes splitting a task into sequential steps, each processing the previous output, with programmatic checks or gates between them.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the sequential model calls and intermediate checks as prompt chaining.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "input and output contracts",
+      "quotation": "Both stages need model reasoning, have distinct input and output contracts, and need separate acceptance checks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies distinct input and output contracts, a general software interface concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceptance checks",
+      "quotation": "Both stages need model reasoning, have distinct input and output contracts, and need separate acceptance checks.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires separate acceptance checks, a general validation technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "latency",
+      "quotation": "Separate calls add some latency, but the inspection requirement makes them the right fit here.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies latency as a consequence of separate calls, a general computing performance concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude learning platform categorizes learner questions and drafts tailored explanations",
+      "quotation": "A Claude learning platform categorizes learner questions and then drafts explanations tailored to each category.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes categorizing learner questions and drafting explanations tailored to each category.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "teachers need to inspect the classification before drafting",
+      "quotation": "Teachers want to inspect the classification before any explanation is drafted.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that teachers want to inspect the classification before any explanation is drafted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks",
+      "quotation": "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends separate calls with focused instructions, defined output contracts, and separate acceptance checks.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with the classification inspected before drafting",
+      "quotation": "Teachers want to inspect the classification before any explanation is drafted.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires teachers to inspect the classification before any explanation is drafted.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks.",
+      "quotation": "Use separate Claude calls for categorization and explanation, giving each stage focused instructions, a defined output contract, and its own acceptance checks",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and correct answer, and directly addresses the choice between combined and separate calls.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that both stages require model reasoning, distinct input and output contracts, and separate acceptance checks.",
+        "issues": [
+          "The situation omits that both stages require model reasoning, distinct input and output contracts, and separate acceptance checks."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The recommendation omits inspecting the classification before drafting the explanation, an explicit requirement in the question.",
+        "issues": [
+          "The recommendation omits inspecting the classification before drafting the explanation, an explicit requirement in the question."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

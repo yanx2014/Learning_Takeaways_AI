@@ -1,0 +1,334 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 29,
+  "takeaway": {
+    "situation": "Every request from a Claude summarization service fails with HTTP 400 invalid_request_error and a workspace API usage limits message.",
+    "solution": "Treat the failures as a workspace spend limit and have an administrator raise or remove the limit from the Console's Billing page.",
+    "cs_concepts": [
+      "HTTP 400",
+      "invalid_request_error",
+      "malformed requests"
+    ],
+    "agentic_engineering_concepts": [],
+    "recommendations": [
+      "Raise or remove the workspace spend limit from the Billing page to restore access sooner.",
+      "Read the error type and message before changing code."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Rate limits – Setting your own spend limit",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Rate limits – Reaching your spend cap",
+        "url": "https://platform.claude.com/docs/en/api/rate-limits#reaching-your-spend-cap",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q29_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Every request from a Claude summarization service fails with HTTP 400 invalid_request_error and a workspace API usage limits message",
+      "quotation": "every request from a Claude summarization service starts failing with HTTP 400 invalid_request_error",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that every request began failing with HTTP 400 invalid_request_error and gives the workspace usage limits message.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "a workspace API usage limits message",
+      "quotation": "You have reached your specified workspace API usage limits.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted error explicitly says the specified workspace API usage limits have been reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Treat the failures as a workspace spend limit",
+      "quotation": "Treat it as a workspace spend limit rather than a payload bug",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies the failures as a workspace spend limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have an administrator raise or remove the limit from the Console's Billing page",
+      "quotation": "The documentation says to raise or remove the limit to restore access sooner, which an administrator does from the Billing page.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says an administrator can raise or remove the limit from the Billing page.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTP 400",
+      "quotation": "requests return HTTP 400 with error type invalid_request_error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies HTTP 400 as the status returned when a configured spend limit is reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "invalid_request_error",
+      "quotation": "requests return HTTP 400 with error type invalid_request_error",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies invalid_request_error as the error type returned when a configured spend limit is reached.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "malformed requests",
+      "quotation": "the same status code covers both malformed requests and self-imposed spend limits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly contrasts malformed requests with spend limits as possible causes covered by the same status code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Raise or remove the workspace spend limit from the Billing page to restore access sooner.",
+      "quotation": "The documentation says to raise or remove the limit to restore access sooner, which an administrator does from the Billing page.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends raising or removing the limit on the Billing page to restore access sooner.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Read the error type and message before changing code.",
+      "quotation": "The debugging lesson is to read the error type and message before changing code",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies reading the error type and message before changing code as the debugging lesson.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Rate limits – Setting your own spend limit: https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit",
+      "quotation": "https://platform.claude.com/docs/en/api/rate-limits#setting-your-own-spend-limit",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies the section on setting a spend limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – HTTP errors: https://platform.claude.com/docs/en/api/errors#http-errors",
+      "quotation": "https://platform.claude.com/docs/en/api/errors#http-errors",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies the HTTP errors section relevant to the reported 400 error.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q29_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Rate limits – Reaching your spend cap: https://platform.claude.com/docs/en/api/rate-limits#reaching-your-spend-cap",
+      "quotation": "https://platform.claude.com/docs/en/api/rate-limits#reaching-your-spend-cap",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and identifies the section on reaching a spend cap.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that failures began on the 20th, no code was deployed that week, and engineers were investigating request payloads.",
+        "issues": [
+          "The situation omits that failures began on the 20th, no code was deployed that week, and engineers were investigating request payloads."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits workspace API spend limits, the central concept needed to diagnose the failure.",
+        "issues": [
+          "The field omits workspace API spend limits, the central concept needed to diagnose the failure."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

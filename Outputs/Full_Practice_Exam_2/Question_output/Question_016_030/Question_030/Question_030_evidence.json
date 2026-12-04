@@ -1,0 +1,363 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 30,
+    "question_start": 57781,
+    "question_end": 59898,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "start": 59303,
+        "end": 59498,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+        "start": 59498,
+        "end": 59689,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "start": 59689,
+        "end": 59892,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 30,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context window",
+      "token counting endpoint",
+      "tool results",
+      "compacting history"
+    ],
+    "cs_concepts": [],
+    "situation": "A document assistant sends about 70,000 input tokens per request and needs room for detailed output and tool results as the session continues.",
+    "solution": "Before each request, count the complete input with the token counting endpoint, including the system prompt, history, tools, and documents, and keep that total plus max_tokens and expected tool results within the context window, compacting history when needed.",
+    "recommendations": [
+      "Count the complete input with the token counting endpoint, including system prompt, history, and tool definitions, and keep that total plus max_tokens and expected tool results within the window.",
+      "Check the total before each request and compact history when needed."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Token counting – How to count message tokens",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting#how-to-count-message-tokens",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – Context window overflow behavior",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#context-window-overflow-behavior",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q30_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "The context window covers everything the model references, including the response it generates.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The context window defines the limit that the assistant must budget across input and output.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "token counting endpoint",
+      "quotation": "The token counting endpoint counts the same structured input a Messages request sends, including the system prompt, history, tools, and documents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The token counting endpoint measures the structured model input for the recommended budgeting approach.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool results",
+      "quotation": "tool results will be added to the conversation as each session continues.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Tool results add to conversation context as the assistant's session continues and require reserved space.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "compacting history",
+      "quotation": "Checking the total before each request turns overflow into a predictable decision, such as compacting history, rather than a failed call.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Compacting history is the explanation's example of managing accumulated context before a request exceeds the window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A document assistant sends about 70,000 input tokens per request",
+      "quotation": "A document assistant sends about 70,000 input tokens per request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states this input volume and application directly.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "needs room for detailed output and tool results as the session continues",
+      "quotation": "Answers must leave room for detailed output, and tool results will be added to the conversation as each session continues.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question specifies room for detailed output and tool results added as each session continues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Before each request, count the complete input with the token counting endpoint, including the system prompt, history, tools, and documents",
+      "quotation": "The token counting endpoint counts the same structured input a Messages request sends, including the system prompt, history, tools, and documents",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation supports counting the complete structured input, including the system prompt, history, tools, and documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Before each request",
+      "quotation": "Checking the total before each request turns overflow into a predictable decision, such as compacting history, rather than a failed call.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends checking the total before each request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keep that total plus max_tokens and expected tool results within the context window",
+      "quotation": "keep that total plus max_tokens and expected tool results within the window",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly includes max_tokens and expected tool results in the context window budget.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compacting history when needed",
+      "quotation": "Checking the total before each request turns overflow into a predictable decision, such as compacting history, rather than a failed call.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies compacting history as a decision available when the budget would overflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Count the complete input with the token counting endpoint, including system prompt, history, and tool definitions, and keep that total plus max_tokens and expected tool results within the window.",
+      "quotation": "Count the complete input with the token counting endpoint, including system prompt, history, and tool definitions, and keep that total plus max_tokens and expected tool results within the window",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends counting complete input and reserving space for max_tokens and expected tool results within the context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check the total before each request and compact history when needed.",
+      "quotation": "Checking the total before each request turns overflow into a predictable decision, such as compacting history, rather than a failed call.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends checking the total before each request and identifies compacting history as a response to potential overflow.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the source's full context-budgeting approach, including reserving max_tokens and space for expected tool results before each request.",
+        "issues": [
+          "The field omits the source's full context-budgeting approach, including reserving max_tokens and space for expected tool results before each request."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the input comprises a long system prompt, retrieved documents, and up to 30 turns of history.",
+        "issues": [
+          "The situation omits that the input comprises a long system prompt, retrieved documents, and up to 30 turns of history."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

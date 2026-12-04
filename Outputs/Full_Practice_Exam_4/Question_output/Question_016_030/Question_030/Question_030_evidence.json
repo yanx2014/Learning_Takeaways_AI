@@ -1,0 +1,439 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 30,
+  "takeaway": {
+    "situation": "Tariff page fetches fail with url_not_allowed errors, and long pages consume much of the context when they load.",
+    "solution": "Include the tariff page URLs in the user message, as web fetch only fetches URLs already seen in user messages or tool results, and set max_content_tokens to cap long pages.",
+    "cs_concepts": [
+      "URLs",
+      "context",
+      "truncating long pages"
+    ],
+    "agentic_engineering_concepts": [
+      "server-side web fetch tool",
+      "user messages",
+      "client tool results",
+      "system prompt",
+      "max_content_tokens"
+    ],
+    "recommendations": [
+      "Include the tariff page URLs in the user message.",
+      "Set max_content_tokens to cap long pages."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Web fetch tool – URL validation",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#url-validation",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Web fetch tool – Content limits",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#content-limits",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q30_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Tariff page fetches fail with url_not_allowed errors",
+      "quotation": "When users ask about tariffs, the fetches fail with url_not_allowed errors.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that tariff-related fetches fail with url_not_allowed errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "long pages consume much of the context when they load",
+      "quotation": "Some pages are also very long and consume much of the context when they do load.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that some long pages consume much of the context when they load.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Include the tariff page URLs in the user message",
+      "quotation": "Include the tariff page URLs in the user message, as web fetch only fetches URLs already seen in user messages or tool results, and set max_content_tokens to cap long pages",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied answer explicitly recommends including the tariff page URLs in the user message to resolve the fetch errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "web fetch only fetches URLs already seen in user messages or tool results",
+      "quotation": "web fetch only fetches URLs already seen in user messages or tool results",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied explanation limits fetchable URLs to those appearing in user messages or qualifying tool results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "set max_content_tokens to cap long pages",
+      "quotation": "set max_content_tokens to cap long pages",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied explanation says max_content_tokens limits fetched content entering the context by truncating long pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "URLs",
+      "quotation": "lists the URLs of five tariff pages",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "URLs are central to the fetch authorization problem and its solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "consume much of the context",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Context consumption is the problem caused by fetching long pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "truncating long pages",
+      "quotation": "truncating long pages",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Truncating long pages limits the fetched content entering the context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side web fetch tool",
+      "quotation": "server-side web fetch tool",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question identifies the server-side web fetch tool as the tool experiencing URL validation and content-length problems.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "user messages",
+      "quotation": "user messages",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies user messages as an eligible source of URLs for web fetch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "client tool results",
+      "quotation": "client tool results",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies client tool results as an eligible source of URLs for web fetch.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "system prompt",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question and explanation identify URLs appearing only in the system prompt as the cause of the fetch errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_content_tokens",
+      "quotation": "max_content_tokens",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies max_content_tokens as the parameter that limits fetched content entering the context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Include the tariff page URLs in the user message.",
+      "quotation": "To make a system-prompt URL fetchable, the documentation says to also include it in a user message.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends including system-prompt URLs in a user message so web fetch can access them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Set max_content_tokens to cap long pages.",
+      "quotation": "set max_content_tokens to cap long pages",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends setting max_content_tokens to limit fetched content from long pages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Web fetch tool – URL validation: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#url-validation",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#url-validation",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL validation reference directly addresses why URLs in the system prompt cannot be fetched.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q30_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Web fetch tool – Content limits: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#content-limits",
+      "quotation": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool#content-limits",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The content limits reference directly relates to limiting the context consumed by long fetched pages.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the assistant uses server-side web fetch and that the five tariff URLs appear in the system prompt, which is central to the failure.",
+        "issues": [
+          "The situation omits that the assistant uses server-side web fetch and that the five tariff URLs appear in the system prompt, which is central to the failure."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits web-fetch URL validation and the max_content_tokens parameter, which are central to the solution.",
+        "issues": [
+          "The field omits web-fetch URL validation and the max_content_tokens parameter, which are central to the solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits earlier web search and fetch results as eligible sources of fetchable URLs.",
+        "issues": [
+          "The field omits earlier web search and fetch results as eligible sources of fetchable URLs."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the Max uses documentation link included in the question extraction; its relevance to the answer is limited.",
+        "issues": [
+          "The field omits the Max uses documentation link included in the question extraction; its relevance to the answer is limited."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "generation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "PipelineError: {\n  \"question_number\": 30,\n  \"source_contract_version\": \"2.0.0\",\n  \"target_contract_version\": \"2.0.0\",\n  \"claim_count\": 17,\n  \"source_match_counts\": {\n    \"EXACT_MATCH\": 17,\n    \"INVALID_SECTION\": 0,\n    \"NORMALIZED_ONLY\": 0,\n    \"NOT_EXECUTED\": 0,\n    \"NOT_FOUND\": 0\n  },\n  \"structural_coverage_errors\": [\n    \"takeaway.cs_concepts concept 'URL validation' does not appear verbatim in question/answer/explanation source text.\"\n  ],\n  \"source_match_complete\": true,\n  \"audit_pass\": false\n}"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

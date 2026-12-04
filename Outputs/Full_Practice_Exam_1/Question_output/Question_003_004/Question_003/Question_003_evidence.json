@@ -1,0 +1,468 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 3,
+  "takeaway": {
+    "situation": "An Agent SDK agent calls an MCP tool that returns full audit logs as plain text, but the result is replaced by a message naming a file path, raising concern about data loss while the agent needs each roughly 40,000-token log in full.",
+    "solution": "Nothing is lost because a successful text result over the token limit is saved to a file the agent can read; a 40,000-token log far exceeds the 50,000-character inline threshold, but the server can keep it inline by declaring anthropic/maxResultSizeChars in the tool's metadata up to 500,000 characters, which applies to text content independently of MAX_MCP_OUTPUT_TOKENS.",
+    "cs_concepts": [
+      "plain text",
+      "file path",
+      "token limit",
+      "text content"
+    ],
+    "agentic_engineering_concepts": [
+      "Agent SDK",
+      "MCP tool",
+      "MCP output limits",
+      "anthropic/maxResultSizeChars",
+      "MAX_MCP_OUTPUT_TOKENS"
+    ],
+    "recommendations": [],
+    "links": [
+      {
+        "title": "Claude Code documentation: MCP in the SDK – Tool output exceeds maximum allowed tokens",
+        "url": "https://code.claude.com/docs/en/agent-sdk/mcp#tool-output-exceeds-maximum-allowed-tokens",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP – MCP output limits and warnings",
+        "url": "https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Connect Claude Code to tools via MCP – Raise the limit for a specific tool",
+        "url": "https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q3_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An Agent SDK agent calls an MCP tool that returns full audit logs as plain text",
+      "quotation": "An Agent SDK agent calls an MCP tool that returns full audit logs as plain text.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states exactly that an Agent SDK agent calls an MCP tool returning full audit logs as plain text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the result is replaced by a message naming a file path",
+      "quotation": "The result is replaced by a message naming a file path, and the developer suspects data loss.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the result is replaced by a message naming a file path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "raising concern about data loss while the agent needs each roughly 40,000-token log in full",
+      "quotation": "Logs run to about 40,000 tokens, and the agent needs each one in full.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly combines suspected data loss with approximately 40,000-token logs that the agent needs in full.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Nothing is lost because a successful text result over the token limit is saved to a file the agent can read",
+      "quotation": "A successful text result over the token limit is saved to a file, and the tool result is replaced with a message naming the path, so the agent can read the content when needed.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that oversized successful text results are saved to a readable file rather than lost.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "a 40,000-token log far exceeds the 50,000-character inline threshold",
+      "quotation": "Text results longer than 50,000 characters are also saved to a file unless the tool declares anthropic/maxResultSizeChars, and a 40,000-token log far exceeds that.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly identifies the 50,000-character threshold and states that a 40,000-token log far exceeds it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the server can keep it inline by declaring anthropic/maxResultSizeChars in the tool's metadata up to 500,000 characters",
+      "quotation": "A server can set that annotation in the tool's metadata, up to 500,000 characters",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports setting the annotation in tool metadata with a maximum of 500,000 characters.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "which applies to text content independently of MAX_MCP_OUTPUT_TOKENS",
+      "quotation": "which applies to text content independently of MAX_MCP_OUTPUT_TOKENS.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states that the text-content setting applies independently of MAX_MCP_OUTPUT_TOKENS.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "plain text",
+      "quotation": "full audit logs as plain text",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes the full audit logs as plain text.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file path",
+      "quotation": "a message naming a file path",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the replacement message names a file path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "token limit",
+      "quotation": "A successful text result over the token limit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes a successful text result exceeding the token limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "text content",
+      "quotation": "applies to text content independently of MAX_MCP_OUTPUT_TOKENS",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the annotation applies to text content independently of MAX_MCP_OUTPUT_TOKENS.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Agent SDK",
+      "quotation": "The Agent SDK applies the same MCP output limits as Claude Code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that the Agent SDK applies the same MCP output limits as Claude Code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP tool",
+      "quotation": "An Agent SDK agent calls an MCP tool",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes an Agent SDK agent calling an MCP tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP output limits",
+      "quotation": "The Agent SDK applies the same MCP output limits as Claude Code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names MCP output limits and describes how they govern oversized successful text results.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "anthropic/maxResultSizeChars",
+      "quotation": "unless the tool declares anthropic/maxResultSizeChars",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies anthropic/maxResultSizeChars as the tool annotation that can prevent character-limit file fallback.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MAX_MCP_OUTPUT_TOKENS",
+      "quotation": "independently of MAX_MCP_OUTPUT_TOKENS",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names MAX_MCP_OUTPUT_TOKENS and distinguishes its application from the text-content annotation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/mcp#tool-output-exceeds-maximum-allowed-tokens",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/mcp#tool-output-exceeds-maximum-allowed-tokens",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field contains this exact Agent SDK documentation URL, including the matching section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings",
+      "quotation": "https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field contains this exact MCP output-limits documentation URL, including the matching section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q3_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool",
+      "quotation": "https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field contains this exact tool-specific limit documentation URL, including the matching section anchor.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "5 claim(s) assessed; material field issue(s): The field omits the saved-to-file fallback behavior, which is central to explaining why the path replacement does not indicate data loss. The field omits the distinct 50,000-character threshold and the annotation’s maximum of 500,000 characters.",
+        "issues": [
+          "The field omits the saved-to-file fallback behavior, which is central to explaining why the path replacement does not indicate data loss.",
+          "The field omits the distinct 50,000-character threshold and the annotation’s maximum of 500,000 characters."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

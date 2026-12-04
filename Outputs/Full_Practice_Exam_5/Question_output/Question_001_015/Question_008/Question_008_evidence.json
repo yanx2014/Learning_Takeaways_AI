@@ -1,0 +1,414 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 8,
+  "takeaway": {
+    "situation": "Independent vendor reviews mixed evidence and exhausted the context window before scoring finished.",
+    "solution": "Have a coordinator delegate each vendor to its own subagent with an isolated context, require each subagent to return rubric scores with cited evidence, and compare those scores against the 12-point security rubric to recommend one vendor.",
+    "cs_concepts": [
+      "context window",
+      "parallelization"
+    ],
+    "agentic_engineering_concepts": [
+      "coordinator",
+      "subagent",
+      "isolated context",
+      "synthesis"
+    ],
+    "recommendations": [
+      "Delegate independent, well-scoped vendor reviews to separate subagents with isolated contexts.",
+      "Require each subagent to return rubric scores with cited evidence.",
+      "Apply the same rubric to all four result sets and produce one recommendation."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Multiagent orchestration – What to delegate",
+        "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#what-to-delegate",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Building Effective AI Agents – Workflow: Parallelization",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-parallelization",
+        "source_sections": [
+          "explanation",
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q8_situation_independent",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Independent vendor reviews",
+      "quotation": "Each vendor review uses a separate document set and can run independently.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source explicitly says each vendor review uses separate documents and can run independently.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_situation_failure",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "mixed evidence and exhausted the context window before scoring finished",
+      "quotation": "Earlier single-agent runs mixed evidence between vendors and filled the context window before scoring finished.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly reports mixed vendor evidence and a full context window before scoring finished in earlier single-agent runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_delegate",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Have a coordinator delegate each vendor to its own subagent with an isolated context",
+      "quotation": "Have a coordinator delegate each vendor to its own subagent with an isolated context, require each subagent to return rubric scores with cited evidence, and compare those scores against the rubric to recommend one vendor",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly prescribes a coordinator assigning each vendor to a separate subagent with an isolated context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_scores",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "require each subagent to return rubric scores with cited evidence",
+      "quotation": "Requiring rubric scores with cited evidence gives the coordinator compact, comparable results instead of four long transcripts.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly requires rubric scores supported by cited evidence from each subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_solution_compare",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "compare those scores against the 12-point security rubric to recommend one vendor",
+      "quotation": "A procurement team asks Claude to score four vendors against a 12-point security rubric and recommend one.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question specifies the 12-point security rubric and recommendation, while the explanation directs the coordinator to compare results using that rubric.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_cs_context_window",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "Earlier single-agent runs mixed evidence between vendors and filled the context window before scoring finished.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the context window filling before scoring finished as a problem.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_cs_parallelization",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "parallelization",
+      "quotation": "The four vendor reviews are independent, well-scoped subtasks, which is the parallelization pattern Anthropic recommends for multiagent work.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies independent vendor reviews as a parallelization pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agent_coordinator",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "coordinator",
+      "quotation": "The coordinator then applies the single rubric to all four result sets and produces one accountable recommendation, which is the synthesis step the procurement team asked for.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The coordinator applies the rubric to the vendor results and produces the recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agent_subagent",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagent",
+      "quotation": "Giving each vendor its own subagent keeps that vendor's documents in an isolated context, so evidence cannot leak between reviews.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The design assigns each vendor review to a separate subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agent_isolated_context",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "isolated context",
+      "quotation": "Giving each vendor its own subagent keeps that vendor's documents in an isolated context, so evidence cannot leak between reviews.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Each subagent uses an isolated context for its vendor's documents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_agent_synthesis",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "synthesis",
+      "quotation": "The coordinator then applies the single rubric to all four result sets and produces one accountable recommendation, which is the synthesis step the procurement team asked for.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The coordinator synthesizes the four result sets into one recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_rec_delegate",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Delegate independent, well-scoped vendor reviews to separate subagents with isolated contexts.",
+      "quotation": "The four vendor reviews are independent, well-scoped subtasks, which is the parallelization pattern Anthropic recommends for multiagent work.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The quotation supports delegating independent vendor reviews; the explanation also explicitly supports separate subagents and isolated contexts.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_rec_scores",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Require each subagent to return rubric scores with cited evidence.",
+      "quotation": "Requiring rubric scores with cited evidence gives the coordinator compact, comparable results instead of four long transcripts.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports requiring rubric scores with cited evidence from each subagent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_rec_synthesis",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Apply the same rubric to all four result sets and produce one recommendation.",
+      "quotation": "The coordinator then applies the single rubric to all four result sets and produces one accountable recommendation, which is the synthesis step the procurement team asked for.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly supports applying one rubric to all four result sets and producing one recommendation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_link_delegate",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Multiagent orchestration – What to delegate https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#what-to-delegate",
+      "quotation": "Claude Platform documentation: Multiagent orchestration – What to delegate",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied source title directly concerns choosing work to delegate, relevant to assigning independent vendor reviews to subagents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q8_link_parallelization",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Anthropic Engineering: Building Effective AI Agents – Workflow: Parallelization https://www.anthropic.com/engineering/building-effective-agents#workflow-parallelization",
+      "quotation": "Anthropic Engineering: Building Effective AI Agents – Workflow: Parallelization",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied source title directly concerns parallelization, relevant to running independent vendor reviews concurrently.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The sentence attributes the failures to independent vendor reviews; the source attributes them to earlier single-agent runs. The situation omits the procurement team's goal of scoring four vendors against a 12-point security rubric and recommending one.",
+        "issues": [
+          "The sentence attributes the failures to independent vendor reviews; the source attributes them to earlier single-agent runs.",
+          "The situation omits the procurement team's goal of scoring four vendors against a 12-point security rubric and recommending one."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits parallel delegation and cited, compact rubric-score returns, both central to the execution design.",
+        "issues": [
+          "The field omits parallel delegation and cited, compact rubric-score returns, both central to the execution design."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied Orchestrator-workers reference, which is relevant to the coordinator and subagent design.",
+        "issues": [
+          "The field omits the supplied Orchestrator-workers reference, which is relevant to the coordinator and subagent design."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

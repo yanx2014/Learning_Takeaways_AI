@@ -1,0 +1,422 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 42,
+    "question_start": 83048,
+    "question_end": 85518,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "start": 84679,
+        "end": 84843,
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "start": 84843,
+        "end": 85066,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "start": 85066,
+        "end": 85279,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai#global-multi-region-and-regional-endpoints",
+        "start": 85279,
+        "end": 85512,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 42,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt evaluations"
+    ],
+    "cs_concepts": [
+      "functional requirement",
+      "acceptance tests",
+      "accuracy",
+      "infrastructure availability requirement",
+      "uptime",
+      "failover tests"
+    ],
+    "situation": "A support assistant must assign each incoming ticket one of six routing labels, while the service must continue accepting tickets if a cloud region fails.",
+    "solution": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests.",
+    "recommendations": [
+      "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests.",
+      "Check whether representative tickets receive the expected labels against a measurable target, such as accuracy on a labeled ticket set.",
+      "Keep task-specific metrics such as accuracy separate from operational metrics such as uptime so each team has a requirement it can own and a test it can run."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+        "source_sections": [
+          "explanation"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Define your success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#define-your-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Define success criteria and build evaluations – Common success criteria",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests#common-success-criteria",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Claude on Vertex AI – Global, multi-region, and regional endpoints",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/claude-on-vertex-ai#global-multi-region-and-regional-endpoints",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q42_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt evaluations",
+      "quotation": "That makes it an infrastructure availability requirement, verified with uptime targets and failover exercises rather than prompt evaluations.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 35,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 35/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 35,
+        "relevance_explanation": "The source explicitly mentions prompt evaluations, but says they are not the appropriate verification method for regional failover.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "functional requirement",
+      "quotation": "Ticket labeling describes what the assistant must do with each input, so it is a functional requirement.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly classifies ticket labeling as a functional requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "acceptance tests",
+      "quotation": "Its acceptance tests check whether representative tickets receive the expected labels against a measurable target, such as accuracy on a labeled ticket set.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Acceptance tests verify whether representative tickets receive the expected labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "accuracy",
+      "quotation": "Its acceptance tests check whether representative tickets receive the expected labels against a measurable target, such as accuracy on a labeled ticket set.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Accuracy measures labeling performance against a labeled ticket set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "infrastructure availability requirement",
+      "quotation": "That makes it an infrastructure availability requirement, verified with uptime targets and failover exercises rather than prompt evaluations.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source explicitly classifies continued operation during a regional failure as an infrastructure availability requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "uptime",
+      "quotation": "Anthropic's success-criteria guidance separates task-specific metrics such as accuracy from operational metrics such as uptime.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Uptime is an operational metric used to verify the availability requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_concepts_6",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "failover tests",
+      "quotation": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer identifies failover tests as verification for the infrastructure availability requirement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A support assistant must assign each incoming ticket one of six routing labels",
+      "quotation": "the assistant must assign every incoming ticket one of six routing labels",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the assistant to assign every incoming ticket one of six routing labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the service must continue accepting tickets if a cloud region fails",
+      "quotation": "the service must keep accepting tickets if one cloud region fails",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires the service to keep accepting tickets if one cloud region fails.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests",
+      "quotation": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly classifies ticket labeling as a functional requirement verified by label-accuracy acceptance tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "regional failover as an infrastructure availability requirement verified with uptime and failover tests",
+      "quotation": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly classifies regional failover as an infrastructure availability requirement verified by uptime and failover tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests.",
+      "quotation": "Treat ticket labeling as a functional requirement with label-accuracy acceptance tests, and regional failover as an infrastructure availability requirement verified with uptime and failover tests",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends these classifications and corresponding accuracy, uptime, and failover tests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Check whether representative tickets receive the expected labels against a measurable target, such as accuracy on a labeled ticket set.",
+      "quotation": "Its acceptance tests check whether representative tickets receive the expected labels against a measurable target, such as accuracy on a labeled ticket set.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends testing representative tickets against expected labels and a measurable accuracy target.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep task-specific metrics such as accuracy separate from operational metrics such as uptime so each team has a requirement it can own and a test it can run.",
+      "quotation": "Anthropic's success-criteria guidance separates task-specific metrics such as accuracy from operational metrics such as uptime. Keeping the categories apart gives each team a requirement it can own and a test it can run.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this separation to Anthropic's guidance and states that it gives teams owned requirements and runnable tests.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 35,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "The source mentions prompt evaluations only to distinguish them from the appropriate tests for regional failover; their relevance to the requirement is limited."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits regional failover, the general availability mechanism central to the second requirement.",
+        "issues": [
+          "The field omits regional failover, the general availability mechanism central to the second requirement."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 35,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 1 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

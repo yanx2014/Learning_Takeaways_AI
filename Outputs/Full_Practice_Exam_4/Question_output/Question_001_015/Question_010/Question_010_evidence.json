@@ -1,0 +1,384 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 10,
+  "takeaway": {
+    "situation": "About 2% of repeated byte-identical ticket-classification requests to one pinned Claude model snapshot return different labels.",
+    "solution": "Each token is sampled from a probability distribution, so identical requests can still diverge; measure label consistency on an evaluation set, then add labeled examples of borderline tickets to the prompt.",
+    "cs_concepts": [
+      "probability distribution",
+      "sampling",
+      "deterministic"
+    ],
+    "agentic_engineering_concepts": [
+      "evaluation set",
+      "label consistency",
+      "labeled examples",
+      "constrained output format"
+    ],
+    "recommendations": [
+      "Measure how often labels disagree across a representative evaluation set and which ticket types cause it.",
+      "Use clear label definitions, labeled examples of borderline tickets, and a constrained output format in the prompt.",
+      "Re-measure on the same set to determine whether the change worked."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Increase output consistency",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+        "source_sections": [
+          "explanation"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q10_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "About 2% of repeated byte-identical ticket-classification requests to one pinned Claude model snapshot return different labels.",
+      "quotation": "A ticket-classification service sends byte-identical requests, with the same prompt and parameters, to one pinned Claude model snapshot. About 2% of repeated calls return a different label.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately restates the question’s identical requests, pinned model snapshot, and approximately 2% label disagreement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Each token is sampled from a probability distribution, so identical requests can still diverge",
+      "quotation": "Each token is sampled from a probability distribution, so identical requests can still diverge",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer and explains why identical requests can produce different labels.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "measure label consistency on an evaluation set",
+      "quotation": "measure label consistency on an evaluation set",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s recommended first step.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then add labeled examples of borderline tickets to the prompt",
+      "quotation": "then add labeled examples of borderline tickets to the prompt",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the correct answer’s proposed prompt improvement.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "probability distribution",
+      "quotation": "Claude generates text by sampling each next token from a probability distribution.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a probability distribution as the basis for selecting each next token.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "sampling",
+      "quotation": "Claude generates text by sampling each next token from a probability distribution.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes sampling each next token.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "deterministic",
+      "quotation": "outputs are not fully deterministic even at the lowest temperature.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly discusses determinism, stating that outputs are not fully deterministic even at the lowest temperature.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "evaluation set",
+      "quotation": "measure label consistency on an evaluation set",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends measuring label consistency on an evaluation set.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "label consistency",
+      "quotation": "measure label consistency on an evaluation set",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies label consistency as the measurement of interest.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "labeled examples",
+      "quotation": "labeled examples of borderline tickets",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends adding labeled examples of borderline tickets to the prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "constrained output format",
+      "quotation": "a constrained output format",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a constrained output format to improve consistency.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Measure how often labels disagree across a representative evaluation set and which ticket types cause it.",
+      "quotation": "The right first step is to measure how often labels disagree across a representative evaluation set and which ticket types cause it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends measuring disagreement across a representative evaluation set and identifying the ticket types responsible.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use clear label definitions, labeled examples of borderline tickets, and a constrained output format in the prompt.",
+      "quotation": "Consistency then improves through the prompt: clear label definitions, labeled examples of borderline tickets, and a constrained output format.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends all three prompt changes and attributes the consistency guidance to Claude Platform documentation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Re-measure on the same set to determine whether the change worked.",
+      "quotation": "Re-measuring on the same set shows whether the change worked.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends re-measuring on the same set to assess whether the change worked.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Increase output consistency — https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "quotation": "Claude Platform documentation: Increase output consistency",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The link exactly matches the documentation title and URL listed for the explanation and directly relates to output consistency.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits clear label definitions and re-measuring consistency on the same evaluation set after prompt changes.",
+        "issues": [
+          "The field omits clear label definitions and re-measuring consistency on the same evaluation set after prompt changes."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The field omits three links listed in the question extraction's references: Temperature, Constrain with examples, and Multiple conversational turns.",
+        "issues": [
+          "The field omits three links listed in the question extraction's references: Temperature, Constrain with examples, and Multiple conversational turns."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

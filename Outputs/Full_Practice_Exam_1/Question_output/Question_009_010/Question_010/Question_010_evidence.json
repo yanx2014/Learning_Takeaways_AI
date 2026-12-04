@@ -1,0 +1,475 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 10,
+  "takeaway": {
+    "situation": "A team’s large TypeScript monorepo sessions spend many tokens on grep searches and reading several candidate files, while its 600-line CLAUDE.md includes detailed monthly database-migration and release procedures.",
+    "solution": "Install a code intelligence plugin for TypeScript to navigate symbols with go-to-definition instead of grepping and reading candidate files, and move the migration and release procedures from CLAUDE.md into skills that load only when invoked while keeping CLAUDE.md to the essentials.",
+    "cs_concepts": [
+      "TypeScript monorepo",
+      "grep searches",
+      "go-to-definition",
+      "language servers",
+      "type errors"
+    ],
+    "agentic_engineering_concepts": [
+      "code intelligence plugin",
+      "CLAUDE.md",
+      "skills",
+      "context"
+    ],
+    "recommendations": [
+      "Install a code intelligence plugin for typed languages.",
+      "Move specialized instructions such as database migrations into skills, which load on demand only when invoked.",
+      "Keep CLAUDE.md under 200 lines with only essentials."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Manage costs effectively – Install code intelligence plugins for typed languages",
+        "url": "https://code.claude.com/docs/en/costs#install-code-intelligence-plugins-for-typed-languages",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Manage costs effectively – Move instructions from CLAUDE.md to skills",
+        "url": "https://code.claude.com/docs/en/costs#move-instructions-from-claude-md-to-skills",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Manage costs effectively – Reduce token usage",
+        "url": "https://code.claude.com/docs/en/costs#reduce-token-usage",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q10_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team’s large TypeScript monorepo sessions spend many tokens on grep searches and reading several candidate files",
+      "quotation": "A team uses Claude Code in a large TypeScript monorepo. Sessions spend many tokens on grep searches followed by reading several candidate files",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim precisely restates the question’s monorepo context and token-intensive grep-and-candidate-file reading pattern.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its 600-line CLAUDE.md includes detailed monthly database-migration and release procedures",
+      "quotation": "the 600-line CLAUDE.md includes detailed database-migration and release procedures used once a month",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim accurately preserves the file length, procedure types, detail level, and monthly usage stated in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Install a code intelligence plugin for TypeScript to navigate symbols with go-to-definition instead of grepping and reading candidate files",
+      "quotation": "Install a code intelligence plugin for TypeScript, so Claude navigates symbols with go-to-definition instead of grepping and reading candidate files",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field reproduces the supported recommendation and its token-saving go-to-definition rationale without material alteration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "move the migration and release procedures from CLAUDE.md into skills that load only when invoked while keeping CLAUDE.md to the essentials",
+      "quotation": "Move the migration and release procedures from CLAUDE.md into skills, which load only when invoked, and keep CLAUDE.md to the essentials",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field accurately preserves the supported on-demand skills recommendation and the instruction to retain only essentials in CLAUDE.md.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "TypeScript monorepo",
+      "quotation": "TypeScript monorepo",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies the team’s codebase as a TypeScript monorepo.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "grep searches",
+      "quotation": "grep searches",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes token-consuming grep searches followed by reading candidate files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "go-to-definition",
+      "quotation": "go-to-definition",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends go-to-definition as the symbol-navigation replacement for grepping.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_concept_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "language servers",
+      "quotation": "Installed language servers also report type errors after edits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that installed language servers provide diagnostic reporting after edits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_cs_concept_5",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "type errors",
+      "quotation": "Installed language servers also report type errors after edits",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says language servers report type errors after edits.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_concept_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "code intelligence plugin",
+      "quotation": "Install a code intelligence plugin for TypeScript",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a TypeScript code intelligence plugin for precise symbol navigation and reduced token-consuming searches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_concept_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "CLAUDE.md loads into context at session start",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies CLAUDE.md as session-start context whose contents should be limited to essential instructions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_concept_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "skills",
+      "quotation": "skills, which load on demand only when invoked",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends skills for specialized procedures because they load only when invoked.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_agentic_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context",
+      "quotation": "CLAUDE.md loads into context at session start",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Context is directly relevant because the explanation contrasts CLAUDE.md loading at session start with skills loading on demand.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Install a code intelligence plugin for typed languages.",
+      "quotation": "Claude Code's cost guidance recommends code intelligence plugins for typed languages.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The explanation explicitly recommends code intelligence plugins for typed languages, directly supporting the claim despite omitting the TypeScript-specific navigation rationale.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Move specialized instructions such as database migrations into skills, which load on demand only when invoked.",
+      "quotation": "The guidance recommends moving specialized instructions such as PR reviews or database migrations into skills, which load on demand only when invoked.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 92,
+        "explanation": "Exact quotation match; semantic relevance 92/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 92,
+        "relevance_explanation": "The explanation directly supports moving database-migration instructions into on-demand skills, but the claim omits the question’s release procedures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Keep CLAUDE.md under 200 lines with only essentials.",
+      "quotation": "It also suggests keeping CLAUDE.md under 200 lines with only essentials",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends keeping CLAUDE.md under 200 lines and limited to essentials.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Manage costs effectively – Install code intelligence plugins for typed languages — https://code.claude.com/docs/en/costs#install-code-intelligence-plugins-for-typed-languages",
+      "quotation": "https://code.claude.com/docs/en/costs#install-code-intelligence-plugins-for-typed-languages",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the link supporting installation of code intelligence plugins for typed languages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Manage costs effectively – Move instructions from CLAUDE.md to skills — https://code.claude.com/docs/en/costs#move-instructions-from-claude-md-to-skills",
+      "quotation": "https://code.claude.com/docs/en/costs#move-instructions-from-claude-md-to-skills",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the link supporting moving specialized CLAUDE.md instructions into on-demand skills.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q10_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Manage costs effectively – Reduce token usage — https://code.claude.com/docs/en/costs#reduce-token-usage",
+      "quotation": "https://code.claude.com/docs/en/costs#reduce-token-usage",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quoted URL exactly matches the general Claude Code guidance link for reducing token usage.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field presents three recommendations for a select-two question by splitting the CLAUDE.md/skills change into two overlapping items. The migration-to-skills recommendation omits the equally required release procedures from the extracted correct answer.",
+        "issues": [
+          "The field presents three recommendations for a select-two question by splitting the CLAUDE.md/skills change into two overlapping items.",
+          "The migration-to-skills recommendation omits the equally required release procedures from the extracted correct answer."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

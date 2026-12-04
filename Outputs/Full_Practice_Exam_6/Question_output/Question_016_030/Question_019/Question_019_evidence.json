@@ -1,0 +1,463 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 19,
+    "question_start": 37605,
+    "question_end": 39339,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+        "start": 38829,
+        "end": 38994,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals#api-response-format",
+        "start": 38994,
+        "end": 39206,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "start": 39206,
+        "end": 39333,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 19,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "refusal traces",
+      "system prompts",
+      "prior messages",
+      "retrieved text"
+    ],
+    "cs_concepts": [
+      "request IDs",
+      "stop_reason",
+      "streaming",
+      "stop_details"
+    ],
+    "situation": "A Claude equipment assistant is refusing previously permitted maintenance questions, and the flagged requests have not been reviewed.",
+    "solution": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details, including stop_reason refusal and streaming stop_details, and compare them against a successful trace to narrow the likely trigger before changing prompts or models.",
+    "recommendations": [
+      "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger.",
+      "Compare against a successful trace to narrow the cause to test.",
+      "Change prompts or models only after inspecting and comparing the traces."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Handling stop reasons – refusal",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#refusal",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Streaming refusals – API response format",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals#api-response-format",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Errors – Request ID",
+        "url": "https://platform.claude.com/docs/en/api/errors#request-id",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q19_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "refusal traces",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Refusal traces capture the model application's inputs and outputs for investigating refusals.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompts",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "System prompts provide instructions that may influence the assistant's refusal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prior messages",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Prior messages provide conversational context that may influence the assistant's refusal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "retrieved text",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Retrieved text supplies external context that may influence the assistant's refusal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "request IDs",
+      "quotation": "Monitoring already flags the affected requests by their request IDs",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Request IDs identify the affected requests and are a general request-tracking mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason",
+      "quotation": "a refusal returns stop_reason refusal",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "stop_reason is a response field that reports why generation stopped.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "streaming",
+      "quotation": "streaming refusals include a stop_details object with a category and explanation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Streaming is a general technique for delivering responses incrementally and determines the refusal response format described.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_details",
+      "quotation": "streaming refusals include a stop_details object with a category and explanation",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "stop_details is a response object containing structured category and explanation fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude equipment assistant is refusing previously permitted maintenance questions",
+      "quotation": "A Claude equipment assistant has started refusing some permitted maintenance questions that it answered without trouble last month.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the assistant now refuses some permitted maintenance questions it answered last month.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the flagged requests have not been reviewed",
+      "quotation": "Monitoring already flags the affected requests by their request IDs, but nobody has yet reviewed what those requests actually contained.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that affected requests are flagged by ID but their contents have not yet been reviewed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly calls for inspecting these components of the full refusal traces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "including stop_reason refusal and streaming stop_details",
+      "quotation": "a refusal returns stop_reason refusal, and streaming refusals include a stop_details object with a category and explanation that can point to the trigger",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies stop_reason refusal and streaming stop_details as relevant response details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "compare them against a successful trace to narrow the likely trigger",
+      "quotation": "Comparing against a successful trace then narrows the cause to test.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends comparing against a successful trace to narrow the cause.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "before changing prompts or models",
+      "quotation": "Only then should the team change prompts or models.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says to change prompts or models only after investigating the traces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger.",
+      "quotation": "Inspect the full refusal traces for system prompts, prior messages, retrieved text, and response details to locate the likely trigger",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends inspecting full refusal traces, including these components, to identify the likely trigger.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Compare against a successful trace to narrow the cause to test.",
+      "quotation": "Comparing against a successful trace then narrows the cause to test.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends comparison with a successful trace to narrow the cause to test.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q19_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Change prompts or models only after inspecting and comparing the traces.",
+      "quotation": "Only then should the team change prompts or models.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation advises changing prompts or models only after inspecting and comparing traces.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits response details, which are inspected as part of the model's refusal behavior, and comparing against a successful trace to narrow the cause.",
+        "issues": [
+          "The field omits response details, which are inspected as part of the model's refusal behavior, and comparing against a successful trace to narrow the cause."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

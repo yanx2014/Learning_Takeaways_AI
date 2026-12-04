@@ -1,0 +1,435 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 20,
+  "takeaway": {
+    "situation": "An unattended Claude Code session opened a pull request for a rate-limiter feature, but its own tests alone do not provide a dependable review.",
+    "solution": "Have Claude iterate against independent checks such as the existing test suite and build before opening the pull request, then have a subagent review the diff in a fresh context against the plan and requirements, followed by human review of its findings and the diff.",
+    "cs_concepts": [
+      "rate-limiter",
+      "test suite",
+      "build",
+      "diff"
+    ],
+    "agentic_engineering_concepts": [
+      "independent checks",
+      "fresh context",
+      "adversarial review"
+    ],
+    "recommendations": [
+      "Give Claude a way to verify its work with a test suite, build, or another pass-or-fail check, and have it iterate until the check passes.",
+      "Use the existing test suite and build, not only tests written in the same session, to provide an independent signal.",
+      "Before treating a task as done, have a subagent review the diff in a fresh context against the plan and criteria.",
+      "Complete a human review of the subagent's findings and the diff."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Give Claude a way to verify its work",
+        "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Add an adversarial review step",
+        "url": "https://code.claude.com/docs/en/best-practices#add-an-adversarial-review-step",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q20_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An unattended Claude Code session opened a pull request for a rate-limiter feature",
+      "quotation": "Claude Code worked unattended overnight on a rate-limiter feature and opened a pull request touching fourteen files, including tests it wrote itself.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that Claude Code worked unattended on a rate-limiter feature and opened a pull request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "its own tests alone do not provide a dependable review",
+      "quotation": "The tech lead wants a dependable review process before approval, without trusting that the session's own tests prove the work correct.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The question states that the lead wants a dependable review without relying on the session's own tests as proof of correctness.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Have Claude iterate against independent checks such as the existing test suite and build before opening the pull request",
+      "quotation": "Give Claude a check it can run as part of the task, such as the existing test suite and build, so the session iterates until those independent checks pass before the pull request is opened",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The source supports using existing tests and builds before opening the pull request, but specifies iteration until the checks pass.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "have a subagent review the diff in a fresh context against the plan and requirements, followed by human review of its findings and the diff",
+      "quotation": "Have a subagent review the diff in a fresh context against the plan and requirements, then complete a human review of its findings and the diff",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source directly supports fresh-context subagent review against the plan and requirements, followed by human review of the findings and diff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "rate-limiter",
+      "quotation": "Claude Code worked unattended overnight on a rate-limiter feature and opened a pull request touching fourteen files, including tests it wrote itself.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies a rate-limiter as the feature under review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "test suite",
+      "quotation": "Anthropic's Claude Code guidance is to give Claude a way to verify its work: a test suite, a build, or another check that returns pass or fail.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies an existing test suite as an independent verification check.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "build",
+      "quotation": "Anthropic's Claude Code guidance is to give Claude a way to verify its work: a test suite, a build, or another check that returns pass or fail.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a build as a check that can verify the work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "diff",
+      "quotation": "The guidance also recommends an adversarial review step: before treating a task as done, have a subagent review the diff in a fresh context against the plan and the criteria.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends reviewing the diff against the plan and criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "independent checks",
+      "quotation": "Give Claude a check it can run as part of the task, such as the existing test suite and build, so the session iterates until those independent checks pass before the pull request is opened",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly recommends existing tests and builds as independent checks that Claude runs before opening the pull request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fresh context",
+      "quotation": "The guidance also recommends an adversarial review step: before treating a task as done, have a subagent review the diff in a fresh context against the plan and the criteria.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly calls for a subagent to review the diff in a fresh context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "adversarial review",
+      "quotation": "The guidance also recommends an adversarial review step: before treating a task as done, have a subagent review the diff in a fresh context against the plan and the criteria.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly describes an adversarial review of the diff against the plan and criteria.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give Claude a way to verify its work with a test suite, build, or another pass-or-fail check, and have it iterate until the check passes.",
+      "quotation": "Anthropic's Claude Code guidance is to give Claude a way to verify its work: a test suite, a build, or another check that returns pass or fail. Claude then runs the check, reads the result, and iterates until it passes.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a pass-or-fail check and iteration until it passes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the existing test suite and build, not only tests written in the same session, to provide an independent signal.",
+      "quotation": "Using the existing test suite and build, not only tests written in the same session, gives an independent signal.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly supports using the existing suite and build as an independent signal.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Before treating a task as done, have a subagent review the diff in a fresh context against the plan and criteria.",
+      "quotation": "The guidance also recommends an adversarial review step: before treating a task as done, have a subagent review the diff in a fresh context against the plan and the criteria.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a fresh-context subagent review against the plan and criteria before completion.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Complete a human review of the subagent's findings and the diff.",
+      "quotation": "Have a subagent review the diff in a fresh context against the plan and requirements, then complete a human review of its findings and the diff",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly calls for human review of the subagent's findings and the diff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Best practices for Claude Code – Give Claude a way to verify its work: https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work",
+      "quotation": "https://code.claude.com/docs/en/best-practices#give-claude-a-way-to-verify-its-work",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and targets the verification practice central to the first correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q20_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Best practices for Claude Code – Add an adversarial review step: https://code.claude.com/docs/en/best-practices#add-an-adversarial-review-step",
+      "quotation": "https://code.claude.com/docs/en/best-practices#add-an-adversarial-review-step",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL exactly matches the link and targets the adversarial review practice central to the second correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits that Claude should iterate until the independent checks pass before opening the pull request.",
+        "issues": [
+          "The field omits that Claude should iterate until the independent checks pass before opening the pull request."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits human review of the subagent's findings and the diff, a required part of the second practice.",
+        "issues": [
+          "The field omits human review of the subagent's findings and the diff, a required part of the second practice."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The recommendations omit that the existing suite and build should pass before the pull request is opened.",
+        "issues": [
+          "The recommendations omit that the existing suite and build should pass before the pull request is opened."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the supplied reference to the Claude Code documentation section on avoiding common failure patterns.",
+        "issues": [
+          "The field omits the supplied reference to the Claude Code documentation section on avoiding common failure patterns."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 4 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

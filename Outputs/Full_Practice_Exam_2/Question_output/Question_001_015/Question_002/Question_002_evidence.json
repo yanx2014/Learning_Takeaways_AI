@@ -1,0 +1,422 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 2,
+    "question_start": 1828,
+    "question_end": 3667,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#let-claude-interview-you",
+        "start": 3120,
+        "end": 3295,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#manage-context-aggressively",
+        "start": 3295,
+        "end": 3476,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices#avoid-common-failure-patterns",
+        "start": 3476,
+        "end": 3661,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 2,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "AskUserQuestion",
+      "self-contained SPEC.md",
+      "fresh session",
+      "clean context"
+    ],
+    "cs_concepts": [
+      "edge cases",
+      "interfaces",
+      "end-to-end verification"
+    ],
+    "situation": "A customer data-export feature has only a two-line ticket, while earlier attempts went off course when unstated edge cases surfaced after the session's context had filled with exploration.",
+    "solution": "Ask Claude to interview the developer using AskUserQuestion about implementation, UI, edge cases, and tradeoffs, write a self-contained SPEC.md naming files, interfaces, scope exclusions, and an end-to-end verification step, then implement it in a fresh session with the spec as its reference.",
+    "recommendations": [
+      "For larger features, have Claude interview you using AskUserQuestion about implementation, UI, edge cases, and tradeoffs, then write a complete spec to SPEC.md.",
+      "Make specs self-contained by naming the files and interfaces involved, stating what is out of scope, and ending with an end-to-end verification step.",
+      "Implement the spec in a fresh session so Claude has clean context focused on the work, with the spec as its reference."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Let Claude interview you",
+        "url": "https://code.claude.com/docs/en/best-practices#let-claude-interview-you",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Manage context aggressively",
+        "url": "https://code.claude.com/docs/en/best-practices#manage-context-aggressively",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Best practices for Claude Code – Avoid common failure patterns",
+        "url": "https://code.claude.com/docs/en/best-practices#avoid-common-failure-patterns",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q2_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "AskUserQuestion",
+      "quotation": "Claude interviews you first using the AskUserQuestion tool.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies AskUserQuestion as the tool Claude uses to interview the developer about requirements.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "self-contained SPEC.md",
+      "quotation": "write a self-contained SPEC.md, then implement it in a fresh session",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The self-contained SPEC.md preserves requirements as the agent's reference for implementation in a subsequent session.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fresh session",
+      "quotation": "Implementing in a fresh session gives Claude clean context focused on the work, with the spec as its reference",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "A fresh session resets the working context before Claude implements the specification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "clean context",
+      "quotation": "Implementing in a fresh session gives Claude clean context focused on the work, with the spec as its reference",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Clean context keeps Claude focused on implementation while using the specification as its reference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "edge cases",
+      "quotation": "unstated edge cases surfaced halfway through implementation",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies edge cases as implementation problems that should be considered early.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "interfaces",
+      "quotation": "they name the files and interfaces involved",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation identifies interfaces as technical elements a specification should name.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "end-to-end verification",
+      "quotation": "end with an end-to-end verification step",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an end-to-end verification step in the specification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A customer data-export feature has only a two-line ticket",
+      "quotation": "a customer data-export feature, but the requirements exist only as a two-line ticket",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the customer data-export feature's requirements exist only as a two-line ticket.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "earlier attempts went off course when unstated edge cases surfaced after the session's context had filled with exploration",
+      "quotation": "Earlier attempts at similar features went off course because unstated edge cases surfaced halfway through implementation, after the session's context had filled with exploration.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question attributes earlier failures on similar features to unstated edge cases surfacing after exploration filled the session's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Ask Claude to interview the developer using AskUserQuestion about implementation, UI, edge cases, and tradeoffs",
+      "quotation": "It asks about implementation, UI, edge cases, and tradeoffs you may not have considered",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an AskUserQuestion interview covering implementation, UI, edge cases, and tradeoffs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "write a self-contained SPEC.md naming files, interfaces, scope exclusions, and an end-to-end verification step",
+      "quotation": "The most useful specs are self-contained: they name the files and interfaces involved, state what is out of scope, and end with an end-to-end verification step.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies a self-contained SPEC.md that names files and interfaces, states exclusions, and ends with end-to-end verification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then implement it in a fresh session with the spec as its reference",
+      "quotation": "Implementing in a fresh session gives Claude clean context focused on the work, with the spec as its reference",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends implementing in a fresh session with the spec as the reference to provide clean context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "For larger features, have Claude interview you using AskUserQuestion about implementation, UI, edge cases, and tradeoffs, then write a complete spec to SPEC.md.",
+      "quotation": "Claude Code's best practices recommend that, for larger features, Claude interviews you first using the AskUserQuestion tool. It asks about implementation, UI, edge cases, and tradeoffs you may not have considered, then writes a complete spec to SPEC.md.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends an AskUserQuestion interview covering these topics and producing SPEC.md for larger features.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Make specs self-contained by naming the files and interfaces involved, stating what is out of scope, and ending with an end-to-end verification step.",
+      "quotation": "The most useful specs are self-contained: they name the files and interfaces involved, state what is out of scope, and end with an end-to-end verification step.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies these elements as characteristics of useful, self-contained specs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Implement the spec in a fresh session so Claude has clean context focused on the work, with the spec as its reference.",
+      "quotation": "Implementing in a fresh session gives Claude clean context focused on the work, with the spec as its reference, which avoids the context problem from earlier attempts.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends a fresh implementation session for clean context with the spec as reference.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 90,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 50,
+  "takeaway": {
+    "situation": "An Agent SDK coding assistant handles file and shell tools less carefully after its coding standards are passed as a custom systemPrompt string.",
+    "solution": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance.",
+    "cs_concepts": [
+      "systemPrompt",
+      "system prompt",
+      "file and shell tools"
+    ],
+    "agentic_engineering_concepts": [
+      "claude_code system prompt preset",
+      "append",
+      "tool guidance",
+      "safety instructions"
+    ],
+    "recommendations": [
+      "Use the claude_code system prompt preset with append for a coding tool that needs product-specific rules such as coding standards."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Modifying system prompts – Decide on a starting point",
+        "url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#decide-on-a-starting-point",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Modifying system prompts – Append to the claude_code preset",
+        "url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#append-to-the-claude_code-preset",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Modifying system prompts – Custom system prompts",
+        "url": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#custom-system-prompts",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q50_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An Agent SDK coding assistant handles file and shell tools less carefully after its coding standards are passed as a custom systemPrompt string",
+      "quotation": "A team builds an internal coding assistant on the Agent SDK and passes its coding standards as a custom systemPrompt string. Since then, the agent handles its file and shell tools less carefully than Claude Code does.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes the custom systemPrompt and the subsequent less careful handling of file and shell tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use the claude_code system prompt preset",
+      "quotation": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends using the claude_code system prompt preset.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "add the coding standards in its append field",
+      "quotation": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to add the coding standards in the preset's append field.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keeping the default guidance",
+      "quotation": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly says to keep the default guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "systemPrompt",
+      "quotation": "A custom string passed as systemPrompt replaces the default prompt entirely.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies systemPrompt as the parameter whose custom string replaces the default prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "system prompt",
+      "quotation": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a system prompt preset to retain default guidance.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "file and shell tools",
+      "quotation": "Since then, the agent handles its file and shell tools less carefully than Claude Code does.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies file and shell tools as the affected tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "claude_code system prompt preset",
+      "quotation": "Use the claude_code system prompt preset and add the coding standards in its append field, keeping the default guidance",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends the claude_code system prompt preset.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "append",
+      "quotation": "The documentation recommends the claude_code preset with append for a coding tool that needs product-specific rules such as coding standards.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends append to add product-specific coding standards to the preset.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool guidance",
+      "quotation": "The team then becomes responsible for the tool guidance and safety instructions that Claude Code's prompt normally supplies, which explains the change in behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies tool guidance as part of the prompt that a custom string replaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "safety instructions",
+      "quotation": "The team then becomes responsible for the tool guidance and safety instructions that Claude Code's prompt normally supplies, which explains the change in behavior.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies safety instructions as part of the prompt that a custom string replaces.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use the claude_code system prompt preset with append for a coding tool that needs product-specific rules such as coding standards.",
+      "quotation": "The documentation recommends the claude_code preset with append for a coding tool that needs product-specific rules such as coding standards.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends the claude_code preset with append for coding tools requiring product-specific rules such as coding standards.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Modifying system prompts – Decide on a starting point: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#decide-on-a-starting-point",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#decide-on-a-starting-point",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference URL points to the starting-point section, relevant to choosing a system prompt configuration for the coding assistant.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Modifying system prompts – Append to the claude_code preset: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#append-to-the-claude_code-preset",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#append-to-the-claude_code-preset",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied reference URL identifies the preset append section, directly matching the recommended solution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q50_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Modifying system prompts – Custom system prompts: https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#custom-system-prompts",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/modifying-system-prompts#custom-system-prompts",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The supplied reference URL identifies the custom system prompts section, relevant to the team's current configuration and its consequences.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): “systemPrompt” and “system prompt” substantially duplicate the same concept. The field omits the claude_code preset and append customization, which are central to the solution.",
+        "issues": [
+          "“systemPrompt” and “system prompt” substantially duplicate the same concept.",
+          "The field omits the claude_code preset and append customization, which are central to the solution."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

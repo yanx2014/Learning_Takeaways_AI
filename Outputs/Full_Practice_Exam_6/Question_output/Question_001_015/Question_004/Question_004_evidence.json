@@ -1,0 +1,382 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 4,
+    "question_start": 6682,
+    "question_end": 8328,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks#prompt-based-hooks",
+        "start": 7901,
+        "end": 8040,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks#how-prompt-based-hooks-work",
+        "start": 8040,
+        "end": 8197,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/hooks#hook-events",
+        "start": 8197,
+        "end": 8322,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 4,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "Stop hook",
+      "prompt-based hooks",
+      "hook input",
+      "Agent hooks"
+    ],
+    "cs_concepts": [
+      "structured JSON"
+    ],
+    "situation": "Claude Code stops before completing multi-part requests whose completion depends on reading the conversation rather than checking files or exit codes.",
+    "solution": "Configure a Stop hook of type prompt that sends the hook input and the team's prompt to a Claude model, which returns structured JSON with a decision on whether to continue based on whether the conversation's request is complete.",
+    "recommendations": [
+      "Use a Stop hook of type prompt to judge whether a conversation's request is complete when the check requires only configuration.",
+      "Consider Agent hooks when the check needs tool access."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Prompt-based hooks",
+        "url": "https://code.claude.com/docs/en/hooks#prompt-based-hooks",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – How prompt-based hooks work",
+        "url": "https://code.claude.com/docs/en/hooks#how-prompt-based-hooks-work",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hooks reference – Hook events",
+        "url": "https://code.claude.com/docs/en/hooks#hook-events",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q4_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Stop hook",
+      "quotation": "A Stop hook of type prompt",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The Stop hook triggers the completion check when Claude Code stops, making it central to the requested setup.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt-based hooks",
+      "quotation": "prompt-based hooks (type: \"prompt\") that use an LLM to evaluate whether to allow or block an action",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Prompt-based hooks use a model to decide whether an action should proceed, directly matching the requested completion judgment.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hook input",
+      "quotation": "A prompt-based hook sends the hook input and your prompt to a Claude model",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "Hook input supplies context to the model evaluating whether Claude Code should continue.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Agent hooks",
+      "quotation": "Agent hooks are an option when the check needs tool access.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 70/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 70,
+        "relevance_explanation": "Agent hooks are a relevant alternative when the completion check requires tool access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "structured JSON",
+      "quotation": "A prompt-based hook sends the hook input and your prompt to a Claude model, which responds with structured JSON containing a decision that Claude Code processes.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly identifies structured JSON as the format containing the model's decision.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude Code stops before completing multi-part requests",
+      "quotation": "Claude Code to keep working when it stops before finishing each item in a multi-part request",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that Claude Code stops before finishing each item in a multi-part request.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "whose completion depends on reading the conversation rather than checking files or exit codes",
+      "quotation": "Whether the work is complete depends on reading the conversation, not on any file or exit code a shell script could check.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question says completion depends on reading the conversation rather than checking files or exit codes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Configure a Stop hook of type prompt",
+      "quotation": "A Stop hook of type prompt",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies a Stop hook of type prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "sends the hook input and the team's prompt to a Claude model",
+      "quotation": "sends the hook input and the team's prompt to a Claude model",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly states that the hook sends its input and the team's prompt to a Claude model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "returns structured JSON with a decision on whether to continue",
+      "quotation": "which responds with structured JSON containing a decision that Claude Code processes.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation specifies structured JSON containing a decision, and the correct answer identifies it as a decision on whether to continue.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "based on whether the conversation's request is complete",
+      "quotation": "That fits a judgment about whether the conversation's request is complete, which a shell script cannot make reliably, and it needs only configuration.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the hook fits judging whether the conversation's request is complete.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use a Stop hook of type prompt to judge whether a conversation's request is complete when the check requires only configuration.",
+      "quotation": "That fits a judgment about whether the conversation's request is complete, which a shell script cannot make reliably, and it needs only configuration.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends a prompt-based Stop hook for judging conversation completion using configuration.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q4_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Consider Agent hooks when the check needs tool access.",
+      "quotation": "Agent hooks are an option when the check needs tool access.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies Agent hooks as an option when a check needs tool access.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the team's preference for configuration over custom code.",
+        "issues": [
+          "The situation omits the team's preference for configuration over custom code."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 70,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 1 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

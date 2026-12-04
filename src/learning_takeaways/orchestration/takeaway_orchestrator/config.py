@@ -2,7 +2,10 @@
 from __future__ import annotations
 
 import os
-import tomllib
+try:
+    import tomllib
+except ModuleNotFoundError:  # Python 3.10 uses the compatible backport.
+    import tomli as tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -52,8 +55,8 @@ class OrchestratorConfig:
         self.verifier.validate()
         if not 1 <= self.max_attempts <= 10:
             raise ValueError("max_attempts must be between 1 and 10.")
-        if self.group_size < 1 or self.max_workers < 1:
-            raise ValueError("group_size and max_workers must be positive.")
+        if not 1 <= self.group_size <= 3 or not 1 <= self.max_workers <= 5:
+            raise ValueError("group_size must be 1-3 and max_workers must be 1-5.")
 
 
 def _provider(data: dict[str, Any], defaults: ProviderConfig | None = None) -> ProviderConfig:

@@ -1,0 +1,405 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 39,
+    "question_start": 77434,
+    "question_end": 79477,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "start": 78854,
+        "end": 79033,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-and-prompt-caching",
+        "start": 79033,
+        "end": 79240,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#configuration-options-for-tool-result-clearing",
+        "start": 79240,
+        "end": 79471,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 39,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context-editing",
+      "clear_tool_uses_20250919",
+      "tool results",
+      "prompt caching"
+    ],
+    "cs_concepts": [
+      "cached prefix",
+      "cache rewrite",
+      "server-side"
+    ],
+    "situation": "A research agent’s frequent search and file-reading calls bring conversations close to the context limit, although Claude rarely needs processed tool results again and the team uses prompt caching.",
+    "solution": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value so each clearing frees enough tokens to justify the cache rewrite, using a small request change rather than custom trimming code.",
+    "recommendations": [
+      "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value, so each clearing frees enough tokens to justify the cache rewrite."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Context editing – Tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context editing – Context editing and prompt caching",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#context-editing-and-prompt-caching",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context editing – Configuration options for tool result clearing",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing#configuration-options-for-tool-result-clearing",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q39_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context-editing",
+      "quotation": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Context-editing directly addresses reclaiming an agent's conversation context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "clear_tool_uses_20250919",
+      "quotation": "The clear_tool_uses_20250919 strategy clears the oldest tool results once context grows past a configured threshold.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The named strategy clears old tool results from the agent's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "tool results",
+      "quotation": "The clear_tool_uses_20250919 strategy clears the oldest tool results once context grows past a configured threshold.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Tool results are the agent-generated context that the strategy clears.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "The team uses prompt caching and wants to reclaim context with minimal custom code.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Prompt caching affects how context clearing and cache rewrites interact in the agent's requests.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cached prefix",
+      "quotation": "Clearing invalidates the cached prefix",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The cached prefix is a general caching concept, and the explanation says clearing invalidates it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "cache rewrite",
+      "quotation": "so each clearing frees enough tokens to justify the cache rewrite",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Cache rewrite is a general caching operation explicitly described as a cost of clearing.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "server-side",
+      "quotation": "the clearing happens server-side",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 35,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 35/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 35,
+        "relevance_explanation": "The source describes clearing as server-side, but the term identifies its execution location rather than a distinct concept.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research agent’s frequent search and file-reading calls bring conversations close to the context limit",
+      "quotation": "A research agent on the Messages API calls search and file-reading tools dozens of times per task. Conversations approach the context limit",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that frequent search and file-reading calls bring conversations close to the context limit.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude rarely needs processed tool results again",
+      "quotation": "Claude rarely needs a tool result again after processing it",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says Claude rarely needs a tool result again after processing it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "the team uses prompt caching",
+      "quotation": "The team uses prompt caching",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team uses prompt caching.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value so each clearing frees enough tokens to justify the cache rewrite",
+      "quotation": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value, so each clearing frees enough tokens to justify the cache rewrite",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends this strategy, threshold, and clear_at_least setting to make cache rewrites worthwhile.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "using a small request change rather than custom trimming code",
+      "quotation": "The team gets this behavior with a small request change rather than custom trimming code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the behavior requires a small request change rather than custom trimming code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q39_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value, so each clearing frees enough tokens to justify the cache rewrite.",
+      "quotation": "Enable the clear_tool_uses_20250919 context-editing strategy with a trigger threshold and a clear_at_least value, so each clearing frees enough tokens to justify the cache rewrite",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this strategy, trigger threshold, and clear_at_least setting to make cache rewrites worthwhile.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): Potential omission: \"trigger threshold\" and \"clear_at_least\" configure when context is cleared and how much is reclaimed.",
+        "issues": [
+          "Potential omission: \"trigger threshold\" and \"clear_at_least\" configure when context is cleared and how much is reclaimed."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "UNSUPPORTED",
+        "score": 35,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "\"server-side\" describes where clearing occurs rather than a standalone computing concept."
+        ]
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The situation omits the team's goal of reclaiming context with minimal custom code.",
+        "issues": [
+          "The situation omits the team's goal of reclaiming context with minimal custom code."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.agentic_engineering_concepts",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.agentic_engineering_concepts",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "generation: Concept is not a verbatim source term"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 35,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

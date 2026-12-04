@@ -1,0 +1,378 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 42,
+  "takeaway": {
+    "situation": "A procurement agent can compare supplier proposals and draft recommendations, but purchase orders require manager sign-off that can take hours without keeping a process open.",
+    "solution": "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration, and have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal.",
+    "cs_concepts": [
+      "Least privilege"
+    ],
+    "agentic_engineering_concepts": [
+      "PreToolUse hook",
+      "non-interactive runs",
+      "stop_reason tool_deferred"
+    ],
+    "recommendations": [
+      "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration.",
+      "Have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hooks reference – Defer a tool call for later",
+        "url": "https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Intercept and control agent behavior with hooks – Outputs",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hooks#outputs",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Securely deploying AI agents – Least privilege",
+        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q42_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A procurement agent can compare supplier proposals and draft recommendations",
+      "quotation": "It may compare supplier proposals and draft recommendations",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the agent may compare supplier proposals and draft recommendations.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "purchase orders require manager sign-off that can take hours",
+      "quotation": "sending a purchase order needs a manager's sign-off, which can take hours",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The quotation specifies that sending a purchase order requires manager sign-off, which can take hours.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "without keeping a process open",
+      "quotation": "The portal must not hold a process open while it waits.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The quotation states that the portal must not keep a process open while waiting for approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration",
+      "quotation": "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the stated least-privilege control in the correct answers and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal",
+      "quotation": "Have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the stated deferred purchase-order approval control in the correct answers and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "Least privilege",
+      "quotation": "Least privilege keeps the agent's reach to what routine work needs: reading proposals, drafting, and requesting a purchase order.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies least privilege as limiting the agent’s tools to those needed for its routine work.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "PreToolUse hook",
+      "quotation": "A PreToolUse hook that returns defer stops the purchase-order call without executing it.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a PreToolUse hook as the mechanism that defers the purchase-order call.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "non-interactive runs",
+      "quotation": "In non-interactive runs, the process exits with stop_reason tool_deferred and the pending call preserved in the transcript.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the deferred-call behavior in non-interactive runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "stop_reason tool_deferred",
+      "quotation": "In non-interactive runs, the process exits with stop_reason tool_deferred and the pending call preserved in the transcript.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a non-interactive run exits with stop_reason tool_deferred.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration.",
+      "quotation": "Give the agent only the tools needed to read proposals, draft recommendations, and request a purchase order, leaving contract-signing tools out of its configuration",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends limiting available tools and excluding contract-signing tools.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal.",
+      "quotation": "Have a PreToolUse hook return defer for the purchase-order tool, record the pending call, and resume the session after the manager approves in the portal",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends deferring the purchase-order call, recording it, and resuming after manager approval.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Hooks reference – Defer a tool call for later: https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later",
+      "quotation": "https://code.claude.com/docs/en/hooks#defer-a-tool-call-for-later",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL directly concerns deferring a tool call, matching the approval workflow described in the question.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Intercept and control agent behavior with hooks – Outputs: https://code.claude.com/docs/en/agent-sdk/hooks#outputs",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/hooks#outputs",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The referenced hooks output section is relevant to controlling tool calls through hook responses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q42_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Securely deploying AI agents – Least privilege: https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/secure-deployment#least-privilege",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced least-privilege section directly relates to restricting the agent's available tools.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits that the agent runs Claude Code non-interactively inside the company's approval portal. The wording suggests the sign-off itself occurs without keeping a process open; the source states this as a portal requirement while waiting.",
+        "issues": [
+          "The field omits that the agent runs Claude Code non-interactively inside the company's approval portal.",
+          "The wording suggests the sign-off itself occurs without keeping a process open; the source states this as a portal requirement while waiting."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits least privilege and restricting the agent's available tools, a central control in the correct answers. The field omits recording the deferred call and resuming the session after manager approval.",
+        "issues": [
+          "The field omits least privilege and restricting the agent's available tools, a central control in the correct answers.",
+          "The field omits recording the deferred call and resuming the session after manager approval."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The supplied evidence confirms the URLs appear in references but does not establish that the linked pages or section titles match the labels.",
+        "issues": [
+          "The supplied evidence confirms the URLs appear in references but does not establish that the linked pages or section titles match the labels."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

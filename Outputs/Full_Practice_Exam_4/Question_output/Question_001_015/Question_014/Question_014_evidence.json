@@ -1,0 +1,394 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 14,
+  "takeaway": {
+    "situation": "A team wants Claude to respond to @claude mentions in pull request comments through its GitHub workflows without exposing the API key in the repository.",
+    "solution": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments.",
+    "cs_concepts": [
+      "GitHub workflows",
+      "GitHub Secrets"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Code GitHub Actions",
+      "interactive mode",
+      "@claude trigger phrase"
+    ],
+    "recommendations": [
+      "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments.",
+      "Store API keys as GitHub Secrets and reference them in workflows, never in the repository."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Claude Code GitHub Actions – Quick setup",
+        "url": "https://code.claude.com/docs/en/github-actions#quick-setup",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Claude Code GitHub Actions – Interactive and automation modes",
+        "url": "https://code.claude.com/docs/en/github-actions#interactive-and-automation-modes",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Claude Code GitHub Actions – Protect your credentials",
+        "url": "https://code.claude.com/docs/en/github-actions#protect-your-credentials",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q14_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team wants Claude to respond to @claude mentions in pull request comments",
+      "quotation": "A team hosts its repository on github.com and wants Claude to respond when a reviewer mentions @claude in a pull request comment, for example to explain or fix a change.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the team wants Claude to respond to reviewer @claude mentions in pull request comments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "through its GitHub workflows without exposing the API key in the repository",
+      "quotation": "Runs should happen in the team's GitHub workflows, and the API key must not appear in the repository.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly requires runs in the team's GitHub workflows and prohibits the API key from appearing in the repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Run /install-github-app, or add the claude-code-action workflow manually",
+      "quotation": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly gives both the installation command and manual workflow setup as alternatives.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with the API key stored as a GitHub secret",
+      "quotation": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires storing the API key as a GitHub secret.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "the workflow triggered by @claude comments",
+      "quotation": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies that @claude comments trigger the workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "GitHub workflows",
+      "quotation": "Claude Code GitHub Actions runs Claude in a team's GitHub workflows.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies GitHub workflows as where Claude Code GitHub Actions runs.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "GitHub Secrets",
+      "quotation": "The documentation says to store API keys as GitHub Secrets and reference them in workflows, never in the repository.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends GitHub Secrets for storing API keys used by workflows.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code GitHub Actions",
+      "quotation": "Claude Code GitHub Actions runs Claude in a team's GitHub workflows.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies Claude Code GitHub Actions as the mechanism for running Claude in GitHub workflows.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "interactive mode",
+      "quotation": "In interactive mode, when the workflow provides no prompt, Claude waits for the @claude trigger phrase in an issue or pull request comment and responds there.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes interactive mode as responding to mentions when the workflow provides no prompt.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "@claude trigger phrase",
+      "quotation": "In interactive mode, when the workflow provides no prompt, Claude waits for the @claude trigger phrase in an issue or pull request comment and responds there.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies @claude as the trigger phrase in issue or pull request comments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments.",
+      "quotation": "Run /install-github-app, or add the claude-code-action workflow manually, with the API key stored as a GitHub secret and the workflow triggered by @claude comments",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends either setup method, a GitHub secret, and an @claude comment trigger.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Store API keys as GitHub Secrets and reference them in workflows, never in the repository.",
+      "quotation": "The documentation says to store API keys as GitHub Secrets and reference them in workflows, never in the repository.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this credential-storage guidance to the documentation and states all three details.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Claude Code GitHub Actions – Quick setup: https://code.claude.com/docs/en/github-actions#quick-setup",
+      "quotation": "https://code.claude.com/docs/en/github-actions#quick-setup",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced quick setup directly relates to installing the GitHub App and configuring authentication for the requested workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Claude Code GitHub Actions – Interactive and automation modes: https://code.claude.com/docs/en/github-actions#interactive-and-automation-modes",
+      "quotation": "https://code.claude.com/docs/en/github-actions#interactive-and-automation-modes",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced modes section directly relates to responding to @claude mentions in pull request comments.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q14_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Code documentation: Claude Code GitHub Actions – Protect your credentials: https://code.claude.com/docs/en/github-actions#protect-your-credentials",
+      "quotation": "https://code.claude.com/docs/en/github-actions#protect-your-credentials",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced credential protection section directly relates to storing the API key as a GitHub secret.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The field omits GitHub Secrets for protecting the API key and the quick or manual workflow setup options.",
+        "issues": [
+          "The field omits GitHub Secrets for protecting the API key and the quick or manual workflow setup options."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The second recommendation repeats the first recommendation's guidance to store the API key as a GitHub secret, but adds workflow reference and repository exclusion details.",
+        "issues": [
+          "The second recommendation repeats the first recommendation's guidance to store the API key as a GitHub secret, but adds workflow reference and repository exclusion details."
+        ],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

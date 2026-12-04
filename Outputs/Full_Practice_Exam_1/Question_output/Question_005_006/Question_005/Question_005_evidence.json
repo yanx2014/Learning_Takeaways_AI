@@ -1,0 +1,595 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 5,
+  "takeaway": {
+    "situation": "A platform team is evaluating for all 300 developers a third-party Claude Code plugin from a community marketplace that bundles hooks and an MCP server, asks for broad filesystem access, and requires evidence of what it will run before reaching any developer's machine.",
+    "solution": "The team should check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers.",
+    "cs_concepts": [
+      "filesystem access",
+      "source code",
+      "pinned version",
+      "artifact"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Code plugin",
+      "hooks",
+      "MCP server",
+      "Claude's context",
+      "managed settings",
+      "marketplace sources"
+    ],
+    "recommendations": [
+      "Review a plugin before installing it.",
+      "Review where the marketplace comes from, which components the plugin installs, and the plugin's source code.",
+      "Approve a specific version for security sign-off.",
+      "Enforce the allowed marketplace sources through managed settings for all developers."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Plugin security and trust – Understand what a plugin can do",
+        "url": "https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Plugin security and trust – Review a plugin before you install",
+        "url": "https://code.claude.com/docs/en/plugins/security#review-a-plugin-before-you-install",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Plugin security and trust – Enforce plugin controls for your organization",
+        "url": "https://code.claude.com/docs/en/plugins/security#enforce-plugin-controls-for-your-organization",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q5_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A platform team is evaluating for all 300 developers a third-party Claude Code plugin from a community marketplace",
+      "quotation": "A platform team is evaluating a third-party Claude Code plugin from a community marketplace for all 300 developers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly preserves the platform team, third-party Claude Code plugin, community marketplace, and all 300 developers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "bundles hooks and an MCP server",
+      "quotation": "The plugin bundles hooks and an MCP server and asks for broad filesystem access.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field explicitly states that the plugin bundles hooks and an MCP server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "asks for broad filesystem access",
+      "quotation": "The plugin bundles hooks and an MCP server and asks for broad filesystem access.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field explicitly states that the plugin asks for broad filesystem access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_situation_4",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "requires evidence of what it will run before reaching any developer's machine",
+      "quotation": "Security wants evidence of what the plugin will run before it reaches any developer's machine.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The evidence requirement and pre-installation timing are preserved, but the field omits that Security is the requesting party.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "check the marketplace source",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly instructs the team to check the marketplace source.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "review the components the plugin installs and its source code",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires reviewing both installed plugin components and the plugin's source code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "approve a pinned version",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs the team to approve a pinned version.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_solution_4",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires enforcing allowed marketplace sources through managed settings for all developers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "filesystem access",
+      "quotation": "The plugin bundles hooks and an MCP server and asks for broad filesystem access.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the plugin requests broad filesystem access.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "source code",
+      "quotation": "That review covers where the marketplace comes from, which components the plugin installs, and the plugin's source code.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the plugin's source code as something the team should review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "pinned version",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires approving a pinned plugin version before rollout.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_cs_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "artifact",
+      "quotation": "Approving a specific version gives security a known artifact to sign off on, rather than whatever the publisher ships next.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes the approved version as a known artifact for security review.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code plugin",
+      "quotation": "A platform team is evaluating a third-party Claude Code plugin from a community marketplace for all 300 developers.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes evaluating a third-party Claude Code plugin.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hooks",
+      "quotation": "A plugin can run code on each developer's machine with that developer's privileges, through hooks, MCP servers, and other components, and it adds instructions to Claude's context.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies hooks as components through which a plugin can run code.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "The plugin bundles hooks and an MCP server and asks for broad filesystem access.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the plugin bundles an MCP server.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude's context",
+      "quotation": "A plugin can run code on each developer's machine with that developer's privileges, through hooks, MCP servers, and other components, and it adds instructions to Claude's context.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that a plugin adds instructions to Claude's context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "managed settings",
+      "quotation": "Managed settings then let administrators allowlist marketplace sources and enforce other plugin controls, so the approval holds across all 300 machines.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes managed settings as the mechanism for enforcing organization-wide plugin controls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "marketplace sources",
+      "quotation": "Managed settings then let administrators allowlist marketplace sources and enforce other plugin controls, so the approval holds across all 300 machines.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that administrators can allowlist marketplace sources.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review a plugin before installing it.",
+      "quotation": "Anthropic's guidance is to review a plugin before installing it.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly attributes reviewing a plugin before installation to Anthropic’s guidance, exactly supporting the recommendation and its classification.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review where the marketplace comes from, which components the plugin installs, and the plugin's source code.",
+      "quotation": "That review covers where the marketplace comes from, which components the plugin installs, and the plugin's source code.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies marketplace origin, installed components, and source code as the required review scope.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Approve a specific version for security sign-off.",
+      "quotation": "Approving a specific version gives security a known artifact to sign off on, rather than whatever the publisher ships next.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends approving a specific version so security has a known artifact for sign-off.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_recommendation_4",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Enforce the allowed marketplace sources through managed settings for all developers.",
+      "quotation": "Check the marketplace source, review the components the plugin installs and its source code, approve a pinned version, and enforce the allowed marketplace sources through managed settings for all developers",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation and correct answer explicitly require enforcing allowed marketplace sources through managed settings across all developers.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://code.claude.com/docs/en/plugins/security#understand-what-a-plugin-can-do",
+      "quotation": "Claude Code documentation: Plugin security and trust – Understand what a plugin can do",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "Exact quotation match; semantic relevance 98/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 98,
+        "relevance_explanation": "The linked section directly supports assessing the code, privileges, hooks, MCP servers, and contextual instructions a plugin can introduce.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://code.claude.com/docs/en/plugins/security#review-a-plugin-before-you-install",
+      "quotation": "Claude Code documentation: Plugin security and trust – Review a plugin before you install",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section directly supports reviewing the marketplace source, installed components, and plugin source code before organization-wide installation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q5_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Relevant source: https://code.claude.com/docs/en/plugins/security#enforce-plugin-controls-for-your-organization",
+      "quotation": "Claude Code documentation: Plugin security and trust – Enforce plugin controls for your organization",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The linked section directly supports centrally enforcing approved marketplace sources and plugin controls across all developers through managed settings.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field attributes the evidence requirement to the platform team, while the question specifically attributes it to Security.",
+        "issues": [
+          "The field attributes the evidence requirement to the platform team, while the question specifically attributes it to Security."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits material concepts explicitly discussed in the source: hooks, MCP servers, managed settings, and marketplace allowlisting.",
+        "issues": [
+          "The field omits material concepts explicitly discussed in the source: hooks, MCP servers, managed settings, and marketplace allowlisting."
+        ]
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits key agentic-engineering concepts emphasized by the answer: plugin source/component review, version pinning, privilege and filesystem risk, and organization-wide allowlisting.",
+        "issues": [
+          "The field omits key agentic-engineering concepts emphasized by the answer: plugin source/component review, version pinning, privilege and filesystem risk, and organization-wide allowlisting."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 98,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

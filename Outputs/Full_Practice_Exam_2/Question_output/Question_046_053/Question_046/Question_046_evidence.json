@@ -1,0 +1,305 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 2_extracted_questions.md",
+    "source_sha256": "7ea9685d8d1efe6ebe37db002283e0c6449723efaa008960c01bcfd36e827824",
+    "index_unit": "unicode_codepoint",
+    "question_number": 46,
+    "question_start": 89644,
+    "question_end": 91515,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "start": 90883,
+        "end": 91059,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "start": 91059,
+        "end": 91254,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "start": 91254,
+        "end": 91509,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 46,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "source-analysis subagent",
+      "context window",
+      "intermediate tool calls",
+      "concurrently"
+    ],
+    "cs_concepts": [],
+    "situation": "A research agent loads full web pages and long PDFs into its main conversation, and its answers become less reliable after a dozen steps.",
+    "solution": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent.",
+    "recommendations": [
+      "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Subagents in the SDK – Benefits of using subagents",
+        "url": "https://code.claude.com/docs/en/agent-sdk/subagents#benefits-of-using-subagents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Context windows – How the context window works",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows#how-the-context-window-works",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q46_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "source-analysis subagent",
+      "quotation": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source-analysis subagent isolates source reading and returns findings to the main agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context window",
+      "quotation": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Each subagent uses its own context window to keep raw source material out of the main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "intermediate tool calls",
+      "quotation": "Subagents run in their own conversations, so the intermediate tool calls and raw content stay inside the subagent and only its final message returns to the parent.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "Intermediate tool calls remain inside the subagent conversation, supporting context isolation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "concurrently",
+      "quotation": "Several subagents can also analyze sources concurrently, so isolation can make the research faster as well as more reliable.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "Exact quotation match; semantic relevance 75/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 75,
+        "relevance_explanation": "Concurrent source analysis describes coordination among subagents, although the standalone adverb lacks that context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research agent loads full web pages and long PDFs into its main conversation",
+      "quotation": "A research agent built on the Claude Agent SDK loads full web pages and long PDFs into its main conversation while investigating a topic",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the research agent loads full web pages and long PDFs into its main conversation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "its answers become less reliable after a dozen steps",
+      "quotation": "its answers become less reliable after a dozen steps",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the agent’s answers become less reliable after a dozen steps.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Define a source-analysis subagent that reads each page in its own context window",
+      "quotation": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends a source-analysis subagent that reads each page in its own context window.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "returns only concise, sourced findings to the main agent",
+      "quotation": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies returning only concise, sourced findings to the main agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q46_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent.",
+      "quotation": "Define a source-analysis subagent that reads each page in its own context window and returns only concise, sourced findings to the main agent",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends this subagent strategy to keep the main agent’s context focused on concise, sourced findings.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 75,
+        "explanation": "4 claim(s) assessed; material field issue(s): The field omits the source-supported return of “concise, sourced findings” to the “main agent,” a central context-management strategy. “concurrently” describes subagent coordination here, but the standalone adverb obscures what runs concurrently.",
+        "issues": [
+          "The field omits the source-supported return of “concise, sourced findings” to the “main agent,” a central context-management strategy.",
+          "“concurrently” describes subagent coordination here, but the standalone adverb obscures what runs concurrently."
+        ]
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits the requirement that the final report needs only concise, sourced findings from each source, which motivates the context strategy.",
+        "issues": [
+          "The situation omits the requirement that the final report needs only concise, sourced findings from each source, which motivates the context strategy."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 75,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

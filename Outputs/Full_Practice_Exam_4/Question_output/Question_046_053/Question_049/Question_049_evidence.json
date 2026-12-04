@@ -1,0 +1,370 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 49,
+  "takeaway": {
+    "situation": "During a traffic surge, 529 overloaded errors and SDK retries filled worker threads and slowed the checkout page.",
+    "solution": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open.",
+    "cs_concepts": [
+      "circuit breaker",
+      "exponential backoff",
+      "worker threads"
+    ],
+    "agentic_engineering_concepts": [
+      "max_retries",
+      "fallback"
+    ],
+    "recommendations": [
+      "Wrap the Claude call in a circuit breaker that opens after repeated overload errors.",
+      "Lower max_retries on this interactive path.",
+      "Show a fallback while the breaker is open."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Errors – HTTP errors",
+        "url": "https://platform.claude.com/docs/en/api/errors#http-errors",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: TypeScript SDK – Retries",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q49_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "During a traffic surge, 529 overloaded errors and SDK retries filled worker threads and slowed the checkout page.",
+      "quotation": "During a traffic surge, the API returned 529 overloaded errors for several minutes, and each request waited through SDK retries before failing. Worker threads filled up, and the checkout page slowed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a traffic surge, 529 errors, SDK retries, filled worker threads, and a slower checkout page.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors",
+      "quotation": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a circuit breaker that opens after repeated overload errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "lower max_retries on this interactive path",
+      "quotation": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends lowering max_retries on the interactive path to shorten failures.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "show a fallback while the breaker is open",
+      "quotation": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends failing fast with a fallback while the circuit breaker is open.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "circuit breaker",
+      "quotation": "A circuit breaker stops calling Claude after repeated overload errors",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a circuit breaker as the mechanism for stopping calls after repeated overload errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "exponential backoff",
+      "quotation": "The SDKs retry such errors twice by default with exponential backoff",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that SDK retries use exponential backoff.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "worker threads",
+      "quotation": "Worker threads filled up, and the checkout page slowed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies filled worker threads as a cause of checkout slowdown.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "max_retries",
+      "quotation": "max_retries configures that behavior",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies max_retries as the setting controlling SDK retries, and lowering it is part of the correct answer.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_concept_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "fallback",
+      "quotation": "fails fast with a fallback such as a \"help is busy\" message",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation describes a fallback message that keeps the interactive experience responsive while the circuit breaker is open.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors.",
+      "quotation": "Wrap the Claude call in a circuit breaker that opens after repeated overload errors, lower max_retries on this interactive path, and show a fallback while the breaker is open",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends a circuit breaker that opens after repeated overload errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Lower max_retries on this interactive path.",
+      "quotation": "lower max_retries on this interactive path",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends lowering max_retries on the interactive path.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Show a fallback while the breaker is open.",
+      "quotation": "show a fallback while the breaker is open",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends showing a fallback while the circuit breaker is open.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: Errors – HTTP errors: https://platform.claude.com/docs/en/api/errors#http-errors",
+      "quotation": "https://platform.claude.com/docs/en/api/errors#http-errors",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited HTTP errors reference and is relevant to the question's 529 overload errors.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q49_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Claude Platform documentation: TypeScript SDK – Retries: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries",
+      "quotation": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript#retries",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The URL exactly matches the cited TypeScript SDK retries reference and is relevant to configuring retries on the interactive path.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the circuit breaker, a central concept in the correct answer and explanation.",
+        "issues": [
+          "The field omits the circuit breaker, a central concept in the correct answer and explanation."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the Batch processing reference listed in the question extraction.",
+        "issues": [
+          "The field omits the Batch processing reference listed in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

@@ -1,0 +1,345 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 2,
+    "question_start": 1853,
+    "question_end": 3991,
+    "occurrences": [
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-retrieval-and-agentic-search",
+        "start": 3190,
+        "end": 3433,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#why-context-engineering-is-important-to-building-capable-agents",
+        "start": 3433,
+        "end": 3730,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "start": 3730,
+        "end": 3985,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 2,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "context engineering",
+      "\"just in time\" context strategies",
+      "lightweight identifiers",
+      "use tools to load data into context at runtime",
+      "hybrid designs"
+    ],
+    "cs_concepts": [
+      "embedding search"
+    ],
+    "situation": "A research agent preloads up to 150,000 tokens of search results, causing wasted context, high latency, and missed files added during the task.",
+    "solution": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses.",
+    "recommendations": [
+      "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses"
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context retrieval and agentic search",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-retrieval-and-agentic-search",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Why context engineering is important to building capable agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#why-context-engineering-is-important-to-building-capable-agents",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Anthropic Engineering: Effective context engineering for AI agents – Context engineering for long-horizon tasks",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents#context-engineering-for-long-horizon-tasks",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q2_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context engineering",
+      "quotation": "Anthropic's context engineering guidance describes a shift from preloading everything to \"just in time\" context strategies.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies context engineering as the guidance underlying the agent's context strategy.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "\"just in time\" context strategies",
+      "quotation": "Anthropic's context engineering guidance describes a shift from preloading everything to \"just in time\" context strategies.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes just-in-time context strategies as the shift relevant to this agent.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "lightweight identifiers",
+      "quotation": "Agents keep lightweight identifiers, such as file paths, stored queries, and web links, and use tools to load data into context at runtime.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation says agents retain lightweight identifiers to access information as needed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "use tools to load data into context at runtime",
+      "quotation": "Agents keep lightweight identifiers, such as file paths, stored queries, and web links, and use tools to load data into context at runtime.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly describes agents using tools to load data into context at runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hybrid designs",
+      "quotation": "The guidance also notes that hybrid designs can preload a small amount of high-value context and explore the rest on demand.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "Exact quotation match; semantic relevance 90/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 90,
+        "relevance_explanation": "The explanation identifies hybrid designs as combining preloaded context with exploration on demand.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "embedding search",
+      "quotation": "an embedding search returns for a question",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly identifies embedding search as the retrieval technique that returns documents, a general computing concept independent of agents.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A research agent preloads up to 150,000 tokens of search results",
+      "quotation": "A research agent preloads every document that an embedding search returns for a question into its first request, often 150,000 tokens.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "Exact quotation match; semantic relevance 80/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 80,
+        "relevance_explanation": "The source describes preloading all embedding-search documents, often totaling 150,000 tokens, but does not establish that figure as a maximum.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "causing wasted context, high latency, and missed files added during the task",
+      "quotation": "Many documents go unused, latency is high, and relevant files added during the task are missed.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question states that many documents go unused, latency is high, and relevant files added during the task are missed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Give the agent lightweight references such as file paths and stored queries",
+      "quotation": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends giving the agent lightweight references, including file paths and stored queries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "let it load the content it needs through tools as the task progresses",
+      "quotation": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends loading needed content through tools as the task progresses.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q2_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses",
+      "quotation": "Give the agent lightweight references such as file paths and stored queries, and let it load the content it needs through tools as the task progresses",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and directly addresses loading relevant context as the agent works.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 90,
+        "explanation": "5/5 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "0/1 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 80,
+        "explanation": "2 claim(s) assessed; material field issue(s): “Up to 150,000 tokens” incorrectly presents a frequently observed amount as an upper limit; the source says “often 150,000 tokens.”",
+        "issues": [
+          "“Up to 150,000 tokens” incorrectly presents a frequently observed amount as an upper limit; the source says “often 150,000 tokens.”"
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The explanation also recommends hybrid designs that preload a small amount of high-value context and explore the rest on demand; this alternative is omitted.",
+        "issues": [
+          "The explanation also recommends hybrid designs that preload a small amount of high-value context and explore the rest on demand; this alternative is omitted."
+        ],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 80,
+    "human_review_required": true,
+    "summary": "Fields: 2 supported, 3 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

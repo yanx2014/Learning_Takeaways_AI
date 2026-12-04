@@ -1,0 +1,202 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 36,
+  "takeaway": {
+    "situation": "A security team's single Claude review pass sometimes misses vulnerabilities that a second reading catches.",
+    "solution": "Use parallelization by voting: run several independent reviews of the same change with different prompts, then flag the change based on how many reviews report a problem.",
+    "cs_concepts": [
+      "voting"
+    ],
+    "agentic_engineering_concepts": [
+      "Parallelization by voting"
+    ],
+    "recommendations": [
+      "Tune the vote threshold to balance missed issues against false positives."
+    ],
+    "links": [
+      {
+        "title": "Anthropic Engineering: Building effective agents – Workflow: Parallelization",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents#workflow-parallelization",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q36_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A security team's single Claude review pass sometimes misses vulnerabilities that a second reading catches",
+      "quotation": "A security team uses Claude to review each code change for vulnerabilities before merge. A single review pass sometimes misses issues that a second reading catches",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says a single Claude review sometimes misses issues that a second reading catches.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Use parallelization by voting: run several independent reviews of the same change with different prompts, then flag the change based on how many reviews report a problem",
+      "quotation": "Parallelization by voting: run several independent reviews of the same change with different prompts, then flag the change based on how many reviews report a problem",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim exactly matches the supplied correct answer and explanation.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "voting",
+      "quotation": "voting, which runs the same task several times to get diverse outputs",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Voting is the central workflow concept, involving multiple independent reviews and a threshold for flagging issues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Parallelization by voting",
+      "quotation": "Parallelization by voting: run several independent reviews of the same change with different prompts",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly identifies parallelization by voting as the workflow for independent code reviews.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Tune the vote threshold to balance missed issues against false positives.",
+      "quotation": "The team can also tune the vote threshold to balance missed issues against false positives.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends tuning the vote threshold to balance missed issues against false positives.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q36_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://www.anthropic.com/engineering/building-effective-agents#workflow-parallelization",
+      "quotation": "https://www.anthropic.com/engineering/building-effective-agents#workflow-parallelization",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The exact URL appears in the supplied references and points to the parallelization section relevant to the question's voting workflow.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): Omits the team's goal of increasing confidence without adding a human reviewer to every change.",
+        "issues": [
+          "Omits the team's goal of increasing confidence without adding a human reviewer to every change."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

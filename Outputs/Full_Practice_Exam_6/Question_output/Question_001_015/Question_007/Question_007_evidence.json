@@ -1,0 +1,451 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 7,
+    "question_start": 12676,
+    "question_end": 14768,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+        "start": 14121,
+        "end": 14362,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "start": 14362,
+        "end": 14629,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "start": 14629,
+        "end": 14762,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 7,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt injection",
+      "context-data leakage",
+      "jailbreak attempts",
+      "unsafe generated output",
+      "direct attacks",
+      "indirect prompt injection"
+    ],
+    "cs_concepts": [
+      "threat model",
+      "web attacks",
+      "infrastructure failures",
+      "data and execution boundaries"
+    ],
+    "situation": "A Claude engineering assistant that reads partner API documentation from the web and proposes repository code changes introduces threats beyond existing web attacks and infrastructure failures.",
+    "solution": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls.",
+    "recommendations": [
+      "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls.",
+      "Add these categories to the existing web and infrastructure threats rather than replace them.",
+      "Map each threat category to real data and execution boundaries."
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Indirect prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#indirect-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Mitigate jailbreaks and prompt injections – Jailbreaks and direct prompt injection",
+        "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks#jailbreaks-and-direct-prompt-injection",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "OWASP Gen AI Security Project: LLM01:2025 Prompt Injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q7_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt injection",
+      "quotation": "Jailbreaks and prompt injection try to redirect behavior",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The source identifies prompt injection as an attack that redirects the assistant's behavior.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "context-data leakage",
+      "quotation": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly names context-data leakage as a threat category.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "jailbreak attempts",
+      "quotation": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly includes jailbreak attempts among the additional threats.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "unsafe generated output",
+      "quotation": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer names unsafe generated output that evades the application's intended safety controls.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "direct attacks",
+      "quotation": "Anthropic separates direct attacks, where a user crafts inputs, from indirect prompt injection, where instructions arrive inside retrieved content such as the partner documentation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation distinguishes direct attacks through user-crafted inputs from indirect prompt injection.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_agentic_engineering_concepts_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "indirect prompt injection",
+      "quotation": "Anthropic separates direct attacks, where a user crafts inputs, from indirect prompt injection, where instructions arrive inside retrieved content such as the partner documentation.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies indirect prompt injection as instructions arriving inside retrieved content.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "threat model",
+      "quotation": "The threat model should map each one to real data and execution boundaries.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly uses the threat model to map threats to data and execution boundaries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "web attacks",
+      "quotation": "colleagues have already covered web attacks and infrastructure failures",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly identifies web attacks as an existing category covered by colleagues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "infrastructure failures",
+      "quotation": "colleagues have already covered web attacks and infrastructure failures",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The question explicitly identifies infrastructure failures as an existing category covered by colleagues.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_cs_concepts_4",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "data and execution boundaries",
+      "quotation": "The threat model should map each one to real data and execution boundaries.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The explanation explicitly calls for mapping threats to real data and execution boundaries.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A Claude engineering assistant that reads partner API documentation from the web and proposes repository code changes",
+      "quotation": "A Claude engineering assistant reads partner API documentation fetched from the web and proposes code changes in the company's repositories.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes a Claude engineering assistant reading web-fetched partner API documentation and proposing repository code changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "introduces threats beyond existing web attacks and infrastructure failures",
+      "quotation": "These categories add to the existing web and infrastructure threats rather than replace them.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the additional threat categories add to existing web and infrastructure threats.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The field exactly matches the correct answer and covers all four requested threat categories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls.",
+      "quotation": "Cover prompt injection, context-data leakage, jailbreak attempts, and unsafe generated output that evades the application's intended safety controls",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends covering all four listed threat categories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Add these categories to the existing web and infrastructure threats rather than replace them.",
+      "quotation": "These categories add to the existing web and infrastructure threats rather than replace them.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says these categories add to existing web and infrastructure threats rather than replace them.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q7_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Map each threat category to real data and execution boundaries.",
+      "quotation": "The threat model should map each one to real data and execution boundaries.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends mapping each threat category to real data and execution boundaries.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/4 claims supported; 2 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 85,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

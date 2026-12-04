@@ -1,0 +1,345 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 5_extracted_questions.md",
+    "source_sha256": "84da1a473831c1e6a34ab25b2df9d4442d100ad3cf0f5661d4a55bc30ca52e9f",
+    "index_unit": "unicode_codepoint",
+    "question_number": 48,
+    "question_start": 96212,
+    "question_end": 98083,
+    "occurrences": [
+      {
+        "url": "https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files",
+        "start": 97531,
+        "end": 97723,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#import-additional-files",
+        "start": 97723,
+        "end": 97891,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://code.claude.com/docs/en/memory#manage-claude-md-for-large-teams",
+        "start": 97891,
+        "end": 98077,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 48,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "CLAUDE.md",
+      "scopes",
+      "@path imports"
+    ],
+    "cs_concepts": [],
+    "situation": "A consulting team needs consistent coding standards across nine repositories while keeping project-specific build commands and architecture notes, but duplicated standards have drifted apart.",
+    "solution": "Put common coding standards in a shared CLAUDE.md scope that reaches all nine repositories, or use @path imports from each project file, while keeping each repository’s build commands and architecture notes in its local CLAUDE.md.",
+    "recommendations": [
+      "Put common coding standards in a shared CLAUDE.md scope that reaches all nine repositories, and keep each project's build commands and architecture notes in its own local CLAUDE.md file.",
+      "Alternatively, use @path imports from each project file to pull shared standards from a common location.",
+      "Review the combined instructions for conflicts."
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Choose where to put CLAUDE.md files",
+        "url": "https://code.claude.com/docs/en/memory#choose-where-to-put-claude-md-files",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Import additional files",
+        "url": "https://code.claude.com/docs/en/memory#import-additional-files",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: How Claude remembers your project – Manage CLAUDE.md for large teams",
+        "url": "https://code.claude.com/docs/en/memory#manage-claude-md-for-large-teams",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q48_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "CLAUDE.md",
+      "quotation": "Claude Code loads CLAUDE.md files from several scopes: an organization-wide managed file, a user file in ~/.claude, and project files in each repository.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "CLAUDE.md supplies persistent instructions to Claude Code and is central to the proposed organization.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "scopes",
+      "quotation": "Claude Code loads CLAUDE.md files from several scopes: an organization-wide managed file, a user file in ~/.claude, and project files in each repository.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "Scopes determine which Claude Code instructions apply across the organization, user, and projects.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_agentic_engineering_concepts_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "@path imports",
+      "quotation": "A project file can also pull shared standards from a common location with @path imports, which load at launch with the file.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "@path imports provide an alternative way to load shared instructions into a project's Claude Code context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A consulting team needs consistent coding standards across nine repositories while keeping project-specific build commands and architecture notes",
+      "quotation": "A consulting team uses Claude Code across nine product repositories. The same coding standards should apply in all of them, while each project needs its own build commands and architecture notes.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes nine repositories, shared coding standards, and project-specific build commands and architecture notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "duplicated standards have drifted apart",
+      "quotation": "Developers currently paste the standards into each root CLAUDE.md, and the copies have drifted apart.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that developers paste copies of the standards into each root CLAUDE.md and those copies have drifted apart.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Put common coding standards in a shared CLAUDE.md scope that reaches all nine repositories",
+      "quotation": "Shared standards belong at a scope that reaches all nine repositories",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation places shared standards in a CLAUDE.md scope that reaches all nine repositories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "or use @path imports from each project file",
+      "quotation": "A project file can also pull shared standards from a common location with @path imports, which load at launch with the file.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly offers @path imports from project files as an alternative for loading shared standards.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "keeping each repository’s build commands and architecture notes in its local CLAUDE.md",
+      "quotation": "maintain each repository's build commands and architecture notes in its own local CLAUDE.md file",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly keeps each repository's build commands and architecture notes in its local CLAUDE.md.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Put common coding standards in a shared CLAUDE.md scope that reaches all nine repositories, and keep each project's build commands and architecture notes in its own local CLAUDE.md file.",
+      "quotation": "Shared standards belong at a scope that reaches all nine repositories, while build commands and architecture notes stay in each project's own file.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends a shared scope reaching all nine repositories and project-specific files for build commands and architecture notes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Alternatively, use @path imports from each project file to pull shared standards from a common location.",
+      "quotation": "A project file can also pull shared standards from a common location with @path imports, which load at launch with the file. Either way, one maintained copy replaces the drifting duplicates.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_BASED_PRACTICE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly offers @path imports from project files as an alternative for loading shared standards.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q48_recommendations_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Review the combined instructions for conflicts.",
+      "quotation": "The team should still review the combined instructions for conflicts.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends reviewing the combined instructions for conflicts.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "The verifier found no relevant entries or material omissions in this empty field.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that the team uses Claude Code and that the duplicated standards are pasted into each root CLAUDE.md.",
+        "issues": [
+          "The situation omits that the team uses Claude Code and that the duplicated standards are pasted into each root CLAUDE.md."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "3 claim(s) assessed; material field issue(s): The solution omits the instruction to review the combined instructions for conflicts.",
+        "issues": [
+          "The solution omits the instruction to review the combined instructions for conflicts."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

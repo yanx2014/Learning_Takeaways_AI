@@ -1,0 +1,447 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 45,
+  "takeaway": {
+    "situation": "Company policy requires the agent runtime, its shell, and its working files to stay inside the company's Azure subscription, while engineers prefer an Anthropic-hosted runtime.",
+    "solution": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference.",
+    "cs_concepts": [
+      "subprocess",
+      "shell",
+      "working directory",
+      "local disk",
+      "container",
+      "inference"
+    ],
+    "agentic_engineering_concepts": [
+      "agent runtime",
+      "Agent SDK",
+      "session transcripts",
+      "agent harness"
+    ],
+    "recommendations": [
+      "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Hosting the Agent SDK – The subprocess model",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#the-subprocess-model",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Hosting the Agent SDK – Provision the container",
+        "url": "https://code.claude.com/docs/en/agent-sdk/hosting#provision-the-container",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q45_situation_policy",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Company policy requires the agent runtime, its shell, and its working files to stay inside the company's Azure subscription",
+      "quotation": "Company policy also requires the agent runtime, its shell, and its working files to stay inside the company's Azure subscription.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation exactly states the company's Azure requirements for the runtime, shell, and working files.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_situation_preference",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "engineers prefer an Anthropic-hosted runtime",
+      "quotation": "Engineers would prefer an Anthropic-hosted runtime to launch quickly without managing infrastructure.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation explicitly states that engineers prefer an Anthropic-hosted runtime.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_host",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Self-host the agent runtime and working files in the company's Azure subscription",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly requires hosting the agent runtime and working files in the company's Azure subscription.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_automation",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "automate provisioning and routine maintenance to reduce overhead",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly recommends automating provisioning and routine maintenance to reduce overhead.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_solution_inference",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use the approved Claude endpoint for inference",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly directs inference calls to the approved Claude endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_subprocess",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "subprocess",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly says the agent runs as a subprocess.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_shell",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "shell",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the shell as owned by the agent subprocess.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_directory",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "working directory",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the working directory as owned by the agent subprocess.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_disk",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "local disk",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places session transcripts on local disk.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_container",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "container",
+      "quotation": "Hosting that container in Azure keeps execution and files in place, while model calls still go to the approved endpoint.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly discusses hosting the container in Azure.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_cs_inference",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "inference",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies using the approved Claude endpoint for inference.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_runtime",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent runtime",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the agent runtime as the component to self-host in the company's Azure subscription.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_sdk",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Agent SDK",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly names the Agent SDK and describes its subprocess execution model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_transcripts",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "session transcripts",
+      "quotation": "With the Agent SDK, the agent runs as a subprocess that owns the shell, the working directory, and the session transcripts on local disk.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies session transcripts as local files owned by the agent subprocess.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_agent_harness",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "agent harness",
+      "quotation": "This does not mean hosting Claude's model in Azure; only the agent harness runs there.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies the agent harness as running in Azure, distinct from hosting the model.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_recommendation",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation": "Self-host the agent runtime and working files in the company's Azure subscription, automate provisioning and routine maintenance to reduce overhead, and use the approved Claude endpoint for inference",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation and correctly identifies self-hosting in Azure, automated maintenance, and the approved inference endpoint.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_link_subprocess",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/hosting#the-subprocess-model",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/hosting#the-subprocess-model",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied URL exactly matches the subprocess-model reference in the question extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q45_link_provision",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/agent-sdk/hosting#provision-the-container",
+      "quotation": "https://code.claude.com/docs/en/agent-sdk/hosting#provision-the-container",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The supplied URL exactly matches the container-provisioning reference in the question extraction.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The situation omits that an approved Claude API endpoint already meets the company's inference-location requirements, which frames the remaining hosting decision.",
+        "issues": [
+          "The situation omits that an approved Claude API endpoint already meets the company's inference-location requirements, which frames the remaining hosting decision."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "6/6 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "4/4 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "2 claim(s) assessed; material field issue(s): The field omits the Auth and secrets link included in the question extraction.",
+        "issues": [
+          "The field omits the Auth and secrets link included in the question extraction."
+        ]
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 4 supported, 2 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

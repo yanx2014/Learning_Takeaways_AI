@@ -1,0 +1,452 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 11,
+  "takeaway": {
+    "situation": "An engineering organization needs twenty teams to share one approved Claude Code setup and receive updates without copying files by hand.",
+    "solution": "Package the release skill, two subagents, repository hooks, and MCP server connection as one plugin in a marketplace hosted in a private git repository, then have teams add the marketplace and install the plugin by name using existing git credentials, with updates through marketplace updates or auto-update.",
+    "cs_concepts": [
+      "git repository",
+      "versioned releases"
+    ],
+    "agentic_engineering_concepts": [
+      "Claude Code",
+      "plugin",
+      "skills",
+      "subagents",
+      "hooks",
+      "MCP servers",
+      "plugin marketplace",
+      "auto-update"
+    ],
+    "recommendations": [
+      "Package the components as one plugin, publish it in a marketplace hosted in a private git repository, and have teams add that marketplace and install it"
+    ],
+    "links": [
+      {
+        "title": "Claude Code documentation: Plugins – Decide whether you need a plugin",
+        "url": "https://code.claude.com/docs/en/plugins#decide-whether-you-need-a-plugin",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Create a marketplace – Host your marketplace",
+        "url": "https://code.claude.com/docs/en/plugin-marketplaces#host-your-marketplace",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Code documentation: Discover and install plugins – Add a private marketplace",
+        "url": "https://code.claude.com/docs/en/discover-plugins#add-a-private-marketplace",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q11_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "An engineering organization needs twenty teams to share one approved Claude Code setup and receive updates without copying files by hand.",
+      "quotation": "An engineering organization wants to give twenty teams one approved Claude Code setup: a release skill, two subagents, repository hooks, and an MCP server connection. Teams should install the whole setup with one command, receive updates when the platform team publishes new versions, and avoid copying files by hand.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly describes twenty teams sharing an approved Claude Code setup, receiving published updates, and avoiding manual file copying.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "inference",
+      "claim_text": "Package the release skill, two subagents, repository hooks, and MCP server connection as one plugin in a marketplace hosted in a private git repository",
+      "quotation": "Package the components as one plugin, publish it in a marketplace hosted in a private git repository",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation recommends packaging the specified components as one plugin in a private Git-hosted marketplace.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "then have teams add the marketplace and install the plugin by name using existing git credentials",
+      "quotation": "Hosting the marketplace in a git repository lets teams add it with the plugin marketplace add command and install the plugin by name. Private repositories work with the git credentials already on each machine.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation says teams can add the marketplace, install the plugin by name, and use existing Git credentials for private repositories.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_solution_3",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "with updates through marketplace updates or auto-update",
+      "quotation": "New versions reach teams through the marketplace when they update or enable auto-update.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that new versions reach teams when they update or enable auto-update.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "git repository",
+      "quotation": "Hosting the marketplace in a git repository",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies a git repository as the marketplace hosting mechanism.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "versioned releases",
+      "quotation": "publish versioned releases",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies publishing versioned releases as a reason to package the setup as a plugin.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "Claude Code",
+      "quotation": "one approved Claude Code setup",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies Claude Code as the setup being distributed.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "plugin",
+      "quotation": "A plugin packages several skills, subagents, hooks, and MCP servers as one unit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation identifies a plugin as the unit packaging the components.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "skills",
+      "quotation": "A plugin packages several skills, subagents, hooks, and MCP servers as one unit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly lists skills among the components a plugin packages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "subagents",
+      "quotation": "A plugin packages several skills, subagents, hooks, and MCP servers as one unit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly lists subagents among the components a plugin packages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "hooks",
+      "quotation": "A plugin packages several skills, subagents, hooks, and MCP servers as one unit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly lists hooks among the components a plugin packages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP servers",
+      "quotation": "A plugin packages several skills, subagents, hooks, and MCP servers as one unit",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly lists MCP servers among the components a plugin packages.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_7",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "plugin marketplace",
+      "quotation": "plugin marketplace add command",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation names the plugin marketplace add command for adding the marketplace.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_agentic_8",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "auto-update",
+      "quotation": "New versions reach teams through the marketplace when they update or enable auto-update.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly identifies auto-update as a way teams receive new versions.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Package the components as one plugin, publish it in a marketplace hosted in a private git repository, and have teams add that marketplace and install it",
+      "quotation": "Package the components as one plugin, publish it in a marketplace hosted in a private git repository, and have teams add that marketplace and install it",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly recommends packaging the components as a plugin, publishing it through a private Git marketplace, and having teams add and install it.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/plugins#decide-whether-you-need-a-plugin",
+      "quotation": "Claude Code documentation: Plugins – Decide whether you need a plugin",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced plugin decision section directly relates to packaging a shared setup for multiple teams.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/plugin-marketplaces#host-your-marketplace",
+      "quotation": "Claude Code documentation: Create a marketplace – Host your marketplace",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The marketplace hosting section directly relates to distributing the plugin through a Git repository.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q11_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "https://code.claude.com/docs/en/discover-plugins#add-a-private-marketplace",
+      "quotation": "Claude Code documentation: Discover and install plugins – Add a private marketplace",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The private marketplace section directly relates to teams adding the organization's private marketplace.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "1 claim(s) assessed; material field issue(s): The situation omits the setup's components and the requirement to install the whole setup with one command.",
+        "issues": [
+          "The situation omits the setup's components and the requirement to install the whole setup with one command."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "8/8 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 89,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 1 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

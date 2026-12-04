@@ -1,0 +1,331 @@
+{
+  "schema_version": "3.0.0",
+  "link_extraction": {
+    "format": "markdown",
+    "source_path": "C:\\Users\\yannb\\OneDrive\\Documentos\\ChatGPT\\Learning Takeways\\Inputs\\MD_Questions\\Full Practice Exam 6_extracted_questions.md",
+    "source_sha256": "84312f14135c0012de155b0425ab4239be0f16894083033842805a85b3bed8d4",
+    "index_unit": "unicode_codepoint",
+    "question_number": 41,
+    "question_start": 81328,
+    "question_end": 83201,
+    "occurrences": [
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#key-concepts",
+        "start": 82735,
+        "end": 82896,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#cost-api",
+        "start": 82896,
+        "end": 83049,
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching",
+        "start": 83049,
+        "end": 83195,
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "question_number": 41,
+  "takeaway": {
+    "agentic_engineering_concepts": [
+      "prompt caching",
+      "server tool usage"
+    ],
+    "cs_concepts": [
+      "batch jobs"
+    ],
+    "situation": "A team's monthly Claude bill was 40% above a forecast that ignored prompt caching, batch jobs, and server tool usage, leaving the cause of the gap unclear.",
+    "solution": "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast before changing settings.",
+    "recommendations": [
+      "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast"
+    ],
+    "links": [
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Key concepts",
+        "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#key-concepts",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Usage and Cost API – Cost API",
+        "url": "https://platform.claude.com/docs/en/manage-claude/usage-cost-api#cost-api",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Pricing – Prompt caching",
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q41_agentic_engineering_concepts_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "prompt caching",
+      "quotation": "The forecast assumed average prompt and response sizes per request and ignored prompt caching, batch jobs, and server tool usage.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Prompt caching is explicitly identified as an overlooked factor in the model workload's cost forecast.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_agentic_engineering_concepts_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "server tool usage",
+      "quotation": "The Usage API reports uncached input, cached input, cache creation, and output tokens, along with server tool usage, and can be grouped by workspace and model.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Server tool usage is explicitly identified as a reported usage category and an overlooked cost factor.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_cs_concepts_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "batch jobs",
+      "quotation": "The forecast assumed average prompt and response sizes per request and ignored prompt caching, batch jobs, and server tool usage.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Batch jobs are explicitly identified as an omitted forecast assumption and represent a general computing workload technique.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A team's monthly Claude bill was 40% above a forecast",
+      "quotation": "A team's monthly Claude bill came in 40% above its spreadsheet forecast.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly states that the monthly Claude bill exceeded the spreadsheet forecast by 40%.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "that ignored prompt caching, batch jobs, and server tool usage",
+      "quotation": "The forecast assumed average prompt and response sizes per request and ignored prompt caching, batch jobs, and server tool usage.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly says the forecast ignored prompt caching, batch jobs, and server tool usage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_situation_3",
+      "field_path": "takeaway.situation",
+      "claim_type": "inference",
+      "claim_text": "leaving the cause of the gap unclear",
+      "quotation": "Finance wants to know which workload and token category caused the gap before anyone changes settings.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "Finance's request to identify the workload and token category responsible implies that the cause of the gap is unclear.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast",
+      "quotation": "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer specifies this usage breakdown, grouping, and comparison with the forecast.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "before changing settings",
+      "quotation": "before any setting changes",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly places the comparison before any setting changes.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q41_recommendations_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast",
+      "quotation": "Pull usage from the Usage and Cost API grouped by workspace and model, split into uncached input, cache reads and writes, output, and server tools, and compare it with the forecast",
+      "quotation_source": "explanation",
+      "recommendation_classification": "PRACTICAL_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The recommendation exactly matches the explanation’s proposed investigation and addresses the forecast gap.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "NEEDS_HUMAN_REVIEW",
+    "field_results": [
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "1/1 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [
+    {
+      "element": "takeaway.situation",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-5cf1-7191-85c8-93f84683bf52 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.situation",
+      "attempt": 2,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-7e8b-71e2-b1c9-c15004e80a68 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.situation",
+      "attempt": 3,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-9446-7350-8d01-7bc40e6e721d ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.situation",
+      "attempt": 4,
+      "status": "INVALID",
+      "detail": "review: Turn 01a23c3b-a9ad-7f80-ad5e-bfe5d0351a44 ended with status failed: {'message': 'You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 6:50 PM.', 'codexErrorInfo': 'usageLimitExceeded', 'additionalDetails': None, 'misalignment': None}"
+    },
+    {
+      "element": "takeaway.solution",
+      "attempt": 1,
+      "status": "INVALID",
+      "detail": "generation: Non-recommendation record requires fact/inference type"
+    }
+  ],
+  "overall_verification": {
+    "verdict": "NEEDS_HUMAN_REVIEW",
+    "score": 95,
+    "human_review_required": true,
+    "summary": "Fields: 5 supported, 0 needing review, 0 unsupported/quotation-not-found; verification status: NEEDS_HUMAN_REVIEW; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}

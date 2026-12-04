@@ -1,0 +1,476 @@
+{
+  "schema_version": "2.0.0",
+  "question_number": 27,
+  "takeaway": {
+    "situation": "A design platform's MCP server needs a template choice, project title, and sometimes a third-party asset service API key while create_project is running, but Claude knows none of them when calling the tool.",
+    "solution": "Use form mode elicitation with a requested schema for the template choice and project title while the tool is running, and use URL mode elicitation to send the user to a secure HTTPS page to enter the API key for storage bound to their identity.",
+    "cs_concepts": [
+      "API key",
+      "schema",
+      "HTTPS"
+    ],
+    "agentic_engineering_concepts": [
+      "MCP server",
+      "create_project",
+      "form mode elicitation",
+      "URL mode elicitation",
+      "model context",
+      "MCP client"
+    ],
+    "recommendations": [
+      "Use form mode elicitation with a requested schema to ask the user for the template choice and the project title while the tool is running.",
+      "Use URL mode elicitation to send the user to a secure HTTPS page where they enter the API key, which the server then stores bound to their identity.",
+      "Servers must not use form mode for sensitive information such as passwords, API keys, or access tokens, and must use URL mode instead."
+    ],
+    "links": [
+      {
+        "title": "Model Context Protocol: Elicitation – User Interaction Model",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#user-interaction-model",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Elicitation – URL Mode Elicitation for Sensitive Data",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#url-mode-elicitation-for-sensitive-data",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Model Context Protocol: Elicitation – Form Mode Security",
+        "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#form-mode-security",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "claim_id": "q27_situation_1",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "A design platform's MCP server needs a template choice, project title, and sometimes a third-party asset service API key while create_project is running",
+      "quotation": "As it runs, the server needs the user to pick a template and title the project, and some projects need the user's API key for a third-party asset service.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The quotation directly states that the running server needs a template and title, and sometimes an API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_situation_2",
+      "field_path": "takeaway.situation",
+      "claim_type": "fact",
+      "claim_text": "Claude knows none of them when calling the tool",
+      "quotation": "Claude knows neither input when calling the tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "Exact text match alone is insufficient; semantic relevance 70/100 is below threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 70,
+        "relevance_explanation": "The quotation says Claude knows neither input, but does not clearly establish that this includes the conditional API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_1",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "Use form mode elicitation with a requested schema for the template choice and project title while the tool is running",
+      "quotation": "Use form mode elicitation with a requested schema to ask the user for the template choice and the project title while the tool is running",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer for collecting the template choice and project title during tool execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_solution_2",
+      "field_path": "takeaway.solution",
+      "claim_type": "fact",
+      "claim_text": "use URL mode elicitation to send the user to a secure HTTPS page to enter the API key for storage bound to their identity",
+      "quotation": "Use URL mode elicitation to send the user to a secure HTTPS page where they enter the API key, which the server then stores bound to their identity",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The claim matches the supplied correct answer for secure API key entry and identity-bound storage.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_1",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "API key",
+      "quotation": "some projects need the user's API key for a third-party asset service",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies an API key as sensitive input needed by some projects.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_2",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "schema",
+      "quotation": "Form mode requests include a schema describing the fields",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation explicitly states that form mode uses a schema to describe the requested fields.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_cs_3",
+      "field_path": "takeaway.cs_concepts",
+      "claim_type": "fact",
+      "claim_text": "HTTPS",
+      "quotation": "a secure HTTPS page",
+      "quotation_source": "correct_answer",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The correct answer explicitly specifies a secure HTTPS page for entering the API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_1",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP server",
+      "quotation": "A design platform's MCP server has a create_project tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly identifies an MCP server hosting the tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_2",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "create_project",
+      "quotation": "A design platform's MCP server has a create_project tool.",
+      "quotation_source": "question",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The question explicitly names create_project as the server's tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_3",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "form mode elicitation",
+      "quotation": "Use form mode elicitation with a requested schema",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation prescribes form mode elicitation for the template and title.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_4",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "URL mode elicitation",
+      "quotation": "Use URL mode elicitation to send the user to a secure HTTPS page",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation prescribes URL mode elicitation for the API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_5",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "model context",
+      "quotation": "The key never passes through the model context or the MCP client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the key never passes through the model context.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_agentic_6",
+      "field_path": "takeaway.agentic_engineering_concepts",
+      "claim_type": "fact",
+      "claim_text": "MCP client",
+      "quotation": "The key never passes through the model context or the MCP client.",
+      "quotation_source": "explanation",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation states that the key never passes through the MCP client.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_1",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use form mode elicitation with a requested schema to ask the user for the template choice and the project title while the tool is running.",
+      "quotation": "Use form mode elicitation with a requested schema to ask the user for the template choice and the project title while the tool is running",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends form mode with a schema for the template choice and project title during tool execution.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_2",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Use URL mode elicitation to send the user to a secure HTTPS page where they enter the API key, which the server then stores bound to their identity.",
+      "quotation": "Use URL mode elicitation to send the user to a secure HTTPS page where they enter the API key, which the server then stores bound to their identity",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation directly recommends URL mode and describes secure credential entry and storage bound to the user's identity.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_recommendation_3",
+      "field_path": "takeaway.recommendations",
+      "claim_type": "recommendation",
+      "claim_text": "Servers must not use form mode for sensitive information such as passwords, API keys, or access tokens, and must use URL mode instead.",
+      "quotation": "The specification states that servers must not use form mode for sensitive information such as passwords, API keys, or access tokens, and must use URL mode instead.",
+      "quotation_source": "explanation",
+      "recommendation_classification": "DOCUMENTATION_GUIDANCE",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The explanation attributes this prohibition and URL mode requirement to the specification, including the same sensitive-information examples.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_1",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Elicitation – User Interaction Model: https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#user-interaction-model",
+      "quotation": "Model Context Protocol: Elicitation – User Interaction Model",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "Exact quotation match; semantic relevance 85/100 requires human review."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 85,
+        "relevance_explanation": "The referenced user interaction model is relevant to obtaining user input during a running tool.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_2",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Elicitation – URL Mode Elicitation for Sensitive Data: https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#url-mode-elicitation-for-sensitive-data",
+      "quotation": "Model Context Protocol: Elicitation – URL Mode Elicitation for Sensitive Data",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "Exact quotation match; semantic relevance 100/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 100,
+        "relevance_explanation": "The referenced URL mode section directly concerns eliciting sensitive data such as an API key.",
+        "semantic_status": "EXECUTED"
+      }
+    },
+    {
+      "claim_id": "q27_link_3",
+      "field_path": "takeaway.links",
+      "claim_type": "fact",
+      "claim_text": "Model Context Protocol: Elicitation – Form Mode Security: https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation#form-mode-security",
+      "quotation": "Model Context Protocol: Elicitation – Form Mode Security",
+      "quotation_source": "references",
+      "verification": {
+        "verdict": "SUPPORTED",
+        "score": 95,
+        "explanation": "Exact quotation match; semantic relevance 95/100 meets the support threshold."
+      },
+      "verification_details": {
+        "text_match_verdict": "EXACT_MATCH",
+        "relevance_score": 95,
+        "relevance_explanation": "The referenced form mode security section is directly relevant to avoiding credential collection through forms.",
+        "semantic_status": "EXECUTED"
+      }
+    }
+  ],
+  "independent_verification": {
+    "executed": true,
+    "status": "FAIL",
+    "field_results": [
+      {
+        "field_path": "takeaway.situation",
+        "verdict": "UNSUPPORTED",
+        "score": 70,
+        "explanation": "At least one claim is unsupported by its declared evidence.",
+        "issues": [
+          "“Claude knows none of them” extends the source’s ambiguous “neither input” to the API key as well as the template and title."
+        ]
+      },
+      {
+        "field_path": "takeaway.solution",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "2/2 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.cs_concepts",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      },
+      {
+        "field_path": "takeaway.agentic_engineering_concepts",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 89,
+        "explanation": "6 claim(s) assessed; material field issue(s): The field omits requested schemas and the distinction between ordinary user input and sensitive credentials.",
+        "issues": [
+          "The field omits requested schemas and the distinction between ordinary user input and sensitive credentials."
+        ]
+      },
+      {
+        "field_path": "takeaway.recommendations",
+        "verdict": "SUPPORTED",
+        "score": 100,
+        "explanation": "3/3 claims supported; 0 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": [],
+        "assessment_status": "ASSESSED"
+      },
+      {
+        "field_path": "takeaway.links",
+        "verdict": "NEEDS_HUMAN_REVIEW",
+        "score": 85,
+        "explanation": "2/3 claims supported; 1 require review; 0 unsupported; 0 quotation(s) not found.",
+        "issues": []
+      }
+    ],
+    "execution_mode": "SEQUENTIAL_SAME_MODEL"
+  },
+  "retry_log": [],
+  "overall_verification": {
+    "verdict": "FAIL",
+    "score": 70,
+    "human_review_required": true,
+    "summary": "Fields: 3 supported, 2 needing review, 1 unsupported/quotation-not-found; verification status: FAIL; execution mode: SEQUENTIAL_SAME_MODEL."
+  }
+}
