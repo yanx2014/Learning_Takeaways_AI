@@ -51,6 +51,37 @@ def test_provider_failure_has_uncertain_delivery_without_retry() -> None:
     assert calls == [1]
 
 
+@pytest.mark.parametrize(('code', 'error_type'), [
+    ('insufficient_quota', codex_pipeline.StageQuotaExceeded),
+    (401, codex_pipeline.StageAuthenticationError),
+    (429, codex_pipeline.StageUncertainDelivery),
+])
+def test_provider_failure_classification_requires_explicit_code(code, error_type) -> None:
+    from learning_takeaways.adapters.codex.appserver import CodexRuntimeError
+    def failed():
+        raise CodexRuntimeError('provider error', provider_error={'code': code})
+    with pytest.raises(error_type):
+        codex_pipeline.provider_operation(failed, 'operation')
+
+
+def test_missing_project_root_stops_before_writing(tmp_path, monkeypatch, capsys) -> None:
+    monkeypatch.setattr(codex_pipeline, 'SETTINGS_PATH', tmp_path / 'settings.json')
+    monkeypatch.setattr('sys.argv', ['learning-takeaways', 'status'])
+    assert codex_pipeline.main() == 1
+    assert 'LEARNING_TAKEAWAYS_PROJECT' in capsys.readouterr().err
+    assert not list(tmp_path.iterdir())
+
+
+def test_unintegrated_production_run_stops_before_dispatch(tmp_path, monkeypatch, capsys) -> None:
+    settings = tmp_path / 'settings.json'
+    settings.write_text('{}', encoding='utf-8')
+    monkeypatch.setattr(codex_pipeline, 'SETTINGS_PATH', settings)
+    monkeypatch.setattr('sys.argv', ['learning-takeaways', 'run'])
+    assert codex_pipeline.main() == 1
+    assert 'paused' in capsys.readouterr().err
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['settings.json']
+
+
 def test_prompts_name_job_range_and_current_question() -> None:
     prompt = codex_pipeline.stage_generation_prompt(18, {}, 'takeaway.situation', {}, None, {}, 17, 19)
     assert "Asynchronous job scope: Questions 17-19" in prompt

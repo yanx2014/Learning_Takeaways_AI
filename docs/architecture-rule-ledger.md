@@ -26,6 +26,6 @@ records; report unverifiable historical decisions as uncertain.
 
 The original manifest recorded `Inputs/PROMPT.md` with SHA-256
 `90bd9fee98335e239926b7031d5da7712ab4cb8a9c58aef4574f5e6832797cbe`.
-Relocating code references changed that file to
-`887774b3829520f3f9814ce506cf18aa59a04d75b05af0cd3429f7834ff4af5a`;
+Relocating code references and documenting the transitional runtime changed that file to
+`02afc00ec3ddba6bdbf85ec8f44a11036ebc0a29261ca2eb2f42b1795f15cd15`;
 the historical manifest is preserved rather than rewritten.

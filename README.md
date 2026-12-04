@@ -5,6 +5,9 @@ science, with evidence-based learning workflows.
 
 This project runs the `extract_qa_and_create_lessons` workflow through Codex app-server threads. Deterministic Python code owns parsing, validation, source matching, scoring, rendering, checkpointing, aggregation, and CSV construction; the configured model is used only for semantic generation and review.
 
+Production `run` and `run-job` commands are paused while native-worker and
+artifact-ownership integration is incomplete. Status and fixture tests remain available.
+
 ## Execution architecture
 
 - A production batch contains 15 questions.

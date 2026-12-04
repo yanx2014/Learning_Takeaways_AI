@@ -11,7 +11,9 @@ from typing import Any
 
 
 class CodexRuntimeError(RuntimeError):
-    pass
+    def __init__(self, message, *, provider_error=None):
+        super().__init__(message)
+        self.provider_error = provider_error
 
 
 @dataclass(frozen=True)
@@ -127,7 +129,7 @@ class CodexAppServer:
             message = self._next_message(remaining)
             if message.get("id") == request_id:
                 if "error" in message:
-                    raise CodexRuntimeError(f"{method} failed: {json.dumps(message['error'], ensure_ascii=False)}")
+                    raise CodexRuntimeError(f"{method} failed: {json.dumps(message['error'], ensure_ascii=False)}", provider_error=message['error'])
                 return message.get("result", {})
             if captured is not None:
                 captured.append(message)
@@ -241,7 +243,7 @@ class CodexAppServer:
                 if not turn_id or completed.get("id") == turn_id:
                     status = completed.get("status")
                     if status != "completed":
-                        raise CodexRuntimeError(f"Turn {turn_id} ended with status {status}: {completed.get('error')}")
+                        raise CodexRuntimeError(f"Turn {turn_id} ended with status {status}: {completed.get('error')}", provider_error=completed.get('error'))
                     return TurnResult(
                         thread_id,
                         turn_id or str(completed.get("id", "")),

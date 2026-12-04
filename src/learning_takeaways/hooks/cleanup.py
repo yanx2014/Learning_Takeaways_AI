@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import stat
 import tempfile
@@ -76,6 +77,35 @@ def remove_generated_tree(target: Path, allowed_root: Path) -> list[str]:
         removed.extend(remove_generated_tree(child, allowed_root))
     target.rmdir()
     removed.append(str(target))
+    return removed
+
+
+def cleanup_registered_files(temporary_root: Path, records: dict[str, str]) -> list[str]:
+    """Remove exact, hash-verified files supplied by a trusted ownership registry.
+
+    Validation is completed for every entry before deletion. This does not claim
+    protection from a hostile process replacing paths concurrently; callers
+    must hold the workflow's exclusive ownership lock.
+    """
+    root = Path(os.path.abspath(temporary_root))
+    entries = []
+    for relative, expected in records.items():
+        candidate = Path(relative)
+        if candidate.is_absolute() or '..' in candidate.parts or not candidate.parts:
+            raise CleanupError(f"Invalid registered path: {relative}")
+        target = root / candidate
+        _assert_lexical_within(target, root)
+        if not target.is_file() or target.is_symlink():
+            raise CleanupError(f"Registered artifact is not a regular file: {target}")
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if actual != expected:
+            raise CleanupError(f"Registered artifact hash changed: {target}")
+        entries.append(target)
+    removed = []
+    for target in entries:
+        _assert_lexical_within(target, root)
+        target.unlink()
+        removed.append(str(target))
     return removed
 
 

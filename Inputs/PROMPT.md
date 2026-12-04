@@ -1,14 +1,17 @@
-# Codex-only skill execution prompt
+# Transitional Codex skill execution prompt
 
 This is the active production prompt. Rule precedence and the replacement ledger are in
 `Inputs/RULES.md`; changes are recorded in `Inputs/RULE_CHANGELOG.md`.
 Latest explicit user instructions take precedence over older prompts and skill defaults.
+The approved portable architecture supersedes Codex-only and execution-matrix
+requirements, but its provider adapters and report migration are not yet complete.
+Use the rule ledger to distinguish approved future behavior from current code.
 
 ## Runtime and source preservation
 
 Run locally through Codex. Read root `settings.json` before model work and require
 `gpt-6.1-terra`, standard mode, low effort. Stop on incompatibility with no silent fallback.
-Use `Source/codex_appserver.py` for runtime operations; project settings do not change the chat model.
+Use `src/learning_takeaways/adapters/codex/appserver.py` for legacy runtime operations; project settings do not change the chat model.
 Preserve question inputs and the original skill ZIP byte-for-byte. Apply approved changes only
 to the working skill at `Runtime/Skill`. No browser workflow is used.
 
@@ -91,16 +94,19 @@ new v3 link extraction contributes no semantic claims or review counts.
 
 Per question, retain only evidence JSON, evidence Markdown and takeaway Markdown under
 `Outputs/{exam}/Question_output/{range}/Question_NNN/`.
-Keep the single ordered, unique exam matrix at `Outputs/{exam}/execution_matrix.csv` and
-create `Outputs/{exam}/Full_complete_takeaways_{exam}.md` for each completed exam.
+Keep existing exam matrices until validated replacements are ready. The approved target
+is `Outputs/{exam}/takeaway_field_evidence.csv`; its production migration is not complete.
+Create `Outputs/{exam}/Full_complete_takeaways_{exam}.md` for each completed exam.
 Require the configured question count (53 for the current full exams) at completion.
 Working drafts, extracted slices, review responses, temporary JSON matrices and logs belong
 in `Runtime/Temporary`. Validate final files and persist checkpoints before cleaning a job.
 
-Keep projected/observed context strictly below 50%, target 45%; record token/runtime telemetry
-and real context compaction after every range. Persist resumable summaries, hashes and state
-atomically. Register ephemeral worker threads immediately; clean only registered job-owned
-conversations after completion. Never infer completion or independence from generated files alone.
+Preserve the approved plan and resumable context; monitor and compact the active conversation
+at 45% when the runtime exposes reliable controls. Report unavailable controls honestly.
+Persist summaries, hashes and state atomically. Use native subagents where supported. Do not
+delete persistent conversations during normal runs. Legacy chat cleanup requires independently
+verified ownership, a literal `Asynchronous job ` match, inactivity and main-chat exclusion.
+Never infer completion or independence from generated files alone.
 
 `tests/model evaluation` is isolated: never read/use it except on an explicit user request.
 The approved one-time Markdown migration in `src/learning_takeaways/migrations/remove_link_verification_lines.py`

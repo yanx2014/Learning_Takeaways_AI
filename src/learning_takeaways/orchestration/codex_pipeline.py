@@ -60,7 +60,7 @@ LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 sys.path.insert(0, str(ROOT / 'src'))
 sys.path.insert(0, str(SKILL))
 from learning_takeaways.generation.semantic_contract import STAGE_ORDER, CONCEPT_DEFINITIONS, stage_schema, stage_prompt
-from learning_takeaways.generation.stage_execution import StageExecution, StageUncertainDelivery, apply_reviews, SEQUENCE_VERSION
+from learning_takeaways.generation.stage_execution import StageExecution, StageQuotaExceeded, StageAuthenticationError, StageUncertainDelivery, apply_reviews, SEQUENCE_VERSION
 from learning_takeaways.extraction.question_links import extract_file
 FIELDS = STAGE_ORDER
 SEMANTIC_TURN_LOCK = TEMP_DIR / "semantic_turn.lock"
@@ -75,6 +75,12 @@ def provider_operation(operation, description):
     try:
         return operation()
     except Exception as exc:
+        error = getattr(exc, 'provider_error', None)
+        code = error.get('code') if isinstance(error, dict) else None
+        if code == 'insufficient_quota':
+            raise StageQuotaExceeded(f"Provider quota exhausted during {description}") from exc
+        if code in (401, 403, 'invalid_api_key', 'authentication_error'):
+            raise StageAuthenticationError(f"Provider authentication failed during {description}") from exc
         raise StageUncertainDelivery(f"Unable to confirm {description}: {exc}") from exc
 
 
@@ -2024,155 +2030,9 @@ def migrate_legacy_outputs() -> dict[str, Any]:
     return report
 
 
-def _event_thread_ids(value: Any) -> set[str]:
-    result: set[str] = set()
-    if isinstance(value, dict):
-        thread_id = value.get("thread_id")
-        if isinstance(thread_id, str) and thread_id:
-            result.add(thread_id)
-        for nested in value.values():
-            result.update(_event_thread_ids(nested))
-    elif isinstance(value, list):
-        for nested in value:
-            result.update(_event_thread_ids(nested))
-    return result
-
-
 def cleanup_completed_artifacts_and_threads() -> dict[str, Any]:
-    # Legacy registries do not prove title matches, inactivity, or child-chat
-    # ownership. Disable bulk cleanup until the scoped migration can verify them.
+    """Block legacy bulk deletion until ownership checks are implemented."""
     raise PipelineError("Legacy bulk cleanup is disabled pending ownership and inactivity checks")
-    from learning_takeaways.hooks.cleanup import (
-        cleanup_legacy_quarantine,
-        remove_generated_tree,
-        write_cleanup_receipt,
-    )
-
-    manifest = read_json(MANIFEST_PATH)
-    validation_failures: dict[str, list[str]] = {}
-    for item in manifest["ranges"]:
-        output_range = OUTPUTS / item["exam"] / "Question_output" / item["name"]
-        for number_text, question in item.get("questions", {}).items():
-            if question.get("status") != "COMPLETED":
-                continue
-            number = int(number_text)
-            errors = validate_question(output_range / f"Question_{number:03d}", number)
-            if errors:
-                validation_failures[f"{item['range_id']}:{number}"] = errors
-    if validation_failures:
-        raise PipelineError(
-            f"Refusing cleanup because completed outputs failed validation: {validation_failures}"
-        )
-    checkpoint_records: list[tuple[Path, dict[str, Any], dict[str, Any]]] = []
-    thread_owners: dict[str, list[tuple[str, int, int]]] = {}
-    removed_paths: list[str] = []
-    for path in sorted(JOB_CHECKPOINT_DIR.glob("*.json"), key=lambda candidate: candidate.name):
-        checkpoint = read_json(path)
-        if checkpoint.get("status") != "COMPLETED":
-            continue
-        item = next(
-            candidate
-            for candidate in manifest["ranges"]
-            if candidate["range_id"] == checkpoint["range_id"]
-        )
-        checkpoint = cleanup_completed_job(
-            item,
-            OUTPUTS / item["exam"] / "Question_output" / item["name"],
-            ASYNC_WORK_DIR / item["range_id"],
-            int(checkpoint["job_lower"]),
-            int(checkpoint["job_upper"]),
-            checkpoint,
-        )
-        checkpoint_records.append((path, checkpoint, item))
-        ids = set(checkpoint.get("semantic_thread_ids", []))
-        ids.update(_event_thread_ids(checkpoint.get("compaction_event")))
-        for thread_id in ids:
-            thread_owners.setdefault(thread_id, []).append(
-                (checkpoint["range_id"], int(checkpoint["job_lower"]), int(checkpoint["job_upper"]))
-            )
-
-    for item in manifest["ranges"]:
-        if item.get("status") != "COMPLETED":
-            continue
-        ids = set(item.get("semantic_thread_ids", []))
-        ids.update(_event_thread_ids(item.get("compaction_event")))
-        for thread_id in ids:
-            thread_owners.setdefault(thread_id, []).append(
-                (item["range_id"], int(item["lower"]), int(item["upper"]))
-            )
-
-    deleted: set[str] = set()
-    absent: set[str] = set()
-    failures: dict[str, str] = {}
-    if thread_owners:
-        sys.path.insert(0, str(SOURCE.resolve()))
-        from learning_takeaways.adapters.codex.appserver import CodexAppServer, CodexRuntimeError
-
-        config = settings()
-        with CodexAppServer(
-            cwd=ROOT,
-            model=config["default_model"],
-            effort=config["reasoning"]["effort"],
-            sandbox="read-only",
-        ) as runtime:
-            for thread_id in sorted(thread_owners):
-                try:
-                    runtime.delete_thread(thread_id)
-                    deleted.add(thread_id)
-                except CodexRuntimeError as exc:
-                    detail = str(exc)
-                    if any(
-                        marker in detail.casefold()
-                        for marker in ("not found", "does not exist", "no rollout found")
-                    ):
-                        absent.add(thread_id)
-                    else:
-                        failures[thread_id] = detail
-
-    for path, checkpoint, _ in checkpoint_records:
-        lower = int(checkpoint["job_lower"])
-        upper = int(checkpoint["job_upper"])
-        owned = {
-            thread_id
-            for thread_id, owners in thread_owners.items()
-            if (checkpoint["range_id"], lower, upper) in owners
-        }
-        receipt_path = Path(checkpoint["cleanup"]["receipt_path"])
-        prior = read_json(receipt_path) if receipt_path.exists() else {}
-        registry = thread_registry_path(checkpoint, lower, upper)
-        registered = read_json(registry).get("threads", []) if registry.exists() else []
-        write_cleanup_receipt(
-            receipt_path,
-            range_id=checkpoint["range_id"],
-            lower=lower,
-            upper=upper,
-            removed_paths=prior.get("removed_paths", []),
-            deleted_thread_ids=owned.intersection(deleted.union(absent)),
-            ephemeral_thread_ids=[
-                record["thread_id"] for record in registered if record.get("ephemeral")
-            ],
-        )
-        atomic_json(path, checkpoint)
-
-    legacy_root = QUARANTINE / "legacy_outputs"
-    if legacy_root.exists():
-        for child in list(legacy_root.iterdir()):
-            removed_paths.extend(cleanup_legacy_quarantine(child, QUARANTINE))
-    for disposable in (TEMP_DIR / "appserver_schema", TEMP_DIR / "matrix_test.csv"):
-        removed_paths.extend(remove_generated_tree(disposable, TEMP_DIR))
-
-    report = {
-        "schema_version": "1.0.0",
-        "deleted_thread_ids": sorted(deleted),
-        "already_absent_thread_ids": sorted(absent),
-        "thread_delete_failures": failures,
-        "removed_legacy_and_tool_paths": removed_paths,
-        "completed_at": now(),
-    }
-    atomic_json(CLEANUP_RECEIPT_DIR / "project_cleanup.json", report)
-    if failures:
-        raise PipelineError(f"Some project threads could not be deleted: {failures}")
-    return report
 
 
 def aggregate_completed_exams(manifest: dict[str, Any]) -> None:
@@ -2283,6 +2143,12 @@ def main() -> int:
     job_parser.add_argument("--lower", type=int, required=True)
     job_parser.add_argument("--upper", type=int, required=True)
     args = parser.parse_args()
+    if not SETTINGS_PATH.is_file():
+        print("ERROR: project settings not found; set LEARNING_TAKEAWAYS_PROJECT to the project directory", file=sys.stderr)
+        return 1
+    if args.command in {"run", "run-job"}:
+        print("ERROR: production execution is paused until native workers and owned-artifact cleanup are integrated", file=sys.stderr)
+        return 1
     try:
         if args.command == "setup":
             setup_project()

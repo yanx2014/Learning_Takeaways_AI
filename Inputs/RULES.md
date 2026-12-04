@@ -4,21 +4,26 @@ Precedence: platform/safety → latest explicit user instruction → earlier use
 
 | Rule ID | Version | Source | Status | Replacement | Justification |
 |---|---:|---|---|---|---|
-| USR-101 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Execute locally through Codex only. |
+| USR-101 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-124 | Codex-only execution is superseded by portable skills with capability-checked runtimes. |
 | USR-102 | 2.0.0 | latest user instruction | ACTIVE | — | Use `gpt-6.1-terra`, standard mode, low effort and stop on incompatibility. |
-| USR-103 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Keep projected and observed live context strictly below 50%, target 45%, and compact after every range. |
+| USR-103 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-128 | The later instruction specifies compaction at 45% of the current context window. |
 | USR-104 | 1.0.0 | `Inputs/PROMPT.md` | SUPERSEDED | USR-110 | The completed five-range pilot remains valid, but dynamic production sizing was replaced by fixed 15-question batches partitioned into five asynchronous jobs. |
 | USR-105 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Preserve inputs byte-for-byte, validate sources deterministically, and use safe ZIP extraction. |
 | USR-106 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Use three-digit underscore range names and deterministic source-name normalization. |
-| USR-107 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Record truthful `SEQUENTIAL_SAME_MODEL` verification and preserve review-required outcomes. |
+| USR-107 | 2.0.0 | approved architecture refinement | ACTIVE | — | Record the actual verification mode, including `SEQUENTIAL_SAME_MODEL` when applicable, and preserve review-required outcomes. |
 | USR-108 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Persist atomic state, telemetry, hashes, compaction evidence, and resumable summaries. |
 | USR-109 | 1.0.0 | `Inputs/PROMPT.md` | ACTIVE | — | Aggregate with bundled scripts and assemble full linked takeaway files deterministically. |
 | USR-110 | 1.0.0 | latest user refinement | ACTIVE | — | Execute each 15-question batch as five asynchronous jobs of up to three consecutive questions; each job owns one range-oriented prompt and processes its questions sequentially. |
-| USR-111 | 1.0.0 | latest user refinement | ACTIVE | — | Retain evidence JSON, evidence Markdown, takeaway Markdown, the exam-level CSV execution matrix, and the full-exam takeaway Markdown as output deliverables. |
+| USR-111 | 1.0.0 | latest user refinement | SUPERSEDED | USR-125 | Legacy matrix reporting is replaced after the validated field-evidence migration. |
 | USR-112 | 1.0.0 | latest user refinement | ACTIVE | — | Implement every mechanical operation in deterministic code and reserve the configured model for semantic judgment only. |
-| USR-113 | 1.0.0 | latest user refinement | ACTIVE | — | Store the single incrementally rebuilt matrix at `Outputs/{normalized_exam_name}/execution_matrix.csv`; it must contain one ordered unique row per completed question and 53 rows at exam completion. |
-| USR-114 | 1.0.0 | latest user cleanup approval | ACTIVE | — | After a completed asynchronous job validates and checkpoints, invoke deterministic hooks that preserve only the three approved question files and delete its generated temporary workspace. |
-| USR-115 | 1.0.0 | latest user cleanup approval | ACTIVE | — | Create worker threads as ephemeral, register them immediately, and permanently delete recorded legacy project-worker conversations after their jobs complete. |
+| USR-113 | 1.0.0 | latest user refinement | SUPERSEDED | USR-125 | Existing matrices are retained until their field-evidence replacements pass validation. |
+| USR-114 | 1.0.0 | latest user cleanup approval | SUPERSEDED | USR-126 | Automatic cleanup must be limited to registered run-owned artifacts. |
+| USR-115 | 1.0.0 | latest user cleanup approval | SUPERSEDED | USR-127 | Native subagents replace persistent worker conversations; legacy chat deletion is narrowly scoped. |
+| USR-124 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Support Codex, Claude Code and ChatGPT only where runtime capabilities are verified; report unsupported capabilities. |
+| USR-125 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Replace validated exam matrices with claim-level `takeaway_field_evidence.csv` and preserve historical score provenance. |
+| USR-126 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Remove only registered run-owned temporary artifacts after validation; preserve unknown files. |
+| USR-127 | 1.0.0 | approved architecture refinement | APPROVED_NOT_IMPLEMENTED | — | Use native subagents; delete only verified inactive legacy project chats matching `Asynchronous job `, with the main chat excluded. |
+| USR-128 | 1.0.0 | latest user instruction | APPROVED_NOT_IMPLEMENTED | — | Preserve the approved plan and project context, monitor the current conversation and compact at 45% where the active runtime exposes reliable measurement and compaction controls. Report unavailable controls. |
 | OLD-001 | 1.0.0 | historical prompt | OBSOLETE | USR-101 | Browser, Playwright, ChatGPT web, attachment, download, archive, and deletion rules were explicitly retired. |
 | OLD-002 | 1.0.0 | historical prompt | SUPERSEDED | USR-110 | Fixed two-question production ranges and later dynamic sizing were replaced by the completed pilot followed by fixed 15-question asynchronous batches. |
 | OLD-003 | 1.0.0 | historical prompt | SUPERSEDED | USR-102 | ChatGPT default-model controls were replaced by project settings passed to Codex. |

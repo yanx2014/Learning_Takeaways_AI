@@ -1,5 +1,12 @@
 # Portable skills and execution capabilities
 
+The shared scheduler accepts an injected host bridge; it does not itself expose
+the Codex desktop's subagent tools to a Python process. The Responses API's
+[multi-agent documentation](https://developers.openai.com/api/docs/guides/responses-multi-agent)
+describes a separate beta API integration and model availability. It does not
+establish that this project's Terra/low desktop configuration works through that
+API. A separately verified adapter, credentials, and cost model are required.
+
 The two skill entry points share the Python package and schemas; they do not carry separate implementations of category definitions, scoring, or stage order. `semantic_contract` and `stage_execution` are the authoritative generation contracts. Finalization and verifier merging enforce the serialized output contract.
 
 Read [terminal controls](terminal-controls.md) for tested project commands and installed-provider syntax. Do not infer native subagent support from a provider name, skill installation, another context window, or CLI availability.

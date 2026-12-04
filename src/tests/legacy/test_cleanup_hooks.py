@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from learning_takeaways.hooks.cleanup import (
     CleanupError,
     cleanup_job_workspace,
+    cleanup_registered_files,
     prune_question_output,
     remove_generated_tree,
     write_cleanup_receipt,
@@ -51,6 +52,24 @@ def test_cleanup_rejects_directory_symlink(tmp_path: Path) -> None:
     with pytest.raises(CleanupError, match="link or junction"):
         remove_generated_tree(link / "protected.txt", root)
     assert protected.read_text(encoding="utf-8") == "keep"
+
+
+def test_registered_cleanup_validates_every_hash_before_deleting(tmp_path: Path) -> None:
+    import hashlib
+    root = tmp_path / 'temporary'
+    root.mkdir()
+    owned = root / 'owned.txt'
+    other = root / 'unknown.txt'
+    owned.write_bytes(b'owned')
+    other.write_bytes(b'unknown')
+    digest = hashlib.sha256(b'owned').hexdigest()
+    with pytest.raises(CleanupError, match='hash changed'):
+        cleanup_registered_files(root, {'owned.txt': digest, 'unknown.txt': 'bad'})
+    assert owned.exists() and other.exists()
+    assert cleanup_registered_files(root, {'owned.txt': digest}) == [str(owned)]
+    assert other.exists()
+    with pytest.raises(CleanupError, match='Invalid registered path'):
+        cleanup_registered_files(root, {'../outside': digest})
 
 
 def test_prune_requires_all_final_files_before_deletion(tmp_path: Path) -> None:

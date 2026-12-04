@@ -25,6 +25,9 @@ jobs:
         run: python -m pip install . 'pytest>=8,<9' 'ruff==0.14.4'
       - name: Check Python syntax and undefined names
         run: python -m ruff check --select E9,F63,F7,F82 src/learning_takeaways --exclude src/learning_takeaways/historical
+      - name: Check Bash syntax
+        shell: bash
+        run: for script in scripts/bash/*.sh; do bash -n "$script"; done
       - name: Run fixture, integration and regression tests
         run: python -m pytest src/tests -q
       - name: Build skill source bundles
