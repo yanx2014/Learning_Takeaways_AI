@@ -56,3 +56,56 @@ def test_malformed_response_still_has_bounded_retries(engine, monkeypatch):
         engine.run(malformed, lambda *_: None, {})
     assert calls == ['generate'] * 3
     assert len(engine.state['retry_log']) == 3
+
+
+@pytest.mark.parametrize('phase', ['generation', 'review'])
+def test_interrupted_dispatch_blocks_replay(engine, phase):
+    calls = []
+    def generate(*args):
+        calls.append('generate')
+        if phase == 'generation':
+            raise KeyboardInterrupt()
+        return {'evidence': []}
+    def review(*args):
+        calls.append('review')
+        raise KeyboardInterrupt()
+    with pytest.raises(KeyboardInterrupt):
+        engine.run(generate, review, {})
+    saved = json.loads(engine.path.read_text(encoding='utf-8'))
+    assert saved['uncertain_delivery']['phase'] == phase
+    reloaded = stages.StageExecution(engine.path, engine.source, {'runtime': 'test'})
+    with pytest.raises(stages.StageUncertainDelivery):
+        reloaded.run(generate, review, {})
+    assert calls == (['generate'] if phase == 'generation' else ['generate', 'review'])
+
+
+def test_unexpected_provider_exception_is_not_retried(engine):
+    calls = []
+    def generate(*args):
+        calls.append(1)
+        raise OSError('connection lost')
+    with pytest.raises(stages.StageUncertainDelivery):
+        engine.run(generate, lambda *_: None, {})
+    assert calls == [1]
+    assert json.loads(engine.path.read_text(encoding='utf-8'))['uncertain_delivery']
+
+
+def test_failed_response_persistence_does_not_repeat_call(engine, monkeypatch):
+    calls = []
+    original_save = engine.save
+    def failing_save():
+        if any(entry.get('status') == 'GENERATED' for entry in engine.state['fields'].values()):
+            raise OSError('disk unavailable')
+        original_save()
+    monkeypatch.setattr(engine, 'save', failing_save)
+    def generate(*args):
+        calls.append(1)
+        return {'evidence': []}
+    with pytest.raises(OSError, match='disk unavailable'):
+        engine.run(generate, lambda *_: None, {})
+    with pytest.raises(stages.StageUncertainDelivery):
+        engine.run(generate, lambda *_: None, {})
+    reloaded = stages.StageExecution(engine.path, engine.source, {'runtime': 'test'})
+    with pytest.raises(stages.StageUncertainDelivery):
+        reloaded.run(generate, lambda *_: None, {})
+    assert calls == [1]

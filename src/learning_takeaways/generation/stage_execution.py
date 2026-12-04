@@ -135,7 +135,38 @@ class StageExecution:
                           last_error=str(error), last_error_kind=type(error).__name__)
         if isinstance(error, StageUncertainDelivery):
             self.state['uncertain_delivery'] = {'field': field, 'phase': phase}
+        else:
+            self.state.pop('uncertain_delivery', None)
         self.save()
+
+    def _submit(self, field, phase, callback, *args):
+        # Persist intent before dispatch. A crash or failed save after a response
+        # leaves this marker on disk and prevents an unverified second call.
+        self.state['uncertain_delivery'] = {'field': field, 'phase': phase}
+        self.save()
+        try:
+            return callback(*args)
+        except (StageQuotaExceeded, StageAuthenticationError, StageUncertainDelivery) as exc:
+            self._stop_provider_failure(field, phase, exc)
+            raise
+        except Exception as exc:
+            error = StageUncertainDelivery(f'{phase} delivery could not be established: {exc}')
+            self._stop_provider_failure(field, phase, error)
+            raise error from exc
+
+    def _invalid_response(self, field, phase, attempt, error):
+        # A returned but invalid response is safe to retry after recording it.
+        self.state.pop('uncertain_delivery', None)
+        self._failure(field, phase, attempt, error)
+
+    def _save_accepted_response(self):
+        marker = self.state.pop('uncertain_delivery')
+        try:
+            self.save()
+        except BaseException:
+            # The in-memory instance must be as conservative as the disk copy.
+            self.state['uncertain_delivery'] = marker
+            raise
 
     def resolve_uncertain_delivery(self, *, confirmed_not_delivered):
         """Permit explicit replay only after the caller verifies non-delivery.
@@ -178,21 +209,20 @@ class StageExecution:
                 self.save()
                 error = None
                 for attempt in range(1,self.max_attempts+1):
+                    response = self._submit(field, 'generation', generate, field,
+                                            deepcopy(accepted), deepcopy(outcomes), error)
                     try:
-                        response = generate(field,deepcopy(accepted),deepcopy(outcomes),error)
                         jsonschema.validate(response,stage_schema(base_schema,field))
                         value,items = validate_stage(deepcopy(response),self.source['question_number'],field,self.source,accepted)
                         if {r['claim_id'] for r in records} & {r['claim_id'] for r in items}:
                             raise ValueError('Duplicate claim IDs across generation stages')
-                        entry.update(status='GENERATED',generated=deepcopy(response))
-                        self.save()
-                        break
-                    except (StageQuotaExceeded, StageAuthenticationError, StageUncertainDelivery) as exc:
-                        self._stop_provider_failure(field, 'generation', exc)
-                        raise
                     except Exception as exc:
                         error = str(exc)
-                        self._failure(field,'generation',attempt,error)
+                        self._invalid_response(field,'generation',attempt,error)
+                        continue
+                    entry.update(status='GENERATED',generated=deepcopy(response))
+                    self._save_accepted_response()
+                    break
                 else:
                     self.state['status'] = 'BLOCKED';self.save()
                     raise StageBlocked(f'Generation exhausted for {field}: {error}')
@@ -207,23 +237,22 @@ class StageExecution:
                 self.save()  # Generated value survives interruption before/during review.
                 error = None
                 for attempt in range(1,self.max_attempts+1):
+                    result = self._submit(field, 'review', review, field, deepcopy(response),
+                                          deepcopy(accepted), deepcopy(outcomes), error)
                     try:
-                        result = review(field,deepcopy(response),deepcopy(accepted),deepcopy(outcomes),error)
                         entry['last_review_response'] = deepcopy(result)
                         annotated,outcome = annotate_review(items,result,field,self.source)
-                        entry.update(status='REVIEWED',review=deepcopy(result),outcome=outcome)
-                        self.save()
-                        break
-                    except (StageQuotaExceeded, StageAuthenticationError, StageUncertainDelivery) as exc:
-                        self._stop_provider_failure(field, 'review', exc)
-                        raise
                     except StageBlocked as exc:
-                        self._failure(field,'review',attempt,exc)
+                        self._invalid_response(field,'review',attempt,exc)
                         self.state['status'] = 'REVIEW_PENDING';self.save()
                         raise
                     except Exception as exc:
                         error = str(exc)
-                        self._failure(field,'review',attempt,error)
+                        self._invalid_response(field,'review',attempt,error)
+                        continue
+                    entry.update(status='REVIEWED',review=deepcopy(result),outcome=outcome)
+                    self._save_accepted_response()
+                    break
                 else:
                     self.state['status'] = 'REVIEW_PENDING';self.save()
                     raise StageBlocked(f'Review exhausted for {field}: {error}')

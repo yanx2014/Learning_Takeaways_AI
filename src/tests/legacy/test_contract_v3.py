@@ -203,7 +203,12 @@ class StageExecutionTests(unittest.TestCase):
             self.assertEqual(state['phase'],'REVIEW')
             self.assertEqual(state['status'],'REVIEW_PENDING')
             self.assertEqual(state['fields'][STAGE_ORDER[0]]['status'],'GENERATED')
-            self.engine(tmp).run(generate,healthy_review,pipeline.generation_schema())
+            resumed = self.engine(tmp)
+            with self.assertRaises(StageBlocked):
+                resumed.run(generate,healthy_review,pipeline.generation_schema())
+            # The fixture knows the interrupted callback did not deliver a review.
+            resumed.resolve_uncertain_delivery(confirmed_not_delivered=True)
+            resumed.run(generate,healthy_review,pipeline.generation_schema())
             self.assertEqual(events.count(('generation',STAGE_ORDER[0])),1)
             self.assertEqual(events[2],('review',STAGE_ORDER[0]))
             self.assertEqual(events[3],('generation',STAGE_ORDER[1]))
