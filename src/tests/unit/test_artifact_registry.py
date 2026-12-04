@@ -1,0 +1,101 @@
+import json
+
+import pytest
+
+from learning_takeaways.hooks.artifact_registry import ArtifactRegistry
+from learning_takeaways.hooks.cleanup import CleanupError
+
+
+def test_exclusive_create_records_owner_and_hash(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    digest = registry.create('draft.json', b'contents')
+    state = json.loads(registry.manifest.read_text(encoding='utf-8'))
+    assert state['artifacts']['draft.json'] == {'status': 'CREATED', 'sha256': digest}
+    with pytest.raises(CleanupError, match='already'):
+        registry.create('draft.json', b'changed')
+    assert (tmp_path / 'draft.json').read_bytes() == b'contents'
+
+
+def test_existing_unknown_file_is_never_adopted(tmp_path):
+    (tmp_path / 'unknown').write_bytes(b'keep')
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    with pytest.raises(CleanupError, match='already'):
+        registry.create('unknown', b'overwrite')
+    assert (tmp_path / 'unknown').read_bytes() == b'keep'
+
+
+@pytest.mark.parametrize('name', ['../outside', '/absolute', '.artifacts-other.json', 'a/../b', 'x:y'])
+def test_invalid_artifact_paths_are_rejected(tmp_path, name):
+    with pytest.raises(CleanupError):
+        ArtifactRegistry(tmp_path, 'run-1').create(name, b'x')
+
+
+def test_interrupted_creation_leaves_reservation(tmp_path, monkeypatch):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    import learning_takeaways.hooks.artifact_registry as module
+    original = module.os.open
+    def fail_target(path, *args):
+        if path == tmp_path / 'draft':
+            raise OSError('simulated interruption')
+        return original(path, *args)
+    monkeypatch.setattr(module.os, 'open', fail_target)
+    with pytest.raises(OSError):
+        registry.create('draft', b'x')
+    state = json.loads(registry.manifest.read_text(encoding='utf-8'))
+    assert state['artifacts']['draft']['status'] == 'RESERVED'
+    with pytest.raises(CleanupError, match='reserved'):
+        registry.create('draft', b'x')
+
+
+def test_removal_preserves_unknown_and_modified_files(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('owned', b'original')
+    (tmp_path / 'unknown').write_bytes(b'keep')
+    (tmp_path / 'owned').write_bytes(b'modified')
+    with pytest.raises(CleanupError, match='hash changed'):
+        registry.remove('owned')
+    assert (tmp_path / 'unknown').read_bytes() == b'keep'
+    (tmp_path / 'owned').write_bytes(b'original')
+    registry.remove('owned')
+    assert not (tmp_path / 'owned').exists()
+    assert (tmp_path / 'unknown').read_bytes() == b'keep'
+    assert json.loads(registry.manifest.read_text(encoding='utf-8'))['artifacts']['owned']['status'] == 'REMOVED'
+
+
+def test_interrupted_removal_blocks_replay(tmp_path, monkeypatch):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('owned', b'original')
+    original = type(tmp_path).unlink
+    def interrupt(path, *args, **kwargs):
+        if path == tmp_path / 'owned':
+            raise OSError('interrupted')
+        return original(path, *args, **kwargs)
+    monkeypatch.setattr(type(tmp_path), 'unlink', interrupt)
+    with pytest.raises(OSError, match='interrupted'):
+        registry.remove('owned')
+    assert json.loads(registry.manifest.read_text(encoding='utf-8'))['artifacts']['owned']['status'] == 'DELETING'
+    with pytest.raises(CleanupError, match='not confirmed'):
+        registry.remove('owned')
+    assert (tmp_path / 'owned').exists()
+
+
+def test_stale_lock_requires_review(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.lock.write_text('unknown owner', encoding='utf-8')
+    with pytest.raises(CleanupError, match='locked'):
+        registry.create('owned', b'x')
+    assert not (tmp_path / 'owned').exists()
+
+
+def test_linked_directory_is_rejected(tmp_path):
+    root = tmp_path / 'root'
+    root.mkdir()
+    outside = tmp_path / 'outside'
+    outside.mkdir()
+    try:
+        (root / 'link').symlink_to(outside, target_is_directory=True)
+    except OSError:
+        pytest.skip('directory symlinks unavailable')
+    with pytest.raises(CleanupError, match='link or junction'):
+        ArtifactRegistry(root, 'run-1').create('link/draft', b'x')
+    assert not (outside / 'draft').exists()
