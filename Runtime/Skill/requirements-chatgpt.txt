@@ -1,0 +1,3 @@
+# Dependencies for local extraction and deterministic finalization in ChatGPT workflow.
+beautifulsoup4>=4.12
+jsonschema>=4.21

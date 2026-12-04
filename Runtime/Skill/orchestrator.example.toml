@@ -1,0 +1,16 @@
+[provider]
+kind = "ollama"
+model = "qwen3.5:4b"
+base_url = "http://localhost:11434"
+timeout_seconds = 900
+temperature = 0.0
+max_output_tokens = 3072
+ollama_think = false
+
+[runtime]
+output_root = "orchestrator_outputs"
+state_root = ".orchestrator_runs"
+max_attempts = 4
+group_size = 3
+max_workers = 5
+

@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learning-takeaways"
+version = "0.1.0"
+description = "Deterministic support for learning takeaways"
+requires-python = ">=3.10"
+dependencies = ["beautifulsoup4>=4.12", "markdown-it-py>=3", "jsonschema>=4.21,<5"]
+
+[project.scripts]
+learning-takeaways = "learning_takeaways.orchestration.codex_pipeline:main"
+learning-takeaways-standalone = "learning_takeaways.orchestration.takeaway_orchestrator.cli:main"
+learning-takeaways-extract = "learning_takeaways.extraction.extract_qa:main"
+learning-takeaways-finalize = "learning_takeaways.generation.finalize_takeaway:main"
+learning-takeaways-merge-review = "learning_takeaways.generation.merge_verifier_result:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["learning_takeaways*"]
+exclude = ["learning_takeaways.historical*"]
+
+[tool.setuptools.package-data]
+"learning_takeaways.generation" = ["*.json", "schemas/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

@@ -1,0 +1,33 @@
+[
+  {
+    "question_number": 1,
+    "question": "A Python service pins the anthropic SDK to an older version. Anthropic has released a new optional request parameter the team wants to try, but the pinned SDK's create method rejects it as an unexpected keyword argument. The scheduled SDK upgrade is three weeks away.\nHow should the team test the parameter now?",
+    "correct_answers": [
+      "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade"
+    ],
+    "explanation": "Pass the parameter through extra_body with trusted values in a test environment, and move it to the named argument after the upgrade\n\nThe Python SDK is typed for the documented API, but it can still send parameters it does not yet know. The extra_query, extra_body, and extra_headers request options add values to the request.\n\nThe documentation notes that extra_ parameters override documented parameters of the same name, and that they should be used only with trusted input data.\n\nKeeping the call inside the SDK preserves its retries, timeouts, and typed responses. After the scheduled upgrade, the team moves the value to the named argument and drops the workaround.",
+    "links": [
+      {
+        "title": "Claude Platform documentation: Python SDK – Undocumented request params",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#undocumented-request-params",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Making custom/undocumented requests",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#making-custom-undocumented-requests",
+        "source_sections": [
+          "references"
+        ]
+      },
+      {
+        "title": "Claude Platform documentation: Python SDK – Semantic versioning",
+        "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python#semantic-versioning",
+        "source_sections": [
+          "references"
+        ]
+      }
+    ]
+  }
+]

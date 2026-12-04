@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Execution Matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_number",
+          "claim_count",
+          "exact_match_count",
+          "semantic_checks_completed",
+          "supported_claim_count",
+          "score",
+          "execution_mode",
+          "overall_verdict"
+        ],
+        "properties": {
+          "question_number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "claim_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "exact_match_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "semantic_checks_completed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "supported_claim_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "execution_mode": {
+            "type": "string",
+            "enum": [
+              "INDEPENDENT_AGENT",
+              "SEQUENTIAL_SAME_MODEL",
+              "NOT_EXECUTED"
+            ]
+          },
+          "overall_verdict": {
+            "type": "string",
+            "enum": [
+              "PASS",
+              "NEEDS_HUMAN_REVIEW",
+              "FAIL"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

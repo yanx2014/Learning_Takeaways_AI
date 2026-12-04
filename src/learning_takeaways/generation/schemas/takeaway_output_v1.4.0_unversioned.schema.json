@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Takeaway Evidence Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_number",
+    "takeaway",
+    "evidence",
+    "independent_verification",
+    "retry_log",
+    "overall_verification"
+  ],
+  "properties": {
+    "question_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "takeaway": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "situation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "solution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cs_concepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "agentic_engineering_concepts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "source_sections": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "question",
+                    "correct_answer",
+                    "explanation",
+                    "references"
+                  ]
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "title",
+              "url",
+              "source_sections"
+            ]
+          }
+        },
+        "recommendations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true,
+          "description": "Concise recommendations drawn only from the correct-answer explanation. Every item must map to at least one independently verifiable recommendation evidence record."
+        }
+      },
+      "required": [
+        "situation",
+        "solution",
+        "cs_concepts",
+        "agentic_engineering_concepts",
+        "recommendations",
+        "links"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field_path": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "takeaway.situation",
+              "takeaway.solution",
+              "takeaway.cs_concepts",
+              "takeaway.agentic_engineering_concepts",
+              "takeaway.recommendations",
+              "takeaway.links"
+            ]
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "inference",
+              "recommendation"
+            ]
+          },
+          "claim_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quotation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quotation_source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Expected values: question, correct_answer, explanation, references. Unknown values are retained and deterministically verdict INVALID_SECTION."
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "SUPPORTED",
+                  "UNSUPPORTED",
+                  "NEEDS_HUMAN_REVIEW",
+                  "QUOTE_NOT_FOUND"
+                ]
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Composite score derived by finalize_takeaway.py from text_match_verdict and relevance_score."
+              },
+              "explanation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "verdict",
+              "score",
+              "explanation"
+            ]
+          },
+          "verification_details": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text_match_verdict": {
+                "type": "string",
+                "enum": [
+                  "EXACT_MATCH",
+                  "NORMALIZED_ONLY",
+                  "NOT_FOUND",
+                  "INVALID_SECTION",
+                  "NOT_EXECUTED"
+                ]
+              },
+              "relevance_score": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "relevance_explanation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "semantic_status": {
+                "type": "string",
+                "enum": [
+                  "EXECUTED",
+                  "NOT_EXECUTED",
+                  "INVALID_RESULT"
+                ]
+              }
+            },
+            "required": [
+              "text_match_verdict",
+              "relevance_score",
+              "relevance_explanation",
+              "semantic_status"
+            ],
+            "description": "Mandatory per-claim audit record. text_match_verdict is recalculated from the source extraction by finalize_takeaway.py; relevance_score and relevance_explanation are semantic-judge outputs. Use null and NOT_EXECUTED when the semantic check did not run. The finalizer never deletes an incomplete verification record."
+          },
+          "recommendation_classification": {
+            "type": "string",
+            "enum": [
+              "ANTHROPIC_RECOMMENDATION",
+              "DOCUMENTATION_GUIDANCE",
+              "DOCUMENTATION_GUIDANCE_AND_ANTHROPIC_RECOMMENDATION",
+              "DOCUMENTATION_BASED_PRACTICE",
+              "PRACTICAL_GUIDANCE"
+            ],
+            "description": "Required only for takeaway.recommendations evidence claims. DOCUMENTATION_FACT is excluded and must not be emitted as a recommendation."
+          }
+        },
+        "required": [
+          "claim_id",
+          "field_path",
+          "claim_type",
+          "claim_text",
+          "quotation",
+          "quotation_source",
+          "verification",
+          "verification_details"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "field_path": {
+                  "const": "takeaway.recommendations"
+                }
+              },
+              "required": [
+                "field_path"
+              ]
+            },
+            "then": {
+              "required": [
+                "recommendation_classification"
+              ],
+              "properties": {
+                "claim_type": {
+                  "const": "recommendation"
+                },
+                "quotation_source": {
+                  "const": "explanation"
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "recommendation_classification"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "independent_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "executed": {
+          "type": "boolean",
+          "description": "True only when all per-claim semantic checks and all six field-level checks were returned and source matching ran. execution_mode distinguishes a genuinely separate verifier agent from a sequential same-model review. PASS is forbidden unless execution_mode is INDEPENDENT_AGENT."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "NEEDS_HUMAN_REVIEW",
+            "FAIL",
+            "NOT_EXECUTED"
+          ]
+        },
+        "field_results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "field_path": {
+                "type": "string",
+                "enum": [
+                  "takeaway.situation",
+                  "takeaway.solution",
+                  "takeaway.cs_concepts",
+                  "takeaway.agentic_engineering_concepts",
+                  "takeaway.recommendations",
+                  "takeaway.links"
+                ]
+              },
+              "verdict": {
+                "type": "string",
+                "enum": [
+                  "SUPPORTED",
+                  "UNSUPPORTED",
+                  "NEEDS_HUMAN_REVIEW",
+                  "QUOTE_NOT_FOUND"
+                ]
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "field_path",
+              "verdict",
+              "score",
+              "explanation",
+              "issues"
+            ]
+          },
+          "minItems": 6,
+          "maxItems": 6,
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.situation"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.solution"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.cs_concepts"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.agentic_engineering_concepts"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.links"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            {
+              "contains": {
+                "properties": {
+                  "field_path": {
+                    "const": "takeaway.recommendations"
+                  }
+                },
+                "required": [
+                  "field_path"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            }
+          ]
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": [
+            "INDEPENDENT_AGENT",
+            "SEQUENTIAL_SAME_MODEL",
+            "NOT_EXECUTED"
+          ]
+        }
+      },
+      "required": [
+        "executed",
+        "status",
+        "execution_mode",
+        "field_results"
+      ],
+      "description": "executed means all per-claim semantic checks and all five field-level checks were returned and source matching ran. execution_mode distinguishes a genuinely separate verifier agent from a sequential same-model review. PASS is forbidden unless execution_mode is INDEPENDENT_AGENT."
+    },
+    "retry_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "element": {
+            "type": "string"
+          },
+          "attempt": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "INCOMPLETE",
+              "INVALID",
+              "RETRIED",
+              "EXHAUSTED",
+              "NOT_EXECUTED"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "element",
+          "attempt",
+          "status",
+          "detail"
+        ]
+      }
+    },
+    "overall_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "NEEDS_HUMAN_REVIEW",
+            "FAIL"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "human_review_required": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict",
+        "score",
+        "human_review_required",
+        "summary"
+      ]
+    }
+  }
+}

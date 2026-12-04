@@ -1,0 +1,28 @@
+{
+  "name": "extract_qa",
+  "description": "Extract requested question numbers, verbatim correct answer(s), correct-answer explanations, and source links from a verified Udemy MCQ results HTML/MHTML page.",
+  "strict": true,
+  "parameters": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "input_file": {
+        "type": "string",
+        "description": "Provided HTML or MHTML path. Use only after confirming the file is a Udemy MCQ results page."
+      },
+      "question_range": {
+        "type": "array",
+        "description": "Required question number list, such as [4] or [4,5,6].",
+        "items": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "input_file",
+      "question_range"
+    ]
+  }
+}

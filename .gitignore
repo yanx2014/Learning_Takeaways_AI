@@ -1,0 +1,26 @@
+Runtime/Browser_profile/
+Runtime/Downloads_pending/
+*.partial
+__pycache__/
+*.pyc
+.firecrawl/
+.repo-preparation/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+# Retained local legacy browser automation is not part of the release package.
+src/learning_takeaways/historical/
+/Inputs/MD_Questions/
+/Outputs/
+/State/
+/Logs/
+/Runtime/Temporary/
+/Runtime/Telemetry/
+/Runtime/Question_ranges/
+/Runtime/Compaction_summaries/
+/Runtime/Quarantine/
+/Runtime/Pilot/
+/Runtime/Skill/examples/
+/CCDV_F_Coourse/
+/tests/model evaluation/

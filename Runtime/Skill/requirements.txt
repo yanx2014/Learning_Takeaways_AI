@@ -1,0 +1,5 @@
+beautifulsoup4>=4.12
+mcp>=1.0.0
+jsonschema>=4.21
+markdown-it-py>=3.0
+

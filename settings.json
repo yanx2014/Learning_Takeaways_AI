@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "default_model": "gpt-6.1-terra",
+  "reasoning": {
+    "mode": "standard",
+    "effort": "low"
+  },
+  "context_management": {
+    "hard_max_fraction": 0.5,
+    "planning_target_fraction": 0.45,
+    "pilot_range_count": 5,
+    "pilot_initial_questions_per_range": 2,
+    "compact_after_every_range": true,
+    "discard_large_tool_results_after_compaction": true
+  }
+}
