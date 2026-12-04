@@ -69,15 +69,9 @@ def remove_generated_tree(target: Path, allowed_root: Path) -> list[str]:
     _assert_lexical_within(target, allowed_root)
     if not target.exists() and not target.is_symlink():
         return []
-    removed: list[str] = []
-    if target.is_symlink() or target.is_file():
-        target.unlink()
-        return [str(target)]
-    for child in list(target.iterdir()):
-        removed.extend(remove_generated_tree(child, allowed_root))
-    target.rmdir()
-    removed.append(str(target))
-    return removed
+    # A directory's location or name does not prove ownership of its contents.
+    # Require the caller to use an explicit, verified artifact registry instead.
+    raise CleanupError('Recursive cleanup requires registered artifact ownership')
 
 
 def cleanup_registered_files(temporary_root: Path, records: dict[str, str]) -> list[str]:

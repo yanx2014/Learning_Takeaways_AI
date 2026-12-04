@@ -108,6 +108,17 @@ def test_cleanup_refuses_path_outside_allowed_root(tmp_path: Path) -> None:
     assert outside.exists()
 
 
+def test_legacy_tree_cleanup_preserves_unknown_files(tmp_path: Path) -> None:
+    root = tmp_path / 'quarantine'
+    tree = root / 'legacy'
+    tree.mkdir(parents=True)
+    unknown = tree / 'unknown.txt'
+    unknown.write_text('preserve', encoding='utf-8')
+    with pytest.raises(CleanupError, match='registered artifact ownership'):
+        remove_generated_tree(tree, root)
+    assert unknown.read_text(encoding='utf-8') == 'preserve'
+
+
 def test_legacy_bulk_cleanup_is_disabled() -> None:
     from learning_takeaways.orchestration import codex_pipeline
 
