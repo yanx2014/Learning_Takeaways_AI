@@ -99,3 +99,34 @@ def test_linked_directory_is_rejected(tmp_path):
     with pytest.raises(CleanupError, match='link or junction'):
         ArtifactRegistry(root, 'run-1').create('link/draft', b'x')
     assert not (outside / 'draft').exists()
+
+
+def test_replace_owned_file_and_reject_external_changes(tmp_path):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('checkpoint', b'first')
+    digest = registry.replace('checkpoint', b'second')
+    assert (tmp_path / 'checkpoint').read_bytes() == b'second'
+    assert json.loads(registry.manifest.read_text(encoding='utf-8'))['artifacts']['checkpoint']['sha256'] == digest
+    (tmp_path / 'checkpoint').write_bytes(b'external')
+    with pytest.raises(CleanupError, match='changed'):
+        registry.replace('checkpoint', b'third')
+    assert (tmp_path / 'checkpoint').read_bytes() == b'external'
+
+
+def test_interrupted_replace_requires_review(tmp_path, monkeypatch):
+    registry = ArtifactRegistry(tmp_path, 'run-1')
+    registry.create('checkpoint', b'first')
+    import learning_takeaways.hooks.artifact_registry as module
+    original = module.os.replace
+    def interrupt(source, destination):
+        if destination == tmp_path / 'checkpoint':
+            raise OSError('interrupted replacement')
+        return original(source, destination)
+    monkeypatch.setattr(module.os, 'replace', interrupt)
+    with pytest.raises(OSError, match='interrupted'):
+        registry.replace('checkpoint', b'second')
+    record = json.loads(registry.manifest.read_text(encoding='utf-8'))['artifacts']['checkpoint']
+    assert record['status'] == 'UPDATING'
+    assert (tmp_path / record['temporary']).read_bytes() == b'second'
+    with pytest.raises(CleanupError, match='not confirmed'):
+        registry.replace('checkpoint', b'third')

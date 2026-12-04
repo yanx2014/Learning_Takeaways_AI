@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import uuid
 
 from .cleanup import CleanupError, _assert_lexical_within, atomic_json
 
@@ -110,3 +111,39 @@ class ArtifactRegistry:
             target.unlink()
             record['status'] = 'REMOVED'
             atomic_json(self.manifest, state)
+
+    def replace(self, relative: str, content: bytes) -> str:
+        """Atomically replace a confirmed owned file, retaining interrupted intent."""
+        path = Path(relative)
+        if (not relative or path.is_absolute() or '..' in path.parts
+                or path.as_posix() != relative or ':' in relative or '\\' in relative
+                or not isinstance(content, bytes)):
+            raise CleanupError('Invalid artifact path or content')
+        target = self.root / path
+        new_digest = hashlib.sha256(content).hexdigest()
+        with self._locked():
+            state = self._load()
+            record = state['artifacts'].get(relative)
+            if not isinstance(record, dict) or record.get('status') != 'CREATED':
+                raise CleanupError('Artifact is not confirmed as created by this run')
+            _assert_lexical_within(target, self.root)
+            if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != record.get('sha256'):
+                raise CleanupError('Registered artifact is missing or changed')
+            temporary = target.parent / ('.artifact-update-' + uuid.uuid4().hex)
+            _assert_lexical_within(temporary, self.root)
+            record.update(status='UPDATING', pending_sha256=new_digest,
+                          temporary=temporary.relative_to(self.root).as_posix())
+            atomic_json(self.manifest, state)
+            fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(fd, 'wb') as stream:
+                stream.write(content)
+                stream.flush()
+                os.fsync(stream.fileno())
+            _assert_lexical_within(target, self.root)
+            if hashlib.sha256(target.read_bytes()).hexdigest() != record['sha256']:
+                raise CleanupError('Registered artifact changed during update')
+            os.replace(temporary, target)
+            record.clear()
+            record.update(status='CREATED', sha256=new_digest)
+            atomic_json(self.manifest, state)
+        return new_digest
